@@ -11,6 +11,8 @@ const state = {
   selecting: false,
   selected: new Set(),     // sortOrder ids
   pager: {},               // sortOrder -> example index
+  pagerDir: null,          // pending example-slide animation {id, dir}
+  shownDetail: null,       // sortOrder currently shown in detail view (for enter animation)
   chipsOpen: false,
   inPrint: false,
   detailChapter: null,     // tablet detail view: current chapter name
@@ -141,9 +143,10 @@ function buildCardNav() {
   const nav = $('#cardNav');
   if (!nav) return;
   nav.innerHTML = '';
-  for (const c of detailListCards()) {
+  detailListCards().forEach((c, i) => {
     const ch = chapters.find(x => x.name === c.chapter);
-    const num = ch ? ch.cards.indexOf(c) + 1 : 0;
+    const idx = ch ? ch.cards.indexOf(c) + 1 : 0;
+    const num = idx > 0 ? idx : i + 1;
     const picked = state.selected.has(c.sortOrder);
     const b = document.createElement('button');
     b.className = 'cnav-item' + (c.sortOrder === state.detailCard ? ' on' : '');
@@ -161,7 +164,7 @@ function buildCardNav() {
       }
     };
     nav.appendChild(b);
-  }
+  });
 }
 function buildNav() {
   ensureDetailSelection();
@@ -191,9 +194,11 @@ function sectionHTML(label, bodyHTML, cls) {
 }
 function methodsHTML(methods) {
   return String(methods || '').split('\n').filter(l => l.trim()).map(l => {
-    const cls = /^\s*\d+[.、]/.test(l) ? 'mline step' : 'mline';
-    const style = /^\s*\d+[.、]/.test(l) ? '' : ' style="font-weight:700;margin-top:6px;"';
-    return '<p class="' + cls + '"' + style + '>' + fmt(l) + '</p>';
+    const m = l.match(/^\s*(\d+)[.、．]\s*([\s\S]*)$/);
+    if (m) {
+      return '<p class="mline step"><span class="snum">' + m[1] + '</span><span class="stext">' + fmt(m[2]) + '</span></p>';
+    }
+    return '<p class="mline" style="font-weight:700;margin-top:6px;">' + fmt(l) + '</p>';
   }).join('');
 }
 function examplesOf(c) {
@@ -208,7 +213,12 @@ function exampleHTML(c) {
   h += '<div class="example-head"><span class="t">例题 · 完整过程</span>';
   if (ex.title) h += '<span class="method">' + esc(ex.title) + '</span>';
   h += '</div>';
-  h += '<div class="example-body">' + fmt(ex.body) + '</div>';
+  let bodyCls = 'example-body';
+  if (state.pagerDir && state.pagerDir.id === c.sortOrder) {
+    bodyCls += state.pagerDir.dir > 0 ? ' slide-next' : ' slide-prev';
+    state.pagerDir = null;
+  }
+  h += '<div class="' + bodyCls + '">' + fmt(ex.body) + '</div>';
   if (exs.length > 1) {
     h += '<div class="pager-nav"><button class="pager-arrow" data-pager="-1" aria-label="上一道">‹</button><div class="pager-dots">';
     exs.forEach((_, i) => { h += '<span class="dot' + (i === idx ? ' on' : '') + '"></span>'; });
@@ -229,6 +239,7 @@ function cardBodyHTML(c) {
   return h;
 }
 function renderList() {
+  state.shownDetail = null;
   const content = $('#content');
   content.innerHTML = '';
   let visible = 0;
@@ -303,7 +314,8 @@ function renderDetail() {
   const ch = chapters.find(x => x.name === c.chapter);
   const num = ch ? ch.cards.indexOf(c) + 1 : 0;
   const el = document.createElement('article');
-  el.className = 'detail';
+  el.className = 'detail' + (state.shownDetail !== c.sortOrder ? ' enter' : '');
+  state.shownDetail = c.sortOrder;
   let h = '<div class="detail-head"><span class="card-num">' + String(num).padStart(2, '0') + '</span><div class="card-titles">';
   h += '<div class="detail-title">' + esc(c.title) + '</div>';
   h += '<div class="card-mnemonic">口诀：' + fmt(c.mnemonic) + '</div>';
@@ -341,7 +353,11 @@ function pagerStep(box, d) {
   const exs = examplesOf(c);
   let idx = (state.pager[id] || 0) + d;
   idx = Math.max(0, Math.min(exs.length - 1, idx));
-  if (idx !== (state.pager[id] || 0)) { state.pager[id] = idx; render(); }
+  if (idx !== (state.pager[id] || 0)) {
+    state.pager[id] = idx;
+    state.pagerDir = { id, dir: d };
+    render();
+  }
 }
 function onCardClick(ev, c) {
   if (ev.target.closest('[data-pager]')) {
@@ -374,9 +390,14 @@ document.addEventListener('touchend', (e) => {
   const c = cards.find(x => x.sortOrder === id);
   if (!c) return;
   const exs = examplesOf(c);
-  let idx = (state.pager[id] || 0) + (dx < 0 ? 1 : -1);
+  const d = dx < 0 ? 1 : -1;
+  let idx = (state.pager[id] || 0) + d;
   idx = Math.max(0, Math.min(exs.length - 1, idx));
-  if (idx !== (state.pager[id] || 0)) { state.pager[id] = idx; render(); }
+  if (idx !== (state.pager[id] || 0)) {
+    state.pager[id] = idx;
+    state.pagerDir = { id, dir: d };
+    render();
+  }
 }, { passive: true });
 
 /* chapter head buttons (delegated) */

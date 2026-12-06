@@ -19,6 +19,7 @@ a{color:inherit; text-decoration:none;}
   display:inline-flex; align-items:center; justify-content:center;
   padding:10px 18px; border-radius:10px; font-weight:600; font-size:15px;
   border:1px solid transparent; line-height:1.3; text-align:center;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
 }
 .btn-accent{background:var(--accent); color:#fff;}
 .btn-accent:active{background:#c93a3f;}
@@ -38,6 +39,7 @@ a{color:inherit; text-decoration:none;}
 .top-actions{display:flex; gap:10px;}
 .top-actions .btn{flex:1;}
 .skill-panel{display:flex; gap:10px; margin-top:10px;}
+.skill-panel:not([hidden]){animation:fadeIn .18s ease both;}
 .skill-panel .btn{flex:1;}
 .search-box{
   display:flex; align-items:center; gap:8px; margin-top:12px;
@@ -52,6 +54,7 @@ a{color:inherit; text-decoration:none;}
 .chip{
   flex:none; padding:7px 16px; border-radius:999px; border:1px solid var(--border);
   background:var(--surface); color:var(--text); font-size:15px; font-weight:600;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
 .chip .n{color:var(--muted); font-weight:400; margin-left:4px;}
 .chip.on{background:#f2f2f3; color:#111;}
@@ -77,6 +80,8 @@ a{color:inherit; text-decoration:none;}
 .card{
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
   padding:16px 18px; cursor:pointer; position:relative;
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+  transition:border-color .15s ease, box-shadow .15s ease;
 }
 .card.open{cursor:default; border-color:#3d3d45;}
 .card.selected{border-color:var(--accent);}
@@ -100,14 +105,21 @@ body.selecting .card-check{display:block;}
   content:""; position:absolute; left:8px; top:4px; width:6px; height:12px;
   border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(42deg);
 }
-.card-body{margin-top:14px; border-top:1px solid var(--border); padding-top:6px;}
-.sec{margin-top:14px;}
+.card-body{margin-top:14px; border-top:1px solid var(--border); padding-top:6px; animation:fadeUp .22s ease both;}
+.sec{margin-top:16px;}
 .sec-label{font-weight:700; font-size:16px; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
 .sec-label::before{content:""; width:9px; height:9px; border-radius:3px; background:var(--accent); flex:none;}
 .sec-body{overflow-wrap:break-word;}
 .sec.warn .sec-body{background:var(--warn-bg); color:var(--warn-text); border-radius:10px; padding:10px 14px;}
 .mline{margin:2px 0;}
-.mline.step{padding-left:2px;}
+.mline.step{display:flex; align-items:flex-start; gap:10px; margin:7px 0;}
+.snum{
+  flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%;
+  background:var(--accent); color:#fff; font-size:13px; font-weight:700; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.mline.step .stext{flex:1; min-width:0;}
 .mnemonic-banner{
   background:rgba(229,72,77,.13); border:1px solid var(--accent-dim);
   border-radius:10px; padding:10px 14px; color:#ffb3b5; font-weight:600;
@@ -115,12 +127,14 @@ body.selecting .card-check{display:block;}
 
 /* ---------- example pager ---------- */
 .example-box{
-  background:#101013; border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+  background:#101013; border:1px solid var(--border); border-radius:12px; padding:16px 18px;
 }
 .example-head{display:flex; align-items:baseline; gap:10px; margin-bottom:6px; flex-wrap:wrap;}
 .example-head .t{font-weight:700;}
 .example-head .method{color:#ff8589; font-size:14.5px;}
 .example-body{overflow-wrap:break-word; touch-action:pan-y;}
+.example-body.slide-next{animation:exNext .3s ease both;}
+.example-body.slide-prev{animation:exPrev .3s ease both;}
 .pager-nav{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
 .pager-arrow{color:#6d6d76; font-size:26px; line-height:1; padding:2px 14px;}
 .pager-arrow:active{color:var(--text);}
@@ -141,6 +155,7 @@ body.selecting .card-check{display:block;}
 
 /* ---------- print view ---------- */
 #printView{max-width:860px; margin:0 auto; padding:16px 16px 80px;}
+#printView:not([hidden]){animation:fadeIn .25s ease both;}
 .print-toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
 .print-toolbar #printCount{color:var(--muted);}
 .print-toolbar #printCount b{color:var(--accent);}
@@ -168,6 +183,13 @@ body.selecting .card-check{display:block;}
 .katex-display{overflow-x:auto; overflow-y:hidden; padding:2px 0;}
 #emptyState{color:var(--muted); text-align:center; padding:50px 0;}
 
+/* ---------- motion ---------- */
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+@keyframes detailIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes exNext{from{opacity:0; transform:translateX(28px);} to{opacity:1; transform:none;}}
+@keyframes exPrev{from{opacity:0; transform:translateX(-28px);} to{opacity:1; transform:none;}}
+
 /* ---------- sidebar layout: tablet & desktop (left: chapter's card list / right: card detail) ---------- */
 @media (min-width:768px){
   #app{display:flex; align-items:flex-start;}
@@ -188,11 +210,14 @@ body.selecting .card-check{display:block;}
   }
   .side-ch-tab.on{background:#f2f2f3; color:#111;}
   /* sidebar: current chapter's card titles — pick one, detail shows on the right */
-  #cardNav{margin-top:12px; display:flex; flex-direction:column; gap:2px;}
+  #cardNav{margin-top:12px; display:flex; flex-direction:column; gap:2px; padding-bottom:16px;}
   .cnav-item{
     display:flex; align-items:center; gap:10px; width:100%;
     text-align:left; padding:9px 12px; border-radius:9px; color:var(--text); font-size:15.5px;
+    transition:background .15s ease;
   }
+  .cnav-item:hover{background:var(--surface);}
+  .cnav-item.on:hover{background:var(--surface2);}
   .cnav-item .num{color:var(--accent); font-weight:700; font-size:14.5px; min-width:24px; flex:none;}
   .cnav-item .ttl{flex:1; min-width:0;}
   .cnav-item.on{background:var(--surface2); font-weight:700;}
@@ -208,11 +233,14 @@ body.selecting .card-check{display:block;}
   /* right pane: single-card detail */
   .detail{
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-    padding:22px 26px;
+    padding:22px 26px; box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
-  .detail-head{display:flex; align-items:flex-start; gap:12px;}
+  .detail.enter{animation:detailIn .28s ease both;}
+  .detail-head{display:flex; align-items:flex-start; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border);}
   .detail-title{font-size:24px; font-weight:700; line-height:1.4;}
-  .detail-body{margin-top:6px;}
+  .detail-body{margin-top:10px;}
+  /* selection bottom bar sits over the content pane only, never the sidebar */
+  #bottomBar{left:264px;}
   #main{flex:1; min-width:0; max-width:1060px; margin:0 auto; padding:24px 28px 90px;}
   /* all navigation lives in the left sidebar at this size: no top bar, no chapter chips */
   #topbar{display:none;}
@@ -223,12 +251,21 @@ body.selecting .card-check{display:block;}
 @media (min-width:1280px){
   #sidebar{width:300px;}
   #main{padding:26px 34px 90px;}
+  #bottomBar{left:300px;}
 }
 @media (min-width:1750px){
   #main{max-width:1560px;}
   .cards{grid-template-columns:1fr 1fr; align-items:start;}
   .card.open{grid-column:1 / -1;}
   .detail{max-width:1060px;}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
 }
 
 /* ---------- print ---------- */
@@ -245,6 +282,7 @@ body.selecting .card-check{display:block;}
   .toc .ti .no, .bcard h3 .no{color:#c0272d;}
   .bcard{border-top:1px solid #bbb; break-inside:avoid-page;}
   .sec-label::before{background:#c0272d;}
+  .snum{background:#c0272d;}
   .sec.warn .sec-body{background:#fdf0f0; color:#7a1f1f;}
   .mnemonic-banner{background:#fdf0f0; border-color:#d9a3a3; color:#7a1f1f;}
   .bcard .ex-title{color:#7a1f1f;}
