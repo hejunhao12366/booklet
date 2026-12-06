@@ -135,6 +135,12 @@ body.selecting .card-check{display:block;}
 .example-head .t{font-weight:700;}
 .example-head .method{color:#ff8589; font-size:14.5px;}
 .example-body{overflow-wrap:break-word; touch-action:pan-y;}
+/* fixed-height pager: every example body of a card shares one grid cell, so
+   the stack is as tall as the tallest example; inactive bodies keep their
+   space (visibility only), paging never moves the sections below */
+.example-stack{display:grid;}
+.example-stack .example-body{grid-area:1/1; visibility:hidden;}
+.example-stack .example-body.active{visibility:visible;}
 .example-body.slide-next{animation:exNext .3s ease both;}
 .example-body.slide-prev{animation:exPrev .3s ease both;}
 .pager-nav{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
