@@ -21,6 +21,10 @@ const state = {
 
 const $ = (s, r) => (r || document).querySelector(s);
 
+/* static web edition version (V1.0 first release, V1.1 master-detail layout,
+   V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display) */
+const APP_VERSION = 'V1.3';
+
 /* ============ text / math ============ */
 function esc(s) {
   return String(s == null ? '' : s)
@@ -290,11 +294,44 @@ function updateChrome() {
   }
   $('#btnSelectMode').hidden = state.selecting;
   $('#selectTools').hidden = !state.selecting;
+  setBottomBar(state.selecting && state.selected.size > 0);
+}
+/* Bottom bar is on-demand: it slides in only in selection mode once at least
+   one card is picked, and slides back out when the selection empties. */
+let barTimer = null;
+function setBottomBar(show) {
   const bb = $('#bottomBar');
-  bb.hidden = !state.selecting;
-  if (state.selecting) {
+  if (show) {
     $('#bottomCount').innerHTML = '已选 <span class="cnt">' + state.selected.size + '</span> 张';
+    clearTimeout(barTimer);
+    if (bb.hidden) {
+      bb.hidden = false;
+      bb.classList.remove('bar-out');
+      void bb.offsetWidth; /* restart the slide-in transition */
+      bb.classList.add('bar-in');
+    }
+    document.body.classList.add('bar-shown');
+    return;
   }
+  document.body.classList.remove('bar-shown');
+  if (bb.hidden) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    bb.hidden = true;
+    bb.classList.remove('bar-in', 'bar-out');
+    return;
+  }
+  bb.classList.remove('bar-in');
+  bb.classList.add('bar-out');
+  clearTimeout(barTimer);
+  barTimer = setTimeout(() => { bb.hidden = true; bb.classList.remove('bar-out'); }, 240);
+}
+function hideBottomBarNow() {
+  clearTimeout(barTimer);
+  const bb = $('#bottomBar');
+  bb.hidden = true;
+  bb.classList.remove('bar-in', 'bar-out');
+  document.body.classList.remove('bar-shown');
 }
 function renderDetail() {
   ensureDetailSelection();
@@ -460,7 +497,7 @@ function fmtDate(iso) {
 function enterPrint() {
   state.inPrint = true;
   $('#app').style.display = 'none';
-  $('#bottomBar').hidden = true;
+  hideBottomBarNow();
   $('#printView').hidden = false;
   state.chipsOpen = false;
   buildPrint();
@@ -538,5 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#btnPrintClear').onclick = () => { state.selected.clear(); buildPrint(); };
   $('#chipsToggle').onclick = () => { state.chipsOpen = !state.chipsOpen; buildPrint(); };
   $('#btnDoPrint').onclick = () => { if (state.selected.size) window.print(); };
+  $('#sideVersion').textContent = APP_VERSION;
+  $('#footVersion').textContent = APP_VERSION;
   load();
 });
