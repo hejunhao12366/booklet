@@ -22,8 +22,9 @@ const state = {
 const $ = (s, r) => (r || document).querySelector(s);
 
 /* static web edition version (V1.0 first release, V1.1 master-detail layout,
-   V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display) */
-const APP_VERSION = 'V1.3';
+   V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display,
+   V1.4 fixed-height example pager: box sized by the tallest example of the card) */
+const APP_VERSION = 'V1.4';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -213,16 +214,26 @@ function exampleHTML(c) {
   const exs = examplesOf(c);
   const idx = Math.min(state.pager[c.sortOrder] || 0, exs.length - 1);
   const ex = exs[idx];
+  const dir = (state.pagerDir && state.pagerDir.id === c.sortOrder) ? state.pagerDir.dir : 0;
+  if (dir) state.pagerDir = null;
   let h = '<div class="example-box" data-card="' + c.sortOrder + '">';
   h += '<div class="example-head"><span class="t">例题 · 完整过程</span>';
   if (ex.title) h += '<span class="method">' + esc(ex.title) + '</span>';
   h += '</div>';
-  let bodyCls = 'example-body';
-  if (state.pagerDir && state.pagerDir.id === c.sortOrder) {
-    bodyCls += state.pagerDir.dir > 0 ? ' slide-next' : ' slide-prev';
-    state.pagerDir = null;
-  }
-  h += '<div class="' + bodyCls + '">' + fmt(ex.body) + '</div>';
+  /* All bodies of this card share one grid cell (.example-stack in CSS):
+     the stack is as tall as the tallest example, inactive ones are only
+     visibility-hidden, so paging never changes the box height and the
+     sections below (易错点, 口诀) stay put. */
+  h += '<div class="example-stack">';
+  exs.forEach((e, i) => {
+    let cls = 'example-body';
+    if (i === idx) {
+      cls += ' active';
+      if (dir) cls += dir > 0 ? ' slide-next' : ' slide-prev';
+    }
+    h += '<div class="' + cls + '">' + fmt(e.body) + '</div>';
+  });
+  h += '</div>';
   if (exs.length > 1) {
     h += '<div class="pager-nav"><button class="pager-arrow" data-pager="-1" aria-label="上一道">‹</button><div class="pager-dots">';
     exs.forEach((_, i) => { h += '<span class="dot' + (i === idx ? ' on' : '') + '"></span>'; });
