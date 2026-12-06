@@ -24,7 +24,7 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* static web edition version (V1.0 first release, V1.1 master-detail layout,
    V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display,
    V1.4 fixed-height example pager: box sized by the tallest example of the card) */
-const APP_VERSION = 'V1.6';
+const APP_VERSION = 'V1.7';
 
 /* ============ text / math ============ */
 function esc(s) {
