@@ -23,8 +23,10 @@ const $ = (s, r) => (r || document).querySelector(s);
 
 /* static web edition version (V1.0 first release, V1.1 master-detail layout,
    V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display,
-   V1.4 fixed-height example pager: box sized by the tallest example of the card) */
-const APP_VERSION = 'V1.7';
+   V1.4 fixed-height example pager: box sized by the tallest example of the card,
+   V1.8 example bodies split into intro / step / self-check blocks at render
+   time, and sidebar scrolling no longer chains into the detail pane) */
+const APP_VERSION = 'V1.8';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -58,6 +60,30 @@ function typeset(root) {
       });
     } catch (e) { /* KaTeX unavailable (offline): raw TeX stays readable */ }
   }
+}
+/* Lay out one example body as readable blocks. The split runs on the raw
+   text BEFORE KaTeX typesetting (the step / self-check markers never contain
+   $, so no formula can be cut in half): everything before the first step
+   marker is the intro block, each 第X步 starts its own step block with a
+   small red tag, and 自检 becomes a muted block of its own. A body with no
+   marker stays a single paragraph (the wider .example-body line-height in
+   CSS still applies). */
+function exampleBodyHTML(body) {
+  const text = String(body == null ? '' : body);
+  if (!/(第[一二三四五]步|自检)/.test(text)) return fmt(text);
+  const parts = text.split(/(第[一二三四五]步|自检)/g);
+  let h = '';
+  const intro = parts[0].trim();
+  if (intro) h += '<p class="ex-block ex-intro">' + fmt(intro) + '</p>';
+  for (let i = 1; i < parts.length; i += 2) {
+    const marker = parts[i];
+    const rest = (parts[i + 1] || '').replace(/^\s*[，、：:]\s*/, '').trim();
+    const check = marker === '自检';
+    h += '<p class="ex-block ' + (check ? 'ex-check' : 'ex-step') + '">' +
+      '<span class="ex-tag' + (check ? ' check' : '') + '">' + marker + '</span>' +
+      '<span class="ex-text">' + fmt(rest) + '</span></p>';
+  }
+  return h;
 }
 
 /* ============ data ============ */
@@ -231,7 +257,7 @@ function exampleHTML(c) {
       cls += ' active';
       if (dir) cls += dir > 0 ? ' slide-next' : ' slide-prev';
     }
-    h += '<div class="' + cls + '">' + fmt(e.body) + '</div>';
+    h += '<div class="' + cls + '">' + exampleBodyHTML(e.body) + '</div>';
   });
   h += '</div>';
   if (exs.length > 1) {
