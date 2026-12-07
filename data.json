@@ -1,9 +1,9 @@
 {
-  "skillVersion": "1.10.0",
+  "skillVersion": "1.11.0",
   "generatedAt": "2026-12-07",
   "cards": [
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "0/0 型",
       "template": "题型总述：$\\lim \\dfrac{f(x)}{g(x)}$，代入后分子、分母同时趋向 $0$。",
       "essence": "未定式：结果不固定，可以是 $0$、常数或 $\\infty$，取决于分子分母谁趋于 $0$ 更快，绝不能直接当成 $0$ 或 $1$。",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "∞/∞ 型",
       "template": "题型总述：$\\lim \\dfrac{f(x)}{g(x)}$，分子、分母同时趋向 $\\infty$，多见于 $x \\to \\infty$ 与数列极限。",
       "essence": "比的是增长速度：分子分母同除以最高阶项后，只剩最高阶的系数在决定结果。",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "0·∞ 型",
       "template": "题型总述：$\\lim f(x) \\cdot g(x)$，其中一项趋向 $0$，另一项趋向 $\\infty$。",
       "essence": "未定式，结果不固定，可以是 $0$、常数、无穷，取决于两边趋向的速度谁快，绝对不能直接当成 $0$。",
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "∞ − ∞ 型",
       "template": "题型总述：$\\lim \\big(f(x) - g(x)\\big)$，两项都趋向 $\\infty$，相减后主项抵消。",
       "essence": "结果取决于相减后剩下的低阶部分：先把差变成商或乘积，未定式才有办法判。",
@@ -115,119 +115,7 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
-      "title": "1^∞ 型（考研超级高频）",
-      "template": "题型总述：$\\lim \\big(1+a(x)\\big)^{b(x)}$，其中小量 $a(x) \\to 0$，指数 $b(x) \\to \\infty$（底数 $1+a(x) \\to 1$）。",
-      "essence": "考研超级高频。核心公式（老师的习惯写法）一步到位：$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，不用硬凑第二个重要极限。底数没写成 $1+$ 小量时，先把底数减 $1$ 得到那个小量 $a(x)$。",
-      "features": "幂指形式，底数趋向 $1$、指数趋向无穷大；底数通常能拆成 $1 + $ 一个趋向 $0$ 的小量，如 $\\left(1 + \\dfrac{1}{x}\\right)^x$ 一类。",
-      "methods": "1. 先验：底数确实 $\\to 1$、指数 $b(x)$ 确实 $\\to \\infty$\n2. 拆小量：把底数写成 $1 + a(x)$，即 $a(x) = $ 底数 $- 1$\n3. 只算指数部分：$\\lim a(x) \\cdot b(x)$\n4. 结果取 $e$ 的该极限次方",
-      "preconditions": "公式只在 $a(x) \\to 0$（即底数 $\\to 1$）且 $b(x) \\to \\infty$ 时成立；底数不趋向 $1$ 的幂指题不能套。",
-      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n\n例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。",
-      "pitfalls": "把 $a(x)$ 写成整个底数（忘了底数要先减 $1$，减完剩下的才是小量 $a(x)$）；底数趋向别的数也硬套公式。",
-      "mnemonic": "$$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$$",
-      "source": "skill 套路库 · 公式写法按 junhao 老师习惯修订（2026-12-06）",
-      "sortOrder": 5,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n"
-        },
-        {
-          "title": "底数先减 1 拆小量",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n"
-        },
-        {
-          "title": "小量用等价无穷小求",
-          "body": "例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限",
-      "title": "0^0、∞^0 型",
-      "template": "题型总述：$\\lim u(x)^{v(x)}$，底数趋向 $0$ 或 $\\infty$，指数趋向 $0$。",
-      "essence": "幂指未定式统一先取对数，化成 $0 \\cdot \\infty$ 再算，最后取指数还原。",
-      "features": "幂指形式且指数趋 $0$，如 $x^x$、$(\\sin x)^x$ 一类。",
-      "methods": "1. 设 $y = u^v$，两边取对数：$\\ln y = v \\ln u$\n2. 把 $v \\ln u$ 化成 $0 \\cdot \\infty$，算出极限 $L$\n3. 原极限 $= e^{L}$",
-      "preconditions": "取对数前确认底数在所论邻域内为正；算的是 $\\ln y$ 的极限，最后一步不能忘取 $e^L$。",
-      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n\n例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。",
-      "pitfalls": "算出 $L$ 就当答案，忘了还原成 $e^L$；底数为负的区间硬取对数。",
-      "mnemonic": "先取对数化乘积，算完取 $e^L$ 还原。",
-      "source": "skill 套路库 · v1.4.0",
-      "sortOrder": 6,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n"
-        },
-        {
-          "title": "∞^0 型",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n"
-        },
-        {
-          "title": "0^0 型（底数带尾巴先拆对数）",
-          "body": "例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限",
-      "title": "求极限参数 a, b",
-      "template": "题型总述：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[k]{P(x)} - ax - b \\Big) = C$，求参数 $a, b$。",
-      "essence": "本质是求函数斜渐近线 $y = ax + b$ 的参数：让根式展开后的一次项、常数项与 $ax + b$ 对照消解。",
-      "features": "$k$ 次根式包裹多项式，减去一次式 $ax + b$，$x \\to \\infty$，极限为有限常数。",
-      "methods": "方法 1：二项式泰勒展开（✅ 首选，推荐）\n1. 根号内提取最高次项放到根号外面：$\\sqrt[k]{Ax^m + \\cdots} = x^{m/k} \\cdot \\sqrt[k]{1 + \\text{小量}}$\n2. 对 $(1 + u)^{\\alpha}$ 展开：$(1 + u)^{\\alpha} = 1 + \\alpha u + o(u)$\n3. 展开到常数项，按 x 的系数、常数项逐项对照，解出 a, b\n方法 2：有理化（备选，根指数小时可用，项数多时易乱）",
-      "preconditions": "必须满足 $\\dfrac{m}{k} = 1$：开方之后主项才是一次 $x$，才有解；否则极限一定无穷，无解。",
-      "example": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n\n例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n\n例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。",
-      "pitfalls": "展开阶数不够，常数项还没出来就停手对照；提取最高次项时 $x \\to -\\infty$ 的符号问题。",
-      "mnemonic": "提主项、泰勒展开、对系数。",
-      "source": "skill 套路库 · v1.4.0",
-      "sortOrder": 7,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n"
-        },
-        {
-          "title": "有理化法（备选方法实战）",
-          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n"
-        },
-        {
-          "title": "极限值不为 0 的版本",
-          "body": "例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限",
-      "title": "间断点分类",
-      "template": "题型总述：给分段函数或含无定义点的函数，判断各间断点的类型（第一章·连续，选择 / 填空稳拿分）。",
-      "essence": "分类只看左右极限：双侧都存在 → 第一类；至少一侧不存在 → 第二类。",
-      "features": "题干给出分段函数、衔接点或无定义点，问间断点是可去、跳跃还是第二类。",
-      "methods": "1. 先圈嫌疑点：无定义点 + 分段衔接点，一个不漏\n2. 对每个嫌疑点分别算左极限、右极限\n3. 对表分类：双侧存在且相等但函数值不存在 / 不等 → 可去间断点（第一类）；双侧存在但不相等 → 跳跃间断点（第一类）；至少一侧不存在（趋无穷或振荡）→ 第二类（无穷间断点 / 振荡间断点）",
-      "preconditions": "每个嫌疑点都必须算双侧极限，只算一侧不能下结论。",
-      "example": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n\n例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n\n例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。",
-      "pitfalls": "把「函数在该点没定义」直接判成第二类——可去间断点同样没定义；振荡型如 $\\sin \\dfrac{1}{x}$ 在 $0$ 点是第二类，不是无穷型。",
-      "mnemonic": "先找点、算双侧、对表分类。",
-      "source": "每日小技巧 第 1 期 · skill v1.4.0",
-      "sortOrder": 8,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n"
-        },
-        {
-          "title": "跳跃间断点",
-          "body": "例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n"
-        },
-        {
-          "title": "振荡间断点",
-          "body": "例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "例题：高次根式差有理化（0·∞ 套 ∞−∞）",
       "template": "题目：$$\\lim_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$$",
       "essence": "外层是 $0 \\cdot \\infty$，内层套着 $\\infty - \\infty$：根式差衰减的阶数正好是 $x^{-8/5}$，与外面的 $x^{8/5}$ 对阶得到常数。本质是比较衰减阶数。",
@@ -238,7 +126,7 @@
       "pitfalls": "五次根式差不能像平方根那样乘个共轭就完事；分母是 5 项不是 4 项，数错项数最后系数就错。",
       "mnemonic": "判型 → $a^n - b^n$ 有理化 → 分母数清 $n$ 项取主阶。",
       "source": "拍图讲题沉淀 · skill v1.2.0 新增分支",
-      "sortOrder": 9,
+      "sortOrder": 5,
       "examples": [
         {
           "title": "",
@@ -255,7 +143,119 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
+      "title": "1^∞ 型（考研超级高频）",
+      "template": "题型总述：$\\lim \\big(1+a(x)\\big)^{b(x)}$，其中小量 $a(x) \\to 0$，指数 $b(x) \\to \\infty$（底数 $1+a(x) \\to 1$）。",
+      "essence": "考研超级高频。核心公式（老师的习惯写法）一步到位：$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，不用硬凑第二个重要极限。底数没写成 $1+$ 小量时，先把底数减 $1$ 得到那个小量 $a(x)$。",
+      "features": "幂指形式，底数趋向 $1$、指数趋向无穷大；底数通常能拆成 $1 + $ 一个趋向 $0$ 的小量，如 $\\left(1 + \\dfrac{1}{x}\\right)^x$ 一类。",
+      "methods": "1. 先验：底数确实 $\\to 1$、指数 $b(x)$ 确实 $\\to \\infty$\n2. 拆小量：把底数写成 $1 + a(x)$，即 $a(x) = $ 底数 $- 1$\n3. 只算指数部分：$\\lim a(x) \\cdot b(x)$\n4. 结果取 $e$ 的该极限次方",
+      "preconditions": "公式只在 $a(x) \\to 0$（即底数 $\\to 1$）且 $b(x) \\to \\infty$ 时成立；底数不趋向 $1$ 的幂指题不能套。",
+      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n\n例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。",
+      "pitfalls": "把 $a(x)$ 写成整个底数（忘了底数要先减 $1$，减完剩下的才是小量 $a(x)$）；底数趋向别的数也硬套公式。",
+      "mnemonic": "$$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$$",
+      "source": "skill 套路库 · 公式写法按 junhao 老师习惯修订（2026-12-06）",
+      "sortOrder": 6,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n"
+        },
+        {
+          "title": "底数先减 1 拆小量",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n"
+        },
+        {
+          "title": "小量用等价无穷小求",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
+      "title": "0^0、∞^0 型",
+      "template": "题型总述：$\\lim u(x)^{v(x)}$，底数趋向 $0$ 或 $\\infty$，指数趋向 $0$。",
+      "essence": "幂指未定式统一先取对数，化成 $0 \\cdot \\infty$ 再算，最后取指数还原。",
+      "features": "幂指形式且指数趋 $0$，如 $x^x$、$(\\sin x)^x$ 一类。",
+      "methods": "1. 设 $y = u^v$，两边取对数：$\\ln y = v \\ln u$\n2. 把 $v \\ln u$ 化成 $0 \\cdot \\infty$，算出极限 $L$\n3. 原极限 $= e^{L}$",
+      "preconditions": "取对数前确认底数在所论邻域内为正；算的是 $\\ln y$ 的极限，最后一步不能忘取 $e^L$。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n\n例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。",
+      "pitfalls": "算出 $L$ 就当答案，忘了还原成 $e^L$；底数为负的区间硬取对数。",
+      "mnemonic": "先取对数化乘积，算完取 $e^L$ 还原。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 7,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n"
+        },
+        {
+          "title": "∞^0 型",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n"
+        },
+        {
+          "title": "0^0 型（底数带尾巴先拆对数）",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
+      "title": "两个重要极限（及其推广）",
+      "template": "题型总述：求含 $\\dfrac{\\sin x}{x}$ 或 $\\left(1 + \\dfrac{1}{x}\\right)^x$ 结构的极限——两个重要极限 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$ 与 $\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^x = e$ 及其推广形式（第一章·极限，选择 / 填空高频）。",
+      "essence": "两个重要极限是「标准型」：其他极限题通过换元、拆分化归成这两个标准型再读答案。本质是把陌生的极限式子配成已知的标准结构，而不是硬算。",
+      "features": "出现 $\\dfrac{\\sin \\square}{\\square}$、$\\dfrac{\\tan \\square}{\\square}$ 或 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$ 的结构；$\\square$ 里常带系数（如 $\\sin 3x$、$1 + \\dfrac{2}{x}$），分子分母不同步。",
+      "methods": "1. 先认标准型：$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$；$\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^x = e$\n2. 凑型：换元令 $t = \\square$，把分子分母配成同一个量；系数不同步时把系数提到外面\n3. 推广：$\\lim\\limits_{x \\to 0} \\dfrac{\\sin ax}{bx} = \\dfrac{a}{b}$；$\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{a}{x}\\right)^{bx} = e^{ab}$\n4. 拆分：$\\tan x$ 先拆成 $\\dfrac{\\sin x}{\\cos x}$ 再凑；$1 - \\cos x$ 先用半角公式化成 $\\sin^2$ 再凑",
+      "preconditions": "第一个重要极限：$\\square \\to 0$ 且分子分母是同一个量；第二个重要极限：底数 $\\to 1$、指数 $\\to \\infty$，且底数里的 $\\dfrac{1}{\\square}$ 与指数里的 $\\square$ 互为倒数关系。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。\n\n例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^{3x}$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$、指数 $3x \\to \\infty$，是 $1^\\infty$ 型；同时底数是指数里的 $\\dfrac{1}{\\square}$ 形式，长得像 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$，走第二个重要极限。\n套路：换元凑型——令 $t = \\dfrac{x}{2}$，则 $\\dfrac{2}{x} = \\dfrac{1}{t}$，$3x = 6t$，$x \\to \\infty$ 时 $t \\to \\infty$：\n$$\\left( 1 + \\frac{2}{x} \\right)^{3x} = \\left( 1 + \\frac{1}{t} \\right)^{6t} = \\left[ \\left( 1 + \\frac{1}{t} \\right)^t \\right]^6 \\longrightarrow e^6$$\n答案：$e^6$。自检：指数 $3x$ 与底数里的 $\\dfrac{2}{x}$ 是「倒数关系」的两倍——指数系数 $3$、底数系数 $2$，乘起来 $3 \\times 2 = 6$ 正是 $e$ 的指数 ✓。也可以直接用《1^∞ 型》卡的公式：$a(x) = \\dfrac{2}{x}$、$b(x) = 3x$，$a(x)b(x) \\to 6$，答案 $e^6$，两条路一致。",
+      "pitfalls": "$\\dfrac{\\sin x}{x}$ 只在 $x \\to 0$ 时等于 $1$，$x \\to \\infty$ 时 $\\sin x$ 有界、比值趋向 $0$，不是重要极限；第二个重要极限要求底数 $\\to 1$ 且指数 $\\to \\infty$，底数不趋向 $1$ 不能套；凑型时系数提到外面最容易丢，$\\sin 3x / x$ 的答案是 $3$ 不是 $1$。",
+      "mnemonic": "sin□/□ 凑同变，(1+1/□)^□ 看指数。",
+      "source": "每日小技巧第 5 期 · 2026-12-06",
+      "sortOrder": 8,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。\n"
+        },
+        {
+          "title": "拆分凑型",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。\n"
+        },
+        {
+          "title": "第二个重要极限的推广",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^{3x}$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$、指数 $3x \\to \\infty$，是 $1^\\infty$ 型；同时底数是指数里的 $\\dfrac{1}{\\square}$ 形式，长得像 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$，走第二个重要极限。\n套路：换元凑型——令 $t = \\dfrac{x}{2}$，则 $\\dfrac{2}{x} = \\dfrac{1}{t}$，$3x = 6t$，$x \\to \\infty$ 时 $t \\to \\infty$：\n$$\\left( 1 + \\frac{2}{x} \\right)^{3x} = \\left( 1 + \\frac{1}{t} \\right)^{6t} = \\left[ \\left( 1 + \\frac{1}{t} \\right)^t \\right]^6 \\longrightarrow e^6$$\n答案：$e^6$。自检：指数 $3x$ 与底数里的 $\\dfrac{2}{x}$ 是「倒数关系」的两倍——指数系数 $3$、底数系数 $2$，乘起来 $3 \\times 2 = 6$ 正是 $e$ 的指数 ✓。也可以直接用《1^∞ 型》卡的公式：$a(x) = \\dfrac{2}{x}$、$b(x) = 3x$，$a(x)b(x) \\to 6$，答案 $e^6$，两条路一致。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
+      "title": "洛必达法则求极限",
+      "template": "题型总述：求 $\\lim \\dfrac{f(x)}{g(x)}$，代入后是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$ 型（或能化成这两种的 $0\\cdot\\infty$、$\\infty-\\infty$、$1^\\infty$、$0^0$、$\\infty^0$ 型），用洛必达法则 $\\lim \\dfrac{f(x)}{g(x)} = \\lim \\dfrac{f'(x)}{g'(x)}$ 求解（第一章·极限，选择/填空/大题通用）。",
+      "essence": "本质：洛必达法则把「比值极限」换成「导数比的极限」——分子分母在极限点附近的变化率之比，决定了原比值的极限。它只是充分条件：条件不满足时法则失效，但原极限仍可能存在，要换方法。",
+      "features": "题干特征：分式极限，代入后分子分母同时趋向 $0$ 或同时趋向 $\\infty$；或 $0\\cdot\\infty$、$\\infty-\\infty$、$1^\\infty$、$0^0$、$\\infty^0$ 型能先化成分式；分子分母都可导，且求导后比原来简单（如 $\\ln x$、$e^x$、多项式）。",
+      "methods": "方法 1（✅ 首选，推荐）：洛必达法则直接求\n1. 先验型：确认是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$，不是就先化型（$0\\cdot\\infty$ 挪项化分式；$\\infty-\\infty$ 通分；$1^\\infty$、$0^0$、$\\infty^0$ 先取对数）\n2. 分子分母分别求导：$\\lim \\dfrac{f(x)}{g(x)} = \\lim \\dfrac{f'(x)}{g'(x)}$（注意是分别求导，不是商的求导公式）\n3. 再判型：新比值若还是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$，可继续洛必达；若已是确定式，直接读答案\n4. 每轮洛必达后先化简（约分、等价无穷小换乘除因子），再决定要不要继续\n方法 2（备选）：先等价无穷小/泰勒化简再洛必达——分子分母带 $\\sin x$、$e^x-1$、$\\ln(1+x)$ 等因子时，先换等价无穷小把式子变简单，再洛必达，轮数更少。",
+      "preconditions": "三个条件缺一不可：① 在 $x_0$ 的去心邻域内 $f(x)$、$g(x)$ 可导，且 $g'(x) \\ne 0$；② $\\lim f(x) = \\lim g(x) = 0$ 或同时 $= \\infty$（$\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$）；③ $\\lim \\dfrac{f'(x)}{g'(x)}$ 存在（或为无穷大）。条件 ③ 不满足时法则失效，但原极限仍可能存在，要换方法。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。\n\n例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{x + \\sin x}{x - \\sin x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型。\n先试洛必达：分子分母分别求导得 $\\dfrac{1 + \\cos x}{1 - \\cos x}$，$x \\to \\infty$ 时 $\\cos x$ 在 $-1$ 与 $1$ 之间振荡，导数比的极限不存在——洛必达法则失效，不能断言原极限不存在。\n换方法：分子分母同除以最高次项 $x$：\n$$\\frac{x + \\sin x}{x - \\sin x} = \\frac{1 + \\dfrac{\\sin x}{x}}{1 - \\dfrac{\\sin x}{x}} \\longrightarrow \\frac{1 + 0}{1 - 0} = 1$$\n答案：$1$。\n自检：$\\dfrac{\\sin x}{x} \\to 0$（有界量除以无穷大），同除最高次后一眼读出 ✓。记住：导数比极限不存在 ≠ 原极限不存在，失效时换招。",
+      "pitfalls": "没验未定式就求导：不是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$ 时洛必达不成立，算出的数是错的（如 $\\lim_{x\\to 0}\\dfrac{x+1}{x+2}$ 直接代入 $= \\dfrac{1}{2}$，硬套洛必达会得 $1$）；把分子分母当成商求导：洛必达是「分别求导」，$\\left(\\dfrac{f}{g}\\right)'$ 是错的；导数比的极限不存在就断言原极限不存在：法则只是充分条件，失效时换方法（同除最高次、等价无穷小、泰勒）；一轮洛必达后不化简继续硬求：越求越复杂，每轮后先约分、化简再判型。",
+      "mnemonic": "先验型、再求导，导数比不存在就换招。",
+      "source": "每日小技巧第 8 期 · 2026-12-07",
+      "sortOrder": 9,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。\n"
+        },
+        {
+          "title": "连用两次（∞/∞ 含对数）",
+          "body": "例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。\n"
+        },
+        {
+          "title": "洛必达失效、换方法",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{x + \\sin x}{x - \\sin x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型。\n先试洛必达：分子分母分别求导得 $\\dfrac{1 + \\cos x}{1 - \\cos x}$，$x \\to \\infty$ 时 $\\cos x$ 在 $-1$ 与 $1$ 之间振荡，导数比的极限不存在——洛必达法则失效，不能断言原极限不存在。\n换方法：分子分母同除以最高次项 $x$：\n$$\\frac{x + \\sin x}{x - \\sin x} = \\frac{1 + \\dfrac{\\sin x}{x}}{1 - \\dfrac{\\sin x}{x}} \\longrightarrow \\frac{1 + 0}{1 - 0} = 1$$\n答案：$1$。\n自检：$\\dfrac{\\sin x}{x} \\to 0$（有界量除以无穷大），同除最高次后一眼读出 ✓。记住：导数比极限不存在 ≠ 原极限不存在，失效时换招。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
       "title": "无穷小的比较（阶的比较）",
       "template": "题型总述：比较 $x \\to x_0$ 时两个无穷小量 $\\alpha(x)$、$\\beta(x)$ 的阶：判断是等价、高阶、低阶、同阶，还是 $k$ 阶无穷小（第一章·极限，选择题高频）。",
       "essence": "本质是看比值 $\\dfrac{\\alpha}{\\beta}$ 的极限：比值趋向 $1$ 说明两者同速趋 $0$（等价），趋向 $0$ 说明分子更快（高阶），趋向 $\\infty$ 说明分母更快（低阶）。阶数 $k$ 则是问 $\\alpha$ 相当于 $\\beta^k$ 的几倍速度。",
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "夹逼准则（数列求和放缩）",
       "template": "题型总述：求 $n$ 项求和型数列极限，每项长得差不多、只有分母或下标在变，如 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$；或 $n$ 项连乘开 $n$ 次方（第一章·极限，数列极限稳拿分）。",
       "essence": "直接求和算不出来，但整个和能被两个能算的量夹住：把每项统一放大、缩小后，两边趋向同一个数，中间这个和的极限就被「挤」出来了。本质是放缩 + 迫敛。",
@@ -311,7 +311,91 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
+      "title": "求极限参数 a, b",
+      "template": "题型总述：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[k]{P(x)} - ax - b \\Big) = C$，求参数 $a, b$。",
+      "essence": "本质是求函数斜渐近线 $y = ax + b$ 的参数：让根式展开后的一次项、常数项与 $ax + b$ 对照消解。",
+      "features": "$k$ 次根式包裹多项式，减去一次式 $ax + b$，$x \\to \\infty$，极限为有限常数。",
+      "methods": "方法 1：二项式泰勒展开（✅ 首选，推荐）\n1. 根号内提取最高次项放到根号外面：$\\sqrt[k]{Ax^m + \\cdots} = x^{m/k} \\cdot \\sqrt[k]{1 + \\text{小量}}$\n2. 对 $(1 + u)^{\\alpha}$ 展开：$(1 + u)^{\\alpha} = 1 + \\alpha u + o(u)$\n3. 展开到常数项，按 x 的系数、常数项逐项对照，解出 a, b\n方法 2：有理化（备选，根指数小时可用，项数多时易乱）",
+      "preconditions": "必须满足 $\\dfrac{m}{k} = 1$：开方之后主项才是一次 $x$，才有解；否则极限一定无穷，无解。",
+      "example": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n\n例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n\n例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。",
+      "pitfalls": "展开阶数不够，常数项还没出来就停手对照；提取最高次项时 $x \\to -\\infty$ 的符号问题。",
+      "mnemonic": "提主项、泰勒展开、对系数。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 12,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n"
+        },
+        {
+          "title": "有理化法（备选方法实战）",
+          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n"
+        },
+        {
+          "title": "极限值不为 0 的版本",
+          "body": "例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
+      "title": "间断点分类",
+      "template": "题型总述：给分段函数或含无定义点的函数，判断各间断点的类型（第一章·连续，选择 / 填空稳拿分）。",
+      "essence": "分类只看左右极限：双侧都存在 → 第一类；至少一侧不存在 → 第二类。",
+      "features": "题干给出分段函数、衔接点或无定义点，问间断点是可去、跳跃还是第二类。",
+      "methods": "1. 先圈嫌疑点：无定义点 + 分段衔接点，一个不漏\n2. 对每个嫌疑点分别算左极限、右极限\n3. 对表分类：双侧存在且相等但函数值不存在 / 不等 → 可去间断点（第一类）；双侧存在但不相等 → 跳跃间断点（第一类）；至少一侧不存在（趋无穷或振荡）→ 第二类（无穷间断点 / 振荡间断点）\n4. 嫌疑点有三个来源时一个都不能漏：左段自己的无定义点、右段自己的无定义点、两段衔接点；每个嫌疑点用管辖它邻域的那一段算；分式在嫌疑点是\"非零常数 / 0\"型时极限直接为 ∞（无穷间断点），不用洛必达。",
+      "preconditions": "每个嫌疑点都必须算双侧极限，只算一侧不能下结论。",
+      "example": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n\n例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n\n例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。",
+      "pitfalls": "把「函数在该点没定义」直接判成第二类——可去间断点同样没定义；振荡型如 $\\sin \\dfrac{1}{x}$ 在 $0$ 点是第二类，不是无穷型。两段各带无定义点时只盯衔接点、漏掉段内的无定义点（如 $\\sin \\pi x$ 的零点是全体正整数）；拿错段算极限。",
+      "mnemonic": "先找点、算双侧、对表分类。",
+      "source": "每日小技巧 第 1 期 · skill v1.4.0",
+      "sortOrder": 13,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n"
+        },
+        {
+          "title": "跳跃间断点",
+          "body": "例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n"
+        },
+        {
+          "title": "振荡间断点",
+          "body": "例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
+      "title": "极限定义的函数：先按符号分类求分段式",
+      "template": "函数由一个含参极限定义，如 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，极限变量是 $t$、$x$ 是参数，然后问某点（多半是 $x=0$）的间断点类型或连续性。",
+      "essence": "$e^{tx}$ 当 $t\\to\\infty$ 时的命运完全由 $x$ 的符号决定（$x>0\\to+\\infty$、$x=0\\to 1$、$x<0\\to 0$），所以这个「函数」其实是分段函数，只是穿了一件极限的外衣；不先把外衣脱掉，就没法判间断点。",
+      "features": "函数写成 $\\lim_{t\\to\\infty}$ 或 $\\lim_{n\\to\\infty}$ 的形式，式子里有 $e^{tx}$、$x^{2n}$ 这类指数里带参数的结构；问的点正好是分类的分界点（$x=0$，或 $|x|=1$）。",
+      "methods": "① 先分类：按决定指数命运的量分段——$e^{tx}$ 看 $x$ 的符号，分 $x>0$、$x=0$、$x<0$ 三段；$x^{2n}$ 看 $|x|$ 与 $1$ 的大小分段 ② 逐段求极限、写成分段表达式：主导项趋向 $\\infty$ 时分子分母同除以它，趋向 $0$ 时直接代入，指数恒为 $1$ 的那一段单独代 ③ 拿到分段式后回到间断点分类老套路：圈嫌疑点、算左右极限、对表分类。",
+      "preconditions": "求极限时 $t$（或 $n$）是变量、$x$ 全程是常数；分类必须分全（正、零、负一段不漏），漏掉 $x=0$ 那一段就读不到函数值。",
+      "example": "设 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，则 $x=0$ 是 $f(x)$ 的什么点？第一步，按 $x$ 的符号分类求极限：$x>0$ 时 $e^{tx}\\to+\\infty$，分子分母同除以 $e^{tx}$ 得 $f(x)=1$；$x=0$ 时 $e^{tx}=1$，$f(0)=\\dfrac{0+1}{1+1}=\\dfrac{1}{2}$；$x<0$ 时 $e^{tx}\\to 0$，直接代入得 $f(x)=x$。即 $f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，算 $x=0$ 的左右极限：左极限 $\\lim_{x\\to 0^-} x=0$，右极限 $\\lim_{x\\to 0^+} 1=1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点，选 B。自检：函数值 $\\dfrac{1}{2}$ 全程没用上——跳跃的判定只看左右极限不相等 ✓。\n\n设 $f(x)=\\lim_{n\\to\\infty}\\dfrac{x^{2n}-1}{x^{2n}+1}$，讨论 $x=1$ 处的间断点类型。第一步，按 $|x|$ 分类：$|x|>1$ 时 $x^{2n}\\to\\infty$，同除以 $x^{2n}$ 得 $f(x)=1$；$|x|<1$ 时 $x^{2n}\\to 0$，得 $f(x)=-1$；$x=\\pm 1$ 时 $x^{2n}=1$，得 $f(x)=0$。第二步，算 $x=1$ 的左右极限：左极限 $-1$，右极限 $1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点。自检：分类点换成了 $|x|=1$，套路不变 ✓。\n\n就例题一的 $f(x)$，问 $f(x)$ 在哪些点连续。第一步，分段式已知：$f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，逐段看：$x<0$ 段是 $y=x$、$x>0$ 段是常数，都是初等函数，段内自动连续。第三步，只验分界点 $x=0$：左右极限 $0\\ne 1$，间断。结论：$f(x)$ 在 $(-\\infty,0)\\cup(0,+\\infty)$ 上连续，只在 $x=0$ 处间断。自检：分段函数只需验衔接点，其余点不用算 ✓。",
+      "pitfalls": "对着极限式直接判间断点类型，没先把分段表达式求出来；$x=0$ 那一段忘了单独算（$e^{0}=1$，不是 $\\infty$ 也不是 $0$）；求极限时把 $x$ 当成变量跟着求导/变形（$t$、$n$ 才是变量，$x$ 是常数）。伪嫌疑点：衔接点要逐个验完左极限、右极限、函数值再下结论——如 $\\lim\\limits_{n \\to \\infty} x \\cdot \\dfrac{1 - x^{2n+1}}{1 + x^{2n}}$ 在 $x = -1$ 处三量都是 $-1$、其实是连续点，只有 $x = 1$ 是跳跃间断点；想当然把衔接点全判成间断点就中招。",
+      "mnemonic": "先按符号定生死，求出分段再分类。",
+      "source": "拍题收录 · 2026-12-07",
+      "sortOrder": 14,
+      "examples": [
+        {
+          "title": "$e^{tx}$ 型",
+          "body": "设 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，则 $x=0$ 是 $f(x)$ 的什么点？第一步，按 $x$ 的符号分类求极限：$x>0$ 时 $e^{tx}\\to+\\infty$，分子分母同除以 $e^{tx}$ 得 $f(x)=1$；$x=0$ 时 $e^{tx}=1$，$f(0)=\\dfrac{0+1}{1+1}=\\dfrac{1}{2}$；$x<0$ 时 $e^{tx}\\to 0$，直接代入得 $f(x)=x$。即 $f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，算 $x=0$ 的左右极限：左极限 $\\lim_{x\\to 0^-} x=0$，右极限 $\\lim_{x\\to 0^+} 1=1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点，选 B。自检：函数值 $\\dfrac{1}{2}$ 全程没用上——跳跃的判定只看左右极限不相等 ✓。\n"
+        },
+        {
+          "title": "$x^{2n}$ 型",
+          "body": "设 $f(x)=\\lim_{n\\to\\infty}\\dfrac{x^{2n}-1}{x^{2n}+1}$，讨论 $x=1$ 处的间断点类型。第一步，按 $|x|$ 分类：$|x|>1$ 时 $x^{2n}\\to\\infty$，同除以 $x^{2n}$ 得 $f(x)=1$；$|x|<1$ 时 $x^{2n}\\to 0$，得 $f(x)=-1$；$x=\\pm 1$ 时 $x^{2n}=1$，得 $f(x)=0$。第二步，算 $x=1$ 的左右极限：左极限 $-1$，右极限 $1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点。自检：分类点换成了 $|x|=1$，套路不变 ✓。\n"
+        },
+        {
+          "title": "换问法：连续区间",
+          "body": "就例题一的 $f(x)$，问 $f(x)$ 在哪些点连续。第一步，分段式已知：$f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，逐段看：$x<0$ 段是 $y=x$、$x>0$ 段是常数，都是初等函数，段内自动连续。第三步，只验分界点 $x=0$：左右极限 $0\\ne 1$，间断。结论：$f(x)$ 在 $(-\\infty,0)\\cup(0,+\\infty)$ 上连续，只在 $x=0$ 处间断。自检：分段函数只需验衔接点，其余点不用算 ✓。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限与连续",
       "title": "连续性判定与求连续参数",
       "template": "题型总述：给分段函数（含参数 $a$），问「在 $x = x_0$ 处是否连续」或「求 $a$ 使 $f(x)$ 在 $x_0$ 处连续」，如 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x \\ne 0, \\\\ a, & x = 0 \\end{cases}$ 求 $a$（第一章·连续，填空/小题稳拿分）。",
       "essence": "连续就是三件事同时成立：左极限 = 右极限 = 函数值。求参数就是把这条等式当方程来解 $a$——本质是让极限值与函数值对上号。",
@@ -322,7 +406,7 @@
       "pitfalls": "只算一侧极限就列方程：左右段不同时必须算双侧；函数值认错段：$x = 0$ 归在哪一段看定义里的等号，别想当然；左右极限本身就不相等时还硬解参数——此时无解，结论是取任何 $a$ 都不连续。",
       "mnemonic": "左极限、右极限、函数值，三相等才连续。",
       "source": "每日小技巧第 4 期 · 2026-12-05 补收",
-      "sortOrder": 12,
+      "sortOrder": 15,
       "examples": [
         {
           "title": "",
@@ -339,35 +423,35 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
-      "title": "两个重要极限（及其推广）",
-      "template": "题型总述：求含 $\\dfrac{\\sin x}{x}$ 或 $\\left(1 + \\dfrac{1}{x}\\right)^x$ 结构的极限——两个重要极限 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$ 与 $\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^x = e$ 及其推广形式（第一章·极限，选择 / 填空高频）。",
-      "essence": "两个重要极限是「标准型」：其他极限题通过换元、拆分化归成这两个标准型再读答案。本质是把陌生的极限式子配成已知的标准结构，而不是硬算。",
-      "features": "出现 $\\dfrac{\\sin \\square}{\\square}$、$\\dfrac{\\tan \\square}{\\square}$ 或 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$ 的结构；$\\square$ 里常带系数（如 $\\sin 3x$、$1 + \\dfrac{2}{x}$），分子分母不同步。",
-      "methods": "1. 先认标准型：$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$；$\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^x = e$\n2. 凑型：换元令 $t = \\square$，把分子分母配成同一个量；系数不同步时把系数提到外面\n3. 推广：$\\lim\\limits_{x \\to 0} \\dfrac{\\sin ax}{bx} = \\dfrac{a}{b}$；$\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{a}{x}\\right)^{bx} = e^{ab}$\n4. 拆分：$\\tan x$ 先拆成 $\\dfrac{\\sin x}{\\cos x}$ 再凑；$1 - \\cos x$ 先用半角公式化成 $\\sin^2$ 再凑",
-      "preconditions": "第一个重要极限：$\\square \\to 0$ 且分子分母是同一个量；第二个重要极限：底数 $\\to 1$、指数 $\\to \\infty$，且底数里的 $\\dfrac{1}{\\square}$ 与指数里的 $\\square$ 互为倒数关系。",
-      "example": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。\n\n例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^{3x}$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$、指数 $3x \\to \\infty$，是 $1^\\infty$ 型；同时底数是指数里的 $\\dfrac{1}{\\square}$ 形式，长得像 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$，走第二个重要极限。\n套路：换元凑型——令 $t = \\dfrac{x}{2}$，则 $\\dfrac{2}{x} = \\dfrac{1}{t}$，$3x = 6t$，$x \\to \\infty$ 时 $t \\to \\infty$：\n$$\\left( 1 + \\frac{2}{x} \\right)^{3x} = \\left( 1 + \\frac{1}{t} \\right)^{6t} = \\left[ \\left( 1 + \\frac{1}{t} \\right)^t \\right]^6 \\longrightarrow e^6$$\n答案：$e^6$。自检：指数 $3x$ 与底数里的 $\\dfrac{2}{x}$ 是「倒数关系」的两倍——指数系数 $3$、底数系数 $2$，乘起来 $3 \\times 2 = 6$ 正是 $e$ 的指数 ✓。也可以直接用《1^∞ 型》卡的公式：$a(x) = \\dfrac{2}{x}$、$b(x) = 3x$，$a(x)b(x) \\to 6$，答案 $e^6$，两条路一致。",
-      "pitfalls": "$\\dfrac{\\sin x}{x}$ 只在 $x \\to 0$ 时等于 $1$，$x \\to \\infty$ 时 $\\sin x$ 有界、比值趋向 $0$，不是重要极限；第二个重要极限要求底数 $\\to 1$ 且指数 $\\to \\infty$，底数不趋向 $1$ 不能套；凑型时系数提到外面最容易丢，$\\sin 3x / x$ 的答案是 $3$ 不是 $1$。",
-      "mnemonic": "sin□/□ 凑同变，(1+1/□)^□ 看指数。",
-      "source": "每日小技巧第 5 期 · 2026-12-06",
-      "sortOrder": 13,
+      "chapter": "第一章 极限与连续",
+      "title": "连续性讨论：极限值与函数值的比较",
+      "template": "已知 $\\lim_{x\\to\\infty} f(x)=a$，用 $f(1/x)$ 定义新函数 $g(x)$（$x\\ne 0$）并单独规定 $g(0)$ 的值，讨论 $g(x)$ 在 $x=0$ 处的连续性；选择题，选项常带「必是……」和「与 $a$ 的取值有关」。",
+      "essence": "连续 ⟺ 极限值 $=$ 函数值。这道题里两边都是现成的数：函数值 $g(0)$ 是题目写死的，极限值经换元算出来就是 $a$，整道题就是比较这两个数等不等。",
+      "features": "出现 $f(1/x)$ 这种复合结构；已知条件给在无穷远处、问的点却在 $0$；极限值 $a$ 是未知参数；选项里同时有「必是第一类」「必是第二类」「必是连续点」「与 $a$ 有关」。",
+      "methods": "① 换元 $t=\\dfrac{1}{x}$：$x\\to 0$ 时 $|t|\\to\\infty$，$\\lim_{x\\to 0} g(x)=\\lim_{x\\to 0} f\\left(\\dfrac{1}{x}\\right)=\\lim_{t\\to\\infty} f(t)=a$（$x\\to 0^+$ 对应 $t\\to+\\infty$、$x\\to 0^-$ 对应 $t\\to-\\infty$，已知是双侧 $\\infty$ 的极限，故左右极限都是 $a$）② 读出函数值 $g(0)$ ③ 比较：$a=g(0)$ → 连续点；$a\\ne g(0)$ 但极限存在 → 可去间断点（第一类）④ $a$ 未知时按 $a$ 分类讨论，选「连续性与 $a$ 的取值有关」。",
+      "preconditions": "已知的 $\\lim_{x\\to\\infty} f(x)=a$ 必须是双侧无穷的极限（$x\\to+\\infty$ 与 $x\\to-\\infty$ 都趋于 $a$）；若只给单侧，$x\\to 0$ 的左右极限要分开讨论。",
+      "example": "$\\lim_{x\\to\\infty} f(x)=a$，$g(x)=\\begin{cases} f\\left(\\dfrac{1}{x}\\right), & x\\ne 0,\\\\ 0, & x=0 \\end{cases}$，讨论 $g(x)$ 在 $x=0$ 处的连续性。第一步，换元算极限：令 $t=\\dfrac{1}{x}$，$\\lim_{x\\to 0} g(x)=\\lim_{t\\to\\infty} f(t)=a$。第二步，读函数值：$g(0)=0$。第三步，比较：若 $a=0$，极限值 $=$ 函数值 $=0$，$x=0$ 是连续点；若 $a\\ne 0$，极限存在但不等于函数值，$x=0$ 是可去间断点。结论：$a$ 未知，连续性与 $a$ 的取值有关。自检：连续的定义就是极限值 $=$ 函数值，两个数对上就连续、对不上就是可去。\n\n$f(x)=\\begin{cases} \\dfrac{x^4+ax+b}{(x-1)(x+2)}, & x\\ne 1,\\ x\\ne -2,\\\\ 2, & x=1 \\end{cases}$ 在 $x=1$ 处连续，求 $a$、$b$。第一步，抓隐藏条件：$x\\to 1$ 时分母 $\\to 0$，极限要存在且等于 $f(1)=2$，分子在 $x=1$ 处也必须为 $0$：$1+a+b=0$。第二步，分解约分：$x^4+ax+b=(x-1)(x^3+x^2+x+a+1)$，约去 $(x-1)$ 后 $\\lim_{x\\to 1} f(x)=\\dfrac{1+1+1+(a+1)}{3}=\\dfrac{a+4}{3}$。第三步，列方程：$\\dfrac{a+4}{3}=2$ 得 $a=2$，代回第一个方程得 $b=-3$。自检：$1+2-3=0$ ✓；极限 $=\\dfrac{6}{3}=2=f(1)$ ✓。\n\n$f(x)=\\begin{cases} e^x, & x<0,\\\\ a, & x=0,\\\\ \\cos x, & x>0 \\end{cases}$ 在 $x=0$ 处连续，求 $a$。第一步，算左极限：$\\lim_{x\\to 0^-} e^x=1$。第二步，算右极限：$\\lim_{x\\to 0^+} \\cos x=1$。第三步，三相等：$f(0)=a$，连续要求左极限 $=$ 右极限 $=$ 函数值，得 $a=1$。自检：左右极限本来就相等，只差把函数值钉在 $1$ 上 ✓。",
+      "pitfalls": "把 $a$（$f$ 在无穷远的极限，绕一圈变成 $g$ 在 0 处的极限）和 $g(0)$（单独定义的函数值）混为一谈；选项带「必是」时忘了参数未定——$a\\ne 0$ 时是第一类没错，但 $a=0$ 时根本不是间断点，所以「必是第一类」也错；分式型只列一个方程就想解两个参数，漏掉「分母为 0 处连续 ⇒ 分子必为 0」这个隐藏条件。",
+      "mnemonic": "连续只看一件事：极限值等不等于函数值；带参数就分类。",
+      "source": "拍题收录 · 2026-12-07",
+      "sortOrder": 16,
       "examples": [
         {
-          "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。\n"
+          "title": "讨论型",
+          "body": "$\\lim_{x\\to\\infty} f(x)=a$，$g(x)=\\begin{cases} f\\left(\\dfrac{1}{x}\\right), & x\\ne 0,\\\\ 0, & x=0 \\end{cases}$，讨论 $g(x)$ 在 $x=0$ 处的连续性。第一步，换元算极限：令 $t=\\dfrac{1}{x}$，$\\lim_{x\\to 0} g(x)=\\lim_{t\\to\\infty} f(t)=a$。第二步，读函数值：$g(0)=0$。第三步，比较：若 $a=0$，极限值 $=$ 函数值 $=0$，$x=0$ 是连续点；若 $a\\ne 0$，极限存在但不等于函数值，$x=0$ 是可去间断点。结论：$a$ 未知，连续性与 $a$ 的取值有关。自检：连续的定义就是极限值 $=$ 函数值，两个数对上就连续、对不上就是可去。\n"
         },
         {
-          "title": "拆分凑型",
-          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。\n"
+          "title": "分式求参数型",
+          "body": "$f(x)=\\begin{cases} \\dfrac{x^4+ax+b}{(x-1)(x+2)}, & x\\ne 1,\\ x\\ne -2,\\\\ 2, & x=1 \\end{cases}$ 在 $x=1$ 处连续，求 $a$、$b$。第一步，抓隐藏条件：$x\\to 1$ 时分母 $\\to 0$，极限要存在且等于 $f(1)=2$，分子在 $x=1$ 处也必须为 $0$：$1+a+b=0$。第二步，分解约分：$x^4+ax+b=(x-1)(x^3+x^2+x+a+1)$，约去 $(x-1)$ 后 $\\lim_{x\\to 1} f(x)=\\dfrac{1+1+1+(a+1)}{3}=\\dfrac{a+4}{3}$。第三步，列方程：$\\dfrac{a+4}{3}=2$ 得 $a=2$，代回第一个方程得 $b=-3$。自检：$1+2-3=0$ ✓；极限 $=\\dfrac{6}{3}=2=f(1)$ ✓。\n"
         },
         {
-          "title": "第二个重要极限的推广",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^{3x}$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$、指数 $3x \\to \\infty$，是 $1^\\infty$ 型；同时底数是指数里的 $\\dfrac{1}{\\square}$ 形式，长得像 $\\left(1 + \\dfrac{1}{\\square}\\right)^{\\square}$，走第二个重要极限。\n套路：换元凑型——令 $t = \\dfrac{x}{2}$，则 $\\dfrac{2}{x} = \\dfrac{1}{t}$，$3x = 6t$，$x \\to \\infty$ 时 $t \\to \\infty$：\n$$\\left( 1 + \\frac{2}{x} \\right)^{3x} = \\left( 1 + \\frac{1}{t} \\right)^{6t} = \\left[ \\left( 1 + \\frac{1}{t} \\right)^t \\right]^6 \\longrightarrow e^6$$\n答案：$e^6$。自检：指数 $3x$ 与底数里的 $\\dfrac{2}{x}$ 是「倒数关系」的两倍——指数系数 $3$、底数系数 $2$，乘起来 $3 \\times 2 = 6$ 正是 $e$ 的指数 ✓。也可以直接用《1^∞ 型》卡的公式：$a(x) = \\dfrac{2}{x}$、$b(x) = 3x$，$a(x)b(x) \\to 6$，答案 $e^6$，两条路一致。"
+          "title": "分段衔接求参数型",
+          "body": "$f(x)=\\begin{cases} e^x, & x<0,\\\\ a, & x=0,\\\\ \\cos x, & x>0 \\end{cases}$ 在 $x=0$ 处连续，求 $a$。第一步，算左极限：$\\lim_{x\\to 0^-} e^x=1$。第二步，算右极限：$\\lim_{x\\to 0^+} \\cos x=1$。第三步，三相等：$f(0)=a$，连续要求左极限 $=$ 右极限 $=$ 函数值，得 $a=1$。自检：左右极限本来就相等，只差把函数值钉在 $1$ 上 ✓。"
         }
       ]
     },
     {
-      "chapter": "第一章 极限",
+      "chapter": "第一章 极限与连续",
       "title": "零点定理判定方程根的存在性",
       "template": "题型总述：证明方程 $f(x) = 0$ 在区间 $(a, b)$ 内至少有一实根（第一章·连续，证明题稳拿分）。",
       "essence": "连续函数在端点异号，图像就一定穿过 $x$ 轴——方程在区间内必有根。本质是把「解方程」换成「找一对异号的端点值」，不用真的把根算出来。",
@@ -378,7 +462,7 @@
       "pitfalls": "忘了验连续性就直接用定理——分段函数、含间断点的函数不能直接套；端点值符号算错（尤其 $e$、$\\ln$ 的大小比较，$e < 3$、$\\ln 2 < 1$ 这类要心里有数）；只找到一个异号区间就说「恰好一个根」——定理只保证至少一个，个数要靠单调性再证。",
       "mnemonic": "构造函数、验连续、端点异号、必有零点。",
       "source": "每日小技巧第 6 期 · 2026-12-06",
-      "sortOrder": 14,
+      "sortOrder": 17,
       "examples": [
         {
           "title": "",
@@ -406,7 +490,7 @@
       "pitfalls": "增量系数没配平：分子增量 $2h$、分母 $h$ 时答案要乘 $2$，直接读 $f'(x_0)$ 会漏系数；双侧增量分母是 $2h$ 不是 $h$，写成 $h$ 答案错一半；分母趋向 $0$ 但分子不是同一点的函数值之差时不是本题型，别硬套定义。",
       "mnemonic": "分子两点差、分母自变量差，凑成定义读导数。",
       "source": "每日小技巧第 7 期 · 2026-12-06",
-      "sortOrder": 15,
+      "sortOrder": 18,
       "examples": [
         {
           "title": "",
@@ -423,34 +507,6 @@
       ]
     },
     {
-      "chapter": "第一章 极限",
-      "title": "洛必达法则求极限",
-      "template": "题型总述：求 $\\lim \\dfrac{f(x)}{g(x)}$，代入后是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$ 型（或能化成这两种的 $0\\cdot\\infty$、$\\infty-\\infty$、$1^\\infty$、$0^0$、$\\infty^0$ 型），用洛必达法则 $\\lim \\dfrac{f(x)}{g(x)} = \\lim \\dfrac{f'(x)}{g'(x)}$ 求解（第一章·极限，选择/填空/大题通用）。",
-      "essence": "本质：洛必达法则把「比值极限」换成「导数比的极限」——分子分母在极限点附近的变化率之比，决定了原比值的极限。它只是充分条件：条件不满足时法则失效，但原极限仍可能存在，要换方法。",
-      "features": "题干特征：分式极限，代入后分子分母同时趋向 $0$ 或同时趋向 $\\infty$；或 $0\\cdot\\infty$、$\\infty-\\infty$、$1^\\infty$、$0^0$、$\\infty^0$ 型能先化成分式；分子分母都可导，且求导后比原来简单（如 $\\ln x$、$e^x$、多项式）。",
-      "methods": "方法 1（✅ 首选，推荐）：洛必达法则直接求\n1. 先验型：确认是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$，不是就先化型（$0\\cdot\\infty$ 挪项化分式；$\\infty-\\infty$ 通分；$1^\\infty$、$0^0$、$\\infty^0$ 先取对数）\n2. 分子分母分别求导：$\\lim \\dfrac{f(x)}{g(x)} = \\lim \\dfrac{f'(x)}{g'(x)}$（注意是分别求导，不是商的求导公式）\n3. 再判型：新比值若还是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$，可继续洛必达；若已是确定式，直接读答案\n4. 每轮洛必达后先化简（约分、等价无穷小换乘除因子），再决定要不要继续\n方法 2（备选）：先等价无穷小/泰勒化简再洛必达——分子分母带 $\\sin x$、$e^x-1$、$\\ln(1+x)$ 等因子时，先换等价无穷小把式子变简单，再洛必达，轮数更少。",
-      "preconditions": "三个条件缺一不可：① 在 $x_0$ 的去心邻域内 $f(x)$、$g(x)$ 可导，且 $g'(x) \\ne 0$；② $\\lim f(x) = \\lim g(x) = 0$ 或同时 $= \\infty$（$\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$）；③ $\\lim \\dfrac{f'(x)}{g'(x)}$ 存在（或为无穷大）。条件 ③ 不满足时法则失效，但原极限仍可能存在，要换方法。",
-      "example": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。\n\n例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{x + \\sin x}{x - \\sin x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型。\n先试洛必达：分子分母分别求导得 $\\dfrac{1 + \\cos x}{1 - \\cos x}$，$x \\to \\infty$ 时 $\\cos x$ 在 $-1$ 与 $1$ 之间振荡，导数比的极限不存在——洛必达法则失效，不能断言原极限不存在。\n换方法：分子分母同除以最高次项 $x$：\n$$\\frac{x + \\sin x}{x - \\sin x} = \\frac{1 + \\dfrac{\\sin x}{x}}{1 - \\dfrac{\\sin x}{x}} \\longrightarrow \\frac{1 + 0}{1 - 0} = 1$$\n答案：$1$。\n自检：$\\dfrac{\\sin x}{x} \\to 0$（有界量除以无穷大），同除最高次后一眼读出 ✓。记住：导数比极限不存在 ≠ 原极限不存在，失效时换招。",
-      "pitfalls": "没验未定式就求导：不是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$ 时洛必达不成立，算出的数是错的（如 $\\lim_{x\\to 0}\\dfrac{x+1}{x+2}$ 直接代入 $= \\dfrac{1}{2}$，硬套洛必达会得 $1$）；把分子分母当成商求导：洛必达是「分别求导」，$\\left(\\dfrac{f}{g}\\right)'$ 是错的；导数比的极限不存在就断言原极限不存在：法则只是充分条件，失效时换方法（同除最高次、等价无穷小、泰勒）；一轮洛必达后不化简继续硬求：越求越复杂，每轮后先约分、化简再判型。",
-      "mnemonic": "先验型、再求导，导数比不存在就换招。",
-      "source": "每日小技巧第 8 期 · 2026-12-07",
-      "sortOrder": 16,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。\n"
-        },
-        {
-          "title": "连用两次（∞/∞ 含对数）",
-          "body": "例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。\n"
-        },
-        {
-          "title": "洛必达失效、换方法",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{x + \\sin x}{x - \\sin x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型。\n先试洛必达：分子分母分别求导得 $\\dfrac{1 + \\cos x}{1 - \\cos x}$，$x \\to \\infty$ 时 $\\cos x$ 在 $-1$ 与 $1$ 之间振荡，导数比的极限不存在——洛必达法则失效，不能断言原极限不存在。\n换方法：分子分母同除以最高次项 $x$：\n$$\\frac{x + \\sin x}{x - \\sin x} = \\frac{1 + \\dfrac{\\sin x}{x}}{1 - \\dfrac{\\sin x}{x}} \\longrightarrow \\frac{1 + 0}{1 - 0} = 1$$\n答案：$1$。\n自检：$\\dfrac{\\sin x}{x} \\to 0$（有界量除以无穷大），同除最高次后一眼读出 ✓。记住：导数比极限不存在 ≠ 原极限不存在，失效时换招。"
-        }
-      ]
-    },
-    {
       "chapter": "第二章 导数与微分",
       "title": "复合函数求导（链式法则）",
       "template": "题型总述：求 $y = f(g(x))$、$y = f(g(h(x)))$ 这类「函数套函数」的导数（第二章·导数，选择/填空/大题求导第一步高频）。",
@@ -462,7 +518,7 @@
       "pitfalls": "漏乘内层导数：最常见的错，$\\sin(2x+1)$ 求导得 $\\cos(2x+1)$ 就停了，丢了 $\\times 2$；层数数错：$e^{\\sin x^2}$ 是三层不是两层，$\\sin x^2$ 的导数还要再乘 $2x$；把内层当常数：$\\ln(\\sin x)$ 求导时 $\\sin x$ 不是常数，导数是 $\\dfrac{\\cos x}{\\sin x}$，不是 $\\dfrac{1}{\\sin x}$。",
       "mnemonic": "外层求导内层留，再乘内层导数，一层都不能少。",
       "source": "每日小技巧第 9 期 · 2026-12-07",
-      "sortOrder": 17,
+      "sortOrder": 19,
       "examples": [
         {
           "title": "",
@@ -490,7 +546,7 @@
       "pitfalls": "「在点处的切线」和「过点的切线」混淆：点在曲线上才能直接代点；点在曲线外时切点未知，要设切点再解；法线斜率写错：法线斜率是切线斜率的负倒数 $-\\dfrac{1}{k}$，不是 $\\dfrac{1}{k}$；$k = 0$ 时法线是竖直线 $x = x_0$；切点纵坐标 $y_0$ 没算：题目只给 $x_0$ 时，$y_0 = f(x_0)$ 要先算出来再写点斜式。",
       "mnemonic": "求导得斜率，点斜式写切线，法线取负倒数。",
       "source": "每日小技巧第 10 期 · 2026-12-07",
-      "sortOrder": 18,
+      "sortOrder": 20,
       "examples": [
         {
           "title": "",
@@ -503,62 +559,6 @@
         {
           "title": "已知切线求参数",
           "body": "例：已知直线 $y = 2x + 1$ 与曲线 $y = x^2 + ax + 1$ 相切，求 $a$。\n套路：相切 ⟺ 某一点处斜率相等且切点重合——设切点横坐标为 $t$。\n斜率相等：$f'(t) = 2t + a = 2$，得 $a = 2 - 2t$。\n切点重合：切点在曲线上，$t^2 + at + 1 = 2t + 1$，代入 $a = 2 - 2t$：\n$$t^2 + (2 - 2t)t + 1 = 2t + 1$$\n化简得 $-t^2 = 0$，即 $t = 0$，故 $a = 2 - 0 = 2$。\n答案：$a = 2$。\n自检：$a = 2$ 时曲线 $y = x^2 + 2x + 1 = (x+1)^2$，在 $t = 0$ 处切点 $(0, 1)$，$f'(0) = 2$，切线正是 $y = 2x + 1$ ✓。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限与连续",
-      "title": "连续性讨论：极限值与函数值的比较",
-      "template": "已知 $\\lim_{x\\to\\infty} f(x)=a$，用 $f(1/x)$ 定义新函数 $g(x)$（$x\\ne 0$）并单独规定 $g(0)$ 的值，讨论 $g(x)$ 在 $x=0$ 处的连续性；选择题，选项常带「必是……」和「与 $a$ 的取值有关」。",
-      "essence": "连续 ⟺ 极限值 $=$ 函数值。这道题里两边都是现成的数：函数值 $g(0)$ 是题目写死的，极限值经换元算出来就是 $a$，整道题就是比较这两个数等不等。",
-      "features": "出现 $f(1/x)$ 这种复合结构；已知条件给在无穷远处、问的点却在 $0$；极限值 $a$ 是未知参数；选项里同时有「必是第一类」「必是第二类」「必是连续点」「与 $a$ 有关」。",
-      "methods": "① 换元 $t=\\dfrac{1}{x}$：$x\\to 0$ 时 $|t|\\to\\infty$，$\\lim_{x\\to 0} g(x)=\\lim_{x\\to 0} f\\left(\\dfrac{1}{x}\\right)=\\lim_{t\\to\\infty} f(t)=a$（$x\\to 0^+$ 对应 $t\\to+\\infty$、$x\\to 0^-$ 对应 $t\\to-\\infty$，已知是双侧 $\\infty$ 的极限，故左右极限都是 $a$）② 读出函数值 $g(0)$ ③ 比较：$a=g(0)$ → 连续点；$a\\ne g(0)$ 但极限存在 → 可去间断点（第一类）④ $a$ 未知时按 $a$ 分类讨论，选「连续性与 $a$ 的取值有关」。",
-      "preconditions": "已知的 $\\lim_{x\\to\\infty} f(x)=a$ 必须是双侧无穷的极限（$x\\to+\\infty$ 与 $x\\to-\\infty$ 都趋于 $a$）；若只给单侧，$x\\to 0$ 的左右极限要分开讨论。",
-      "example": "$\\lim_{x\\to\\infty} f(x)=a$，$g(x)=\\begin{cases} f\\left(\\dfrac{1}{x}\\right), & x\\ne 0,\\\\ 0, & x=0 \\end{cases}$，讨论 $g(x)$ 在 $x=0$ 处的连续性。第一步，换元算极限：令 $t=\\dfrac{1}{x}$，$\\lim_{x\\to 0} g(x)=\\lim_{t\\to\\infty} f(t)=a$。第二步，读函数值：$g(0)=0$。第三步，比较：若 $a=0$，极限值 $=$ 函数值 $=0$，$x=0$ 是连续点；若 $a\\ne 0$，极限存在但不等于函数值，$x=0$ 是可去间断点。结论：$a$ 未知，连续性与 $a$ 的取值有关。自检：连续的定义就是极限值 $=$ 函数值，两个数对上就连续、对不上就是可去。\n\n$f(x)=\\begin{cases} \\dfrac{x^4+ax+b}{(x-1)(x+2)}, & x\\ne 1,\\ x\\ne -2,\\\\ 2, & x=1 \\end{cases}$ 在 $x=1$ 处连续，求 $a$、$b$。第一步，抓隐藏条件：$x\\to 1$ 时分母 $\\to 0$，极限要存在且等于 $f(1)=2$，分子在 $x=1$ 处也必须为 $0$：$1+a+b=0$。第二步，分解约分：$x^4+ax+b=(x-1)(x^3+x^2+x+a+1)$，约去 $(x-1)$ 后 $\\lim_{x\\to 1} f(x)=\\dfrac{1+1+1+(a+1)}{3}=\\dfrac{a+4}{3}$。第三步，列方程：$\\dfrac{a+4}{3}=2$ 得 $a=2$，代回第一个方程得 $b=-3$。自检：$1+2-3=0$ ✓；极限 $=\\dfrac{6}{3}=2=f(1)$ ✓。\n\n$f(x)=\\begin{cases} e^x, & x<0,\\\\ a, & x=0,\\\\ \\cos x, & x>0 \\end{cases}$ 在 $x=0$ 处连续，求 $a$。第一步，算左极限：$\\lim_{x\\to 0^-} e^x=1$。第二步，算右极限：$\\lim_{x\\to 0^+} \\cos x=1$。第三步，三相等：$f(0)=a$，连续要求左极限 $=$ 右极限 $=$ 函数值，得 $a=1$。自检：左右极限本来就相等，只差把函数值钉在 $1$ 上 ✓。",
-      "pitfalls": "把 $a$（$f$ 在无穷远的极限，绕一圈变成 $g$ 在 0 处的极限）和 $g(0)$（单独定义的函数值）混为一谈；选项带「必是」时忘了参数未定——$a\\ne 0$ 时是第一类没错，但 $a=0$ 时根本不是间断点，所以「必是第一类」也错；分式型只列一个方程就想解两个参数，漏掉「分母为 0 处连续 ⇒ 分子必为 0」这个隐藏条件。",
-      "mnemonic": "连续只看一件事：极限值等不等于函数值；带参数就分类。",
-      "source": "拍题收录 · 2026-12-07",
-      "sortOrder": 19,
-      "examples": [
-        {
-          "title": "讨论型",
-          "body": "$\\lim_{x\\to\\infty} f(x)=a$，$g(x)=\\begin{cases} f\\left(\\dfrac{1}{x}\\right), & x\\ne 0,\\\\ 0, & x=0 \\end{cases}$，讨论 $g(x)$ 在 $x=0$ 处的连续性。第一步，换元算极限：令 $t=\\dfrac{1}{x}$，$\\lim_{x\\to 0} g(x)=\\lim_{t\\to\\infty} f(t)=a$。第二步，读函数值：$g(0)=0$。第三步，比较：若 $a=0$，极限值 $=$ 函数值 $=0$，$x=0$ 是连续点；若 $a\\ne 0$，极限存在但不等于函数值，$x=0$ 是可去间断点。结论：$a$ 未知，连续性与 $a$ 的取值有关。自检：连续的定义就是极限值 $=$ 函数值，两个数对上就连续、对不上就是可去。\n"
-        },
-        {
-          "title": "分式求参数型",
-          "body": "$f(x)=\\begin{cases} \\dfrac{x^4+ax+b}{(x-1)(x+2)}, & x\\ne 1,\\ x\\ne -2,\\\\ 2, & x=1 \\end{cases}$ 在 $x=1$ 处连续，求 $a$、$b$。第一步，抓隐藏条件：$x\\to 1$ 时分母 $\\to 0$，极限要存在且等于 $f(1)=2$，分子在 $x=1$ 处也必须为 $0$：$1+a+b=0$。第二步，分解约分：$x^4+ax+b=(x-1)(x^3+x^2+x+a+1)$，约去 $(x-1)$ 后 $\\lim_{x\\to 1} f(x)=\\dfrac{1+1+1+(a+1)}{3}=\\dfrac{a+4}{3}$。第三步，列方程：$\\dfrac{a+4}{3}=2$ 得 $a=2$，代回第一个方程得 $b=-3$。自检：$1+2-3=0$ ✓；极限 $=\\dfrac{6}{3}=2=f(1)$ ✓。\n"
-        },
-        {
-          "title": "分段衔接求参数型",
-          "body": "$f(x)=\\begin{cases} e^x, & x<0,\\\\ a, & x=0,\\\\ \\cos x, & x>0 \\end{cases}$ 在 $x=0$ 处连续，求 $a$。第一步，算左极限：$\\lim_{x\\to 0^-} e^x=1$。第二步，算右极限：$\\lim_{x\\to 0^+} \\cos x=1$。第三步，三相等：$f(0)=a$，连续要求左极限 $=$ 右极限 $=$ 函数值，得 $a=1$。自检：左右极限本来就相等，只差把函数值钉在 $1$ 上 ✓。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限与连续",
-      "title": "极限定义的函数：先按符号分类求分段式",
-      "template": "函数由一个含参极限定义，如 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，极限变量是 $t$、$x$ 是参数，然后问某点（多半是 $x=0$）的间断点类型或连续性。",
-      "essence": "$e^{tx}$ 当 $t\\to\\infty$ 时的命运完全由 $x$ 的符号决定（$x>0\\to+\\infty$、$x=0\\to 1$、$x<0\\to 0$），所以这个「函数」其实是分段函数，只是穿了一件极限的外衣；不先把外衣脱掉，就没法判间断点。",
-      "features": "函数写成 $\\lim_{t\\to\\infty}$ 或 $\\lim_{n\\to\\infty}$ 的形式，式子里有 $e^{tx}$、$x^{2n}$ 这类指数里带参数的结构；问的点正好是分类的分界点（$x=0$，或 $|x|=1$）。",
-      "methods": "① 先分类：按决定指数命运的量分段——$e^{tx}$ 看 $x$ 的符号，分 $x>0$、$x=0$、$x<0$ 三段；$x^{2n}$ 看 $|x|$ 与 $1$ 的大小分段 ② 逐段求极限、写成分段表达式：主导项趋向 $\\infty$ 时分子分母同除以它，趋向 $0$ 时直接代入，指数恒为 $1$ 的那一段单独代 ③ 拿到分段式后回到间断点分类老套路：圈嫌疑点、算左右极限、对表分类。",
-      "preconditions": "求极限时 $t$（或 $n$）是变量、$x$ 全程是常数；分类必须分全（正、零、负一段不漏），漏掉 $x=0$ 那一段就读不到函数值。",
-      "example": "设 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，则 $x=0$ 是 $f(x)$ 的什么点？第一步，按 $x$ 的符号分类求极限：$x>0$ 时 $e^{tx}\\to+\\infty$，分子分母同除以 $e^{tx}$ 得 $f(x)=1$；$x=0$ 时 $e^{tx}=1$，$f(0)=\\dfrac{0+1}{1+1}=\\dfrac{1}{2}$；$x<0$ 时 $e^{tx}\\to 0$，直接代入得 $f(x)=x$。即 $f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，算 $x=0$ 的左右极限：左极限 $\\lim_{x\\to 0^-} x=0$，右极限 $\\lim_{x\\to 0^+} 1=1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点，选 B。自检：函数值 $\\dfrac{1}{2}$ 全程没用上——跳跃的判定只看左右极限不相等 ✓。\n\n设 $f(x)=\\lim_{n\\to\\infty}\\dfrac{x^{2n}-1}{x^{2n}+1}$，讨论 $x=1$ 处的间断点类型。第一步，按 $|x|$ 分类：$|x|>1$ 时 $x^{2n}\\to\\infty$，同除以 $x^{2n}$ 得 $f(x)=1$；$|x|<1$ 时 $x^{2n}\\to 0$，得 $f(x)=-1$；$x=\\pm 1$ 时 $x^{2n}=1$，得 $f(x)=0$。第二步，算 $x=1$ 的左右极限：左极限 $-1$，右极限 $1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点。自检：分类点换成了 $|x|=1$，套路不变 ✓。\n\n就例题一的 $f(x)$，问 $f(x)$ 在哪些点连续。第一步，分段式已知：$f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，逐段看：$x<0$ 段是 $y=x$、$x>0$ 段是常数，都是初等函数，段内自动连续。第三步，只验分界点 $x=0$：左右极限 $0\\ne 1$，间断。结论：$f(x)$ 在 $(-\\infty,0)\\cup(0,+\\infty)$ 上连续，只在 $x=0$ 处间断。自检：分段函数只需验衔接点，其余点不用算 ✓。",
-      "pitfalls": "对着极限式直接判间断点类型，没先把分段表达式求出来；$x=0$ 那一段忘了单独算（$e^{0}=1$，不是 $\\infty$ 也不是 $0$）；求极限时把 $x$ 当成变量跟着求导/变形（$t$、$n$ 才是变量，$x$ 是常数）。",
-      "mnemonic": "先按符号定生死，求出分段再分类。",
-      "source": "拍题收录 · 2026-12-07",
-      "sortOrder": 20,
-      "examples": [
-        {
-          "title": "$e^{tx}$ 型",
-          "body": "设 $f(x)=\\lim_{t\\to\\infty}\\dfrac{x+e^{tx}}{1+e^{tx}}$，则 $x=0$ 是 $f(x)$ 的什么点？第一步，按 $x$ 的符号分类求极限：$x>0$ 时 $e^{tx}\\to+\\infty$，分子分母同除以 $e^{tx}$ 得 $f(x)=1$；$x=0$ 时 $e^{tx}=1$，$f(0)=\\dfrac{0+1}{1+1}=\\dfrac{1}{2}$；$x<0$ 时 $e^{tx}\\to 0$，直接代入得 $f(x)=x$。即 $f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，算 $x=0$ 的左右极限：左极限 $\\lim_{x\\to 0^-} x=0$，右极限 $\\lim_{x\\to 0^+} 1=1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点，选 B。自检：函数值 $\\dfrac{1}{2}$ 全程没用上——跳跃的判定只看左右极限不相等 ✓。\n"
-        },
-        {
-          "title": "$x^{2n}$ 型",
-          "body": "设 $f(x)=\\lim_{n\\to\\infty}\\dfrac{x^{2n}-1}{x^{2n}+1}$，讨论 $x=1$ 处的间断点类型。第一步，按 $|x|$ 分类：$|x|>1$ 时 $x^{2n}\\to\\infty$，同除以 $x^{2n}$ 得 $f(x)=1$；$|x|<1$ 时 $x^{2n}\\to 0$，得 $f(x)=-1$；$x=\\pm 1$ 时 $x^{2n}=1$，得 $f(x)=0$。第二步，算 $x=1$ 的左右极限：左极限 $-1$，右极限 $1$。第三步，对表分类：左右极限都存在但不相等 → 跳跃间断点。自检：分类点换成了 $|x|=1$，套路不变 ✓。\n"
-        },
-        {
-          "title": "换问法：连续区间",
-          "body": "就例题一的 $f(x)$，问 $f(x)$ 在哪些点连续。第一步，分段式已知：$f(x)=\\begin{cases} x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0 \\end{cases}$。第二步，逐段看：$x<0$ 段是 $y=x$、$x>0$ 段是常数，都是初等函数，段内自动连续。第三步，只验分界点 $x=0$：左右极限 $0\\ne 1$，间断。结论：$f(x)$ 在 $(-\\infty,0)\\cup(0,+\\infty)$ 上连续，只在 $x=0$ 处间断。自检：分段函数只需验衔接点，其余点不用算 ✓。"
         }
       ]
     }
