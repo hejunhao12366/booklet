@@ -25,8 +25,10 @@ const $ = (s, r) => (r || document).querySelector(s);
    V1.2 step badges + motion polish, V1.3 on-demand bottom bar + version display,
    V1.4 fixed-height example pager: box sized by the tallest example of the card,
    V1.8 example bodies split into intro / step / self-check blocks at render
-   time, and sidebar scrolling no longer chains into the detail pane) */
-const APP_VERSION = 'V1.8';
+   time, and sidebar scrolling no longer chains into the detail pane,
+   V1.9 hint sentences （套路：/记住：/…有讲究：…) inside example bodies are
+   lifted into warm gold callout blocks at render time) */
+const APP_VERSION = 'V1.9';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -61,27 +63,92 @@ function typeset(root) {
     } catch (e) { /* KaTeX unavailable (offline): raw TeX stays readable */ }
   }
 }
+/* Hint sentences inside an example body （套路：…, 记住：…, 小技巧：…,
+   …有讲究：…) are lifted out of the running text into warm gold callout
+   blocks (.ex-hint) so a tip never stays buried inside a paragraph.
+   splitHints partitions a raw text segment into plain / hint pieces: a hint
+   runs from its marker to the first '。' — or, when the marker is a lead-in
+   line that hands over to a $$ derivation, to the end of that line or the
+   start of the $$ block, whichever boundary comes first. The split runs on
+   the raw text BEFORE KaTeX typesetting; markers never contain $ and cuts
+   never fall inside a $$…$$ pair (verified over all 60 example bodies), so
+   no formula can be cut in half. */
+const HINT_MARK_RE = /(套路|小技巧|通法|记住结论|记住|提示|注意|关键|诀窍|要点|经验|[^\s，。；\n]{1,6}有讲究)([:：])/g;
+function splitHints(text) {
+  const out = [];
+  let last = 0;
+  HINT_MARK_RE.lastIndex = 0;
+  let m;
+  while ((m = HINT_MARK_RE.exec(text)) !== null) {
+    const start = m.index;
+    const after = start + m[0].length;
+    const rest = text.slice(after);
+    let end = text.length;
+    const di = rest.indexOf('。');
+    const ni = rest.indexOf('\n');
+    const mi = rest.indexOf('$$');
+    let cut = -1, incl = 0;
+    if (di >= 0) { cut = di; incl = 1; }
+    if (ni >= 0 && (cut < 0 || ni < cut)) { cut = ni; incl = 0; }
+    if (mi >= 0 && (cut < 0 || mi < cut)) { cut = mi; incl = 0; }
+    if (cut >= 0) end = after + cut + incl;
+    if (start > last) out.push({ hint: false, s: text.slice(last, start) });
+    out.push({ hint: true, mark: m[1] + m[2], s: text.slice(after, end) });
+    last = end;
+    HINT_MARK_RE.lastIndex = end;
+  }
+  if (last < text.length) out.push({ hint: false, s: text.slice(last) });
+  return out;
+}
+function hintHTML(p) {
+  return '<div class="ex-hint"><span class="hint-mark">' + esc(p.mark) + '</span>' +
+    fmt(p.s.replace(/^\s+/, '')) + '</div>';
+}
+/* Render one raw segment (the intro, one step's text, or the self-check
+   text) as blocks: hint pieces become .ex-hint callouts, plain pieces
+   become paragraphs; when a step / self-check tag is given it rides on the
+   first plain piece, and later plain pieces of a self-check stay muted. */
+function segmentHTML(seg, tag) {
+  const pieces = splitHints(seg);
+  let h = '';
+  let tagUsed = false;
+  for (const p of pieces) {
+    if (p.hint) { h += hintHTML(p); continue; }
+    const t = p.s.trim();
+    if (!t) continue;
+    if (tag && !tagUsed) {
+      h += '<p class="ex-block ' + (tag.check ? 'ex-check' : 'ex-step') + '">' +
+        '<span class="ex-tag' + (tag.check ? ' check' : '') + '">' + tag.marker + '</span>' +
+        '<span class="ex-text">' + fmt(t) + '</span></p>';
+      tagUsed = true;
+    } else {
+      h += '<p class="ex-block' + (tag && tag.check ? ' ex-muted' : '') + '">' + fmt(t) + '</p>';
+    }
+  }
+  if (tag && !tagUsed) {
+    h = '<p class="ex-block ' + (tag.check ? 'ex-check' : 'ex-step') + '">' +
+      '<span class="ex-tag' + (tag.check ? ' check' : '') + '">' + tag.marker + '</span>' +
+      '<span class="ex-text"></span></p>' + h;
+  }
+  return h;
+}
+
 /* Lay out one example body as readable blocks. The split runs on the raw
    text BEFORE KaTeX typesetting (the step / self-check markers never contain
    $, so no formula can be cut in half): everything before the first step
    marker is the intro block, each 第X步 starts its own step block with a
    small red tag, and 自检 becomes a muted block of its own. A body with no
    marker stays a single paragraph (the wider .example-body line-height in
-   CSS still applies). */
+   CSS still applies). Hint sentences are lifted out by segmentHTML. */
 function exampleBodyHTML(body) {
   const text = String(body == null ? '' : body);
-  if (!/(第[一二三四五]步|自检)/.test(text)) return fmt(text);
+  if (!/(第[一二三四五]步|自检)/.test(text)) return segmentHTML(text, null);
   const parts = text.split(/(第[一二三四五]步|自检)/g);
-  let h = '';
-  const intro = parts[0].trim();
-  if (intro) h += '<p class="ex-block ex-intro">' + fmt(intro) + '</p>';
+  let h = segmentHTML(parts[0], null);
   for (let i = 1; i < parts.length; i += 2) {
     const marker = parts[i];
-    const rest = (parts[i + 1] || '').replace(/^\s*[，、：:]\s*/, '').trim();
-    const check = marker === '自检';
-    h += '<p class="ex-block ' + (check ? 'ex-check' : 'ex-step') + '">' +
-      '<span class="ex-tag' + (check ? ' check' : '') + '">' + marker + '</span>' +
-      '<span class="ex-text">' + fmt(rest) + '</span></p>';
+    const rest = (parts[i + 1] || '').replace(/^\s*[，、：:]\s*/, '');
+    h += segmentHTML(rest, { marker, check: marker === '自检' });
   }
   return h;
 }
