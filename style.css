@@ -154,6 +154,17 @@ body.selecting .card-check{display:block;}
 .ex-check{color:var(--muted);}
 .ex-tag.check{background:#26262c; color:var(--muted);}
 .ex-text{flex:1; min-width:0;}
+.ex-muted{color:var(--muted);}
+/* hint callouts lifted out of example bodies by exampleBodyHTML: warm gold
+   left bar + faint warm wash, marker word bold gold — distinct from the
+   red step tags, quiet on the dark theme */
+.ex-hint{
+  margin:0 0 10px; padding:8px 12px;
+  border-left:3px solid #e8b34b; border-radius:0 10px 10px 0;
+  background:rgba(232,179,75,.10);
+}
+.example-body>.ex-hint:last-child{margin-bottom:0;}
+.ex-hint .hint-mark{color:#e8b34b; font-weight:700;}
 /* fixed-height pager: every example body of a card shares one grid cell, so
    the stack is as tall as the tallest example; inactive bodies keep their
    space (visibility only), paging never moves the sections below */
