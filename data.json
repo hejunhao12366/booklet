@@ -1,6 +1,6 @@
 {
   "skillVersion": "1.11.0",
-  "generatedAt": "2026-12-08T17:24:30",
+  "generatedAt": "2026-12-08T17:35:38",
   "cards": [
     {
       "chapter": "第一章 极限与连续",
@@ -64,9 +64,9 @@
       "template": "题型总述：$\\lim f(x) \\cdot g(x)$，其中一项趋向 $0$，另一项趋向 $\\infty$。",
       "essence": "未定式，结果不固定，可以是 $0$、常数、无穷，取决于两边趋向的速度谁快，绝对不能直接当成 $0$。",
       "features": "乘积形式：一项明确趋 $0$、一项明确趋 $\\infty$；内层还可能套着 $\\infty - \\infty$（如根式差），要先处理内层。",
-      "methods": "1. 先判型：确认是 $0 \\cdot \\infty$，不是 $0 \\times$ 有界\n2. 内层若有根式差，先有理化\n3. 挪一项到分母，转化为 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$\n4. 挪项原则：把复杂的对数、反三角留分子，把幂函数挪下去，让分式可导、简单",
+      "methods": "1. 先判型：确认是 $0 \\cdot \\infty$，不是 $0 \\times$ 有界\n2. 内层若有根式差，先有理化\n3. 挪一项到分母，转化为 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$\n4. 挪项原则：把复杂的对数、反三角留分子，把幂函数挪下去，让分式可导、简单\n5. 内层套着根式差（$\\infty - \\infty$）时，先按《∞ − ∞ 型》卡的广义有理化处理内层，再回来看外层的阶",
       "preconditions": "另一项必须趋向无穷大；若只是有界（如 $\\sin x$），那是确定式，结果直接为 $0$，不走本套路。",
-      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见本章例题卡《例题：高次根式差有理化》。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。\n\n例：求 $\\lim\\limits_{x \\to 0^+} x^2 \\ln x$。\n判型：$x^2 \\to 0$、$\\ln x \\to -\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：挪项原则——对数留分子（求导后变简单），幂函数 $x^2$ 挪到分母变 $x^{-2}$，化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x^2 \\ln x = \\frac{\\ln x}{x^{-2}}$$\n洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-2x^{-3}$：\n$$\\frac{\\ln x}{x^{-2}} \\longrightarrow \\frac{1/x}{-2x^{-3}} = -\\frac{x^2}{2} \\longrightarrow 0$$\n答案：$0$。和例题一对照：$x \\ln x$ 里挪下去的是 $x$，这里挪的是 $x^2$——挪谁不看形式，看谁求导后更简单，永远是对数留、幂函数走。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见《∞ − ∞ 型》卡例题四。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。\n\n例：求 $\\lim\\limits_{x \\to 0^+} x^2 \\ln x$。\n判型：$x^2 \\to 0$、$\\ln x \\to -\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：挪项原则——对数留分子（求导后变简单），幂函数 $x^2$ 挪到分母变 $x^{-2}$，化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x^2 \\ln x = \\frac{\\ln x}{x^{-2}}$$\n洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-2x^{-3}$：\n$$\\frac{\\ln x}{x^{-2}} \\longrightarrow \\frac{1/x}{-2x^{-3}} = -\\frac{x^2}{2} \\longrightarrow 0$$\n答案：$0$。和例题一对照：$x \\ln x$ 里挪下去的是 $x$，这里挪的是 $x^2$——挪谁不看形式，看谁求导后更简单，永远是对数留、幂函数走。",
       "pitfalls": "$0 \\times$ 有界函数不是 $0 \\cdot \\infty$：那是确定式，结果一定等于 $0$；把有界误判成无穷大是这类题最大的坑。",
       "mnemonic": "挪一项到分母，化分式再判型。",
       "source": "skill 套路库 · v1.4.0",
@@ -74,7 +74,7 @@
       "examples": [
         {
           "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见本章例题卡《例题：高次根式差有理化》。\n"
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见《∞ − ∞ 型》卡例题四。\n"
         },
         {
           "title": "等价无穷小直接换",
@@ -92,10 +92,10 @@
       "template": "题型总述：$\\lim \\big(f(x) - g(x)\\big)$，两项都趋向 $\\infty$，相减后主项抵消。",
       "essence": "结果取决于相减后剩下的低阶部分：先把差变成商或乘积，未定式才有办法判。",
       "features": "两个同阶无穷大相减：根式相减、分式相减，或根式减多项式。",
-      "methods": "1. 根式相减 $\\sqrt{A} - \\sqrt{B}$ → 分子有理化（乘共轭，平方差）\n2. 高次根式相减 $\\sqrt[n]{A} - \\sqrt[n]{B}$ → 用 $a^n - b^n$ 因式分解做广义有理化（见例题卡）\n3. 两个分式相减 → 通分合并分式，转为 $\\dfrac{0}{0}$\n4. 都不像 → 提取主项，转为 $0 \\cdot \\infty$ 再处理",
+      "methods": "1. 根式相减 $\\sqrt{A} - \\sqrt{B}$ → 分子有理化（乘共轭，平方差）\n2. 高次根式相减 $\\sqrt[n]{A} - \\sqrt[n]{B}$ → 用 $a^n - b^n$ 因式分解做广义有理化（细则见第 5 条，例题见例题四）\n3. 两个分式相减 → 通分合并分式，转为 $\\dfrac{0}{0}$\n4. 都不像 → 提取主项，转为 $0 \\cdot \\infty$ 再处理\n5. 广义有理化细则：设 $A$、$B$ 为两个根式，由 $a^n - b^n$ 因式分解反解 $A - B$（如 $n = 5$ 时 $A - B = \\dfrac{A^5 - B^5}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$），分母恰有 $n$ 项且每项同阶，数清项数取主阶；外层还套着 $0 \\cdot \\infty$ 时，先处理内层根式差、别急着挪项，再回头看外层阶数对阶得常数",
       "preconditions": "有理化只对根式差有效；通分前先确认两项确实同阶，相减后会降阶。",
-      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。\n\n例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。",
-      "pitfalls": "高次根式差还套平方根的共轭乘法（只适合二次根式）；通分时符号抄错。",
+      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。\n\n例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$。\n完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓",
+      "pitfalls": "高次根式差还套平方根的共轭乘法（只适合二次根式）；通分时符号抄错；广义有理化时分母项数数错（应恰有 $n$ 项），最后系数就错。",
       "mnemonic": "根式有理化，分式先通分。",
       "source": "skill 套路库 · v1.4.0",
       "sortOrder": 4,
@@ -110,35 +110,11 @@
         },
         {
           "title": "通分 + 泰勒收尾",
-          "body": "例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。"
-        }
-      ]
-    },
-    {
-      "chapter": "第一章 极限与连续",
-      "title": "例题：高次根式差有理化（0·∞ 套 ∞−∞）",
-      "template": "题目：$$\\lim_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$$",
-      "essence": "外层是 $0 \\cdot \\infty$，内层套着 $\\infty - \\infty$：根式差衰减的阶数正好是 $x^{-8/5}$，与外面的 $x^{8/5}$ 对阶得到常数。本质是比较衰减阶数。",
-      "features": "$x^{8/5} \\to \\infty$，根式差 $\\to 0$（两项都 $\\sim x^{2/5}$，相减后主项抵消）。第一步必须先处理内层根式差，乘积本身没法直接判。",
-      "methods": "1. 先判外层型：$0 \\cdot \\infty$，别急着挪项\n2. 内层广义有理化：设 $A = \\sqrt[5]{x^2 + 2}$，$B = \\sqrt[5]{x^2 + 1}$，用 $a^5 - b^5$ 因式分解\n3. 分母取主阶：分母共 $5$ 项，每项都 $\\sim x^{8/5}$，故分母 $\\sim 5x^{8/5}$\n4. 与外层 $x^{8/5}$ 对阶，得常数",
-      "preconditions": "$n$ 次根式差要用 $a^n - b^n$ 因式分解，分母恰有 $n$ 项且每项同阶；本例 $n = 5$。",
-      "example": "例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$。\n完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt[3]{x^3 + 3x^2} - x \\right)$。\n判型：$\\infty - \\infty$ 型，三次根式差，平方根的共轭乘法在这里不管用。\n套路：设 $A = \\sqrt[3]{x^3 + 3x^2}$、$B = x$，用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ 做广义有理化：\n$$A - B = \\frac{A^3 - B^3}{A^2 + AB + B^2} = \\frac{3x^2}{A^2 + AB + B^2}$$\n分母共 $3$ 项，每项都 $\\sim x^2$，所以分母 $\\sim 3x^2$：\n$$\\frac{3x^2}{A^2 + AB + B^2} \\longrightarrow \\frac{3x^2}{3x^2} = 1$$\n答案：$1$。自检：泰勒估阶 $\\sqrt[3]{x^3 + 3x^2} = x \\left(1 + \\dfrac{3}{x}\\right)^{1/3} \\approx x \\left(1 + \\dfrac{1}{x}\\right) = x + 1$，差正好趋向 $1$ ✓。和五次那道对照：分母项数 $=$ 根指数 $n$，这是这类题唯一要数清的数。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{2}{3}} \\left( \\sqrt[3]{x + 1} - \\sqrt[3]{x} \\right)$。\n判型：外层 $0 \\cdot \\infty$（$x^{2/3} \\to \\infty$，根式差 $\\to 0$），内层 $\\infty - \\infty$，和例题一同一骨架，只是根指数换成 $3$。\n先估阶（泰勒）：$\\sqrt[3]{x + c} \\approx x^{1/3} + \\dfrac{c}{3} x^{-2/3}$，两项相减 $\\approx \\dfrac{1}{3} x^{-2/3}$，乘上 $x^{2/3}$ 预计得 $\\dfrac{1}{3}$——先有答案再动手，不容易算偏。\n完整过程：设 $A = \\sqrt[3]{x + 1}$、$B = \\sqrt[3]{x}$，由 $A^3 - B^3 = 1$ 得\n$$A - B = \\frac{1}{A^2 + AB + B^2}$$\n原式 $= \\dfrac{x^{2/3}}{A^2 + AB + B^2}$；分母共 $3$ 项、每项都 $\\sim x^{2/3}$，除以 $x^{2/3}$ 后每项 $\\to 1$，分母整体 $\\to 3$：\n答案：$\\dfrac{1}{3}$，与估阶一致 ✓。",
-      "pitfalls": "五次根式差不能像平方根那样乘个共轭就完事；分母是 5 项不是 4 项，数错项数最后系数就错。",
-      "mnemonic": "判型 → $a^n - b^n$ 有理化 → 分母数清 $n$ 项取主阶。",
-      "source": "拍图讲题沉淀 · skill v1.2.0 新增分支",
-      "sortOrder": 5,
-      "examples": [
-        {
-          "title": "",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$。\n完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓\n"
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。\n"
         },
         {
-          "title": "三次根式差（n = 3）",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt[3]{x^3 + 3x^2} - x \\right)$。\n判型：$\\infty - \\infty$ 型，三次根式差，平方根的共轭乘法在这里不管用。\n套路：设 $A = \\sqrt[3]{x^3 + 3x^2}$、$B = x$，用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ 做广义有理化：\n$$A - B = \\frac{A^3 - B^3}{A^2 + AB + B^2} = \\frac{3x^2}{A^2 + AB + B^2}$$\n分母共 $3$ 项，每项都 $\\sim x^2$，所以分母 $\\sim 3x^2$：\n$$\\frac{3x^2}{A^2 + AB + B^2} \\longrightarrow \\frac{3x^2}{3x^2} = 1$$\n答案：$1$。自检：泰勒估阶 $\\sqrt[3]{x^3 + 3x^2} = x \\left(1 + \\dfrac{3}{x}\\right)^{1/3} \\approx x \\left(1 + \\dfrac{1}{x}\\right) = x + 1$，差正好趋向 $1$ ✓。和五次那道对照：分母项数 $=$ 根指数 $n$，这是这类题唯一要数清的数。\n"
-        },
-        {
-          "title": "先估阶、再定系数",
-          "body": "例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{2}{3}} \\left( \\sqrt[3]{x + 1} - \\sqrt[3]{x} \\right)$。\n判型：外层 $0 \\cdot \\infty$（$x^{2/3} \\to \\infty$，根式差 $\\to 0$），内层 $\\infty - \\infty$，和例题一同一骨架，只是根指数换成 $3$。\n先估阶（泰勒）：$\\sqrt[3]{x + c} \\approx x^{1/3} + \\dfrac{c}{3} x^{-2/3}$，两项相减 $\\approx \\dfrac{1}{3} x^{-2/3}$，乘上 $x^{2/3}$ 预计得 $\\dfrac{1}{3}$——先有答案再动手，不容易算偏。\n完整过程：设 $A = \\sqrt[3]{x + 1}$、$B = \\sqrt[3]{x}$，由 $A^3 - B^3 = 1$ 得\n$$A - B = \\frac{1}{A^2 + AB + B^2}$$\n原式 $= \\dfrac{x^{2/3}}{A^2 + AB + B^2}$；分母共 $3$ 项、每项都 $\\sim x^{2/3}$，除以 $x^{2/3}$ 后每项 $\\to 1$，分母整体 $\\to 3$：\n答案：$\\dfrac{1}{3}$，与估阶一致 ✓。"
+          "title": "高次根式差广义有理化（0·∞ 套 ∞−∞）",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$。\n完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓"
         }
       ]
     },
@@ -154,7 +130,7 @@
       "pitfalls": "把 $a(x)$ 写成整个底数（忘了底数要先减 $1$，减完剩下的才是小量 $a(x)$）；底数趋向别的数也硬套公式。",
       "mnemonic": "$$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$$",
       "source": "skill 套路库 · 公式写法按 junhao 老师习惯修订（2026-12-06）",
-      "sortOrder": 6,
+      "sortOrder": 5,
       "examples": [
         {
           "title": "",
@@ -182,7 +158,7 @@
       "pitfalls": "算出 $L$ 就当答案，忘了还原成 $e^L$；底数为负的区间硬取对数。",
       "mnemonic": "先取对数化乘积，算完取 $e^L$ 还原。",
       "source": "skill 套路库 · v1.4.0",
-      "sortOrder": 7,
+      "sortOrder": 6,
       "examples": [
         {
           "title": "",
@@ -210,7 +186,7 @@
       "pitfalls": "$\\dfrac{\\sin x}{x}$ 只在 $x \\to 0$ 时等于 $1$，$x \\to \\infty$ 时 $\\sin x$ 有界、比值趋向 $0$，不是重要极限；第二个重要极限要求底数 $\\to 1$ 且指数 $\\to \\infty$，底数不趋向 $1$ 不能套；凑型时系数提到外面最容易丢，$\\sin 3x / x$ 的答案是 $3$ 不是 $1$。",
       "mnemonic": "sin□/□ 凑同变，(1+1/□)^□ 看指数。",
       "source": "每日小技巧第 5 期 · 2026-12-06",
-      "sortOrder": 8,
+      "sortOrder": 7,
       "examples": [
         {
           "title": "",
@@ -238,7 +214,7 @@
       "pitfalls": "没验未定式就求导：不是 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$ 时洛必达不成立，算出的数是错的（如 $\\lim_{x\\to 0}\\dfrac{x+1}{x+2}$ 直接代入 $= \\dfrac{1}{2}$，硬套洛必达会得 $1$）；把分子分母当成商求导：洛必达是「分别求导」，$\\left(\\dfrac{f}{g}\\right)'$ 是错的；导数比的极限不存在就断言原极限不存在：法则只是充分条件，失效时换方法（同除最高次、等价无穷小、泰勒）；一轮洛必达后不化简继续硬求：越求越复杂，每轮后先约分、化简再判型。",
       "mnemonic": "先验型、再求导，导数比不存在就换招。",
       "source": "每日小技巧第 8 期 · 2026-12-07",
-      "sortOrder": 9,
+      "sortOrder": 8,
       "examples": [
         {
           "title": "",
@@ -266,7 +242,7 @@
       "pitfalls": "把等价无穷小用在加减里：$x - \\sin x$ 直接换成 $x - x = 0$，阶数全错——加减要先泰勒；比值极限是 $0$ 就说「等价」：比值 $\\to 0$ 是高阶无穷小，不是等价，等价只认比值 $\\to 1$；忘了先验两者都是无穷小：一方不趋 $0$ 时比值没有比较意义。",
       "mnemonic": "比值极限看阶：1 等价、0 高阶、∞ 低阶、常数同阶。",
       "source": "每日小技巧第 2 期 · 2026-12-05",
-      "sortOrder": 10,
+      "sortOrder": 9,
       "examples": [
         {
           "title": "",
@@ -294,7 +270,7 @@
       "pitfalls": "项数数错：最后一项下标是 $n$ 就有 $n$ 项，放缩后忘了乘项数；放缩方向反了：分母换大、分数变小，别把上下界写反；两边极限不相等还硬下结论——那是放缩太粗，不是准则失效。",
       "mnemonic": "数清项、找最大最小、两边夹、同极限就定。",
       "source": "每日小技巧第 3 期 · 2026-12-05 补收",
-      "sortOrder": 11,
+      "sortOrder": 10,
       "examples": [
         {
           "title": "",
@@ -322,7 +298,7 @@
       "pitfalls": "展开阶数不够，常数项还没出来就停手对照；提取最高次项时 $x \\to -\\infty$ 的符号问题。",
       "mnemonic": "提主项、泰勒展开、对系数。",
       "source": "skill 套路库 · v1.4.0",
-      "sortOrder": 12,
+      "sortOrder": 11,
       "examples": [
         {
           "title": "",
@@ -350,7 +326,7 @@
       "pitfalls": "把「函数在该点没定义」直接判成第二类——可去间断点同样没定义；振荡型如 $\\sin \\dfrac{1}{x}$ 在 $0$ 点是第二类，不是无穷型。两段各带无定义点时只盯衔接点、漏掉段内的无定义点（如 $\\sin \\pi x$ 的零点是全体正整数）；拿错段算极限。",
       "mnemonic": "先找点、算双侧、对表分类。",
       "source": "每日小技巧 第 1 期 · skill v1.4.0",
-      "sortOrder": 13,
+      "sortOrder": 12,
       "examples": [
         {
           "title": "",
@@ -378,7 +354,7 @@
       "pitfalls": "对着极限式直接判间断点类型，没先把分段表达式求出来；$x=0$ 那一段忘了单独算（$e^{0}=1$，不是 $\\infty$ 也不是 $0$）；求极限时把 $x$ 当成变量跟着求导/变形（$t$、$n$ 才是变量，$x$ 是常数）。伪嫌疑点：衔接点要逐个验完左极限、右极限、函数值再下结论——如 $\\lim\\limits_{n \\to \\infty} x \\cdot \\dfrac{1 - x^{2n+1}}{1 + x^{2n}}$ 在 $x = -1$ 处三量都是 $-1$、其实是连续点，只有 $x = 1$ 是跳跃间断点；想当然把衔接点全判成间断点就中招。",
       "mnemonic": "先按符号定生死，求出分段再分类。",
       "source": "拍题收录 · 2026-12-07",
-      "sortOrder": 14,
+      "sortOrder": 13,
       "examples": [
         {
           "title": "$e^{tx}$ 型",
@@ -406,7 +382,7 @@
       "pitfalls": "只算一侧极限就列方程：左右段不同时必须算双侧；函数值认错段：$x = 0$ 归在哪一段看定义里的等号，别想当然；左右极限本身就不相等时还硬解参数——此时无解，结论是取任何 $a$ 都不连续。",
       "mnemonic": "左极限、右极限、函数值，三相等才连续。",
       "source": "每日小技巧第 4 期 · 2026-12-05 补收",
-      "sortOrder": 15,
+      "sortOrder": 14,
       "examples": [
         {
           "title": "",
@@ -434,7 +410,7 @@
       "pitfalls": "把 $a$（$f$ 在无穷远的极限，绕一圈变成 $g$ 在 0 处的极限）和 $g(0)$（单独定义的函数值）混为一谈；选项带「必是」时忘了参数未定——$a\\ne 0$ 时是第一类没错，但 $a=0$ 时根本不是间断点，所以「必是第一类」也错；分式型只列一个方程就想解两个参数，漏掉「分母为 0 处连续 ⇒ 分子必为 0」这个隐藏条件。",
       "mnemonic": "连续只看一件事：极限值等不等于函数值；带参数就分类。",
       "source": "拍题收录 · 2026-12-07",
-      "sortOrder": 16,
+      "sortOrder": 15,
       "examples": [
         {
           "title": "讨论型",
@@ -462,7 +438,7 @@
       "pitfalls": "忘了验连续性就直接用定理——分段函数、含间断点的函数不能直接套；端点值符号算错（尤其 $e$、$\\ln$ 的大小比较，$e < 3$、$\\ln 2 < 1$ 这类要心里有数）；只找到一个异号区间就说「恰好一个根」——定理只保证至少一个，个数要靠单调性再证。",
       "mnemonic": "构造函数、验连续、端点异号、必有零点。",
       "source": "每日小技巧第 6 期 · 2026-12-06",
-      "sortOrder": 17,
+      "sortOrder": 16,
       "examples": [
         {
           "title": "",
@@ -490,7 +466,7 @@
       "pitfalls": "增量系数没配平：分子增量 $2h$、分母 $h$ 时答案要乘 $2$，直接读 $f'(x_0)$ 会漏系数；双侧增量分母是 $2h$ 不是 $h$，写成 $h$ 答案错一半；分母趋向 $0$ 但分子不是同一点的函数值之差时不是本题型，别硬套定义。",
       "mnemonic": "分子两点差、分母自变量差，凑成定义读导数。",
       "source": "每日小技巧第 7 期 · 2026-12-06",
-      "sortOrder": 18,
+      "sortOrder": 17,
       "examples": [
         {
           "title": "",
@@ -518,7 +494,7 @@
       "pitfalls": "漏乘内层导数：最常见的错，$\\sin(2x+1)$ 求导得 $\\cos(2x+1)$ 就停了，丢了 $\\times 2$；层数数错：$e^{\\sin x^2}$ 是三层不是两层，$\\sin x^2$ 的导数还要再乘 $2x$；把内层当常数：$\\ln(\\sin x)$ 求导时 $\\sin x$ 不是常数，导数是 $\\dfrac{\\cos x}{\\sin x}$，不是 $\\dfrac{1}{\\sin x}$。",
       "mnemonic": "外层求导内层留，再乘内层导数，一层都不能少。",
       "source": "每日小技巧第 9 期 · 2026-12-07",
-      "sortOrder": 19,
+      "sortOrder": 18,
       "examples": [
         {
           "title": "",
@@ -546,7 +522,7 @@
       "pitfalls": "「在点处的切线」和「过点的切线」混淆：点在曲线上才能直接代点；点在曲线外时切点未知，要设切点再解；法线斜率写错：法线斜率是切线斜率的负倒数 $-\\dfrac{1}{k}$，不是 $\\dfrac{1}{k}$；$k = 0$ 时法线是竖直线 $x = x_0$；切点纵坐标 $y_0$ 没算：题目只给 $x_0$ 时，$y_0 = f(x_0)$ 要先算出来再写点斜式。",
       "mnemonic": "求导得斜率，点斜式写切线，法线取负倒数。",
       "source": "每日小技巧第 10 期 · 2026-12-07",
-      "sortOrder": 20,
+      "sortOrder": 19,
       "examples": [
         {
           "title": "",
