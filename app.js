@@ -4,7 +4,10 @@
 let DATA = null;
 let cards = [];            // sorted by sortOrder
 let chapters = [];         // [{name, cards:[...]}]
+let formulas = [];         // sorted by sortOrder
+let fChapters = [];        // [{name, items:[...]}]
 const state = {
+  mode: 'cards',           // 'cards' | 'formulas'
   query: '',
   chapter: '全部',
   open: new Set(),         // sortOrder ids
@@ -17,6 +20,11 @@ const state = {
   inPrint: false,
   detailChapter: null,     // tablet detail view: current chapter name
   detailCard: null,        // tablet detail view: selected card sortOrder
+  fChapter: null,          // formula mode (tablet): current chapter name
+  fItem: null,             // formula mode (tablet): selected entry sortOrder
+  shownFDetail: null,      // formula sortOrder currently shown (enter animation)
+  fPhoneChapter: '全部',   // formula mode (phone list): chapter filter
+  fOpen: new Set(),        // formula mode (phone list): expanded entry sortOrders
 };
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -27,8 +35,11 @@ const $ = (s, r) => (r || document).querySelector(s);
    V1.8 example bodies split into intro / step / self-check blocks at render
    time, and sidebar scrolling no longer chains into the detail pane,
    V1.9 hint sentences （套路：/记住：/…有讲究：…) inside example bodies are
-   lifted into warm gold callout blocks at render time) */
-const APP_VERSION = 'V1.9';
+   lifted into warm gold callout blocks at render time,
+   V2.0 new 公式定理 section (plan B): top mode switch 题型卡 | 公式定理,
+   formula mode reuses the master-detail shell — chapter tabs + numbered
+   entry list on the left, one entry (body / 成立条件 / 备注） on the right) */
+const APP_VERSION = 'V2.0';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -170,6 +181,13 @@ async function load() {
     map.get(c.chapter).push(c);
   }
   chapters = Array.from(map, ([name, cs]) => ({ name, cards: cs }));
+  formulas = (DATA.formulas || []).slice().sort((a, b) => a.sortOrder - b.sortOrder);
+  const fmap = new Map();
+  for (const f of formulas) {
+    if (!fmap.has(f.chapter)) fmap.set(f.chapter, []);
+    fmap.get(f.chapter).push(f);
+  }
+  fChapters = Array.from(fmap, ([name, items]) => ({ name, items }));
   buildNav();
   render();
 }
@@ -212,6 +230,46 @@ function setDetailChapter(name) {
   const ch = chapters.find(x => x.name === name);
   if (ch && ch.cards.length) state.detailCard = ch.cards[0].sortOrder;
   render();
+}
+
+/* ============ formula section （公式定理， plan B) ============ */
+function fMatchesQuery(f) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  const hay = [f.title, f.category, f.body, f.conditions, f.note, f.chapter]
+    .join('\n').toLowerCase();
+  return hay.includes(q);
+}
+function ensureFSelection() {
+  if (!fChapters.length) return;
+  if (!state.fChapter || !fChapters.some(ch => ch.name === state.fChapter)) {
+    state.fChapter = fChapters[0].name;
+  }
+  const ch = fChapters.find(x => x.name === state.fChapter);
+  if (ch && ch.items.length && !ch.items.some(f => f.sortOrder === state.fItem)) {
+    state.fItem = ch.items[0].sortOrder;
+  }
+}
+function fDetailListItems() {
+  const ch = fChapters.find(x => x.name === state.fChapter) || fChapters[0];
+  if (!ch) return [];
+  if (!state.query) return ch.items;
+  return ch.items.filter(fMatchesQuery);
+}
+function setFChapter(name) {
+  state.fChapter = name;
+  const ch = fChapters.find(x => x.name === name);
+  if (ch && ch.items.length) state.fItem = ch.items[0].sortOrder;
+  render();
+}
+function formulaBodyHTML(f) {
+  let h = '<div class="f-body">' + fmt(f.body) + '</div>';
+  if (f.conditions) h += sectionHTML('成立条件', fmt(f.conditions));
+  if (f.note) {
+    h += '<div class="ex-hint f-note"><span class="hint-mark">备注：</span>' +
+      fmt(String(f.note).replace(/^\s+/, '')) + '</div>';
+  }
+  return h;
 }
 
 /* ============ nav (sidebar: chapter switcher + card list; phone: chips) ============ */
@@ -265,6 +323,7 @@ function buildCardNav() {
   });
 }
 function buildNav() {
+  if (state.mode === 'formulas') { buildFNav(); return; }
   ensureDetailSelection();
   buildSideChapter();
   buildCardNav();
@@ -284,6 +343,58 @@ function setChapter(name) {
   state.chapter = name;
   buildNav();
   render();
+}
+/* formula mode nav: same shell as cards — sidebar chapter tabs + numbered
+   entry list (with a small category tag), phone chapter chips on top */
+function buildFNav() {
+  ensureFSelection();
+  const el = $('#sideChapter');
+  if (el) {
+    el.innerHTML = '';
+    if (fChapters.length <= 1) {
+      const d = document.createElement('div');
+      d.className = 'side-ch-name';
+      d.textContent = state.fChapter || (fChapters[0] ? fChapters[0].name : '');
+      el.appendChild(d);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'side-ch-tabs';
+      for (const ch of fChapters) {
+        const b = document.createElement('button');
+        b.className = 'side-ch-tab' + (ch.name === state.fChapter ? ' on' : '');
+        b.textContent = ch.name;
+        b.onclick = () => setFChapter(ch.name);
+        wrap.appendChild(b);
+      }
+      el.appendChild(wrap);
+    }
+  }
+  const nav = $('#cardNav');
+  if (nav) {
+    nav.innerHTML = '';
+    const ch = fChapters.find(x => x.name === state.fChapter);
+    fDetailListItems().forEach((f) => {
+      const idx = ch ? ch.items.indexOf(f) + 1 : 0;
+      const b = document.createElement('button');
+      b.className = 'cnav-item' + (f.sortOrder === state.fItem ? ' on' : '');
+      b.innerHTML = '<span class="num">' + String(idx).padStart(2, '0') + '</span>' +
+        '<span class="ttl">' + esc(f.title) + '</span>' +
+        '<span class="ftag">' + esc(f.category) + '</span>';
+      b.onclick = () => { state.fItem = f.sortOrder; render(); };
+      nav.appendChild(b);
+    });
+  }
+  const chips = $('#chapterChips');
+  chips.innerHTML = '';
+  const mk = (label, count, val) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.fPhoneChapter === val ? ' on' : '');
+    b.innerHTML = esc(label) + '<span class="n">' + count + '</span>';
+    b.onclick = () => { state.fPhoneChapter = val; render(); };
+    chips.appendChild(b);
+  };
+  mk('全部', formulas.length, '全部');
+  for (const ch of fChapters) mk(ch.name, ch.items.length, ch.name);
 }
 /* ============ card rendering ============ */
 function sectionHTML(label, bodyHTML, cls) {
@@ -390,6 +501,15 @@ function renderList() {
 }
 function updateChrome() {
   const st = $('#statsText');
+  if (state.mode === 'formulas') {
+    st.textContent = '共 ' + formulas.length + ' 条 · ' + fChapters.length + ' 章';
+    $('#emptyState').textContent = '没有找到匹配的条目。';
+    $('#btnSelectMode').hidden = true;
+    $('#selectTools').hidden = true;
+    setBottomBar(false);
+    return;
+  }
+  $('#emptyState').textContent = '没有找到匹配的卡片。';
   if (state.selecting) {
     st.innerHTML = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章&nbsp;&nbsp;·&nbsp;&nbsp;已勾选 <span class="cnt">' +
       state.selected.size + '</span> 张待打印';
@@ -473,11 +593,87 @@ function renderDetail() {
   updateChrome();
   typeset(content);
 }
+/* formula mode, tablet: one entry's full detail in the right pane */
+function renderFDetail() {
+  ensureFSelection();
+  const list = fDetailListItems();
+  if (list.length && !list.some(f => f.sortOrder === state.fItem)) {
+    state.fItem = list[0].sortOrder;
+  }
+  const content = $('#content');
+  content.innerHTML = '';
+  const f = formulas.find(x => x.sortOrder === state.fItem);
+  if (!f || !list.length) {
+    $('#emptyState').hidden = false;
+    updateChrome();
+    return;
+  }
+  $('#emptyState').hidden = true;
+  const ch = fChapters.find(x => x.name === f.chapter);
+  const num = ch ? ch.items.indexOf(f) + 1 : 0;
+  const el = document.createElement('article');
+  el.className = 'detail' + (state.shownFDetail !== f.sortOrder ? ' enter' : '');
+  state.shownFDetail = f.sortOrder;
+  let h = '<div class="detail-head"><span class="card-num">' + String(num).padStart(2, '0') + '</span><div class="card-titles">';
+  h += '<div class="detail-title">' + esc(f.title) + '</div>';
+  h += '<div class="card-meta"><span class="ftag big">' + esc(f.category) + '</span><span>' + esc(f.chapter) + '</span></div>';
+  h += '</div></div>';
+  h += '<div class="detail-body">' + formulaBodyHTML(f) + '</div>';
+  el.innerHTML = h;
+  content.appendChild(el);
+  updateChrome();
+  typeset(content);
+}
+/* formula mode, phone: chapter-grouped entry list, tap an entry to expand */
+function renderFList() {
+  state.shownFDetail = null;
+  const content = $('#content');
+  content.innerHTML = '';
+  let visible = 0;
+  for (const ch of fChapters) {
+    if (state.fPhoneChapter !== '全部' && ch.name !== state.fPhoneChapter) continue;
+    const vis = ch.items.filter(fMatchesQuery);
+    if (!vis.length) continue;
+    const head = document.createElement('div');
+    head.className = 'chapter-head';
+    head.innerHTML = '<h2>' + esc(ch.name) + '</h2><span class="ccount">' + ch.items.length + ' 条</span>';
+    content.appendChild(head);
+    const grid = document.createElement('div');
+    grid.className = 'cards';
+    vis.forEach((f) => {
+      visible++;
+      const idxInChapter = ch.items.indexOf(f) + 1;
+      const el = document.createElement('article');
+      el.className = 'card' + (state.fOpen.has(f.sortOrder) ? ' open' : '');
+      let h = '<div class="card-head">';
+      h += '<span class="card-num">' + String(idxInChapter).padStart(2, '0') + '</span>';
+      h += '<div class="card-titles"><div class="card-title">' + esc(f.title) + '</div>';
+      h += '<div class="card-meta"><span class="ftag">' + esc(f.category) + '</span></div></div>';
+      h += '<span class="card-chev">▾</span></div>';
+      if (state.fOpen.has(f.sortOrder)) h += '<div class="card-body">' + formulaBodyHTML(f) + '</div>';
+      el.innerHTML = h;
+      el.addEventListener('click', () => {
+        state.fOpen.has(f.sortOrder) ? state.fOpen.delete(f.sortOrder) : state.fOpen.add(f.sortOrder);
+        render();
+      });
+      grid.appendChild(el);
+    });
+    content.appendChild(grid);
+  }
+  $('#emptyState').hidden = visible > 0;
+  updateChrome();
+  typeset(content);
+}
 let lastTablet = null;
 function render() {
   const t = isTablet();
   if (lastTablet === null) lastTablet = t;
   buildNav();
+  if (state.mode === 'formulas') {
+    if (t) renderFDetail();
+    else renderFList();
+    return;
+  }
   if (t && !state.selecting) renderDetail();
   else renderList();
 }
@@ -578,6 +774,24 @@ function bindSearch(inputEl, clearEl, otherInput, otherClear) {
   });
 }
 
+/* ============ section mode switch （题型卡 | 公式定理） ============ */
+function syncModeSwitch() {
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === state.mode);
+  });
+  const ph = state.mode === 'formulas' ? '搜索公式、定理、定义…' : '搜索题型、口诀、易错点…';
+  const si = $('#searchInput'); if (si) si.placeholder = ph;
+  const sm = $('#searchInputM'); if (sm) sm.placeholder = ph;
+}
+function setMode(m) {
+  if (state.mode === m) return;
+  if (state.selecting) exitSelect();
+  state.mode = m;
+  document.body.classList.toggle('mode-formulas', m === 'formulas');
+  syncModeSwitch();
+  render();
+}
+
 /* ============ selection mode ============ */
 function enterSelect() {
   state.selecting = true;
@@ -663,6 +877,9 @@ function togglePanel(panel) {
 document.addEventListener('DOMContentLoaded', () => {
   bindSearch($('#searchInput'), $('#searchClear'), $('#searchInputM'), $('#searchClearM'));
   bindSearch($('#searchInputM'), $('#searchClearM'), $('#searchInput'), $('#searchClear'));
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.addEventListener('click', () => setMode(b.dataset.mode));
+  });
   const printAll = () => { state.selected = new Set(cards.map(c => c.sortOrder)); enterPrint(); };
   $('#btnPrintAll').onclick = printAll;
   $('#btnPrintAllM').onclick = printAll;
