@@ -1,6 +1,6 @@
 {
   "skillVersion": "1.12.0",
-  "generatedAt": "2026-12-08T18:08:31",
+  "generatedAt": "2026-12-09T13:37:29",
   "cards": [
     {
       "chapter": "第一章 极限与连续",
@@ -621,6 +621,178 @@
           "body": "例：$f(x) = \\begin{cases} ax^2, & x < 1 \\\\ x + b, & x \\ge 1 \\end{cases}$，求 $a$、$b$ 使 $f$ 在 $x = 1$ 处可导。\n第一步，连续列方程：左极限 $a \\cdot 1^2 = a$，函数值 $f(1) = 1 + b$，连续 ⟹\n$$a = 1 + b$$\n第二步，左右导数列方程：左导数 $(ax^2)'|_{x=1} = 2a$，右导数 $(x + b)' = 1$，可导 ⟹ 左导数 = 右导数：\n$$2a = 1$$\n第三步，联立解得 $a = \\dfrac{1}{2}$，$b = a - 1 = -\\dfrac{1}{2}$。\n答案：$a = \\dfrac{1}{2}$，$b = -\\dfrac{1}{2}$。\n自检：代回检验：$a = \\dfrac{1}{2}$ 时左段 $x = 1$ 处值 $\\dfrac{1}{2}$，右段 $1 - \\dfrac{1}{2} = \\dfrac{1}{2}$，接得上 ✓；左导数 $1$、右导数 $1$，斜率接得上 ✓。"
         }
       ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": 1,
+      "chapter": "第一章 极限与连续",
+      "category": "定义",
+      "title": "数列极限的定义（ε–N）",
+      "body": "若对于任意给定的 $\\varepsilon>0$，总存在正整数 $N$，当 $n>N$ 时，恒有 $|x_n-a|<\\varepsilon$ 成立，则称常数 $a$ 为数列 $\\{x_n\\}$ 当 $n$ 趋于无穷时的极限，记为 $\\lim\\limits_{n\\to\\infty} x_n=a$。",
+      "conditions": "",
+      "note": "$\\varepsilon$ 用来刻画 $x_n$ 与 $a$ 的接近程度，$N$ 用来刻画 $n\\to\\infty$ 这个极限过程；几何意义：对于 $a$ 点的任意 $\\varepsilon$ 邻域，$n>N$ 以后的点都落在开区间 $(a-\\varepsilon,a+\\varepsilon)$ 内，区间外至多有有限个（最多 $N$ 个）点；数列的极限是否存在、等于多少，与数列的前有限项无关。",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "极限的性质（一）：有界性",
+      "body": "（数列）如果数列 $\\{x_n\\}$ 收敛，那么数列 $\\{x_n\\}$ 一定有界。（函数）若 $\\lim\\limits_{x\\to x_0} f(x)$ 存在，则 $f(x)$ 在 $x_0$ 的某去心邻域内有界（即局部有界）。",
+      "conditions": "",
+      "note": "反之不成立——有界是收敛的必要条件而非充分条件：反例 $x_n=(-1)^n$ 有界但不收敛；由此可得无界数列一定发散，但发散数列不一定无界。函数反例：$f(x)=\\sin\\dfrac{1}{x}$ 在 $x=0$ 的去心邻域内有界，但 $\\lim\\limits_{x\\to 0}\\sin\\dfrac{1}{x}$ 不存在。",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "极限的性质（二）：保号性",
+      "body": "（数列）设 $\\lim\\limits_{n\\to\\infty} x_n=A$。若 $A>0$，则存在正整数 $N$，当 $n>N$ 时 $x_n>0$；若 $A<0$，同理 $x_n<0$。（函数）若 $\\lim\\limits_{x\\to x_0} f(x)=A>0$，则在 $x_0$ 的某去心邻域内 $f(x)>0$（$A<0$ 时同理）。",
+      "conditions": "",
+      "note": "反着用（脱帽法则）：若在去心邻域内 $f(x)\\ge 0$（或 $\\le 0$）且极限存在，则极限 $A\\ge 0$（或 $A\\le 0$）——注意脱帽之后是带等号的。",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "子数列与全数列的极限",
+      "body": "$\\lim\\limits_{n\\to\\infty} x_n=a \\iff \\lim\\limits_{k\\to\\infty} x_{2k-1}=\\lim\\limits_{k\\to\\infty} x_{2k}=a$；并且恒有 $\\lim\\limits_{n\\to\\infty} x_n=\\lim\\limits_{n\\to\\infty} x_{n+1}$。",
+      "conditions": "",
+      "note": "判发散的利器：只要找到两个子数列极限不相等（或某一个子数列发散），原数列必发散；反过来，若全部子数列都收敛于同一个值，才可断言原数列收敛于该值。",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "chapter": "第一章 极限与连续",
+      "category": "公式",
+      "title": "常用基本极限",
+      "body": "$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$；$\\lim\\limits_{x\\to 0}(1+x)^{\\frac{1}{x}}=e$；$\\lim\\limits_{x\\to\\infty}\\left(1+\\dfrac{1}{x}\\right)^x=e$；$\\lim\\limits_{x\\to 0}\\dfrac{a^x-1}{x}=\\ln a$；$\\lim\\limits_{n\\to\\infty}\\sqrt[n]{n}=1$；$\\lim\\limits_{n\\to\\infty}\\sqrt[n]{a}=1\\ (a>0)$。",
+      "conditions": "",
+      "note": "前三个就是两个重要极限及其变体；见到 $\\dfrac{a^x-1}{x}$ 型（$x\\to 0$）直接想 $\\ln a$。",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "chapter": "第一章 极限与连续",
+      "category": "公式",
+      "title": "常用极限结论（多项式比值与指数型）",
+      "body": "$\\lim\\limits_{x\\to\\infty}\\dfrac{a_n x^n+a_{n-1}x^{n-1}+\\cdots+a_1 x+a_0}{b_m x^m+b_{m-1}x^{m-1}+\\cdots+b_1 x+b_0}=\\begin{cases} \\dfrac{a_n}{b_m}, & n=m,\\\\ 0, & n<m,\\\\ \\infty, & n>m. \\end{cases}$；$\\lim\\limits_{n\\to\\infty} x^n=\\begin{cases} 0, & |x|<1,\\\\ \\infty, & |x|>1,\\\\ 1, & x=1,\\\\ \\text{不存在}, & x=-1. \\end{cases}$；$\\lim\\limits_{n\\to\\infty} e^{nx}=\\begin{cases} 0, & x<0,\\\\ +\\infty, & x>0,\\\\ 1, & x=0. \\end{cases}$",
+      "conditions": "多项式比值的结论针对 $x\\to\\infty$。",
+      "note": "多项式比值只看最高次项（抓大头）：次数比对方低的项直接扔。",
+      "sortOrder": 6
+    },
+    {
+      "id": 7,
+      "chapter": "第一章 极限与连续",
+      "category": "知识点",
+      "title": "等价无穷小代换原则",
+      "body": "① 乘除关系可以换：若 $\\alpha\\sim\\alpha_1$，$\\beta\\sim\\beta_1$，则 $\\lim\\dfrac{\\alpha}{\\beta}=\\lim\\dfrac{\\alpha_1}{\\beta}=\\lim\\dfrac{\\alpha}{\\beta_1}=\\lim\\dfrac{\\alpha_1}{\\beta_1}$。② 加减关系在一定条件下可以换：若 $\\alpha\\sim\\alpha_1$，$\\beta\\sim\\beta_1$，且 $\\lim\\dfrac{\\alpha_1}{\\beta_1}=A\\ne 1$，则 $\\alpha-\\beta\\sim\\alpha_1-\\beta_1$；且 $A\\ne -1$ 时，$\\alpha+\\beta\\sim\\alpha_1+\\beta_1$。",
+      "conditions": "全部针对同一极限过程（常用的是 $x\\to 0$）。",
+      "note": "快速判断：代换之后相减恰好变成 $0$ 的，说明把主要部分换没了，不能换，改用泰勒公式。",
+      "sortOrder": 7
+    },
+    {
+      "id": 8,
+      "chapter": "第一章 极限与连续",
+      "category": "公式",
+      "title": "常用等价无穷小表（x→0）",
+      "body": "第一组：$x \\sim \\sin x \\sim \\tan x \\sim \\arcsin x \\sim \\arctan x \\sim \\ln(1+x) \\sim e^x-1$；$(1+x)^\\alpha-1 \\sim \\alpha x\\ (\\alpha\\ne 0)$；$1-\\cos x \\sim \\dfrac{1}{2}x^2$；$a^x-1 \\sim x\\ln a$。第二组（差值型）：$x-\\sin x \\sim \\dfrac{1}{6}x^3$；$\\tan x-x \\sim \\dfrac{1}{3}x^3$；$x-\\ln(1+x) \\sim \\dfrac{1}{2}x^2$；$\\arcsin x-x \\sim \\dfrac{1}{6}x^3$；$x-\\arctan x \\sim \\dfrac{1}{3}x^3$。",
+      "conditions": "$x\\to 0$。",
+      "note": "广义化：把表中的 $x$ 换成同一个趋于 $0$ 的 $\\alpha(x)$ 全部成立，如 $e^{\\alpha(x)}-1\\sim\\alpha(x)$；根号形式本质是幂函数型：$\\sqrt{1+x}-1=(1+x)^{\\frac{1}{2}}-1\\sim\\dfrac{x}{2}$；另有 $\\ln\\left(x+\\sqrt{1+x^2}\\right)\\sim x$，$x-\\ln\\left(x+\\sqrt{1+x^2}\\right)\\sim\\dfrac{1}{6}x^3$。",
+      "sortOrder": 8
+    },
+    {
+      "id": 9,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "泰勒公式（带皮亚诺余项）",
+      "body": "$f(x)=f(x_0)+f'(x_0)(x-x_0)+\\dfrac{f''(x_0)}{2!}(x-x_0)^2+\\cdots+\\dfrac{f^{(n)}(x_0)}{n!}(x-x_0)^n+o\\left((x-x_0)^n\\right)$。特别当 $x_0=0$ 时：$f(x)=f(0)+f'(0)x+\\dfrac{f''(0)}{2!}x^2+\\cdots+\\dfrac{f^{(n)}(0)}{n!}x^n+o(x^n)$（麦克劳林公式）。",
+      "conditions": "$f(x)$ 在 $x=x_0$ 处 $n$ 阶可导。",
+      "note": "皮亚诺余项版只要求在一点可导，专用于求极限；$o\\left((x-x_0)^n\\right)$ 表示比 $(x-x_0)^n$ 更高阶的无穷小。",
+      "sortOrder": 9
+    },
+    {
+      "id": 10,
+      "chapter": "第一章 极限与连续",
+      "category": "公式",
+      "title": "常用麦克劳林展开（5 个）",
+      "body": "$e^x=1+x+\\dfrac{x^2}{2!}+\\cdots+\\dfrac{x^n}{n!}+o(x^n)$；$\\sin x=x-\\dfrac{x^3}{3!}+\\cdots+(-1)^{n-1}\\dfrac{x^{2n-1}}{(2n-1)!}+o(x^{2n-1})$；$\\cos x=1-\\dfrac{x^2}{2!}+\\cdots+(-1)^n\\dfrac{x^{2n}}{(2n)!}+o(x^{2n})$；$\\ln(1+x)=x-\\dfrac{x^2}{2}+\\cdots+(-1)^{n-1}\\dfrac{x^n}{n}+o(x^n)$；$(1+x)^\\alpha=1+\\alpha x+\\dfrac{\\alpha(\\alpha-1)}{2!}x^2+\\cdots+\\dfrac{\\alpha(\\alpha-1)\\cdots(\\alpha-n+1)}{n!}x^n+o(x^n)$。",
+      "conditions": "",
+      "note": "这 5 个要非常熟练；$\\sin x$ 只含奇次项（奇函数）、$\\cos x$ 只含偶次项（偶函数）；$o(x^n)$ 的含义：$\\lim\\dfrac{o(x^n)}{x^n}=0$，即 $o(t)$ 永远比 $t$ 本身更高阶；展开到哪一阶由\"不被消掉\"决定（见题型卡「泰勒公式求极限」）。",
+      "sortOrder": 10
+    },
+    {
+      "id": 11,
+      "chapter": "第一章 极限与连续",
+      "category": "定义",
+      "title": "函数连续的定义",
+      "body": "定义一：若 $\\lim\\limits_{\\Delta x\\to 0}\\Delta y=\\lim\\limits_{\\Delta x\\to 0}\\left[f(x_0+\\Delta x)-f(x_0)\\right]=0$，则称 $y=f(x)$ 在点 $x_0$ 处连续。定义二：设 $y=f(x)$ 在点 $x_0$ 的某邻域内有定义，若 $\\lim\\limits_{x\\to x_0} f(x)=f(x_0)$，则称 $y=f(x)$ 在点 $x_0$ 处连续。以上两个定义是等价的。",
+      "conditions": "$f(x)$ 在 $x_0$ 的某邻域内有定义。",
+      "note": "判连续就查三件事：有定义、极限存在、极限值等于函数值。",
+      "sortOrder": 11
+    },
+    {
+      "id": 12,
+      "chapter": "第一章 极限与连续",
+      "category": "定义",
+      "title": "左连续与右连续",
+      "body": "若 $\\lim\\limits_{x\\to x_0^-} f(x)=f(x_0)$，则称 $y=f(x)$ 在点 $x_0$ 处左连续；若 $\\lim\\limits_{x\\to x_0^+} f(x)=f(x_0)$，则称 $y=f(x)$ 在点 $x_0$ 处右连续。",
+      "conditions": "",
+      "note": "别记反：左连续管的是从左边逼近（左极限），右连续管从右边逼近。",
+      "sortOrder": 12
+    },
+    {
+      "id": 13,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "连续的充要条件",
+      "body": "函数 $f(x)$ 在点 $x_0$ 处连续的充要条件是 $f(x)$ 在点 $x_0$ 处既左连续又右连续。",
+      "conditions": "",
+      "note": "分段函数在衔接点判连续，就分别验左连续、右连续，两边都成立才连续。",
+      "sortOrder": 13
+    },
+    {
+      "id": 14,
+      "chapter": "第一章 极限与连续",
+      "category": "定义",
+      "title": "间断点及其分类",
+      "body": "定义：若 $f(x)$ 在 $x_0$ 的某去心邻域内有定义，但在 $x_0$ 处不连续，则称 $x_0$ 为 $f(x)$ 的间断点。分类：第一类间断点（左、右极限都存在）——其中左、右极限都存在且相等的称为可去间断点；左、右极限都存在但不相等的称为跳跃间断点。第二类间断点（左、右极限至少有一个不存在）——其中若 $\\lim\\limits_{x\\to x_0^-} f(x)=\\infty$ 或 $\\lim\\limits_{x\\to x_0^+} f(x)=\\infty$，称为无穷间断点；极限振荡不存在的称为振荡间断点，如 $y=\\sin\\dfrac{1}{x}$ 在 $x=0$ 处（函数值在 $-1$ 与 $1$ 之间无穷多次振荡）。",
+      "conditions": "",
+      "note": "分类只看左、右极限，与函数值无关；先分第一类/第二类，再往下细分。",
+      "sortOrder": 14
+    },
+    {
+      "id": 15,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "连续性的运算与初等函数的连续性",
+      "body": "设函数 $f(x)$ 和 $g(x)$ 在点 $x_0$ 处连续，则 $f(x)\\pm g(x)$，$f(x)\\cdot g(x)$，$\\dfrac{f(x)}{g(x)}\\ (g(x_0)\\ne 0)$ 在点 $x_0$ 处也连续。设函数 $u=\\varphi(x)$ 在点 $x=x_0$ 处连续，且 $\\varphi(x_0)=u_0$，而函数 $y=f(u)$ 在点 $u=u_0$ 处连续，则复合函数 $y=f[\\varphi(x)]$ 在点 $x=x_0$ 处也连续。基本初等函数在其定义域内都是连续的。初等函数在其定义区间内都是连续的。",
+      "conditions": "商的运算要求 $g(x_0)\\ne 0$。",
+      "note": "所谓定义区间，是指包含在定义域内的区间，别把「定义域」和「定义区间」混为一谈（如 $\\sin\\dfrac{1}{x}$ 的定义区间是 $(-\\infty,0)$ 与 $(0,+\\infty)$）。",
+      "sortOrder": 15
+    },
+    {
+      "id": 16,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "闭区间上连续函数的性质",
+      "body": "（最值定理）设 $f(x)$ 在闭区间 $[a,b]$ 上连续，则 $f(x)$ 在 $[a,b]$ 上必有最大值与最小值。（有界性定理）设 $f(x)$ 在闭区间 $[a,b]$ 上连续，则 $f(x)$ 在 $[a,b]$ 上必有界。（介值定理）设 $f(x)$ 在闭区间 $[a,b]$ 上连续，且 $f(a)\\ne f(b)$，则对于任意介于 $f(a)$ 与 $f(b)$ 之间的数 $C$，至少存在一点 $\\xi\\in(a,b)$，使 $f(\\xi)=C$。推论：$f(x)$ 在 $[a,b]$ 上可取到介于最小值 $m$ 与最大值 $M$ 之间的任何值。",
+      "conditions": "三个定理都要求在闭区间 $[a,b]$ 上连续。",
+      "note": "换成开区间、或函数不连续，结论都可能不成立。",
+      "sortOrder": 16
+    },
+    {
+      "id": 17,
+      "chapter": "第一章 极限与连续",
+      "category": "定理",
+      "title": "零点定理",
+      "body": "设 $f(x)$ 在闭区间 $[a,b]$ 上连续，且 $f(a)\\cdot f(b)<0$，则至少存在一点 $\\xi\\in(a,b)$，使 $f(\\xi)=0$。",
+      "conditions": "在闭区间 $[a,b]$ 上连续，且端点函数值严格异号。",
+      "note": "零点定理是介值定理取 $C=0$ 的特例；一个重要应用就是证明方程根的存在性（套路见题型卡「零点定理判定方程根的存在性」）；一个区间只能保证至少一个根，要证多个根就分段找多对异号端点。",
+      "sortOrder": 17
     }
   ]
 }
