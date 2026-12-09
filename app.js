@@ -25,6 +25,8 @@ const state = {
   shownFDetail: null,      // formula sortOrder currently shown (enter animation)
   fPhoneChapter: '全部',   // formula mode (phone list): chapter filter
   fOpen: new Set(),        // formula mode (phone list): expanded entry sortOrders
+  chPickerOpen: false,     // sidebar chapter picker expanded
+  mPickerOpen: false,      // phone chapter picker expanded
 };
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -38,8 +40,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    lifted into warm gold callout blocks at render time,
    V2.0 new 公式定理 section (plan B): top mode switch 题型卡 | 公式定理,
    formula mode reuses the master-detail shell — chapter tabs + numbered
-   entry list on the left, one entry (body / 成立条件 / 备注） on the right) */
-const APP_VERSION = 'V2.0';
+   entry list on the left, one entry (body / 成立条件 / 备注） on the right,
+   V2.1 formula section layout: the chapter switcher collapses to a single
+   row (current chapter + chevron) in both modes and on both layouts, and
+   formula bodies are laid out one formula / statement per line (blocks
+   split on \n in the data; ' || ' inside a line renders as two cells)
+   instead of one running paragraph) */
+const APP_VERSION = 'V2.1';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -262,8 +269,31 @@ function setFChapter(name) {
   if (ch && ch.items.length) state.fItem = ch.items[0].sortOrder;
   render();
 }
+/* A formula body is stored as lines (split on \n): every line renders as
+   its own block so a table of formulas reads one-per-row instead of one
+   long running paragraph whose line height jumps with every tall
+   fraction. A line containing ' || ' renders as a row of cells (used to
+   pair up short table entries two-per-row on wide panes; cells wrap back
+   to one-per-row when narrow). A short line without math that ends with
+   a colon is a group heading （第一组： / 第二组（差值型）： …). A line that
+   is a single $$…$$ formula renders as a centered display block. */
+function fBodyBlocks(body) {
+  const lines = String(body == null ? '' : body).split('\n')
+    .map(s => s.trim()).filter(Boolean);
+  return lines.map(line => {
+    if (line.includes(' || ')) {
+      const cells = line.split(' || ')
+        .map(c => '<span class="f-cell">' + fmt(c.trim()) + '</span>').join('');
+      return '<div class="f-line f-row">' + cells + '</div>';
+    }
+    const disp = /^\$\$[\s\S]*\$\$$/.test(line);
+    const group = !line.includes('$') && line.length <= 16 && /[:：]$/.test(line);
+    return '<div class="f-line' + (disp ? ' disp' : '') + (group ? ' f-group' : '') + '">' +
+      fmt(line) + '</div>';
+  }).join('');
+}
 function formulaBodyHTML(f) {
-  let h = '<div class="f-body">' + fmt(f.body) + '</div>';
+  let h = '<div class="f-body">' + fBodyBlocks(f.body) + '</div>';
   if (f.conditions) h += sectionHTML('成立条件', fmt(f.conditions));
   if (f.note) {
     h += '<div class="ex-hint f-note"><span class="hint-mark">备注：</span>' +
@@ -272,28 +302,55 @@ function formulaBodyHTML(f) {
   return h;
 }
 
-/* ============ nav (sidebar: chapter switcher + card list; phone: chips) ============ */
-function buildSideChapter() {
-  const el = $('#sideChapter');
-  if (!el) return;
-  el.innerHTML = '';
-  if (chapters.length <= 1) {
+/* ============ nav (sidebar: chapter picker + card list; phone: picker) ============ */
+/* Collapsible chapter picker, shared by the sidebar (tablet) and the top
+   bar (phone) in both modes: collapsed it is a single quiet row — the
+   current chapter's name plus a chevron; expanding lists every chapter
+   one per row (current highlighted), and picking a chapter collapses it
+   again. The open flag lives in state so re-renders keep it. */
+function buildChapterPicker(container, opts) {
+  if (!container) return;
+  container.innerHTML = '';
+  if (opts.items.length <= 1) {
     const d = document.createElement('div');
     d.className = 'side-ch-name';
-    d.textContent = state.detailChapter || (chapters[0] ? chapters[0].name : '');
-    el.appendChild(d);
+    d.textContent = opts.current || (opts.items[0] ? opts.items[0].name : '');
+    container.appendChild(d);
     return;
   }
   const wrap = document.createElement('div');
-  wrap.className = 'side-ch-tabs';
-  for (const ch of chapters) {
+  wrap.className = 'ch-picker' + (opts.open ? ' open' : '');
+  const head = document.createElement('button');
+  head.className = 'ch-picker-head';
+  head.setAttribute('aria-expanded', opts.open ? 'true' : 'false');
+  head.innerHTML = '<span class="ch-picker-name">' + esc(opts.current) + '</span>' +
+    '<span class="ch-picker-chev">▾</span>';
+  head.onclick = () => opts.toggle();
+  wrap.appendChild(head);
+  const lw = document.createElement('div');
+  lw.className = 'ch-picker-listwrap';
+  const list = document.createElement('div');
+  list.className = 'ch-picker-list';
+  for (const it of opts.items) {
     const b = document.createElement('button');
-    b.className = 'side-ch-tab' + (ch.name === state.detailChapter ? ' on' : '');
-    b.textContent = ch.name;
-    b.onclick = () => setDetailChapter(ch.name);
-    wrap.appendChild(b);
+    b.className = 'ch-picker-item' + (it.name === opts.current ? ' on' : '');
+    b.innerHTML = '<span class="ch-picker-iname">' + esc(it.name) + '</span>' +
+      (it.count != null ? '<span class="n">' + it.count + '</span>' : '');
+    b.onclick = () => opts.pick(it.name);
+    list.appendChild(b);
   }
-  el.appendChild(wrap);
+  lw.appendChild(list);
+  wrap.appendChild(lw);
+  container.appendChild(wrap);
+}
+function buildSideChapter() {
+  buildChapterPicker($('#sideChapter'), {
+    items: chapters.map(ch => ({ name: ch.name, count: ch.cards.length })),
+    current: state.detailChapter,
+    open: state.chPickerOpen,
+    toggle: () => { state.chPickerOpen = !state.chPickerOpen; buildNav(); },
+    pick: (name) => { state.chPickerOpen = false; setDetailChapter(name); },
+  });
 }
 function buildCardNav() {
   const nav = $('#cardNav');
@@ -327,48 +384,31 @@ function buildNav() {
   ensureDetailSelection();
   buildSideChapter();
   buildCardNav();
-  const chips = $('#chapterChips');
-  chips.innerHTML = '';
-  const mk = (label, count, val) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (state.chapter === val ? ' on' : '');
-    b.innerHTML = esc(label) + '<span class="n">' + count + '</span>';
-    b.onclick = () => setChapter(val);
-    chips.appendChild(b);
-  };
-  mk('全部', cards.length, '全部');
-  for (const ch of chapters) mk(ch.name, ch.cards.length, ch.name);
+  buildChapterPicker($('#chapterChips'), {
+    items: [{ name: '全部', count: cards.length }]
+      .concat(chapters.map(ch => ({ name: ch.name, count: ch.cards.length }))),
+    current: state.chapter,
+    open: state.mPickerOpen,
+    toggle: () => { state.mPickerOpen = !state.mPickerOpen; buildNav(); },
+    pick: (name) => { state.mPickerOpen = false; setChapter(name); },
+  });
 }
 function setChapter(name) {
   state.chapter = name;
   buildNav();
   render();
 }
-/* formula mode nav: same shell as cards — sidebar chapter tabs + numbered
-   entry list (with a small category tag), phone chapter chips on top */
+/* formula mode nav: same shell as cards — sidebar chapter picker + numbered
+   entry list (with a small category tag), phone chapter picker on top */
 function buildFNav() {
   ensureFSelection();
-  const el = $('#sideChapter');
-  if (el) {
-    el.innerHTML = '';
-    if (fChapters.length <= 1) {
-      const d = document.createElement('div');
-      d.className = 'side-ch-name';
-      d.textContent = state.fChapter || (fChapters[0] ? fChapters[0].name : '');
-      el.appendChild(d);
-    } else {
-      const wrap = document.createElement('div');
-      wrap.className = 'side-ch-tabs';
-      for (const ch of fChapters) {
-        const b = document.createElement('button');
-        b.className = 'side-ch-tab' + (ch.name === state.fChapter ? ' on' : '');
-        b.textContent = ch.name;
-        b.onclick = () => setFChapter(ch.name);
-        wrap.appendChild(b);
-      }
-      el.appendChild(wrap);
-    }
-  }
+  buildChapterPicker($('#sideChapter'), {
+    items: fChapters.map(ch => ({ name: ch.name, count: ch.items.length })),
+    current: state.fChapter,
+    open: state.chPickerOpen,
+    toggle: () => { state.chPickerOpen = !state.chPickerOpen; buildNav(); },
+    pick: (name) => { state.chPickerOpen = false; setFChapter(name); },
+  });
   const nav = $('#cardNav');
   if (nav) {
     nav.innerHTML = '';
@@ -384,17 +424,14 @@ function buildFNav() {
       nav.appendChild(b);
     });
   }
-  const chips = $('#chapterChips');
-  chips.innerHTML = '';
-  const mk = (label, count, val) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (state.fPhoneChapter === val ? ' on' : '');
-    b.innerHTML = esc(label) + '<span class="n">' + count + '</span>';
-    b.onclick = () => { state.fPhoneChapter = val; render(); };
-    chips.appendChild(b);
-  };
-  mk('全部', formulas.length, '全部');
-  for (const ch of fChapters) mk(ch.name, ch.items.length, ch.name);
+  buildChapterPicker($('#chapterChips'), {
+    items: [{ name: '全部', count: formulas.length }]
+      .concat(fChapters.map(ch => ({ name: ch.name, count: ch.items.length }))),
+    current: state.fPhoneChapter,
+    open: state.mPickerOpen,
+    toggle: () => { state.mPickerOpen = !state.mPickerOpen; buildNav(); },
+    pick: (name) => { state.mPickerOpen = false; state.fPhoneChapter = name; render(); },
+  });
 }
 /* ============ card rendering ============ */
 function sectionHTML(label, bodyHTML, cls) {
@@ -787,6 +824,8 @@ function setMode(m) {
   if (state.mode === m) return;
   if (state.selecting) exitSelect();
   state.mode = m;
+  state.chPickerOpen = false;
+  state.mPickerOpen = false;
   document.body.classList.toggle('mode-formulas', m === 'formulas');
   syncModeSwitch();
   render();
