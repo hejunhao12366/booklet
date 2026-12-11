@@ -71,12 +71,23 @@ a{color:inherit; text-decoration:none;}
 .ch-picker-name{flex:1; min-width:0;}
 .ch-picker-chev{color:var(--muted); font-size:13px; flex:none; transition:transform .22s ease;}
 .ch-picker.open .ch-picker-chev{transform:rotate(180deg);}
-.ch-picker-listwrap{display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease;}
-.ch-picker.open .ch-picker-listwrap{grid-template-rows:1fr;}
+/* collapsed list must take zero height: no vertical padding on the list
+   itself (padding survives the 0fr row and showed as a stray bar under the
+   picker, the white .on item peeking through), and visibility keeps the
+   clipped items from painting at all while closed */
+.ch-picker-listwrap{
+  display:grid; grid-template-rows:0fr; visibility:hidden;
+  transition:grid-template-rows .25s ease, visibility 0s linear .25s;
+}
+.ch-picker.open .ch-picker-listwrap{
+  grid-template-rows:1fr; visibility:visible;
+  transition:grid-template-rows .25s ease;
+}
 .ch-picker-list{
   overflow:hidden; min-height:0; display:flex; flex-direction:column;
-  gap:2px; padding:0 5px 5px;
+  gap:2px; padding:0 5px;
 }
+.ch-picker.open .ch-picker-list{padding-bottom:5px;}
 .ch-picker-item{
   display:flex; align-items:center; gap:8px; width:100%; text-align:left;
   padding:8px 9px; border-radius:8px; font-size:14.5px; color:var(--text);
