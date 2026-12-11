@@ -566,6 +566,53 @@ body.mode-practice #practiceSide{display:block;}
 .exam-answer{margin-top:16px; font-size:16.5px;}
 .exam-answer strong{color:#36b98a;}
 .exam-sol-hint{color:var(--muted); font-size:14.5px; line-height:1.7;}
+/* V2.9 刷题体验： quiz head (tag + 收藏星标 + 计时）, pickable options,
+   fill-in input, judge banner, graded hints, due badge */
+.quiz-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+.quiz-head .quiz-tag{margin-bottom:0; flex:1; min-width:0;}
+.quiz-head-right{display:inline-flex; align-items:center; gap:6px; flex:none; margin-left:auto;}
+.quiz-timer{
+  color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums;
+  min-width:42px; text-align:right;
+}
+button.exam-opt{width:100%; text-align:left; font:inherit; color:var(--text); cursor:pointer;}
+button.exam-opt:disabled{cursor:default;}
+.exam-opt.picked{border-color:var(--accent); background:rgba(229,72,77,.10);}
+.exam-opt.picked .exam-letter{color:var(--accent);}
+.exam-opt.wrongpick{border-color:rgba(229,72,77,.65); background:rgba(229,72,77,.12);}
+.exam-opt.wrongpick .exam-letter{color:var(--accent);}
+.fill-row{margin-top:14px;}
+.fill-input{
+  width:100%; font:inherit; font-size:16px; color:var(--text);
+  background:var(--surface2); border:1px solid var(--border); border-radius:10px;
+  padding:11px 13px; outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .12s ease-out;
+}
+.fill-input:focus{border-color:#4a4a54;}
+.fill-yours{margin-top:14px; font-size:16px; color:var(--muted);}
+.fill-yours strong{color:var(--text);}
+.judge-banner{
+  margin-top:16px; padding:10px 14px; border-radius:10px;
+  font-size:15.5px; font-weight:700;
+}
+.judge-banner.ok{color:#36b98a; background:rgba(54,185,138,.10); border:1px solid rgba(54,185,138,.45);}
+.judge-banner.no{color:#ff8589; background:rgba(229,72,77,.10); border:1px solid rgba(229,72,77,.5);}
+.judge-banner.pending{color:#e8b34b; background:rgba(232,179,75,.08); border:1px solid rgba(232,179,75,.4);}
+.hint-list{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+.hint-item{
+  display:flex; gap:10px; align-items:baseline; padding:10px 13px;
+  background:rgba(232,179,75,.07); border-left:3px solid #e8b34b;
+  border-radius:0 10px 10px 0; font-size:15.5px; line-height:1.75;
+  animation:fadeUp .16s ease-out both;
+}
+.hint-lv{flex:none; color:#e8b34b; font-weight:700; font-size:13.5px;}
+.hint-text{flex:1; min-width:0;}
+.hint-err{color:var(--warn-text); background:var(--warn-bg); border-left-color:var(--accent);}
+.due-badge{
+  display:inline-block; margin-left:8px; padding:1px 7px; border-radius:99px;
+  color:#ff8589; border:1px solid rgba(229,72,77,.55);
+  font-size:11.5px; font-weight:700; vertical-align:1px; white-space:nowrap;
+}
 .exam-nav{display:flex; align-items:center; gap:10px; margin-top:16px;}
 .exam-nav .btn{flex:1; padding:10px 14px;}
 .exam-pos{flex:none; color:var(--muted); font-size:14.5px; min-width:86px; text-align:center;}
