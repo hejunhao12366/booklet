@@ -23,7 +23,7 @@ a{color:inherit; text-decoration:none;}
   display:inline-flex; align-items:center; justify-content:center;
   padding:10px 18px; border-radius:10px; font-weight:600; font-size:15px;
   border:1px solid transparent; line-height:1.3; text-align:center;
-  transition:background .15s ease, border-color .15s ease, color .15s ease;
+  transition:background .12s ease-out, border-color .12s ease-out, color .12s ease-out;
 }
 .btn-accent{background:var(--accent); color:#fff;}
 .btn-accent:active{background:#c93a3f;}
@@ -43,7 +43,7 @@ a{color:inherit; text-decoration:none;}
 .top-actions{display:flex; gap:10px;}
 .top-actions .btn{flex:1;}
 .skill-panel{display:flex; gap:10px; margin-top:10px;}
-.skill-panel:not([hidden]){animation:fadeIn .18s ease both;}
+.skill-panel:not([hidden]){animation:fadeIn .14s ease-out both;}
 .skill-panel .btn{flex:1;}
 .search-box{
   display:flex; align-items:center; gap:8px; margin-top:12px;
@@ -69,7 +69,7 @@ a{color:inherit; text-decoration:none;}
   padding:9px 13px; font-size:15px; font-weight:700; text-align:left;
 }
 .ch-picker-name{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.ch-picker-chev{color:var(--muted); font-size:13px; flex:none; transition:transform .22s ease;}
+.ch-picker-chev{color:var(--muted); font-size:13px; flex:none; transition:transform .16s ease-out;}
 .ch-picker.open .ch-picker-chev{transform:rotate(180deg);}
 /* collapsed list must take zero height: no vertical padding on the list
    itself (padding survives the 0fr row and showed as a stray bar under the
@@ -77,11 +77,11 @@ a{color:inherit; text-decoration:none;}
    clipped items from painting at all while closed */
 .ch-picker-listwrap{
   display:grid; grid-template-rows:0fr; visibility:hidden;
-  transition:grid-template-rows .25s ease, visibility 0s linear .25s;
+  transition:grid-template-rows .18s ease-out, visibility 0s linear .18s;
 }
 .ch-picker.open .ch-picker-listwrap{
   grid-template-rows:1fr; visibility:visible;
-  transition:grid-template-rows .25s ease;
+  transition:grid-template-rows .18s ease-out;
 }
 .ch-picker-list{
   overflow:hidden; min-height:0; display:flex; flex-direction:column;
@@ -91,7 +91,7 @@ a{color:inherit; text-decoration:none;}
 .ch-picker-item{
   display:flex; align-items:center; gap:8px; width:100%; text-align:left;
   padding:8px 9px; border-radius:8px; font-size:14.5px; color:var(--text);
-  transition:background .15s ease, color .15s ease;
+  transition:background .12s ease-out, color .12s ease-out;
 }
 .ch-picker-item .n{margin-left:auto; color:var(--muted); font-size:13px; flex:none;}
 .ch-picker-item.on{background:#f2f2f3; color:#111; font-weight:700;}
@@ -108,7 +108,7 @@ a{color:inherit; text-decoration:none;}
 .mode-btn{
   flex:1; min-width:0; padding:7px 2px; border-radius:8px; font-size:14px; font-weight:600;
   white-space:nowrap;
-  color:var(--muted); transition:background .15s ease, color .15s ease;
+  color:var(--muted); transition:background .12s ease-out, color .12s ease-out;
 }
 .mode-btn.on{background:var(--accent); color:#fff;}
 /* print / skill / selection controls belong to card mode only */
@@ -157,7 +157,7 @@ body.mode-practice #statsRow{display:none !important;}
 .mark-btn{
   width:38px; height:38px; border-radius:10px; color:var(--muted);
   display:inline-flex; align-items:center; justify-content:center;
-  transition:background .15s ease, color .15s ease;
+  transition:background .12s ease-out, color .12s ease-out;
 }
 .mark-btn:hover{background:var(--surface2);}
 .mark-btn:active{background:var(--surface2);}
@@ -167,8 +167,8 @@ body.mode-practice #statsRow{display:none !important;}
 .mark-btn.fav.on svg path{fill:currentColor; stroke:none;}
 .mark-btn.pin svg path{fill:currentColor;}
 .mark-btn.pin.on{color:var(--accent);}
-.mark-btn.pop svg{animation:markPop .3s ease;}
-@keyframes markPop{0%{transform:scale(1);}40%{transform:scale(1.3);}100%{transform:scale(1);}}
+.mark-btn.pop svg{animation:markPop .18s ease-out;}
+@keyframes markPop{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
 .mark-badges{display:inline-flex; align-items:center; gap:3px; flex:none;}
 .mark-badge{display:inline-flex; flex:none;}
 .mark-badge svg{width:14px; height:14px; display:block;}
@@ -201,7 +201,7 @@ body.selecting .card-marks{display:none;}
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
   padding:16px 18px; cursor:pointer; position:relative;
   box-shadow:0 2px 10px rgba(0,0,0,.22);
-  transition:border-color .15s ease, box-shadow .15s ease;
+  transition:border-color .12s ease-out, box-shadow .12s ease-out;
 }
 .card.open{cursor:default; border-color:#3d3d45;}
 .card.selected{border-color:var(--accent);}
@@ -213,7 +213,7 @@ body.selecting .card-marks{display:none;}
 .card-mnemonic{color:#ff8589; margin-top:5px; font-size:16px; overflow-wrap:break-word;}
 .card-meta{margin-top:8px; color:var(--muted); font-size:13.5px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
 .tag{background:#26262c; color:#c9c9cf; border-radius:6px; padding:1px 8px; font-size:12.5px;}
-.card-chev{color:var(--muted); font-size:20px; line-height:1; padding-top:4px; transition:transform .18s;}
+.card-chev{color:var(--muted); font-size:20px; line-height:1; padding-top:4px; transition:transform .14s ease-out;}
 .card.open .card-chev{transform:rotate(180deg);}
 .card-check{
   display:none; flex:none; width:26px; height:26px; border-radius:8px; margin-top:2px;
@@ -225,7 +225,7 @@ body.selecting .card-check{display:block;}
   content:""; position:absolute; left:8px; top:4px; width:6px; height:12px;
   border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(42deg);
 }
-.card-body{margin-top:14px; border-top:1px solid var(--border); padding-top:6px; animation:fadeUp .22s ease both;}
+.card-body{margin-top:14px; border-top:1px solid var(--border); padding-top:6px; animation:fadeUp .16s ease-out both;}
 .sec{margin-top:16px;}
 .sec-label{font-weight:700; font-size:16px; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
 .sec-label::before{content:""; width:9px; height:9px; border-radius:3px; background:var(--accent); flex:none;}
@@ -283,13 +283,13 @@ body.selecting .card-check{display:block;}
 .example-stack{display:grid;}
 .example-stack .example-body{grid-area:1/1; visibility:hidden;}
 .example-stack .example-body.active{visibility:visible;}
-.example-body.slide-next{animation:exNext .3s ease both;}
-.example-body.slide-prev{animation:exPrev .3s ease both;}
+.example-body.slide-next{animation:exNext .18s ease-out both;}
+.example-body.slide-prev{animation:exPrev .18s ease-out both;}
 .pager-nav{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
 .pager-arrow{color:#6d6d76; font-size:26px; line-height:1; padding:2px 14px;}
 .pager-arrow:active{color:var(--text);}
 .pager-dots{display:flex; gap:6px; align-items:center;}
-.dot{width:7px; height:7px; border-radius:99px; background:#3d3d45; transition:all .18s;}
+.dot{width:7px; height:7px; border-radius:99px; background:#3d3d45; transition:width .14s ease-out, background .14s ease-out;}
 .dot.on{width:20px; background:var(--accent);}
 
 /* ---------- bottom bar (selection mode, on-demand: slides in once a card is picked) ---------- */
@@ -299,7 +299,7 @@ body.selecting .card-check{display:block;}
   background:#17171acc; backdrop-filter:blur(10px);
   border-top:1px solid var(--border); padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   transform:translateY(110%);
-  transition:transform .22s ease;
+  transition:transform .16s ease-out;
 }
 #bottomBar.bar-in{transform:translateY(0);}
 #bottomBar.bar-out{transform:translateY(110%);}
@@ -315,7 +315,7 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
 
 /* ---------- print view ---------- */
 #printView{max-width:860px; margin:0 auto; padding:16px 16px 80px;}
-#printView:not([hidden]){animation:fadeIn .25s ease both;}
+#printView:not([hidden]){animation:fadeIn .16s ease-out both;}
 .print-toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
 .print-toolbar #printCount{color:var(--muted);}
 .print-toolbar #printCount b{color:var(--accent);}
@@ -343,12 +343,15 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
 .katex-display{overflow-x:auto; overflow-y:hidden; padding:2px 0;}
 #emptyState{color:var(--muted); text-align:center; padding:50px 0;}
 
-/* ---------- motion ---------- */
+/* ---------- motion ----------
+   Kept light (V2.6, junhao: switching felt too heavy): every
+   transition/animation <=200ms ease-out, no overshoot, no scale pop,
+   slide/fade offsets only a few px — quick and quiet, not removed. */
 @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
-@keyframes fadeUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
-@keyframes detailIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
-@keyframes exNext{from{opacity:0; transform:translateX(28px);} to{opacity:1; transform:none;}}
-@keyframes exPrev{from{opacity:0; transform:translateX(-28px);} to{opacity:1; transform:none;}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;}}
+@keyframes detailIn{from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;}}
+@keyframes exNext{from{opacity:0; transform:translateX(12px);} to{opacity:1; transform:none;}}
+@keyframes exPrev{from{opacity:0; transform:translateX(-12px);} to{opacity:1; transform:none;}}
 
 /* ---------- sidebar layout: tablet & desktop (left: chapter's card list / right: card detail) ---------- */
 @media (min-width:768px){
@@ -371,7 +374,7 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
   .cnav-item{
     display:flex; align-items:center; gap:10px; width:100%;
     text-align:left; padding:9px 12px; border-radius:9px; color:var(--text); font-size:15.5px;
-    transition:background .15s ease;
+    transition:background .12s ease-out;
   }
   .cnav-item:hover{background:var(--surface);}
   .cnav-item.on:hover{background:var(--surface2);}
@@ -392,7 +395,7 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
     padding:22px 26px; box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
-  .detail.enter{animation:detailIn .28s ease both;}
+  .detail.enter{animation:detailIn .16s ease-out both;}
   .detail-head{display:flex; align-items:flex-start; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--border);}
   .detail-title{font-size:24px; font-weight:700; line-height:1.4;}
   .detail-body{margin-top:10px;}
@@ -424,19 +427,19 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
 }
 .seg-btn{
   flex:1; padding:7px 10px; border-radius:8px; font-size:15px; font-weight:600;
-  color:var(--muted); transition:background .15s ease, color .15s ease; white-space:nowrap;
+  color:var(--muted); transition:background .12s ease-out, color .12s ease-out; white-space:nowrap;
 }
 .seg-btn.on{background:var(--accent); color:#fff;}
 .seg-sm .seg-btn{flex:none; padding:5px 14px; font-size:14px;}
 .btn[disabled]{opacity:.55; pointer-events:none;}
 
-.practice{max-width:760px; margin:0 auto; animation:fadeUp .22s ease both;}
+.practice{max-width:760px; margin:0 auto; animation:fadeUp .16s ease-out both;}
 .practice-head{display:flex; align-items:center; gap:12px; margin-top:6px;}
 .practice-title{flex:1; font-size:24px; font-weight:700;}
 .gear-btn{
   width:40px; height:40px; border-radius:10px; color:var(--muted); flex:none;
   display:inline-flex; align-items:center; justify-content:center;
-  transition:background .15s ease, color .15s ease;
+  transition:background .12s ease-out, color .12s ease-out;
 }
 .gear-btn:hover,.gear-btn:active{background:var(--surface2); color:var(--text);}
 .gear-btn svg{width:22px; height:22px; display:block;}
@@ -469,7 +472,7 @@ body.mode-practice #practiceSide{display:block;}
 .wrong-row{
   display:block; width:100%; text-align:left; padding:9px 10px; margin-bottom:4px;
   background:var(--surface); border:1px solid var(--border); border-radius:10px;
-  transition:border-color .15s ease, background .15s ease;
+  transition:border-color .12s ease-out, background .12s ease-out;
 }
 .wrong-row.on{border-color:var(--accent); background:rgba(229,72,77,.08);}
 .wrong-tag{display:block; color:#ff8589; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -486,11 +489,11 @@ body.mode-practice #practiceSide{display:block;}
 .wrong-book.open .ch-picker-chev{transform:rotate(180deg);}
 .wrong-book-wrap{
   display:grid; grid-template-rows:0fr; visibility:hidden;
-  transition:grid-template-rows .25s ease, visibility 0s linear .25s;
+  transition:grid-template-rows .18s ease-out, visibility 0s linear .18s;
 }
 .wrong-book.open .wrong-book-wrap{
   grid-template-rows:1fr; visibility:visible;
-  transition:grid-template-rows .25s ease;
+  transition:grid-template-rows .18s ease-out;
 }
 .wrong-book-list{overflow:hidden; min-height:0; padding:0 12px;}
 .wrong-book.open .wrong-book-list{padding-bottom:12px;}
@@ -507,7 +510,7 @@ body.mode-practice #practiceSide{display:block;}
 
 .quiz-box{
   margin-top:16px; background:#101013; border:1px solid var(--border);
-  border-radius:12px; padding:18px; animation:fadeUp .22s ease both;
+  border-radius:12px; padding:18px; animation:fadeUp .16s ease-out both;
 }
 .quiz-tag{color:#ff8589; font-size:14px; font-weight:600; margin-bottom:8px;}
 .quiz-problem{font-size:17px; line-height:1.9; overflow-wrap:break-word;}
@@ -519,8 +522,8 @@ body.mode-practice #practiceSide{display:block;}
 .quiz-actions .btn{flex:1; min-width:120px; padding:11px 18px;}
 .quiz-graded{color:var(--muted); font-size:15px; margin-right:auto;}
 .quiz-loading{color:var(--muted); text-align:center; padding:26px 0; font-size:16px;}
-.quiz-dots{animation:quizPulse 1s ease-in-out infinite;}
-@keyframes quizPulse{0%,100%{opacity:.25;}50%{opacity:1;}}
+.quiz-dots{animation:quizPulse 1.1s ease-in-out infinite;}
+@keyframes quizPulse{0%,100%{opacity:.35;}50%{opacity:.85;}}
 .quiz-error{color:var(--warn-text); background:var(--warn-bg); border-radius:10px; padding:12px 14px;}
 
 /* AI 同类题 at the foot of a card detail */
@@ -536,7 +539,7 @@ body.selecting .ai-box{display:none;}
   position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.62);
   display:flex; align-items:center; justify-content:center; padding:18px;
 }
-#aiSettings:not([hidden]){animation:fadeIn .18s ease both;}
+#aiSettings:not([hidden]){animation:fadeIn .14s ease-out both;}
 .ai-panel{
   width:100%; max-width:440px; max-height:92vh; overflow-y:auto; overscroll-behavior:contain;
   background:var(--surface); border:1px solid var(--border); border-radius:16px;
