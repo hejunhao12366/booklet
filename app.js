@@ -7,7 +7,7 @@ let chapters = [];         // [{name, cards:[...]}]
 let formulas = [];         // sorted by sortOrder
 let fChapters = [];        // [{name, items:[...]}]
 const state = {
-  mode: 'cards',           // 'cards' | 'formulas'
+  mode: 'cards',           // 'cards' | 'formulas' | 'practice'
   query: '',
   chapter: '全部',
   open: new Set(),         // sortOrder ids
@@ -54,8 +54,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    (phone: top of the expanded card), small markers in list rows, a
    「★ 我的收藏」 entry atop the chapter picker listing the current
    board's favorites across chapters, pinned entries float to the top of
-   their list; marks persist in localStorage only) */
-const APP_VERSION = 'V2.3';
+   their list; marks persist in localStorage only,
+   V2.4 AI 出题： a third mode 「练一练」 (random draw / by chapter / by
+   card type, 基础/中档， problem first, stepped solution on reveal,
+   会了/没会 recorded in local stats) plus an 「AI 出一道同类题」 button
+   at the foot of every card detail; calls the user's own DeepSeek / GLM
+   key (typed into the in-app settings, kept in localStorage only,
+   never in code or data.json) straight from the browser) */
+const APP_VERSION = 'V2.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -533,6 +539,15 @@ function buildCardNav() {
   });
 }
 function buildNav() {
+  if (state.mode === 'practice') {
+    /* the practice board has no chapter nav; clear the containers so
+       nothing stale shows when switching back */
+    for (const sel of ['#sideChapter', '#cardNav', '#chapterChips']) {
+      const n = $(sel);
+      if (n) n.innerHTML = '';
+    }
+    return;
+  }
   if (state.mode === 'formulas') { buildFNav(); return; }
   ensureDetailSelection();
   buildSideChapter();
@@ -686,6 +701,7 @@ function cardBodyHTML(c) {
   h += sectionHTML('例题', exampleHTML(c));
   h += sectionHTML('易错点', fmt(c.pitfalls), 'warn');
   h += '<div class="sec"><div class="sec-label">口诀</div><div class="mnemonic-banner">' + fmt(c.mnemonic) + '</div></div>';
+  h += aiCardSectionHTML(c);
   return h;
 }
 function renderList() {
@@ -743,6 +759,12 @@ function renderList() {
 }
 function updateChrome() {
   const st = $('#statsText');
+  if (state.mode === 'practice') {
+    $('#btnSelectMode').hidden = true;
+    $('#selectTools').hidden = true;
+    setBottomBar(false);
+    return;
+  }
   /* in the favorites view with nothing favorited yet, the empty state
      says so plainly instead of blaming the search */
   const favViewEmpty =
@@ -837,6 +859,7 @@ function renderDetail() {
   h += '<div class="detail-body">' + cardBodyHTML(c) + '</div>';
   el.innerHTML = h;
   el.addEventListener('click', (ev) => {
+    if (onCardAIClick(ev, c)) return;
     const mb = ev.target.closest('[data-mark]');
     if (mb) { toggleMark('cards', mb.dataset.mark, c); return; }
     const pb = ev.target.closest('[data-pager]');
@@ -937,6 +960,7 @@ function render() {
   const t = isTablet();
   if (lastTablet === null) lastTablet = t;
   buildNav();
+  if (state.mode === 'practice') { renderPractice(); return; }
   if (state.mode === 'formulas') {
     if (t) renderFDetail();
     else renderFList();
@@ -965,6 +989,7 @@ function pagerStep(box, d) {
   }
 }
 function onCardClick(ev, c) {
+  if (!state.selecting && onCardAIClick(ev, c)) return;
   const mb = ev.target.closest('[data-mark]');
   if (mb) { toggleMark('cards', mb.dataset.mark, c); return; }
   if (ev.target.closest('[data-pager]')) {
@@ -1044,7 +1069,7 @@ function bindSearch(inputEl, clearEl, otherInput, otherClear) {
   });
 }
 
-/* ============ section mode switch （题型卡 | 公式定理） ============ */
+/* ============ section mode switch （题型卡 | 公式定理 | 练一练） ============ */
 function syncModeSwitch() {
   document.querySelectorAll('.mode-btn').forEach(b => {
     b.classList.toggle('on', b.dataset.mode === state.mode);
@@ -1060,6 +1085,7 @@ function setMode(m) {
   state.chPickerOpen = false;
   state.mPickerOpen = false;
   document.body.classList.toggle('mode-formulas', m === 'formulas');
+  document.body.classList.toggle('mode-practice', m === 'practice');
   syncModeSwitch();
   render();
 }
@@ -1142,6 +1168,398 @@ function buildPrint() {
   typeset(bk);
 }
 
+/* ============ AI 出题 （练一练 + 同类题） ============
+   The API key is junhao's own, typed into the in-app settings panel and
+   kept in localStorage on this device only — it is never written into
+   code or data.json (the repo is public). Two providers, each with its
+   own saved key / base URL / model; generation calls the selected one
+   straight from the browser (OpenAI-compatible /chat/completions).
+   Verified 2026-12-11: DeepSeek's CORS preflight passes, so browser
+   calls work; GLM's preflight returns no Access-Control-Allow-*
+   headers, so browsers block direct calls — the settings panel says so
+   when GLM is selected. */
+const AI_SETTINGS_KEY = 'zhaozhao.ai.v1';
+const AI_PROVIDERS = {
+  deepseek: { label: 'DeepSeek', base: 'https://api.deepseek.com', model: 'deepseek-chat' },
+  glm: { label: 'GLM（智谱）', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
+};
+const aiSettings = {
+  provider: 'deepseek',
+  providers: {
+    deepseek: { key: '', base: AI_PROVIDERS.deepseek.base, model: AI_PROVIDERS.deepseek.model },
+    glm: { key: '', base: AI_PROVIDERS.glm.base, model: AI_PROVIDERS.glm.model },
+  },
+};
+function loadAISettings() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AI_SETTINGS_KEY) || 'null');
+    if (!raw) return;
+    if (raw.provider && aiSettings.providers[raw.provider]) aiSettings.provider = raw.provider;
+    for (const p of Object.keys(aiSettings.providers)) {
+      const s = raw.providers && raw.providers[p];
+      if (!s) continue;
+      if (typeof s.key === 'string') aiSettings.providers[p].key = s.key;
+      if (s.base) aiSettings.providers[p].base = s.base;
+      if (s.model) aiSettings.providers[p].model = s.model;
+    }
+  } catch (e) { /* corrupted storage: presets stand */ }
+}
+function saveAISettings() {
+  try { localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(aiSettings)); } catch (e) { /* won't persist */ }
+}
+function aiCurrent() { return aiSettings.providers[aiSettings.provider]; }
+loadAISettings();
+
+/* practice stats: shared by the 练一练 board and the card 同类题 button */
+const PRACTICE_STATS_KEY = 'zhaozhao.practice.v1';
+const practiceStats = { total: 0, ok: 0 };
+function loadPracticeStats() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRACTICE_STATS_KEY) || 'null');
+    if (raw && typeof raw.total === 'number') {
+      practiceStats.total = raw.total;
+      practiceStats.ok = typeof raw.ok === 'number' ? raw.ok : 0;
+    }
+  } catch (e) { /* start clean */ }
+}
+function recordGrade(ok) {
+  practiceStats.total += 1;
+  if (ok) practiceStats.ok += 1;
+  try { localStorage.setItem(PRACTICE_STATS_KEY, JSON.stringify(practiceStats)); } catch (e) { /* won't persist */ }
+}
+loadPracticeStats();
+
+/* one quiz instance's state machine:
+   idle → loading → problem → revealed → graded (error from loading) */
+function newQuiz() {
+  return { status: 'idle', tag: '', problem: '', solution: '', error: '', graded: null };
+}
+const practice = {
+  scope: 'random',     // 'random' | 'chapter' | 'card'
+  chapter: null,       // chapter name for scope=chapter （公式手册九章）
+  cardTitle: null,     // card title for scope=card
+  difficulty: '基础',   // '基础' | '中档'
+  quiz: newQuiz(),
+};
+const cardAI = {};     // card title -> {difficulty, quiz}
+function cardAIState(c) {
+  if (!cardAI[c.title]) cardAI[c.title] = { difficulty: '基础', quiz: newQuiz() };
+  return cardAI[c.title];
+}
+
+/* ---- prompt ---- */
+function stripMath(s) { return String(s || '').replace(/\$\$/g, '').replace(/\$/g, ''); }
+function buildAIPrompt(opts) {
+  const diff = opts.difficulty === '中档'
+    ? '中档难度：在套路之上多一步变形，或组合两个知识点，但不要偏题怪题。'
+    : '基础难度：套路直接套用，一步到两步能做完。';
+  let scope;
+  if (opts.card) {
+    const c = opts.card;
+    scope = '题型：「' + c.title + '」（' + c.chapter + '）\n' +
+      '题干特征：' + stripMath(c.features) + '\n' +
+      '固定套路：\n' + stripMath(c.methods) + '\n' +
+      '口诀：' + stripMath(c.mnemonic) + '\n' +
+      '请针对这个题型的套路出一道变式题：换数字、换函数形式都可以，但考的套路必须和上面一致；不要照抄任何现成例题。';
+  } else {
+    scope = '章节：「' + opts.chapter + '」\n' +
+      '请从这一章的高频题型里选一个出题（固定套路型、稳拿分的那种），不要偏题怪题。';
+  }
+  const system = '你是考研数学二命题老师，只出数学二范围的题（高等数学+线性代数，不含概率论）。' +
+    '你出的题题干完整、数字简单、结果整齐，解析按固定套路分步写。';
+  const user = scope + '\n' + diff + '\n要求：\n' +
+    '1. 题干必须完整自洽：已知条件和所求都写清，读者不用猜。\n' +
+    '2. 出题后先自己完整算一遍，确认答案正确、结果整齐，再输出。\n' +
+    '3. 解析按固定套路格式写：「第一步 ……」「第二步 ……」分步，每步标明在干什么；' +
+    '最后一行「自检：……」核对结果；可以带一句「套路：……」提示。\n' +
+    '4. 公式用 LaTeX，行内 $...$，独立公式 $$...$$。\n' +
+    '5. 只输出一个 JSON 对象，不要 markdown 代码围栏，不要任何多余文字：' +
+    '{"problem":"题干","solution":"解析"}。JSON 字符串里的换行写 \\n，反斜杠按 JSON 规则转义。';
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+/* Tolerant parse of the model's reply: strip a markdown fence, try JSON,
+   then the first {...} block, then split on a 解析/解答 marker. Returns
+   null when nothing usable came back (caller shows a retry). */
+function parseAIProblem(text) {
+  let t = String(text == null ? '' : text).trim();
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  const tryParse = (s) => {
+    try {
+      const j = JSON.parse(s);
+      if (j && typeof j.problem === 'string' && j.problem.trim()) {
+        return { problem: j.problem.trim(), solution: String(j.solution || '').trim() };
+      }
+    } catch (e) { /* not JSON */ }
+    return null;
+  };
+  let r = tryParse(t);
+  if (r) return r;
+  const m = t.match(/\{[\s\S]*\}/);
+  if (m) { r = tryParse(m[0]); if (r) return r; }
+  const idx = t.search(/【解析】|【解答】|解析[:：]|解答[:：]/);
+  if (idx > 0) {
+    const problem = t.slice(0, idx).replace(/^(题目|题干)[:：]\s*/, '').trim();
+    const solution = t.slice(idx).replace(/^【?(解析|解答)】?[:：]?\s*/, '').trim();
+    if (problem && solution) return { problem, solution };
+  }
+  return null;
+}
+async function aiGenerate(opts) {
+  const s = aiCurrent();
+  const url = String(s.base || '').replace(/\/+$/, '') + '/chat/completions';
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 90000) : null;
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
+      body: JSON.stringify({ model: s.model, messages: buildAIPrompt(opts), temperature: 0.7 }),
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('请求超时，请重试。');
+    throw new Error('网络请求失败：可能是网络问题，或该接口不支持浏览器直连（GLM 就不支持，请在设置里换 DeepSeek）。');
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+  if (!res.ok) {
+    let msg = '';
+    try { const j = await res.json(); msg = (j && j.error && j.error.message) || ''; } catch (e) { /* no JSON body */ }
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('接口拒绝了请求（HTTP ' + res.status + '），多半是 API Key 不对，请到设置里检查。' + (msg ? '（' + msg + '）' : ''));
+    }
+    throw new Error('接口报错 HTTP ' + res.status + (msg ? '：' + msg : '') + '，请重试。');
+  }
+  const j = await res.json().catch(() => null);
+  const content = j && j.choices && j.choices[0] && j.choices[0].message
+    ? j.choices[0].message.content : '';
+  const parsed = parseAIProblem(content);
+  if (!parsed || !parsed.solution) throw new Error('AI 返回的内容不完整，没法用，请重试一次。');
+  return parsed;
+}
+/* shared generate flow for both entry points; no key yet → settings */
+async function runQuiz(quiz, opts) {
+  if (!aiCurrent().key) { openAISettings(true); return; }
+  quiz.status = 'loading';
+  quiz.error = '';
+  quiz.graded = null;
+  render();
+  try {
+    const r = await aiGenerate(opts);
+    quiz.problem = r.problem;
+    quiz.solution = r.solution;
+    quiz.tag = opts.tag || '';
+    quiz.status = 'problem';
+  } catch (e) {
+    quiz.status = 'error';
+    quiz.error = (e && e.message) || '出题失败，请重试。';
+  }
+  render();
+}
+function gradeQuiz(quiz, ok) {
+  if (quiz.status !== 'revealed') return;
+  quiz.status = 'graded';
+  quiz.graded = ok ? 'ok' : 'no';
+  recordGrade(ok);
+}
+/* problem statement: plain paragraphs (one per line), KaTeX inline;
+   the solution reuses the example block layout (step tags, self-check
+   row, gold hint callouts) via exampleBodyHTML */
+function quizProblemHTML(problem) {
+  return String(problem || '').split('\n').map(s => s.trim()).filter(Boolean)
+    .map(line => '<p class="ex-block">' + fmt(line) + '</p>').join('');
+}
+function quizBlockHTML(quiz, ctx) {
+  if (quiz.status === 'idle') return '';
+  if (quiz.status === 'loading') {
+    return '<div class="quiz-box"><div class="quiz-loading">出题中<span class="quiz-dots">…</span></div></div>';
+  }
+  if (quiz.status === 'error') {
+    return '<div class="quiz-box"><div class="quiz-error">' + esc(quiz.error) + '</div>' +
+      '<div class="quiz-actions"><button class="btn btn-ghost" data-ai-act="retry">重试</button></div></div>';
+  }
+  let h = '<div class="quiz-box">';
+  if (quiz.tag) h += '<div class="quiz-tag">' + esc(quiz.tag) + '</div>';
+  h += '<div class="quiz-problem">' + quizProblemHTML(quiz.problem) + '</div>';
+  if (quiz.status === 'problem') {
+    h += '<div class="quiz-actions"><button class="btn btn-accent" data-ai-act="reveal">看解析</button></div>';
+  } else {
+    h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+      '<div class="example-body">' + exampleBodyHTML(quiz.solution) + '</div></div>';
+    if (quiz.status === 'revealed') {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-ai-act="ok">会了</button>' +
+        '<button class="btn btn-ghost" data-ai-act="no">没会</button></div>';
+    } else if (quiz.status === 'graded') {
+      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+        (quiz.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，回头再看这张卡') + '</span>';
+      if (ctx === 'practice') h += '<button class="btn btn-accent" data-ai-act="next">下一题</button>';
+      h += '</div>';
+    }
+  }
+  return h + '</div>';
+}
+
+/* ---- 练一练 board ---- */
+const GEAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>';
+function practiceGenerateOpts() {
+  if (practice.scope === 'chapter') {
+    const ch = practice.chapter || (fChapters[0] && fChapters[0].name) || '';
+    return { chapter: ch, difficulty: practice.difficulty, tag: ch };
+  }
+  let card = null;
+  if (practice.scope === 'card') {
+    card = cards.find(c => c.title === practice.cardTitle) || cards[0];
+  } else {
+    card = cards[Math.floor(Math.random() * cards.length)];
+  }
+  return {
+    card,
+    difficulty: practice.difficulty,
+    tag: card ? card.chapter + ' · ' + card.title : '',
+  };
+}
+function renderPractice() {
+  if (!practice.chapter && fChapters.length) practice.chapter = fChapters[0].name;
+  if (!practice.cardTitle && cards.length) practice.cardTitle = cards[0].title;
+  const content = $('#content');
+  content.innerHTML = '';
+  $('#emptyState').hidden = true;
+  const el = document.createElement('div');
+  el.className = 'practice';
+  let h = '<div class="practice-head"><div class="practice-title">练一练</div>' +
+    '<button class="gear-btn" data-ai-act="settings" aria-label="AI 出题设置" title="AI 出题设置">' +
+    GEAR_SVG + '</button></div>';
+  h += '<div class="practice-stats">' +
+    (practiceStats.total
+      ? '已练 ' + practiceStats.total + ' 题 · 会了 ' + practiceStats.ok + ' 题'
+      : '还没练过，抽一道试试') + '</div>';
+  h += '<div class="practice-controls">';
+  h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型']]
+    .map(([v, l]) => '<button class="seg-btn' + (practice.scope === v ? ' on' : '') +
+      '" data-scope="' + v + '">' + l + '</button>').join('') + '</div>';
+  if (practice.scope === 'chapter') {
+    h += '<select id="practiceChapter" class="practice-select">' +
+      fChapters.map(ch => '<option value="' + esc(ch.name) + '"' +
+        (ch.name === practice.chapter ? ' selected' : '') + '>' + esc(ch.name) + '</option>').join('') +
+      '</select>';
+  } else if (practice.scope === 'card') {
+    h += '<select id="practiceCard" class="practice-select">' +
+      chapters.map(ch => '<optgroup label="' + esc(ch.name) + '">' +
+        ch.cards.map(c => '<option value="' + esc(c.title) + '"' +
+          (c.title === practice.cardTitle ? ' selected' : '') + '>' + esc(c.title) + '</option>').join('') +
+        '</optgroup>').join('') + '</select>';
+  }
+  h += '<div class="practice-row"><div class="seg seg-sm">' +
+    ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
+      '" data-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+    '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
+    (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
+    (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
+    '</button></div>';
+  h += '</div>';
+  h += quizBlockHTML(practice.quiz, 'practice');
+  el.innerHTML = h;
+  el.addEventListener('click', onPracticeClick);
+  content.appendChild(el);
+  const chSel = $('#practiceChapter', el);
+  if (chSel) chSel.addEventListener('change', () => { practice.chapter = chSel.value; });
+  const cardSel = $('#practiceCard', el);
+  if (cardSel) cardSel.addEventListener('change', () => { practice.cardTitle = cardSel.value; });
+  updateChrome();
+  typeset(content);
+}
+function onPracticeClick(ev) {
+  const scopeBtn = ev.target.closest('[data-scope]');
+  if (scopeBtn) { practice.scope = scopeBtn.dataset.scope; render(); return; }
+  const diffBtn = ev.target.closest('[data-diff]');
+  if (diffBtn) { practice.difficulty = diffBtn.dataset.diff; render(); return; }
+  const act = ev.target.closest('[data-ai-act]');
+  if (!act) return;
+  const a = act.dataset.aiAct;
+  if (a === 'settings') openAISettings(false);
+  else if (a === 'generate' || a === 'next' || a === 'retry') runQuiz(practice.quiz, practiceGenerateOpts());
+  else if (a === 'reveal') { practice.quiz.status = 'revealed'; render(); }
+  else if (a === 'ok' || a === 'no') { gradeQuiz(practice.quiz, a === 'ok'); render(); }
+}
+
+/* ---- card detail: AI 出一道同类题 ---- */
+function aiCardSectionHTML(c) {
+  const st = cardAIState(c);
+  let h = '<div class="ai-box">';
+  h += '<div class="ai-box-head"><span class="ai-box-title">AI 同类题</span>' +
+    '<div class="seg seg-sm">' +
+    ['基础', '中档'].map(d => '<button class="seg-btn' + (st.difficulty === d ? ' on' : '') +
+      '" data-ai-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+    '<button class="btn btn-outline ai-gen-btn" data-ai-act="generate"' +
+    (st.quiz.status === 'loading' ? ' disabled' : '') + '>' +
+    (st.quiz.status === 'idle' ? 'AI 出一道同类题' : '再来一道') + '</button></div>';
+  h += quizBlockHTML(st.quiz, 'card');
+  return h + '</div>';
+}
+/* returns true when the click belonged to the AI box (so card open/close
+   toggling and pager handling must not also fire) */
+function onCardAIClick(ev, c) {
+  const diffBtn = ev.target.closest('[data-ai-diff]');
+  if (diffBtn) { cardAIState(c).difficulty = diffBtn.dataset.aiDiff; render(); return true; }
+  const act = ev.target.closest('[data-ai-act]');
+  if (!act) return false;
+  const st = cardAIState(c);
+  const a = act.dataset.aiAct;
+  if (a === 'generate' || a === 'retry') {
+    runQuiz(st.quiz, { card: c, difficulty: st.difficulty, tag: c.chapter + ' · ' + c.title });
+  } else if (a === 'reveal') { st.quiz.status = 'revealed'; render(); }
+  else if (a === 'ok' || a === 'no') { gradeQuiz(st.quiz, a === 'ok'); render(); }
+  return true;
+}
+
+/* ---- settings panel ---- */
+let aiSettingsProvider = aiSettings.provider; /* provider being edited */
+function fillAISettingsForm() {
+  document.querySelectorAll('#aiProviderSeg .seg-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.provider === aiSettingsProvider);
+  });
+  const s = aiSettings.providers[aiSettingsProvider];
+  $('#aiKeyInput').value = s.key || '';
+  $('#aiBaseInput').value = s.base || '';
+  $('#aiModelInput').value = s.model || '';
+  $('#aiGlmHint').hidden = aiSettingsProvider !== 'glm';
+}
+function stashAISettingsForm() {
+  const s = aiSettings.providers[aiSettingsProvider];
+  s.key = $('#aiKeyInput').value.trim();
+  s.base = $('#aiBaseInput').value.trim() || AI_PROVIDERS[aiSettingsProvider].base;
+  s.model = $('#aiModelInput').value.trim() || AI_PROVIDERS[aiSettingsProvider].model;
+  saveAISettings();
+}
+function openAISettings(needKey) {
+  aiSettingsProvider = aiSettings.provider;
+  fillAISettingsForm();
+  $('#aiSetHint').hidden = !needKey;
+  $('#aiSettings').hidden = false;
+}
+function closeAISettings() { $('#aiSettings').hidden = true; }
+function wireAISettings() {
+  document.querySelectorAll('#aiProviderSeg .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      stashAISettingsForm();
+      aiSettingsProvider = b.dataset.provider;
+      fillAISettingsForm();
+    });
+  });
+  $('#aiSetSave').addEventListener('click', () => {
+    stashAISettingsForm();
+    aiSettings.provider = aiSettingsProvider;
+    saveAISettings();
+    closeAISettings();
+  });
+  $('#aiSetClose').addEventListener('click', closeAISettings);
+  $('#aiSettings').addEventListener('click', (e) => {
+    if (e.target.id === 'aiSettings') closeAISettings();
+  });
+}
+
 /* ============ wire up ============ */
 function togglePanel(panel) {
   panel.hidden = !panel.hidden;
@@ -1170,5 +1588,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#btnDoPrint').onclick = () => { if (state.selected.size) window.print(); };
   $('#sideVersion').textContent = APP_VERSION;
   $('#footVersion').textContent = APP_VERSION;
+  wireAISettings();
   load();
 });
