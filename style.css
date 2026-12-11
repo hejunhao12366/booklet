@@ -68,7 +68,7 @@ a{color:inherit; text-decoration:none;}
   display:flex; align-items:center; gap:8px; width:100%;
   padding:9px 13px; font-size:15px; font-weight:700; text-align:left;
 }
-.ch-picker-name{flex:1; min-width:0;}
+.ch-picker-name{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .ch-picker-chev{color:var(--muted); font-size:13px; flex:none; transition:transform .22s ease;}
 .ch-picker.open .ch-picker-chev{transform:rotate(180deg);}
 /* collapsed list must take zero height: no vertical padding on the list
@@ -103,8 +103,11 @@ a{color:inherit; text-decoration:none;}
   background:var(--surface2); border:1px solid var(--border); border-radius:11px;
 }
 #topbar .mode-switch{margin:0 0 12px;}
+/* three labels （题型卡 / 公式定理 / 练一练） must stay on one line even in
+   the narrow sidebar: nowrap + tighter padding and font */
 .mode-btn{
-  flex:1; padding:7px 10px; border-radius:8px; font-size:15px; font-weight:600;
+  flex:1; min-width:0; padding:7px 2px; border-radius:8px; font-size:14px; font-weight:600;
+  white-space:nowrap;
   color:var(--muted); transition:background .15s ease, color .15s ease;
 }
 .mode-btn.on{background:var(--accent); color:#fff;}
@@ -444,10 +447,60 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
   border-radius:var(--radius); padding:16px;
   display:flex; flex-direction:column; gap:12px;
 }
-.practice-select{
-  width:100%; font:inherit; font-size:15.5px; color:var(--text);
-  background:var(--surface2); border:1px solid var(--border); border-radius:10px;
-  padding:10px 12px; outline:none; -webkit-appearance:none; appearance:none;
+/* practice scope dropdown: chapter-picker component, dark list that
+   scrolls in place when long （按题型 has every card) */
+.practice-picker{background:var(--surface2); border-radius:10px;}
+.practice-picker .ch-picker-head{padding:10px 13px; font-size:15.5px; font-weight:600;}
+.practice-picker .ch-picker-list{max-height:46vh; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#3a3a42 transparent;}
+.practice-picker .ch-picker-list::-webkit-scrollbar{width:6px;}
+.practice-picker .ch-picker-list::-webkit-scrollbar-thumb{background:#3a3a42; border-radius:3px;}
+.ch-picker-group{padding:9px 9px 2px; font-size:12.5px; font-weight:600; color:var(--muted);}
+
+/* 错题本 + 统计： tablet sidebar block, phone collapsible under the quiz */
+#practiceSide{display:none;}
+body.mode-practice #practiceSide{display:block;}
+.side-sec-title{font-size:13px; font-weight:700; color:var(--muted); margin:18px 2px 8px;}
+.side-stats-main{font-size:15.5px; font-weight:700; padding:0 2px;}
+.side-stats-rate{color:var(--muted); font-size:14px; padding:0 2px; margin-bottom:6px;}
+.side-ch-row{display:flex; align-items:baseline; gap:8px; padding:3px 2px; font-size:13.5px;}
+.side-ch-name{flex:1; min-width:0; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.side-ch-row .n{flex:none; color:var(--text);}
+.side-wrong-empty{color:var(--muted); font-size:14.5px; padding:2px;}
+.wrong-row{
+  display:block; width:100%; text-align:left; padding:9px 10px; margin-bottom:4px;
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.wrong-row.on{border-color:var(--accent); background:rgba(229,72,77,.08);}
+.wrong-tag{display:block; color:#ff8589; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.wrong-first{display:block; color:var(--text); font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.review-head{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+.review-back{padding:2px 0; font-size:15px;}
+.review-head .quiz-tag{margin-bottom:0;}
+.wrong-book{margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+.wrong-book-head{
+  display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+  padding:13px 16px; font-size:16px; font-weight:700;
+}
+.wrong-book-head span:first-child{flex:1;}
+.wrong-book.open .ch-picker-chev{transform:rotate(180deg);}
+.wrong-book-wrap{
+  display:grid; grid-template-rows:0fr; visibility:hidden;
+  transition:grid-template-rows .25s ease, visibility 0s linear .25s;
+}
+.wrong-book.open .wrong-book-wrap{
+  grid-template-rows:1fr; visibility:visible;
+  transition:grid-template-rows .25s ease;
+}
+.wrong-book-list{overflow:hidden; min-height:0; padding:0 12px;}
+.wrong-book.open .wrong-book-list{padding-bottom:12px;}
+.wrong-item{border-top:1px solid var(--border);}
+.wrong-item-head{display:block; width:100%; text-align:left; padding:10px 4px;}
+.wrong-detail{padding:2px 4px 14px;}
+@media (min-width:768px){
+  /* stats live in the sidebar on tablet; wrong book too */
+  .practice-stats{display:none;}
+  .wrong-book{display:none;}
 }
 .practice-row{display:flex; align-items:center; gap:12px;}
 .practice-go{flex:1; padding:11px 18px; font-size:16px;}
