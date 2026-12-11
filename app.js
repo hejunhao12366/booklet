@@ -112,8 +112,10 @@ const $ = (s, r) => (r || document).querySelector(s);
    章节与薄弱点混合抽真题，全部自动记录）。统计结构扩展
    byType/daily/goal/adaptive 并兼容旧存档（新维度从现在起记）,
    V3.2 智能组卷按钮只在真题模式显示（原先随机/按章节/按题型
-   的 AI 出题模式下也挂着，点击跳真题组卷，被指多余） */
-const APP_VERSION = 'V3.2';
+   的 AI 出题模式下也挂着，点击跳真题组卷，被指多余）,
+   V3.3 模拟考自动存档：进行中/自评中的整卷每 0.5 秒存 localStorage，
+   刷新或平板重启后自动恢复（倒计时按真实时间继续走，超时自动交卷） */
+const APP_VERSION = 'V3.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1963,6 +1965,7 @@ async function loadExams() {
     const j = await res.json();
     if (!j || !Array.isArray(j.years) || !j.years.length) throw new Error('empty');
     exam.data = j;
+    mockRestoreSaved();
   } catch (e) {
     exam.error = '真题数据加载失败，请检查网络后重试。';
   }
@@ -2463,8 +2466,12 @@ function quizBlockHTML(quiz, ctx) {
    (addWrongEntry). Mock results do NOT feed the daily practice
    stats — they keep their own history (zhaozhao.examHistory.v1).
    Leaving mid-exam needs a second confirm and records nothing.
-   The session is in-memory only: a page refresh loses the exam. */
+   V3.3: the live session auto-saves to localStorage (mockSave, on
+   every timer tick and phase change) and mockRestoreSaved rebuilds
+   it after a refresh/restart; the deadline is wall-clock, so time
+   away still counts and an expired exam auto-submits on restore. */
 const EXAM_HISTORY_KEY = 'zhaozhao.examHistory.v1';
+const MOCK_SESSION_KEY = 'zhaozhao.mockSession.v1';
 const MOCK_DURATION_SEC = 3 * 3600;
 const MOCK_URGENT_SEC = 15 * 60;
 let examHistory = [];   // [{date, year, total, full, seconds, parts}]
@@ -2484,7 +2491,83 @@ function saveExamHistory() {
   } catch (e) { /* won't persist */ }
 }
 loadExamHistory();
+function mockSave() {
+  const m = practice.mock;
+  try {
+    if (!m || m.phase === 'done') {
+      localStorage.removeItem(MOCK_SESSION_KEY);
+      return;
+    }
+    localStorage.setItem(MOCK_SESSION_KEY, JSON.stringify({
+      savedAt: Date.now(), phase: m.phase, year: m.year, idx: m.idx,
+      ans: m.ans, flagged: m.flagged, startedAt: m.startedAt,
+      durationSec: m.durationSec, deadline: m.deadline,
+      elapsedSec: m.elapsedSec, autoSubmitted: m.autoSubmitted,
+      cardOpen: m.cardOpen, selfList: m.selfList, selfPos: m.selfPos,
+      selfScores: m.selfScores,
+    }));
+  } catch (e) { /* won't persist */ }
+}
+function mockClearSaved() {
+  try { localStorage.removeItem(MOCK_SESSION_KEY); } catch (e) { /* ignore */ }
+}
+/* Rebuild a saved session once exams.json is in. Stale saves are
+   dropped: taking-phase more than 12h past its deadline, or any
+   save older than 7 days, counts as abandoned. */
+function mockRestoreSaved() {
+  if (practice.mock || !exam.data) return false;
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem(MOCK_SESSION_KEY) || 'null'); }
+  catch (e) { /* start clean */ }
+  if (!sv || typeof sv !== 'object') return false;
+  const now = Date.now();
+  const stale = !sv.savedAt || now - sv.savedAt > 7 * 24 * 3600 * 1000 ||
+    (sv.phase === 'taking' && sv.deadline &&
+      now > sv.deadline + 12 * 3600 * 1000);
+  const y = exam.data.years.find(v => String(v.year) === String(sv.year));
+  if (stale || !y || !Array.isArray(sv.ans) ||
+      sv.ans.length !== y.questions.length ||
+      (sv.phase !== 'taking' && sv.phase !== 'self')) {
+    mockClearSaved();
+    return false;
+  }
+  practice.mock = {
+    phase: sv.phase, year: y.year, questions: y.questions.slice(),
+    idx: Math.max(0, Math.min(y.questions.length - 1, sv.idx || 0)),
+    ans: sv.ans.map(a => ({
+      picked: (a && a.picked) || null, fill: (a && a.fill) || '',
+      draft: (a && a.draft) || '', done: !!(a && a.done),
+    })),
+    flagged: y.questions.map((q, i) => !!(sv.flagged && sv.flagged[i])),
+    startedAt: sv.startedAt || now,
+    durationSec: sv.durationSec || MOCK_DURATION_SEC,
+    deadline: sv.deadline || now + MOCK_DURATION_SEC * 1000,
+    elapsedSec: sv.elapsedSec || 0,
+    autoSubmitted: !!sv.autoSubmitted, confirm: null,
+    cardOpen: sv.cardOpen !== false,
+    selfList: Array.isArray(sv.selfList) ? sv.selfList : [],
+    selfPos: sv.selfPos || 0,
+    selfScores: (sv.selfScores && typeof sv.selfScores === 'object')
+      ? sv.selfScores : {},
+    results: null, historySaved: false,
+    detailOpen: new Set(), sol: {},
+  };
+  practice.scope = 'exam';
+  practice.examWay = 'mock';
+  practice.examYear = String(y.year);
+  if (practice.mock.phase === 'taking') {
+    if (mockTimerIv) clearInterval(mockTimerIv);
+    mockTimerIv = setInterval(mockTick, 500);
+    mockTick();   // auto-submits at once if the deadline passed away
+  }
+  return true;
+}
 let mockTimerIv = null;
+/* A saved exam waiting from before a refresh: pull exams.json in
+   right away so the session is back before he opens 练一练. */
+try {
+  if (localStorage.getItem(MOCK_SESSION_KEY)) loadExams();
+} catch (e) { /* ignore */ }
 function fmtHMS(sec) {
   sec = Math.max(0, Math.ceil(sec || 0));
   const h = Math.floor(sec / 3600);
@@ -2533,6 +2616,7 @@ function mockStart(year, opts) {
   };
   if (mockTimerIv) clearInterval(mockTimerIv);
   mockTimerIv = setInterval(mockTick, 500);
+  mockSave();
   return true;
 }
 function mockRemainingSec(now) {
@@ -2543,6 +2627,7 @@ function mockRemainingSec(now) {
 function mockTick() {
   const m = practice.mock;
   if (!m || m.phase !== 'taking') return;
+  mockSave();
   const left = mockRemainingSec();
   if (left <= 0) {
     mockSubmit(true);
@@ -2572,6 +2657,7 @@ function mockGo(i) {
   if (!m || m.phase !== 'taking') return;
   m.idx = Math.max(0, Math.min(m.questions.length - 1, i));
   m.confirm = null;
+  mockSave();
 }
 function mockSubmit(auto) {
   const m = practice.mock;
@@ -2585,11 +2671,13 @@ function mockSubmit(auto) {
   m.selfPos = 0;
   m.phase = 'self';
   if (mockTimerIv) { clearInterval(mockTimerIv); mockTimerIv = null; }
+  mockSave();
   if (!m.selfList.length) mockFinish();
 }
 function mockExit() {
   if (mockTimerIv) { clearInterval(mockTimerIv); mockTimerIv = null; }
   practice.mock = null;
+  mockClearSaved();
 }
 function mockSetSelf(i, score) {
   const m = practice.mock;
@@ -2597,6 +2685,7 @@ function mockSetSelf(i, score) {
   const full = m.questions[i].score || 0;
   const v = Math.round(Number(score) * 2) / 2;
   m.selfScores[i] = Math.max(0, Math.min(full, isFinite(v) ? v : 0));
+  mockSave();
 }
 function mockSelfNext() {
   const m = practice.mock;
@@ -2604,7 +2693,7 @@ function mockSelfNext() {
   const i = m.selfList[m.selfPos];
   if (m.selfScores[i] == null) return false;   // must rate before moving on
   if (m.selfPos >= m.selfList.length - 1) mockFinish();
-  else m.selfPos += 1;
+  else { m.selfPos += 1; mockSave(); }
   return true;
 }
 function mockComputeResults() {
@@ -2647,6 +2736,7 @@ function mockFinish() {
   if (!m || m.phase === 'done') return;
   m.results = mockComputeResults();
   m.phase = 'done';
+  mockClearSaved();
   for (const row of m.results.rows) {
     if (!mockShouldFile(row)) continue;
     const q = row.q;
