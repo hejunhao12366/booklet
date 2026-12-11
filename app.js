@@ -60,8 +60,16 @@ const $ = (s, r) => (r || document).querySelector(s);
    会了/没会 recorded in local stats) plus an 「AI 出一道同类题」 button
    at the foot of every card detail; calls the user's own DeepSeek / GLM
    key (typed into the in-app settings, kept in localStorage only,
-   never in code or data.json) straight from the browser) */
-const APP_VERSION = 'V2.4';
+   never in code or data.json) straight from the browser),
+   V2.5 practice scope pickers （按章节 / 按题型） are custom dark
+   dropdowns in the chapter-picker style instead of native <select>
+   (whose expanded list is a white sheet that clashes with the theme);
+   the three mode-switch labels stay on one line (nowrap + tighter
+   padding/font so 公式定理 no longer wraps in the sidebar); and the
+   practice sidebar (previously empty) holds 统计 + 错题本： grading
+   没会 saves the problem (cap 100, localStorage) for later review,
+   with per-chapter practice stats alongside the totals */
+const APP_VERSION = 'V2.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1210,29 +1218,80 @@ function saveAISettings() {
 function aiCurrent() { return aiSettings.providers[aiSettings.provider]; }
 loadAISettings();
 
-/* practice stats: shared by the 练一练 board and the card 同类题 button */
+/* practice stats + 错题本： shared by the 练一练 board and the card
+   同类题 button. Stored together under zhaozhao.practice.v1; the shape
+   grew from {total, ok} to also carry byChapter counts and the wrong
+   list — old saves load with the new fields defaulting empty, so
+   previously recorded practice is never lost. */
 const PRACTICE_STATS_KEY = 'zhaozhao.practice.v1';
-const practiceStats = { total: 0, ok: 0 };
+const WRONG_CAP = 100;
+const practiceStats = { total: 0, ok: 0, byChapter: {}, wrong: [] };
 function loadPracticeStats() {
   try {
     const raw = JSON.parse(localStorage.getItem(PRACTICE_STATS_KEY) || 'null');
-    if (raw && typeof raw.total === 'number') {
-      practiceStats.total = raw.total;
-      practiceStats.ok = typeof raw.ok === 'number' ? raw.ok : 0;
+    if (!raw || typeof raw !== 'object') return;
+    if (typeof raw.total === 'number') practiceStats.total = raw.total;
+    if (typeof raw.ok === 'number') practiceStats.ok = raw.ok;
+    if (raw.byChapter && typeof raw.byChapter === 'object') {
+      for (const ch of Object.keys(raw.byChapter)) {
+        const s = raw.byChapter[ch];
+        if (s && typeof s.total === 'number') {
+          practiceStats.byChapter[ch] = {
+            total: s.total,
+            ok: typeof s.ok === 'number' ? s.ok : 0,
+          };
+        }
+      }
+    }
+    if (Array.isArray(raw.wrong)) {
+      practiceStats.wrong = raw.wrong.filter(w =>
+        w && typeof w.problem === 'string' && w.problem.trim());
     }
   } catch (e) { /* start clean */ }
 }
-function recordGrade(ok) {
+function savePracticeStats() {
+  try { localStorage.setItem(PRACTICE_STATS_KEY, JSON.stringify(practiceStats)); } catch (e) { /* won't persist */ }
+}
+/* grading a quiz: bump totals + its chapter, and a 没会 also files the
+   problem into the 错题本 (newest last, oldest dropped past the cap) */
+function recordGrade(quiz, ok) {
   practiceStats.total += 1;
   if (ok) practiceStats.ok += 1;
-  try { localStorage.setItem(PRACTICE_STATS_KEY, JSON.stringify(practiceStats)); } catch (e) { /* won't persist */ }
+  const ch = quiz.chapter || '';
+  if (ch) {
+    const s = practiceStats.byChapter[ch] ||
+      (practiceStats.byChapter[ch] = { total: 0, ok: 0 });
+    s.total += 1;
+    if (ok) s.ok += 1;
+  }
+  if (!ok) {
+    practiceStats.wrong.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      problem: quiz.problem,
+      solution: quiz.solution,
+      tag: quiz.tag || ch,
+      chapter: ch,
+      cardTitle: quiz.cardTitle || '',
+      difficulty: quiz.difficulty || '基础',
+      date: new Date().toISOString().slice(0, 10),
+    });
+    while (practiceStats.wrong.length > WRONG_CAP) practiceStats.wrong.shift();
+  }
+  savePracticeStats();
+}
+function removeWrong(id) {
+  practiceStats.wrong = practiceStats.wrong.filter(w => w.id !== id);
+  savePracticeStats();
 }
 loadPracticeStats();
 
 /* one quiz instance's state machine:
    idle → loading → problem → revealed → graded (error from loading) */
 function newQuiz() {
-  return { status: 'idle', tag: '', problem: '', solution: '', error: '', graded: null };
+  return {
+    status: 'idle', tag: '', problem: '', solution: '', error: '', graded: null,
+    chapter: '', cardTitle: '', difficulty: '基础',
+  };
 }
 const practice = {
   scope: 'random',     // 'random' | 'chapter' | 'card'
@@ -1240,6 +1299,7 @@ const practice = {
   cardTitle: null,     // card title for scope=card
   difficulty: '基础',   // '基础' | '中档'
   quiz: newQuiz(),
+  reviewId: null,      // 错题本 entry open in the review view (tablet)
 };
 const cardAI = {};     // card title -> {difficulty, quiz}
 function cardAIState(c) {
@@ -1350,6 +1410,9 @@ async function runQuiz(quiz, opts) {
     quiz.problem = r.problem;
     quiz.solution = r.solution;
     quiz.tag = opts.tag || '';
+    quiz.chapter = opts.card ? opts.card.chapter : (opts.chapter || '');
+    quiz.cardTitle = opts.card ? opts.card.title : '';
+    quiz.difficulty = opts.difficulty || '基础';
     quiz.status = 'problem';
   } catch (e) {
     quiz.status = 'error';
@@ -1361,7 +1424,7 @@ function gradeQuiz(quiz, ok) {
   if (quiz.status !== 'revealed') return;
   quiz.status = 'graded';
   quiz.graded = ok ? 'ok' : 'no';
-  recordGrade(ok);
+  recordGrade(quiz, ok);
 }
 /* problem statement: plain paragraphs (one per line), KaTeX inline;
    the solution reuses the example block layout (step tags, self-check
@@ -1393,7 +1456,7 @@ function quizBlockHTML(quiz, ctx) {
         '<button class="btn btn-ghost" data-ai-act="no">没会</button></div>';
     } else if (quiz.status === 'graded') {
       h += '<div class="quiz-actions"><span class="quiz-graded">' +
-        (quiz.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，回头再看这张卡') + '</span>';
+        (quiz.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') + '</span>';
       if (ctx === 'practice') h += '<button class="btn btn-accent" data-ai-act="next">下一题</button>';
       h += '</div>';
     }
@@ -1420,6 +1483,128 @@ function practiceGenerateOpts() {
     tag: card ? card.chapter + ' · ' + card.title : '',
   };
 }
+/* Custom dark dropdown for the practice scope pickers, in the same style
+   as the collapsible chapter picker (native <select> expands to a white
+   system sheet that clashes with the dark theme). Collapsed: one row,
+   current value + chevron. Expanding animates the dark list open in
+   place (class toggle on the live node, no re-render); picking a value
+   updates the head label, moves the highlight and collapses again.
+   groups: [{label|null, items:[value,...]}] */
+function practicePickerHTML(current, groups) {
+  let h = '<div class="ch-picker practice-picker" id="practicePicker">' +
+    '<button class="ch-picker-head" data-picker-head aria-expanded="false">' +
+    '<span class="ch-picker-name">' + esc(current) + '</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="ch-picker-listwrap"><div class="ch-picker-list">';
+  for (const g of groups) {
+    if (g.label) h += '<div class="ch-picker-group">' + esc(g.label) + '</div>';
+    for (const v of g.items) {
+      h += '<button class="ch-picker-item' + (v === current ? ' on' : '') +
+        '" data-picker-value="' + esc(v) + '">' +
+        '<span class="ch-picker-iname">' + esc(v) + '</span></button>';
+    }
+  }
+  return h + '</div></div></div>';
+}
+/* ---- 错题本 + 统计 (practice sidebar on tablet, collapsible on phone) ---- */
+function wrongFirstLine(problem) {
+  return String(problem || '').replace(/\$\$?/g, '').replace(/\s+/g, ' ').trim();
+}
+function wrongActionsHTML(w) {
+  return '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-wrong-act="remove" data-wrong-id="' + esc(w.id) + '">懂了，移出错题本</button>' +
+    '<button class="btn btn-ghost" data-wrong-act="again" data-wrong-id="' + esc(w.id) + '">再来一道同类题</button></div>';
+}
+function wrongDetailHTML(w) {
+  return '<div class="quiz-problem">' + quizProblemHTML(w.problem) + '</div>' +
+    '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+    '<div class="example-body">' + exampleBodyHTML(w.solution) + '</div></div>' +
+    wrongActionsHTML(w);
+}
+/* tablet: review view replaces the controls + quiz area in the right
+   pane; the back link at the top always leads back to 出题 */
+function reviewHTML(w) {
+  return '<div class="quiz-box review-box">' +
+    '<div class="review-head">' +
+    '<button class="link-btn review-back" data-wrong-act="back">← 返回出题</button>' +
+    '<span class="quiz-tag">' + esc(w.tag || w.chapter) +
+    (w.date ? ' · ' + esc(w.date) : '') + '</span></div>' +
+    wrongDetailHTML(w) + '</div>';
+}
+/* phone: collapsible 错题本 under the quiz area, items expand in place
+   (hidden on tablet, where the sidebar carries the list instead) */
+function phoneWrongHTML() {
+  const wrong = practiceStats.wrong;
+  let h = '<div class="wrong-book" id="wrongBook">' +
+    '<button class="wrong-book-head" data-wrong-book-head aria-expanded="false">' +
+    '<span>错题本（' + wrong.length + '）</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="wrong-book-wrap"><div class="wrong-book-list">';
+  if (!wrong.length) {
+    h += '<div class="side-wrong-empty">还没有错题</div>';
+  } else {
+    for (const w of wrong.slice().reverse()) {
+      h += '<div class="wrong-item">' +
+        '<button class="wrong-item-head" data-wrong-toggle="' + esc(w.id) + '">' +
+        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + '</span>' +
+        '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>' +
+        '<div class="wrong-detail" hidden>' + wrongDetailHTML(w) + '</div></div>';
+    }
+  }
+  return h + '</div></div></div>';
+}
+/* tablet sidebar in practice mode: stats on top （总数 / 会了 / 正确率，
+   then one row per practiced chapter), 错题本 list below */
+function buildPracticeSide() {
+  const side = $('#practiceSide');
+  if (!side) return;
+  const st = practiceStats;
+  const rate = st.total ? Math.round(st.ok / st.total * 100) + '%' : '—';
+  let h = '<div class="side-stats"><div class="side-sec-title">统计</div>' +
+    '<div class="side-stats-main">已练 ' + st.total + ' 题 · 会了 ' + st.ok + ' 题</div>' +
+    '<div class="side-stats-rate">正确率 ' + rate + '</div>';
+  const order = fChapters.map(ch => ch.name)
+    .concat(Object.keys(st.byChapter).filter(ch => !fChapters.some(f => f.name === ch)));
+  for (const ch of order) {
+    const s = st.byChapter[ch];
+    if (!s || !s.total) continue;
+    h += '<div class="side-ch-row"><span class="side-ch-name">' + esc(ch) + '</span>' +
+      '<span class="n">练 ' + s.total + ' · 会 ' + s.ok + '</span></div>';
+  }
+  h += '</div><div class="side-wrong"><div class="side-sec-title">错题本（' +
+    st.wrong.length + '）</div>';
+  if (!st.wrong.length) {
+    h += '<div class="side-wrong-empty">还没有错题</div>';
+  } else {
+    for (const w of st.wrong.slice().reverse()) {
+      h += '<button class="wrong-row' + (w.id === practice.reviewId ? ' on' : '') +
+        '" data-wrong-open="' + esc(w.id) + '">' +
+        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + '</span>' +
+        '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>';
+    }
+  }
+  side.innerHTML = h + '</div>';
+  side.onclick = (ev) => {
+    const b = ev.target.closest('[data-wrong-open]');
+    if (!b) return;
+    practice.reviewId = b.dataset.wrongOpen;
+    render();
+  };
+}
+/* 再来一道同类题 from a wrong entry: same card type when it came from
+   one, else same chapter; same difficulty; normal generate flow */
+function regenerateFromWrong(w) {
+  practice.reviewId = null;
+  practice.difficulty = w.difficulty === '中档' ? '中档' : '基础';
+  if (w.cardTitle && cards.some(c => c.title === w.cardTitle)) {
+    practice.scope = 'card';
+    practice.cardTitle = w.cardTitle;
+  } else {
+    practice.scope = 'chapter';
+    if (w.chapter) practice.chapter = w.chapter;
+  }
+  runQuiz(practice.quiz, practiceGenerateOpts());
+}
 function renderPractice() {
   if (!practice.chapter && fChapters.length) practice.chapter = fChapters[0].name;
   if (!practice.cardTitle && cards.length) practice.cardTitle = cards[0].title;
@@ -1435,21 +1620,22 @@ function renderPractice() {
     (practiceStats.total
       ? '已练 ' + practiceStats.total + ' 题 · 会了 ' + practiceStats.ok + ' 题'
       : '还没练过，抽一道试试') + '</div>';
+  const review = practice.reviewId
+    ? practiceStats.wrong.find(w => w.id === practice.reviewId) : null;
+  if (practice.reviewId && !review) practice.reviewId = null;
+  if (review) {
+    h += reviewHTML(review);
+  } else {
   h += '<div class="practice-controls">';
   h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型']]
     .map(([v, l]) => '<button class="seg-btn' + (practice.scope === v ? ' on' : '') +
       '" data-scope="' + v + '">' + l + '</button>').join('') + '</div>';
   if (practice.scope === 'chapter') {
-    h += '<select id="practiceChapter" class="practice-select">' +
-      fChapters.map(ch => '<option value="' + esc(ch.name) + '"' +
-        (ch.name === practice.chapter ? ' selected' : '') + '>' + esc(ch.name) + '</option>').join('') +
-      '</select>';
+    h += practicePickerHTML(practice.chapter,
+      [{ label: null, items: fChapters.map(ch => ch.name) }]);
   } else if (practice.scope === 'card') {
-    h += '<select id="practiceCard" class="practice-select">' +
-      chapters.map(ch => '<optgroup label="' + esc(ch.name) + '">' +
-        ch.cards.map(c => '<option value="' + esc(c.title) + '"' +
-          (c.title === practice.cardTitle ? ' selected' : '') + '>' + esc(c.title) + '</option>').join('') +
-        '</optgroup>').join('') + '</select>';
+    h += practicePickerHTML(practice.cardTitle,
+      chapters.map(ch => ({ label: ch.name, items: ch.cards.map(c => c.title) })));
   }
   h += '<div class="practice-row"><div class="seg seg-sm">' +
     ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
@@ -1460,17 +1646,68 @@ function renderPractice() {
     '</button></div>';
   h += '</div>';
   h += quizBlockHTML(practice.quiz, 'practice');
+  }
+  h += phoneWrongHTML();
   el.innerHTML = h;
   el.addEventListener('click', onPracticeClick);
   content.appendChild(el);
-  const chSel = $('#practiceChapter', el);
-  if (chSel) chSel.addEventListener('change', () => { practice.chapter = chSel.value; });
-  const cardSel = $('#practiceCard', el);
-  if (cardSel) cardSel.addEventListener('change', () => { practice.cardTitle = cardSel.value; });
+  buildPracticeSide();
   updateChrome();
   typeset(content);
 }
 function onPracticeClick(ev) {
+  /* custom scope dropdown: toggle / pick in place so the open-close
+     animation runs on the live node instead of a re-render */
+  const pickerHead = ev.target.closest('[data-picker-head]');
+  if (pickerHead) {
+    const picker = pickerHead.closest('.practice-picker');
+    const open = picker.classList.toggle('open');
+    pickerHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const pickerItem = ev.target.closest('[data-picker-value]');
+  if (pickerItem) {
+    const v = pickerItem.dataset.pickerValue;
+    if (practice.scope === 'chapter') practice.chapter = v;
+    else if (practice.scope === 'card') practice.cardTitle = v;
+    const picker = pickerItem.closest('.practice-picker');
+    picker.querySelector('.ch-picker-name').textContent = v;
+    picker.querySelectorAll('.ch-picker-item').forEach(b =>
+      b.classList.toggle('on', b === pickerItem));
+    picker.classList.remove('open');
+    picker.querySelector('[data-picker-head]').setAttribute('aria-expanded', 'false');
+    return;
+  }
+  /* 错题本： review back / remove / regenerate, phone collapsible */
+  const wrongAct = ev.target.closest('[data-wrong-act]');
+  if (wrongAct) {
+    const a = wrongAct.dataset.wrongAct;
+    if (a === 'back') { practice.reviewId = null; render(); }
+    else if (a === 'remove') {
+      removeWrong(wrongAct.dataset.wrongId);
+      if (practice.reviewId === wrongAct.dataset.wrongId) practice.reviewId = null;
+      render();
+    } else if (a === 'again') {
+      const w = practiceStats.wrong.find(x => x.id === wrongAct.dataset.wrongId);
+      if (w) regenerateFromWrong(w);
+    }
+    return;
+  }
+  const wrongBookHead = ev.target.closest('[data-wrong-book-head]');
+  if (wrongBookHead) {
+    const book = wrongBookHead.closest('.wrong-book');
+    const open = book.classList.toggle('open');
+    wrongBookHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const wrongToggle = ev.target.closest('[data-wrong-toggle]');
+  if (wrongToggle) {
+    const item = wrongToggle.closest('.wrong-item');
+    const detail = item.querySelector('.wrong-detail');
+    detail.hidden = !detail.hidden;
+    item.classList.toggle('open', !detail.hidden);
+    return;
+  }
   const scopeBtn = ev.target.closest('[data-scope]');
   if (scopeBtn) { practice.scope = scopeBtn.dataset.scope; render(); return; }
   const diffBtn = ev.target.closest('[data-diff]');
