@@ -110,8 +110,10 @@ const $ = (s, r) => (r || document).querySelector(s);
    +线代掌握度横条，纯 SVG/CSS 手绘）；每日目标（默认 5 题，
    设置里可改 3/5/10，顶部进度 + 连续达标天数，今日推荐按进度
    章节与薄弱点混合抽真题，全部自动记录）。统计结构扩展
-   byType/daily/goal/adaptive 并兼容旧存档（新维度从现在起记） */
-const APP_VERSION = 'V3.1';
+   byType/daily/goal/adaptive 并兼容旧存档（新维度从现在起记）,
+   V3.2 智能组卷按钮只在真题模式显示（原先随机/按章节/按题型
+   的 AI 出题模式下也挂着，点击跳真题组卷，被指多余） */
+const APP_VERSION = 'V3.2';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -3747,8 +3749,13 @@ function renderPractice() {
       h += '<div class="diff-msg">' + esc(practice.diffMsg) + '</div>';
     }
   }
-  h += '<button class="btn btn-outline smart-go" data-smart-act="smart">' +
-    '智能组卷（10 题 · 按薄弱点）</button>';
+  /* 智能组卷 is a 真题 set — its entry lives in 真题 mode only, under
+     the draw button; showing it in the AI scopes read as a stray
+     button that jumped away to the exam flow (junhao, V3.2) */
+  if (practice.scope === 'exam') {
+    h += '<button class="btn btn-outline smart-go" data-smart-act="smart">' +
+      '智能组卷（10 题 · 按薄弱点）</button>';
+  }
   h += '</div>';
   h += practice.scope === 'exam' ? examBlockHTML() : quizBlockHTML(practice.quiz, 'practice');
   }
