@@ -114,8 +114,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    V3.2 智能组卷按钮只在真题模式显示（原先随机/按章节/按题型
    的 AI 出题模式下也挂着，点击跳真题组卷，被指多余）,
    V3.3 模拟考自动存档：进行中/自评中的整卷每 0.5 秒存 localStorage，
-   刷新或平板重启后自动恢复（倒计时按真实时间继续走，超时自动交卷） */
-const APP_VERSION = 'V3.3';
+   刷新或平板重启后自动恢复（倒计时按真实时间继续走，超时自动交卷）,
+   V3.4 错题本/收藏题列表预览不再漏原始 LaTeX：题干预览把公式展平
+   成可读文本（√、上下标、希腊字母、(a)/(b) 分式），平板左栏与
+   手机折叠区块同修；全站审计其余预览处（成绩单/组卷小结/薄弱点/
+   搜索）只显示章节题型名，无泄漏 */
+const APP_VERSION = 'V3.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -3082,9 +3086,209 @@ function practicePickerHTML(current, groups) {
   return h + '</div></div></div>';
 }
 /* ---- 错题本 + 统计 (practice sidebar on tablet, collapsible on phone) ---- */
-function wrongFirstLine(problem) {
-  return String(problem || '').replace(/\$\$?/g, '').replace(/\\[\[\]()]/g, '')
-    .replace(/\s+/g, ' ').trim();
+/* One-line plain-text preview of a problem stem for the 错题本/收藏题
+   lists (tablet sidebar + phone fold blocks). LaTeX is flattened to
+   readable text — √, unicode super/subscripts, Greek letters, (a)/(b)
+   fractions — instead of leaking raw TeX like \dfrac{\sqrt... into
+   the row. KaTeX inside a nowrap ellipsis row would break the ellipsis
+   and blow up the line height (fractions), so previews stay text; the
+   detail view renders the real math. */
+const TEX_SYMBOLS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
+  varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ',
+  iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ',
+  pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ',
+  varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ',
+  Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ',
+  Psi: 'Ψ', Omega: 'Ω', infty: '∞', partial: '∂', nabla: '∇',
+  int: '∫', iint: '∬', oint: '∮', sum: 'Σ', prod: 'Π', sqrt: '√',
+  to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒',
+  Leftarrow: '⇐', Leftrightarrow: '⇔', uparrow: '↑', downarrow: '↓',
+  le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
+  approx: '≈', sim: '~', simeq: '≃', cong: '≅', propto: '∝',
+  cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', circ: '∘',
+  in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃',
+  cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃',
+  perp: '⊥', parallel: '∥', angle: '∠', triangle: '△', ell: 'ℓ',
+  prime: '′', ll: '≪', gg: '≫', ldots: '…', cdots: '⋯', vdots: '⋮',
+  ddots: '⋱', mid: '|', vert: '|', Vert: '‖', langle: '⟨',
+  rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
+};
+const TEX_FUNCS = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'csc',
+  'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'lim', 'ln',
+  'log', 'lg', 'exp', 'max', 'min', 'sup', 'inf', 'det', 'rank', 'tr',
+  'dim', 'ker', 'gcd', 'lcm', 'mod', 'deg', 'arg', 'sgn']);
+const TEX_SUPER = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻',
+  '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ', x: 'ˣ',
+  a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', m: 'ᵐ', o: 'ᵒ', p: 'ᵖ',
+  r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', y: 'ʸ',
+  /* already-superscript chars pass through, so nested scripts flatten
+     (e^{-x^2} → e⁻ˣ² instead of e^(-x²)) */
+  '⁰': '⁰', '¹': '¹', '²': '²', '³': '³', '⁴': '⁴', '⁵': '⁵', '⁶': '⁶',
+  '⁷': '⁷', '⁸': '⁸', '⁹': '⁹', '⁺': '⁺', '⁻': '⁻', 'ⁿ': 'ⁿ', 'ˣ': 'ˣ' };
+const TEX_SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+  '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋',
+  '=': '₌', '(': '₍', ')': '₎', a: 'ₐ', e: 'ₑ', h: 'ₕ', i: 'ᵢ',
+  j: 'ⱼ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ',
+  s: 'ₛ', t: 'ₜ', u: 'ᵤ', v: 'ᵥ', x: 'ₓ',
+  '₀': '₀', '₁': '₁', '₂': '₂', '₃': '₃', '₄': '₄', '₅': '₅', '₆': '₆',
+  '₇': '₇', '₈': '₈', '₉': '₉', '₊': '₊', '₋': '₋', 'ₙ': 'ₙ' };
+function texScriptText(s, map) {
+  if (!s || s.length > 5) return null;
+  let out = '';
+  for (const ch of s) {
+    if (!(ch in map)) return null;
+    out += map[ch];
+  }
+  return out;
+}
+/* s[i] === '{' → [inner, index just past the matching '}'] */
+function texGroup(s, i) {
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === '\\') { j++; continue; }
+    if (s[j] === '{') depth++;
+    else if (s[j] === '}') {
+      depth--;
+      if (!depth) return [s.slice(i + 1, j), j + 1];
+    }
+  }
+  return [s.slice(i + 1), s.length];
+}
+function texToText(s) {
+  let out = '';
+  let i = 0;
+  /* read one TeX argument: a {group}, a \command, or a single char */
+  const readArg = () => {
+    while (s[i] === ' ') i++;
+    if (s[i] === '{') {
+      const g = texGroup(s, i);
+      i = g[1];
+      return g[0];
+    }
+    if (s[i] === '\\') {
+      const m = /^\\[a-zA-Z]+/.exec(s.slice(i));
+      if (m) { i += m[0].length; return m[0]; }
+      const t = s.slice(i, i + 2);
+      i += 2;
+      return t;
+    }
+    const t = s[i] || '';
+    i++;
+    return t;
+  };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '$') { i++; continue; }
+    if (c === '&' || c === '~') { out += ' '; i++; continue; }
+    if (c === '{') {
+      const g = texGroup(s, i);
+      out += texToText(g[0]);
+      i = g[1];
+      continue;
+    }
+    if (c === '}') { i++; continue; }
+    if (c === '^' || c === '_') {
+      /* a run of ____ is a fill-in blank, not nested subscripts; a
+         script marker before punctuation/space/end is literal too */
+      const nx = s[i + 1];
+      if (nx == null || /[\s_^，。；：、）】」]/.test(nx)) {
+        out += c;
+        i++;
+        continue;
+      }
+      i++;
+      const t = texToText(readArg()).trim();
+      const uni = texScriptText(t, c === '^' ? TEX_SUPER : TEX_SUB);
+      out += uni != null ? uni : c + '(' + t + ')';
+      continue;
+    }
+    if (c === '\\') {
+      const m = /^\\([a-zA-Z]+)/.exec(s.slice(i));
+      if (!m) { /* escaped char (\{ \% \& …) or spacing (\, \; \\ …) */
+        const n = s[i + 1] || '';
+        if (n === '\\') out += '；';
+        else if (',;:! '.includes(n)) out += ' ';
+        else out += n;
+        i += 2;
+        continue;
+      }
+      const cmd = m[1];
+      i += m[0].length;
+      if (cmd === 'dfrac' || cmd === 'frac' || cmd === 'tfrac' ||
+          cmd === 'cfrac') {
+        const a = texToText(readArg()).trim();
+        const b = texToText(readArg()).trim();
+        out += '(' + a + ')/(' + b + ')';
+        continue;
+      }
+      if (cmd === 'binom') {
+        const a = texToText(readArg()).trim();
+        const b = texToText(readArg()).trim();
+        out += 'C(' + a + ', ' + b + ')';
+        continue;
+      }
+      if (cmd === 'sqrt') {
+        let idx = '';
+        const save = i;
+        while (s[i] === ' ') i++;
+        if (s[i] === '[') {
+          const e = s.indexOf(']', i);
+          if (e > 0) { idx = texToText(s.slice(i + 1, e)).trim(); i = e + 1; }
+          else i = save;
+        }
+        const a = texToText(readArg()).trim();
+        out += (idx ? texScriptText(idx, TEX_SUPER) || idx : '') +
+          '√(' + a + ')';
+        continue;
+      }
+      if (cmd === 'begin' || cmd === 'end') { readArg(); continue; }
+      if (cmd === 'left' || cmd === 'right' || cmd === 'big' ||
+          cmd === 'Big' || cmd === 'bigg' || cmd === 'Bigg' ||
+          cmd === 'bigl' || cmd === 'bigr' || cmd === 'Bigl' ||
+          cmd === 'Bigr' || cmd === 'bigm' || cmd === 'Bigm') {
+        if (s[i] === '.') i++; /* \left. is an invisible delimiter */
+        continue;
+      }
+      if (TEX_SYMBOLS[cmd]) { out += TEX_SYMBOLS[cmd]; continue; }
+      if (TEX_FUNCS.has(cmd)) { out += cmd; continue; }
+      if (['text', 'mathrm', 'mathbf', 'mathit', 'mathbb', 'mathcal',
+           'mathfrak', 'operatorname', 'textbf', 'textit', 'hat', 'bar',
+           'vec', 'tilde', 'overline', 'underline', 'boxed'].includes(cmd)) {
+        out += texToText(readArg());
+        continue;
+      }
+      if (cmd === 'quad' || cmd === 'qquad') { out += ' '; continue; }
+      if (cmd === 'hspace' || cmd === 'vspace' || cmd === 'color') {
+        readArg();
+        continue;
+      }
+      if (cmd === 'displaystyle' || cmd === 'limits' ||
+          cmd === 'nolimits') continue;
+      /* unknown command: drop it, keep a following group's contents */
+      const save = i;
+      while (s[i] === ' ') i++;
+      if (s[i] === '{') {
+        const g = texGroup(s, i);
+        out += texToText(g[0]);
+        i = g[1];
+      } else i = save;
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  return out;
+}
+function problemPreviewText(problem) {
+  const t = texToText(normalizeMathDelims(problem))
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*→\s*/g, '→')
+    .replace(/；\s*；/g, '；')
+    .trim();
+  return t.length > 160 ? t.slice(0, 160) : t;
 }
 function wrongActionsHTML(w) {
   return '<div class="quiz-actions">' +
@@ -3165,7 +3369,7 @@ function phoneWrongHTML() {
       h += '<div class="wrong-item">' +
         '<button class="wrong-item-head" data-wrong-toggle="' + esc(w.id) + '">' +
         '<span class="wrong-tag">' + esc(w.tag || w.chapter) + dueBadgeHTML(w) + '</span>' +
-        '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>' +
+        '<span class="wrong-first">' + esc(problemPreviewText(w.problem)) + '</span></button>' +
         '<div class="wrong-detail" hidden>' + wrongDetailHTML(w) + '</div></div>';
     }
   }
@@ -3185,7 +3389,7 @@ function phoneFavHTML() {
       h += '<div class="wrong-item">' +
         '<button class="wrong-item-head" data-fav-expand="' + esc(f.id) + '">' +
         '<span class="wrong-tag">★ ' + esc(f.tag || f.chapter) + '</span>' +
-        '<span class="wrong-first">' + esc(wrongFirstLine(f.problem)) + '</span></button>' +
+        '<span class="wrong-first">' + esc(problemPreviewText(f.problem)) + '</span></button>' +
         '<div class="wrong-detail" hidden>' + favDetailHTML(f) + '</div></div>';
     }
   }
@@ -3417,7 +3621,7 @@ function buildPracticeSide() {
       h += '<button class="wrong-row' + (w.id === practice.reviewId ? ' on' : '') +
         '" data-wrong-open="' + esc(w.id) + '">' +
         '<span class="wrong-tag">' + esc(w.tag || w.chapter) + dueBadgeHTML(w) + '</span>' +
-        '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>';
+        '<span class="wrong-first">' + esc(problemPreviewText(w.problem)) + '</span></button>';
     }
   }
   h += '</div><div class="side-wrong"><div class="side-sec-title">收藏题（' +
@@ -3429,7 +3633,7 @@ function buildPracticeSide() {
       h += '<button class="wrong-row' + (f.id === practice.favId ? ' on' : '') +
         '" data-fav-open="' + esc(f.id) + '">' +
         '<span class="wrong-tag">★ ' + esc(f.tag || f.chapter) + '</span>' +
-        '<span class="wrong-first">' + esc(wrongFirstLine(f.problem)) + '</span></button>';
+        '<span class="wrong-first">' + esc(problemPreviewText(f.problem)) + '</span></button>';
     }
   }
   side.innerHTML = h + '</div>';
