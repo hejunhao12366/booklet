@@ -45,8 +45,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    row (current chapter + chevron) in both modes and on both layouts, and
    formula bodies are laid out one formula / statement per line (blocks
    split on \n in the data; ' || ' inside a line renders as two cells)
-   instead of one running paragraph) */
-const APP_VERSION = 'V2.1';
+   instead of one running paragraph,
+   V2.2 fixes: collapsed chapter picker no longer leaves a stray white bar
+   under it; example pager restored for cards whose examples arrived merged
+   into one body （例题一（…）：…例题二（…）：… is split back into pages at
+   render time); 泰勒公式与常用麦克劳林展开 merged into one formula entry) */
+const APP_VERSION = 'V2.2';
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -447,9 +451,40 @@ function methodsHTML(methods) {
     return '<p class="mline" style="font-weight:700;margin-top:6px;">' + fmt(l) + '</p>';
   }).join('');
 }
+/* Some cards' examples arrive merged into a single body written as
+   例题一（套路名）：…例题二（套路名）：… (the daily data regeneration only
+   splits on 【例题N · 套路名】 markers, so this older writing style came
+   through as one page and the pager stacked every example vertically).
+   Split such a body back into one page per 例题N（…）： marker, lifting the
+   parenthetical into the page title; wording is otherwise untouched. */
+function splitMergedExamples(body) {
+  const text = String(body || '');
+  const re = /(?:^|\n)例题[一二三四五]（([^）]*)）：/g;
+  const marks = [];
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    marks.push({ at: m.index + (text[m.index] === '\n' ? 1 : 0), title: m[1], bodyAt: m.index + m[0].length });
+  }
+  if (marks.length < 2) return null;
+  const out = [];
+  if (marks[0].at > 0 && text.slice(0, marks[0].at).trim()) {
+    out.push({ title: '', body: text.slice(0, marks[0].at).trim() });
+  }
+  marks.forEach((mk, i) => {
+    const end = i + 1 < marks.length ? marks[i + 1].at : text.length;
+    out.push({ title: mk.title, body: text.slice(mk.bodyAt, end).trim() });
+  });
+  return out;
+}
 function examplesOf(c) {
-  if (Array.isArray(c.examples) && c.examples.length) return c.examples;
-  return [{ title: '', body: c.example || '' }];
+  if (Array.isArray(c.examples) && c.examples.length) {
+    if (c.examples.length === 1) {
+      const split = splitMergedExamples(c.examples[0].body);
+      if (split) return split;
+    }
+    return c.examples;
+  }
+  return splitMergedExamples(c.example) || [{ title: '', body: c.example || '' }];
 }
 function exampleHTML(c) {
   const exs = examplesOf(c);
@@ -459,7 +494,7 @@ function exampleHTML(c) {
   if (dir) state.pagerDir = null;
   let h = '<div class="example-box" data-card="' + c.sortOrder + '">';
   h += '<div class="example-head"><span class="t">例题 · 完整过程</span>';
-  if (ex.title) h += '<span class="method">' + esc(ex.title) + '</span>';
+  if (ex.title) h += '<span class="method">' + fmt(ex.title) + '</span>';
   h += '</div>';
   /* All bodies of this card share one grid cell (.example-stack in CSS):
      the stack is as tall as the tallest example, inactive ones are only
@@ -898,7 +933,7 @@ function buildPrint() {
     const exs = examplesOf(c);
     let exH = '';
     exs.forEach((ex, j) => {
-      exH += '<div class="ex-title">例题' + ['一', '二', '三', '四', '五'][j] + (ex.title ? ' · ' + esc(ex.title) : '') + '</div>' + fmt(ex.body);
+      exH += '<div class="ex-title">例题' + ['一', '二', '三', '四', '五'][j] + (ex.title ? ' · ' + fmt(ex.title) : '') + '</div>' + fmt(ex.body);
     });
     h += sectionHTML('例题 · 完整过程', exH);
     h += sectionHTML('易错点', fmt(c.pitfalls), 'warn');
