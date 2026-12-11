@@ -86,8 +86,15 @@ const $ = (s, r) => (r || document).querySelector(s);
    定界公式（原始 LaTeX 直接显示），渲染入口统一转成 $$...$$ /
    $...$ 再走 KaTeX——既有 $ 内容与真题题干里的 \\( 换行不误伤，
    旧错题本 / 真题解析缓存自动恢复正常显示；出题与解析提示词同时
-   明令禁止这两种定界符 */
-const APP_VERSION = 'V2.8';
+   明令禁止这两种定界符,
+   V2.9 练一练扩功能第一批（刷题体验）：真题自动判分（选择点选提交、
+   填空输入比对带等价写法容错归一化、比对不上自判兜底，解答题
+   保持自评）；做题计时（题目区 mm:ss，统计记平均用时）；分级
+   提示（AI 三级、逐条展开、不泄露答案，真题提示按年份+题号缓存）；
+   错题重练（遮答案重答、做对移出/做错保留更新日期、超 3 天标
+   「该复习了」）；收藏题目（题目区星标，左栏收藏题列表与错题本
+   并列）。统计/错题/收藏同存 localStorage，旧存档兼容 */
+const APP_VERSION = 'V2.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1299,7 +1306,13 @@ loadAISettings();
    previously recorded practice is never lost. */
 const PRACTICE_STATS_KEY = 'zhaozhao.practice.v1';
 const WRONG_CAP = 100;
-const practiceStats = { total: 0, ok: 0, byChapter: {}, wrong: [] };
+const FAV_CAP = 100;
+/* timeTotal/timeCount feed 平均用时； favorites is 收藏题 (same entry
+   shape as wrong). Both default empty so pre-V2.9 saves load intact. */
+const practiceStats = {
+  total: 0, ok: 0, byChapter: {}, wrong: [],
+  timeTotal: 0, timeCount: 0, favorites: [],
+};
 function loadPracticeStats() {
   try {
     const raw = JSON.parse(localStorage.getItem(PRACTICE_STATS_KEY) || 'null');
@@ -1321,16 +1334,29 @@ function loadPracticeStats() {
       practiceStats.wrong = raw.wrong.filter(w =>
         w && typeof w.problem === 'string' && w.problem.trim());
     }
+    if (typeof raw.timeTotal === 'number') practiceStats.timeTotal = raw.timeTotal;
+    if (typeof raw.timeCount === 'number') practiceStats.timeCount = raw.timeCount;
+    if (Array.isArray(raw.favorites)) {
+      practiceStats.favorites = raw.favorites.filter(w =>
+        w && typeof w.problem === 'string' && w.problem.trim());
+    }
   } catch (e) { /* start clean */ }
 }
 function savePracticeStats() {
   try { localStorage.setItem(PRACTICE_STATS_KEY, JSON.stringify(practiceStats)); } catch (e) { /* won't persist */ }
 }
-/* grading a quiz: bump totals + its chapter, and a 没会 also files the
-   problem into the 错题本 (newest last, oldest dropped past the cap) */
-function recordGrade(quiz, ok) {
+/* grading a quiz: bump totals + its chapter (+ elapsed time into the
+   平均用时 pool), and a 没会 also files the problem into the 错题本
+   (newest last, oldest dropped past the cap). opts.wrongId marks a
+   错题重练 grade: 做对 removes that entry instead of filing anything,
+   做错 keeps it and refreshes its date (no duplicate entry). */
+function recordGrade(quiz, ok, seconds, opts) {
   practiceStats.total += 1;
   if (ok) practiceStats.ok += 1;
+  if (typeof seconds === 'number' && isFinite(seconds) && seconds >= 1) {
+    practiceStats.timeTotal += seconds;
+    practiceStats.timeCount += 1;
+  }
   const ch = quiz.chapter || '';
   if (ch) {
     const s = practiceStats.byChapter[ch] ||
@@ -1338,12 +1364,26 @@ function recordGrade(quiz, ok) {
     s.total += 1;
     if (ok) s.ok += 1;
   }
-  if (!ok) {
+  const redoId = opts && opts.wrongId;
+  if (redoId) {
+    if (ok) {
+      practiceStats.wrong = practiceStats.wrong.filter(w => w.id !== redoId);
+    } else {
+      const w = practiceStats.wrong.find(x => x.id === redoId);
+      if (w) {
+        w.date = new Date().toISOString().slice(0, 10);
+        if (!w.solution && quiz.solution) w.solution = quiz.solution;
+        if (!w.answer && quiz.answer) w.answer = quiz.answer;
+      }
+    }
+  } else if (!ok) {
     practiceStats.wrong.push({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       problem: quiz.problem,
       solution: quiz.solution || '',
       answer: quiz.answer || '',
+      qtype: quiz.qtype || '',
+      options: quiz.options || null,
       examYear: quiz.examYear || null,
       examNo: quiz.examNo || null,
       tag: quiz.tag || ch,
@@ -1360,7 +1400,136 @@ function removeWrong(id) {
   practiceStats.wrong = practiceStats.wrong.filter(w => w.id !== id);
   savePracticeStats();
 }
+/* a wrong entry untouched for over 3 days is due for review */
+function wrongDue(w) {
+  if (!w || !w.date) return false;
+  const then = new Date(w.date + 'T00:00:00');
+  if (isNaN(then)) return false;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Math.floor((today - then) / 86400000) > 3;
+}
 loadPracticeStats();
+
+/* ---- 收藏题 (favorite problems, localStorage with the stats) ---- */
+function favKeyOf(e) {
+  return e && e.examYear && e.examNo
+    ? 'exam-' + e.examYear + '-' + e.examNo
+    : 'p:' + (e ? e.problem : '');
+}
+function isFavQuestion(e) {
+  const k = favKeyOf(e);
+  return practiceStats.favorites.some(f => f.key === k);
+}
+function toggleFavQuestion(e) {
+  const k = favKeyOf(e);
+  if (practiceStats.favorites.some(f => f.key === k)) {
+    practiceStats.favorites = practiceStats.favorites.filter(f => f.key !== k);
+  } else {
+    practiceStats.favorites.push(Object.assign({}, e, {
+      key: k,
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      date: new Date().toISOString().slice(0, 10),
+    }));
+    while (practiceStats.favorites.length > FAV_CAP) practiceStats.favorites.shift();
+  }
+  savePracticeStats();
+}
+function removeFav(id) {
+  practiceStats.favorites = practiceStats.favorites.filter(f => f.id !== id);
+  savePracticeStats();
+}
+
+/* ---- 做题计时： one running clock for whichever question is on
+   screen; starts when a question appears, stops on reveal/submit,
+   resets on the next question. The interval only rewrites the
+   [data-timer] text node, never a full render. ---- */
+const quizTimer = { key: '', startedAt: 0, base: 0, running: false, iv: null };
+function fmtClock(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function timerElapsed() {
+  return quizTimer.base +
+    (quizTimer.running ? (Date.now() - quizTimer.startedAt) / 1000 : 0);
+}
+function tickTimer() {
+  const t = fmtClock(timerElapsed());
+  document.querySelectorAll('[data-timer]').forEach(el => { el.textContent = t; });
+}
+function timerStartNew(key) {
+  quizTimer.key = key;
+  quizTimer.base = 0;
+  quizTimer.running = true;
+  quizTimer.startedAt = Date.now();
+  if (!quizTimer.iv) quizTimer.iv = setInterval(tickTimer, 500);
+}
+function timerStop() {
+  if (quizTimer.running) {
+    quizTimer.base = timerElapsed();
+    quizTimer.running = false;
+  }
+  tickTimer();
+  return quizTimer.base;
+}
+function timerSpanHTML(key, storedSec, running) {
+  const live = running && quizTimer.key === key && quizTimer.running;
+  return '<span class="quiz-timer"' + (live ? ' data-timer' : '') + '>' +
+    fmtClock(live ? timerElapsed() : storedSec) + '</span>';
+}
+
+/* ---- 自动判分： fill-in answer comparison with tolerant
+   normalization (spaces / $ / \dfrac / \left\right / \frac12 vs
+   1/2 / sqrt(3) vs \sqrt3 / pi vs \pi / numeric equivalence), so
+   equivalent writings are not marked wrong; anything still
+   unmatched falls back to 我对了/我错了 self-judging in the UI. ---- */
+function normalizeAnswer(s) {
+  let t = String(s == null ? '' : s);
+  t = t.replace(/\$/g, '');
+  t = t.replace(/\\displaystyle|\\limits/g, '');
+  t = t.replace(/\\[dt]frac/g, '\\frac');
+  t = t.replace(/\\(?:left|right|big|Big|bigg|Bigg)\b/g, '');
+  t = t.replace(/\\(?:mathrm|text|operatorname|mathbf|boldsymbol|mathbb)\{([^{}]*)\}/g, '$1');
+  t = t.replace(/\\quad|\\qquad/g, '');
+  t = t.replace(/\\[,;:!]/g, '');
+  let prev;
+  do {
+    prev = t;
+    t = t.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)');
+  } while (t !== prev);
+  t = t.replace(/\\frac(\d)(\d)/g, '($1)/($2)');
+  t = t.replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)').replace(/\\sqrt(\d)/g, 'sqrt($1)');
+  t = t.replace(/\^\{([^{}]+)\}/g, '^($1)').replace(/_\{([^{}]+)\}/g, '_($1)');
+  t = t.replace(/\\pi/g, 'pi');
+  t = t.replace(/\\([a-zA-Z]+)/g, '$1');
+  t = t.replace(/[{}\\]/g, '');
+  t = t.replace(/\((\d+(?:\.\d+)?)\)/g, '$1');
+  t = t.replace(/[，。；、：]/g, '');
+  t = t.replace(/[一-鿿]/g, '');
+  t = t.replace(/（/g, '(').replace(/）/g, ')').replace(/，/g, ',');
+  t = t.replace(/\s+/g, '').toLowerCase();
+  return t;
+}
+function numericValue(t) {
+  let e = t.replace(/pi/g, '(' + Math.PI + ')');
+  if (!/^[\d.+\-*/^()e]+$/.test(e) || !/\d/.test(e)) return null;
+  e = e.replace(/([\d)])e/g, '$1*E').replace(/e(?=[\d(])/g, 'E*')
+    .replace(/e/g, '(' + Math.E + ')');
+  e = e.replace(/([\d)])\(/g, '$1*(').replace(/\^/g, '**');
+  try {
+    const v = Function('"use strict";return(' + e + ')')();
+    return typeof v === 'number' && isFinite(v) ? v : null;
+  } catch (err) { return null; }
+}
+function answersMatch(input, answer) {
+  const a = normalizeAnswer(input);
+  const b = normalizeAnswer(answer);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const na = numericValue(a), nb = numericValue(b);
+  return na != null && nb != null &&
+    Math.abs(na - nb) <= 1e-9 * Math.max(1, Math.abs(nb));
+}
 
 /* one quiz instance's state machine:
    idle → loading → problem → revealed → graded (error from loading) */
@@ -1368,6 +1537,8 @@ function newQuiz() {
   return {
     status: 'idle', tag: '', problem: '', solution: '', error: '', graded: null,
     chapter: '', cardTitle: '', difficulty: '基础',
+    hints: [], hintLoading: false, hintError: '',
+    elapsedSec: 0, timerKey: '',
   };
 }
 const practice = {
@@ -1377,6 +1548,8 @@ const practice = {
   difficulty: '基础',   // '基础' | '中档'
   quiz: newQuiz(),
   reviewId: null,      // 错题本 entry open in the review view (tablet)
+  favId: null,         // 收藏题 entry open in the review view (tablet)
+  redo: null,          // 错题重练 state (see startRedo)
   examYear: '全部年份', // scope=exam: '全部年份' | '2021'..'2026'
   examWay: 'rand',     // scope=exam: 'seq' 整卷顺序 | 'rand' 随机抽题
 };
@@ -1395,6 +1568,14 @@ const exam = {
   solStatus: 'idle',   // idle | loading | done | none | error
   solution: '',
   solError: '',
+  picked: null,        // 选择题： letter chosen before submit
+  fill: '',            // 填空题： typed answer
+  submitted: false,    // 自动判分 submitted (vs peeked via 看答案）
+  correct: null,       // auto-grade result; null while self-judge pending
+  selfJudgePending: false, // 填空比对不上，等我对了/我错了
+  wasGraded: false,    // already graded earlier this session
+  hints: [], hintLoading: false, hintError: '',
+  elapsedSec: 0, timerKey: '',
 };
 function examSolCache() {
   try {
@@ -1411,6 +1592,23 @@ function examSolPut(year, no, text) {
     const cache = examSolCache();
     cache[year + '-' + no] = text;
     localStorage.setItem(EXAM_SOL_KEY, JSON.stringify(cache));
+  } catch (e) { /* won't persist */ }
+}
+/* 分级提示 for 真题 are cached per year+number, like the 解析 */
+const EXAM_HINT_KEY = 'zhaozhao.examHint.v1';
+function examHintGet(year, no) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXAM_HINT_KEY) || 'null');
+    const v = raw && raw[year + '-' + no];
+    return Array.isArray(v) ? v.filter(h => typeof h === 'string') : [];
+  } catch (e) { return []; }
+}
+function examHintPut(year, no, hints) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXAM_HINT_KEY) || 'null');
+    const cache = raw && typeof raw === 'object' ? raw : {};
+    cache[year + '-' + no] = hints;
+    localStorage.setItem(EXAM_HINT_KEY, JSON.stringify(cache));
   } catch (e) { /* won't persist */ }
 }
 async function loadExams() {
@@ -1448,6 +1646,18 @@ function examSetCur(entry) {
   exam.solStatus = 'idle';
   exam.solution = '';
   exam.solError = '';
+  exam.picked = null;
+  exam.fill = '';
+  exam.submitted = false;
+  exam.correct = null;
+  exam.selfJudgePending = false;
+  exam.wasGraded = exam.gradedKeys.has(entry.year + '-' + entry.q.no);
+  exam.hints = examHintGet(entry.year, entry.q.no);
+  exam.hintLoading = false;
+  exam.hintError = '';
+  exam.elapsedSec = 0;
+  exam.timerKey = 'exam-' + entry.year + '-' + entry.q.no + '-' + Date.now();
+  timerStartNew(exam.timerKey);
 }
 function examDrawRandom() {
   const pool = examPool();
@@ -1507,24 +1717,133 @@ async function examExplain() {
   }
   render();
 }
-function examGrade(ok) {
-  if (!exam.cur || !exam.revealed || exam.graded) return;
+function examEntry() {
   const { year, q } = exam.cur;
-  exam.graded = ok ? 'ok' : 'no';
-  exam.gradedKeys.add(year + '-' + q.no);
-  const opts = (q.options && q.options.length)
-    ? '\n' + q.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
-  recordGrade({
-    problem: q.stem + opts,
-    solution: exam.solStatus === 'done' ? exam.solution : '',
+  return {
+    problem: q.stem,
+    solution: exam.solStatus === 'done' ? exam.solution : examSolGet(year, q.no),
     answer: q.answer,
+    qtype: q.type,
+    options: q.options || null,
     examYear: year,
     examNo: q.no,
     tag: year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter,
     chapter: q.chapter,
     cardTitle: '',
     difficulty: '基础',
-  }, ok);
+  };
+}
+/* record the grade once per question per session (auto or self) */
+function examFinishGrade(ok) {
+  const { year, q } = exam.cur;
+  exam.graded = ok ? 'ok' : 'no';
+  if (exam.gradedKeys.has(year + '-' + q.no)) return;
+  exam.gradedKeys.add(year + '-' + q.no);
+  recordGrade(examEntry(), ok, exam.elapsedSec);
+}
+function examGrade(ok) {
+  if (!exam.cur || !exam.revealed || exam.graded) return;
+  examFinishGrade(ok);
+}
+/* 自动判分 submit for 选择/填空： choice compares the letter, fill-in
+   compares normalized text — a mismatch is not auto-failed, it shows
+   the reference answer and waits for 我对了/我错了 self-judging so
+   equivalent writings are never misjudged. */
+function examSubmit() {
+  if (!exam.cur || exam.submitted || exam.revealed) return;
+  const { q } = exam.cur;
+  if (q.type === '选择' && !exam.picked) return;
+  if (q.type === '填空' && !exam.fill.trim()) return;
+  exam.elapsedSec = timerStop();
+  exam.submitted = true;
+  exam.revealed = true;
+  if (q.type === '选择') {
+    exam.correct = exam.picked === q.answer;
+    examFinishGrade(exam.correct);
+  } else if (answersMatch(exam.fill, q.answer)) {
+    exam.correct = true;
+    examFinishGrade(true);
+  } else {
+    exam.correct = null;
+    exam.selfJudgePending = true;
+  }
+  render();
+  examExplain().then(() => render());
+}
+function examSelfJudge(ok) {
+  if (!exam.selfJudgePending) return;
+  exam.selfJudgePending = false;
+  exam.correct = ok;
+  examFinishGrade(ok);
+  render();
+}
+
+/* ---- 分级提示： three levels, one click each, never the answer ---- */
+const HINT_LEVELS = [
+  '只给思路方向：点明这是什么题型、第一步应该想什么，不给具体公式和计算。',
+  '给关键一步：指出关键变形或要用的公式/定理，但不要把题做完。',
+  '给接近完整的方法：列出主要步骤框架（每步做什么），但不写出最终答案。',
+];
+function buildHintPrompt(ctx, level, prevHints) {
+  const system = '你是考研数学二老师，给学生分级提示：只启发，不代做，绝不泄露最终答案。';
+  let user = '题目：\n' + ctx.problem + '\n';
+  if (ctx.answer) user += '参考答案（仅供你把握方向，绝不能告诉学生）：' + ctx.answer + '\n';
+  if (ctx.solution) user += '参考解析（仅供你把握方向，不要照抄，不要泄露最终答案）：\n' + ctx.solution + '\n';
+  if (prevHints.length) {
+    user += '已经给过的提示：\n' + prevHints.map((h, i) => '提示' + (i + 1) + '：' + h).join('\n') + '\n';
+  }
+  user += '现在给第 ' + level + ' 级提示，要求：' + HINT_LEVELS[level - 1] + '\n' +
+    '只输出提示本身，一到三句话，不要重复题目，不要 markdown 代码围栏。' +
+    '公式只能用 LaTeX 的 $...$（行内）与 $$...$$（独立公式）两种定界符，禁止使用 \\[...\\] 或 \\(...\\) 定界符。';
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+/* holder: quiz / exam / redo object carrying hints+hintLoading+hintError;
+   ctx.isCurrent() guards against the question changing mid-flight */
+async function fetchHint(holder, ctx) {
+  if (holder.hintLoading || holder.hints.length >= 3) return;
+  if (!aiCurrent().key) { openAISettings(true); return; }
+  const level = holder.hints.length + 1;
+  holder.hintLoading = true;
+  holder.hintError = '';
+  render();
+  try {
+    const text = (await aiChat(buildHintPrompt(ctx, level, holder.hints), 0.3)).trim();
+    if (!text) throw new Error('empty');
+    if (ctx.isCurrent()) {
+      holder.hints.push(text);
+      if (ctx.cacheKey) examHintPut(ctx.cacheKey.year, ctx.cacheKey.no, holder.hints);
+    }
+  } catch (e) {
+    if (ctx.isCurrent()) {
+      holder.hintError = (e && e.message) || '提示生成失败，请重试。';
+    }
+  }
+  holder.hintLoading = false;
+  render();
+}
+function hintsHTML(holder) {
+  let h = '';
+  holder.hints.forEach((hint, i) => {
+    h += '<div class="hint-item"><span class="hint-lv">提示 ' + (i + 1) + '</span>' +
+      '<span class="hint-text">' + fmt(hint) + '</span></div>';
+  });
+  if (holder.hintError) {
+    h += '<div class="hint-item hint-err">' + esc(holder.hintError) + '</div>';
+  }
+  return h ? '<div class="hint-list">' + h + '</div>' : '';
+}
+function hintButtonHTML(holder, actAttr) {
+  if (holder.hints.length >= 3) return '';
+  const label = holder.hintLoading ? '提示生成中…'
+    : holder.hints.length ? '再提示（' + (holder.hints.length + 1) + '/3）' : '提示';
+  return '<button class="btn btn-ghost" ' + actAttr +
+    (holder.hintLoading ? ' disabled' : '') + '>' + label + '</button>';
+}
+/* 收藏星标 for a question area; entry is what gets stored */
+function favStarHTML(entry, actAttr) {
+  const on = isFavQuestion(entry);
+  return '<button class="mark-btn fav' + (on ? ' on' : '') + '" ' + actAttr +
+    ' aria-label="收藏这道题" title="收藏这道题">' + STAR_SVG + '</button>';
 }
 const cardAI = {};     // card title -> {difficulty, quiz}
 function cardAIState(c) {
@@ -1643,7 +1962,13 @@ async function runQuiz(quiz, opts) {
     quiz.chapter = opts.card ? opts.card.chapter : (opts.chapter || '');
     quiz.cardTitle = opts.card ? opts.card.title : '';
     quiz.difficulty = opts.difficulty || '基础';
+    quiz.hints = [];
+    quiz.hintLoading = false;
+    quiz.hintError = '';
+    quiz.elapsedSec = 0;
+    quiz.timerKey = 'quiz-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
     quiz.status = 'problem';
+    timerStartNew(quiz.timerKey);
   } catch (e) {
     quiz.status = 'error';
     quiz.error = (e && e.message) || '出题失败，请重试。';
@@ -1654,7 +1979,22 @@ function gradeQuiz(quiz, ok) {
   if (quiz.status !== 'revealed') return;
   quiz.status = 'graded';
   quiz.graded = ok ? 'ok' : 'no';
-  recordGrade(quiz, ok);
+  recordGrade(quiz, ok, quiz.elapsedSec);
+}
+function quizFavEntry(quiz) {
+  return {
+    problem: quiz.problem,
+    solution: quiz.solution || '',
+    answer: '',
+    qtype: '',
+    options: null,
+    examYear: null,
+    examNo: null,
+    tag: quiz.tag || quiz.chapter,
+    chapter: quiz.chapter || '',
+    cardTitle: quiz.cardTitle || '',
+    difficulty: quiz.difficulty || '基础',
+  };
 }
 /* problem statement: plain paragraphs (one per line), KaTeX inline;
    the solution reuses the example block layout (step tags, self-check
@@ -1684,10 +2024,16 @@ function quizBlockHTML(quiz, ctx) {
       '<div class="quiz-actions"><button class="btn btn-ghost" data-ai-act="retry">重试</button></div></div>';
   }
   let h = '<div class="quiz-box">';
-  if (quiz.tag) h += '<div class="quiz-tag">' + esc(quiz.tag) + '</div>';
+  h += '<div class="quiz-head"><span class="quiz-tag">' + esc(quiz.tag) + '</span>' +
+    '<span class="quiz-head-right">' +
+    favStarHTML(quizFavEntry(quiz), 'data-ai-act="fav"') +
+    timerSpanHTML(quiz.timerKey, quiz.elapsedSec, quiz.status === 'problem') +
+    '</span></div>';
   h += '<div class="quiz-problem">' + quizProblemHTML(quiz.problem) + '</div>';
+  h += hintsHTML(quiz);
   if (quiz.status === 'problem') {
-    h += '<div class="quiz-actions"><button class="btn btn-accent" data-ai-act="reveal">看解析</button></div>';
+    h += '<div class="quiz-actions">' + hintButtonHTML(quiz, 'data-ai-act="hint"') +
+      '<button class="btn btn-accent" data-ai-act="reveal">看解析</button></div>';
   } else {
     h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
       '<div class="example-body">' + exampleBodyHTML(quiz.solution) + '</div></div>';
@@ -1754,19 +2100,44 @@ function wrongFirstLine(problem) {
 }
 function wrongActionsHTML(w) {
   return '<div class="quiz-actions">' +
-    '<button class="btn btn-accent" data-wrong-act="remove" data-wrong-id="' + esc(w.id) + '">懂了，移出错题本</button>' +
+    '<button class="btn btn-accent" data-wrong-act="redo" data-wrong-id="' + esc(w.id) + '">重练这道题</button>' +
+    '<button class="btn btn-ghost" data-wrong-act="remove" data-wrong-id="' + esc(w.id) + '">懂了，移出错题本</button>' +
     '<button class="btn btn-ghost" data-wrong-act="again" data-wrong-id="' + esc(w.id) + '">再来一道同类题</button></div>';
 }
-function wrongDetailHTML(w) {
+function dueBadgeHTML(w) {
+  return wrongDue(w) ? '<span class="due-badge">该复习了</span>' : '';
+}
+/* shared detail body for 错题 / 收藏题： problem, options (answer
+   highlighted), reference answer, solution (falling back to the
+   cached 真题解析 when the entry itself carries none) */
+function savedDetailHTML(w) {
   let h = '<div class="quiz-problem">' + quizProblemHTML(w.problem) + '</div>';
+  if (w.options && w.options.length) {
+    h += '<div class="exam-options">' + w.options.map((o, i) => {
+      const letter = 'ABCD'[i];
+      return '<div class="exam-opt' + (w.answer === letter ? ' right' : '') + '">' +
+        '<span class="exam-letter">' + letter + '</span>' +
+        '<span class="exam-opt-body">' + fmt(o) + '</span></div>';
+    }).join('') + '</div>';
+  }
   if (w.answer) {
     h += '<div class="exam-answer">参考答案：<strong>' + fmt(w.answer) + '</strong></div>';
   }
-  if (w.solution) {
+  const sol = w.solution ||
+    (w.examYear && w.examNo ? examSolGet(w.examYear, w.examNo) : '');
+  if (sol) {
     h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
-      '<div class="example-body">' + exampleBodyHTML(w.solution) + '</div></div>';
+      '<div class="example-body">' + exampleBodyHTML(sol) + '</div></div>';
   }
-  return h + wrongActionsHTML(w);
+  return h;
+}
+function wrongDetailHTML(w) {
+  return savedDetailHTML(w) + wrongActionsHTML(w);
+}
+function favDetailHTML(f) {
+  return savedDetailHTML(f) +
+    '<div class="quiz-actions">' +
+    '<button class="btn btn-ghost" data-fav-act="remove" data-fav-id="' + esc(f.id) + '">取消收藏</button></div>';
 }
 /* tablet: review view replaces the controls + quiz area in the right
    pane; the back link at the top always leads back to 出题 */
@@ -1775,8 +2146,16 @@ function reviewHTML(w) {
     '<div class="review-head">' +
     '<button class="link-btn review-back" data-wrong-act="back">← 返回出题</button>' +
     '<span class="quiz-tag">' + esc(w.tag || w.chapter) +
-    (w.date ? ' · ' + esc(w.date) : '') + '</span></div>' +
+    (w.date ? ' · ' + esc(w.date) : '') + '</span>' + dueBadgeHTML(w) + '</div>' +
     wrongDetailHTML(w) + '</div>';
+}
+function favReviewHTML(f) {
+  return '<div class="quiz-box review-box">' +
+    '<div class="review-head">' +
+    '<button class="link-btn review-back" data-fav-act="back">← 返回出题</button>' +
+    '<span class="quiz-tag">★ ' + esc(f.tag || f.chapter) +
+    (f.date ? ' · ' + esc(f.date) : '') + '</span></div>' +
+    favDetailHTML(f) + '</div>';
 }
 /* phone: collapsible 错题本 under the quiz area, items expand in place
    (hidden on tablet, where the sidebar carries the list instead) */
@@ -1793,9 +2172,29 @@ function phoneWrongHTML() {
     for (const w of wrong.slice().reverse()) {
       h += '<div class="wrong-item">' +
         '<button class="wrong-item-head" data-wrong-toggle="' + esc(w.id) + '">' +
-        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + '</span>' +
+        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + dueBadgeHTML(w) + '</span>' +
         '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>' +
         '<div class="wrong-detail" hidden>' + wrongDetailHTML(w) + '</div></div>';
+    }
+  }
+  return h + '</div></div></div>';
+}
+function phoneFavHTML() {
+  const favs = practiceStats.favorites;
+  let h = '<div class="wrong-book" id="favBook">' +
+    '<button class="wrong-book-head" data-fav-book-head aria-expanded="false">' +
+    '<span>收藏题（' + favs.length + '）</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="wrong-book-wrap"><div class="wrong-book-list">';
+  if (!favs.length) {
+    h += '<div class="side-wrong-empty">还没有收藏题，题目区的星标可以收藏</div>';
+  } else {
+    for (const f of favs.slice().reverse()) {
+      h += '<div class="wrong-item">' +
+        '<button class="wrong-item-head" data-fav-expand="' + esc(f.id) + '">' +
+        '<span class="wrong-tag">★ ' + esc(f.tag || f.chapter) + '</span>' +
+        '<span class="wrong-first">' + esc(wrongFirstLine(f.problem)) + '</span></button>' +
+        '<div class="wrong-detail" hidden>' + favDetailHTML(f) + '</div></div>';
     }
   }
   return h + '</div></div></div>';
@@ -1809,7 +2208,9 @@ function buildPracticeSide() {
   const rate = st.total ? Math.round(st.ok / st.total * 100) + '%' : '—';
   let h = '<div class="side-stats"><div class="side-sec-title">统计</div>' +
     '<div class="side-stats-main">已练 ' + st.total + ' 题 · 会了 ' + st.ok + ' 题</div>' +
-    '<div class="side-stats-rate">正确率 ' + rate + '</div>';
+    '<div class="side-stats-rate">正确率 ' + rate +
+    (st.timeCount ? ' · 平均用时 ' + fmtClock(st.timeTotal / st.timeCount) : '') +
+    '</div>';
   const order = fChapters.map(ch => ch.name)
     .concat(Object.keys(st.byChapter).filter(ch => !fChapters.some(f => f.name === ch)));
   for (const ch of order) {
@@ -1826,16 +2227,39 @@ function buildPracticeSide() {
     for (const w of st.wrong.slice().reverse()) {
       h += '<button class="wrong-row' + (w.id === practice.reviewId ? ' on' : '') +
         '" data-wrong-open="' + esc(w.id) + '">' +
-        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + '</span>' +
+        '<span class="wrong-tag">' + esc(w.tag || w.chapter) + dueBadgeHTML(w) + '</span>' +
         '<span class="wrong-first">' + esc(wrongFirstLine(w.problem)) + '</span></button>';
+    }
+  }
+  h += '</div><div class="side-wrong"><div class="side-sec-title">收藏题（' +
+    st.favorites.length + '）</div>';
+  if (!st.favorites.length) {
+    h += '<div class="side-wrong-empty">还没有收藏题</div>';
+  } else {
+    for (const f of st.favorites.slice().reverse()) {
+      h += '<button class="wrong-row' + (f.id === practice.favId ? ' on' : '') +
+        '" data-fav-open="' + esc(f.id) + '">' +
+        '<span class="wrong-tag">★ ' + esc(f.tag || f.chapter) + '</span>' +
+        '<span class="wrong-first">' + esc(wrongFirstLine(f.problem)) + '</span></button>';
     }
   }
   side.innerHTML = h + '</div>';
   side.onclick = (ev) => {
-    const b = ev.target.closest('[data-wrong-open]');
-    if (!b) return;
-    practice.reviewId = b.dataset.wrongOpen;
-    render();
+    const wb = ev.target.closest('[data-wrong-open]');
+    if (wb) {
+      practice.reviewId = wb.dataset.wrongOpen;
+      practice.favId = null;
+      practice.redo = null;
+      render();
+      return;
+    }
+    const fb = ev.target.closest('[data-fav-open]');
+    if (fb) {
+      practice.favId = fb.dataset.favOpen;
+      practice.reviewId = null;
+      practice.redo = null;
+      render();
+    }
   };
 }
 /* 再来一道同类题 from a wrong entry: same card type when it came from
@@ -1851,6 +2275,166 @@ function regenerateFromWrong(w) {
     if (w.chapter) practice.chapter = w.chapter;
   }
   runQuiz(practice.quiz, practiceGenerateOpts());
+}
+
+/* ---- 错题重练： re-answer a wrong entry with the answer hidden;
+   选择/填空 auto-grade like 真题， everything else self-grades after
+   reveal. 做对 removes the entry, 做错 keeps it with today's date. ---- */
+async function startRedo(w) {
+  let qtype = w.qtype || '';
+  let options = w.options || null;
+  let answer = w.answer || '';
+  let problem = w.problem;
+  if (w.examYear && w.examNo) {
+    if (!exam.data) await loadExams();
+    const y = exam.data && exam.data.years.find(v => v.year === w.examYear);
+    const q = y && y.questions.find(x => x.no === w.examNo);
+    if (q) { qtype = q.type; options = q.options || null; answer = q.answer; problem = q.stem; }
+  }
+  practice.redo = {
+    wrongId: w.id,
+    problem,
+    solution: w.solution ||
+      (w.examYear && w.examNo ? examSolGet(w.examYear, w.examNo) : ''),
+    answer, qtype, options,
+    examYear: w.examYear || null, examNo: w.examNo || null,
+    tag: w.tag || w.chapter, chapter: w.chapter || '',
+    cardTitle: w.cardTitle || '', difficulty: w.difficulty || '基础',
+    picked: null, fill: '', submitted: false, revealed: false,
+    correct: null, selfJudgePending: false, graded: null,
+    hints: [], hintLoading: false, hintError: '',
+    elapsedSec: 0,
+    timerKey: 'redo-' + w.id + '-' + Date.now(),
+  };
+  practice.reviewId = null;
+  practice.favId = null;
+  timerStartNew(practice.redo.timerKey);
+  render();
+}
+function redoFinishGrade(ok) {
+  const r = practice.redo;
+  r.graded = ok ? 'ok' : 'no';
+  recordGrade(r, ok, r.elapsedSec, { wrongId: r.wrongId });
+}
+function redoSubmit() {
+  const r = practice.redo;
+  if (!r || r.submitted || r.revealed) return;
+  if (r.qtype === '选择' && !r.picked) return;
+  if (r.qtype === '填空' && !r.fill.trim()) return;
+  r.elapsedSec = timerStop();
+  r.submitted = true;
+  r.revealed = true;
+  if (r.qtype === '选择') {
+    r.correct = r.picked === r.answer;
+    redoFinishGrade(r.correct);
+  } else if (answersMatch(r.fill, r.answer)) {
+    r.correct = true;
+    redoFinishGrade(true);
+  } else {
+    r.correct = null;
+    r.selfJudgePending = true;
+  }
+  render();
+}
+function redoSelfJudge(ok) {
+  const r = practice.redo;
+  if (!r || !r.selfJudgePending) return;
+  r.selfJudgePending = false;
+  r.correct = ok;
+  redoFinishGrade(ok);
+  render();
+}
+function redoReveal() {
+  const r = practice.redo;
+  if (!r || r.revealed) return;
+  r.elapsedSec = timerStop();
+  r.revealed = true;
+  render();
+}
+function redoGrade(ok) {
+  const r = practice.redo;
+  if (!r || !r.revealed || r.graded) return;
+  redoFinishGrade(ok);
+  render();
+}
+/* options as pickable buttons before submit, static with the right
+   one highlighted (and a wrong pick marked red) after */
+function optionsHTML(options, picked, revealed, answer, pickAttr) {
+  return '<div class="exam-options">' + options.map((o, i) => {
+    const letter = 'ABCD'[i];
+    let cls = 'exam-opt';
+    if (revealed && answer === letter) cls += ' right';
+    else if (revealed && picked === letter) cls += ' wrongpick';
+    else if (!revealed && picked === letter) cls += ' picked';
+    return '<button type="button" class="' + cls + '" ' + pickAttr + '="' + letter + '"' +
+      (revealed ? ' disabled' : '') + '>' +
+      '<span class="exam-letter">' + letter + '</span>' +
+      '<span class="exam-opt-body">' + fmt(o) + '</span></button>';
+  }).join('') + '</div>';
+}
+function fillInputHTML(value, submitted, ctx) {
+  if (submitted) {
+    return '<div class="fill-yours">你的答案：<strong>' + esc(value) + '</strong></div>';
+  }
+  return '<div class="fill-row"><input class="fill-input" data-fill="' + ctx +
+    '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+    'placeholder="填你的答案，如 1/2、sqrt(3)、pi/12、e^(1/2)" value="' +
+    esc(value).replace(/"/g, '&quot;') + '"></div>';
+}
+function judgeBannerHTML(correct, selfJudgePending) {
+  if (selfJudgePending) {
+    return '<div class="judge-banner pending">和参考答案写法不一致，对照一下再自判：</div>';
+  }
+  if (correct === true) return '<div class="judge-banner ok">答对了 ✓</div>';
+  if (correct === false) return '<div class="judge-banner no">答错了</div>';
+  return '';
+}
+function redoHTML(r) {
+  let h = '<div class="quiz-box review-box">';
+  h += '<div class="review-head">' +
+    '<button class="link-btn review-back" data-redo-act="back">← 返回出题</button>' +
+    '<span class="quiz-tag">错题重练 · ' + esc(r.tag) + '</span>' +
+    '<span class="quiz-head-right">' +
+    timerSpanHTML(r.timerKey, r.elapsedSec, !r.revealed) + '</span></div>';
+  h += '<div class="quiz-problem">' + quizProblemHTML(r.problem) + '</div>';
+  if (r.options && r.options.length) {
+    h += optionsHTML(r.options, r.picked, r.revealed, r.answer, 'data-redo-pick');
+  }
+  if (r.qtype === '填空') h += fillInputHTML(r.fill, r.submitted, 'redo');
+  h += hintsHTML(r);
+  if (!r.revealed) {
+    h += '<div class="quiz-actions">';
+    if (r.qtype === '选择' || r.qtype === '填空') {
+      h += '<button class="btn btn-accent" data-redo-act="submit">提交判分</button>';
+    }
+    h += hintButtonHTML(r, 'data-redo-act="hint"');
+    h += '<button class="btn ' +
+      (r.qtype === '选择' || r.qtype === '填空' ? 'btn-ghost' : 'btn-accent') +
+      '" data-redo-act="reveal">看答案与解析</button></div>';
+  } else {
+    h += judgeBannerHTML(r.correct, r.selfJudgePending);
+    if (r.answer) {
+      h += '<div class="exam-answer">参考答案：<strong>' + fmt(r.answer) + '</strong></div>';
+    }
+    if (r.solution) {
+      h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+        '<div class="example-body">' + exampleBodyHTML(r.solution) + '</div></div>';
+    }
+    if (r.selfJudgePending) {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-redo-act="self-ok">我对了（等价写法）</button>' +
+        '<button class="btn btn-ghost" data-redo-act="self-no">我错了</button></div>';
+    } else if (r.graded) {
+      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+        (r.graded === 'ok' ? '做对了，已移出错题本 ✓' : '还不对，留在错题本里，下次再练') +
+        '</span><button class="btn btn-accent" data-redo-act="back">返回</button></div>';
+    } else {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-redo-act="ok">会了，移出错题本</button>' +
+        '<button class="btn btn-ghost" data-redo-act="no">没会，保留</button></div>';
+    }
+  }
+  return h + '</div>';
 }
 /* ---- 真题 question area ---- */
 function examBlockHTML() {
@@ -1869,21 +2453,29 @@ function examBlockHTML() {
   const { year, q } = exam.cur;
   const total = (exam.data.years.find(y => y.year === year) || { questions: [] }).questions.length;
   let h = '<div class="quiz-box">';
-  h += '<div class="quiz-tag">' + year + ' 真题 · 第 ' + q.no + '/' + total + ' 题 · ' +
-    esc(q.type) + '题（' + q.score + ' 分）· ' + esc(q.chapter) + '</div>';
+  h += '<div class="quiz-head"><span class="quiz-tag">' + year + ' 真题 · 第 ' + q.no + '/' + total + ' 题 · ' +
+    esc(q.type) + '题（' + q.score + ' 分）· ' + esc(q.chapter) + '</span>' +
+    '<span class="quiz-head-right">' +
+    favStarHTML(examEntry(), 'data-exam-act="fav"') +
+    timerSpanHTML(exam.timerKey, exam.elapsedSec, !exam.revealed) +
+    '</span></div>';
   h += '<div class="quiz-problem">' + quizProblemHTML(q.stem) + '</div>';
   if (q.options && q.options.length) {
-    h += '<div class="exam-options">' + q.options.map((o, i) => {
-      const letter = 'ABCD'[i];
-      const right = exam.revealed && q.answer === letter;
-      return '<div class="exam-opt' + (right ? ' right' : '') + '">' +
-        '<span class="exam-letter">' + letter + '</span>' +
-        '<span class="exam-opt-body">' + fmt(o) + '</span></div>';
-    }).join('') + '</div>';
+    h += optionsHTML(q.options, exam.picked, exam.revealed, q.answer, 'data-exam-pick');
   }
+  if (q.type === '填空') h += fillInputHTML(exam.fill, exam.submitted, 'exam');
+  h += hintsHTML(exam);
   if (!exam.revealed) {
-    h += '<div class="quiz-actions"><button class="btn btn-accent" data-exam-act="reveal">看答案与解析</button></div>';
+    h += '<div class="quiz-actions">';
+    if (q.type === '选择' || q.type === '填空') {
+      h += '<button class="btn btn-accent" data-exam-act="submit">提交判分</button>';
+    }
+    h += hintButtonHTML(exam, 'data-exam-act="hint"');
+    h += '<button class="btn ' +
+      (q.type === '选择' || q.type === '填空' ? 'btn-ghost' : 'btn-accent') +
+      '" data-exam-act="reveal">看答案与解析</button></div>';
   } else {
+    h += judgeBannerHTML(exam.correct, exam.selfJudgePending);
     h += '<div class="exam-answer">参考答案：<strong>' + fmt(q.answer) + '</strong></div>';
     if (exam.solStatus === 'done') {
       h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
@@ -1897,9 +2489,15 @@ function examBlockHTML() {
       h += '<div class="quiz-solution"><div class="exam-sol-hint">' +
         '填了 AI 的 API Key 后，这里会按固定套路生成分步解析（点右上角齿轮设置）。</div></div>';
     }
-    if (exam.graded) {
+    if (exam.selfJudgePending) {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-exam-act="self-ok">我对了（等价写法）</button>' +
+        '<button class="btn btn-ghost" data-exam-act="self-no">我错了</button></div>';
+    } else if (exam.graded) {
       h += '<div class="quiz-actions"><span class="quiz-graded">' +
-        (exam.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') + '</span></div>';
+        (exam.wasGraded ? '这道刚才记过了'
+          : exam.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') +
+        '</span></div>';
     } else if (exam.gradedKeys.has(year + '-' + q.no)) {
       h += '<div class="quiz-actions"><span class="quiz-graded">这道刚才记过了</span></div>';
     } else {
@@ -1929,13 +2527,22 @@ function renderPractice() {
     GEAR_SVG + '</button></div>';
   h += '<div class="practice-stats">' +
     (practiceStats.total
-      ? '已练 ' + practiceStats.total + ' 题 · 会了 ' + practiceStats.ok + ' 题'
+      ? '已练 ' + practiceStats.total + ' 题 · 会了 ' + practiceStats.ok + ' 题' +
+        (practiceStats.timeCount
+          ? ' · 平均用时 ' + fmtClock(practiceStats.timeTotal / practiceStats.timeCount) : '')
       : '还没练过，抽一道试试') + '</div>';
   const review = practice.reviewId
     ? practiceStats.wrong.find(w => w.id === practice.reviewId) : null;
   if (practice.reviewId && !review) practice.reviewId = null;
-  if (review) {
+  const favReview = practice.favId
+    ? practiceStats.favorites.find(f => f.id === practice.favId) : null;
+  if (practice.favId && !favReview) practice.favId = null;
+  if (practice.redo) {
+    h += redoHTML(practice.redo);
+  } else if (review) {
     h += reviewHTML(review);
+  } else if (favReview) {
+    h += favReviewHTML(favReview);
   } else {
   h += '<div class="practice-controls">';
   h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型'], ['exam', '真题']]
@@ -1974,8 +2581,11 @@ function renderPractice() {
   h += practice.scope === 'exam' ? examBlockHTML() : quizBlockHTML(practice.quiz, 'practice');
   }
   h += phoneWrongHTML();
+  h += phoneFavHTML();
   el.innerHTML = h;
   el.addEventListener('click', onPracticeClick);
+  el.addEventListener('input', onPracticeInput);
+  el.addEventListener('keydown', onPracticeKey);
   content.appendChild(el);
   buildPracticeSide();
   updateChrome();
@@ -2011,7 +2621,62 @@ function onPracticeClick(ev) {
     picker.querySelector('[data-picker-head]').setAttribute('aria-expanded', 'false');
     return;
   }
-  /* 错题本： review back / remove / regenerate, phone collapsible */
+  /* 收藏题： review back / remove, phone collapsible */
+  const favAct = ev.target.closest('[data-fav-act]');
+  if (favAct) {
+    const a = favAct.dataset.favAct;
+    if (a === 'back') { practice.favId = null; render(); }
+    else if (a === 'remove') {
+      removeFav(favAct.dataset.favId);
+      if (practice.favId === favAct.dataset.favId) practice.favId = null;
+      render();
+    }
+    return;
+  }
+  const favBookHead = ev.target.closest('[data-fav-book-head]');
+  if (favBookHead) {
+    const book = favBookHead.closest('.wrong-book');
+    const open = book.classList.toggle('open');
+    favBookHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const favExpand = ev.target.closest('[data-fav-expand]');
+  if (favExpand) {
+    const item = favExpand.closest('.wrong-item');
+    const detail = item.querySelector('.wrong-detail');
+    detail.hidden = !detail.hidden;
+    item.classList.toggle('open', !detail.hidden);
+    return;
+  }
+  /* 错题重练 */
+  const redoPick = ev.target.closest('[data-redo-pick]');
+  if (redoPick && practice.redo && !practice.redo.revealed) {
+    practice.redo.picked = redoPick.dataset.redoPick;
+    render();
+    return;
+  }
+  const redoAct = ev.target.closest('[data-redo-act]');
+  if (redoAct && practice.redo) {
+    const a = redoAct.dataset.redoAct;
+    const r = practice.redo;
+    if (a === 'back') { practice.redo = null; render(); }
+    else if (a === 'submit') redoSubmit();
+    else if (a === 'reveal') redoReveal();
+    else if (a === 'self-ok') redoSelfJudge(true);
+    else if (a === 'self-no') redoSelfJudge(false);
+    else if (a === 'ok') redoGrade(true);
+    else if (a === 'no') redoGrade(false);
+    else if (a === 'hint') {
+      const opts = (r.options && r.options.length)
+        ? '\n选项：\n' + r.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
+      fetchHint(r, {
+        problem: r.problem + opts, answer: r.answer, solution: r.solution,
+        isCurrent: () => practice.redo === r,
+      });
+    }
+    return;
+  }
+  /* 错题本： review back / remove / regenerate / redo, phone collapsible */
   const wrongAct = ev.target.closest('[data-wrong-act]');
   if (wrongAct) {
     const a = wrongAct.dataset.wrongAct;
@@ -2023,6 +2688,9 @@ function onPracticeClick(ev) {
     } else if (a === 'again') {
       const w = practiceStats.wrong.find(x => x.id === wrongAct.dataset.wrongId);
       if (w) regenerateFromWrong(w);
+    } else if (a === 'redo') {
+      const w = practiceStats.wrong.find(x => x.id === wrongAct.dataset.wrongId);
+      if (w) startRedo(w);
     }
     return;
   }
@@ -2059,6 +2727,12 @@ function onPracticeClick(ev) {
     render();
     return;
   }
+  const examPick = ev.target.closest('[data-exam-pick]');
+  if (examPick && exam.cur && !exam.revealed) {
+    exam.picked = examPick.dataset.examPick;
+    render();
+    return;
+  }
   const examAct = ev.target.closest('[data-exam-act]');
   if (examAct) {
     const a = examAct.dataset.examAct;
@@ -2069,7 +2743,21 @@ function onPracticeClick(ev) {
       else { examDrawRandom(); render(); }
     } else if (a === 'prev' && exam.cur) { examSeqGo(exam.cur.q.no - 2); render(); }
     else if (a === 'next' && exam.cur) { examSeqGo(exam.cur.q.no); render(); }
-    else if (a === 'reveal') {
+    else if (a === 'submit') { examSubmit(); }
+    else if (a === 'self-ok') { examSelfJudge(true); }
+    else if (a === 'self-no') { examSelfJudge(false); }
+    else if (a === 'fav' && exam.cur) { toggleFavQuestion(examEntry()); render(); }
+    else if (a === 'hint' && exam.cur) {
+      const { year, q } = exam.cur;
+      const opts = (q.options && q.options.length)
+        ? '\n选项：\n' + q.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
+      fetchHint(exam, {
+        problem: q.stem + opts, answer: q.answer,
+        cacheKey: { year, no: q.no },
+        isCurrent: () => exam.cur && exam.cur.year === year && exam.cur.q.no === q.no,
+      });
+    } else if (a === 'reveal') {
+      exam.elapsedSec = timerStop();
       exam.revealed = true;
       render();
       examExplain().then(() => render());
@@ -2086,8 +2774,33 @@ function onPracticeClick(ev) {
   const a = act.dataset.aiAct;
   if (a === 'settings') openAISettings(false);
   else if (a === 'generate' || a === 'next' || a === 'retry') runQuiz(practice.quiz, practiceGenerateOpts());
-  else if (a === 'reveal') { practice.quiz.status = 'revealed'; render(); }
+  else if (a === 'reveal') {
+    practice.quiz.elapsedSec = timerStop();
+    practice.quiz.status = 'revealed';
+    render();
+  } else if (a === 'hint') {
+    const q = practice.quiz;
+    fetchHint(q, {
+      problem: q.problem, solution: q.solution,
+      isCurrent: () => practice.quiz === q && q.status === 'problem',
+    });
+  } else if (a === 'fav') { toggleFavQuestion(quizFavEntry(practice.quiz)); render(); }
   else if (a === 'ok' || a === 'no') { gradeQuiz(practice.quiz, a === 'ok'); render(); }
+}
+/* 填空输入： keep the typed answer in state across re-renders
+   (hint clicks etc. must not wipe it); Enter submits */
+function onPracticeInput(ev) {
+  const inp = ev.target.closest('[data-fill]');
+  if (!inp) return;
+  if (inp.dataset.fill === 'exam') exam.fill = inp.value;
+  else if (inp.dataset.fill === 'redo' && practice.redo) practice.redo.fill = inp.value;
+}
+function onPracticeKey(ev) {
+  const inp = ev.target.closest('[data-fill]');
+  if (!inp || ev.key !== 'Enter') return;
+  ev.preventDefault();
+  if (inp.dataset.fill === 'exam') examSubmit();
+  else if (inp.dataset.fill === 'redo') redoSubmit();
 }
 
 /* ---- card detail: AI 出一道同类题 ---- */
@@ -2115,7 +2828,17 @@ function onCardAIClick(ev, c) {
   const a = act.dataset.aiAct;
   if (a === 'generate' || a === 'retry') {
     runQuiz(st.quiz, { card: c, difficulty: st.difficulty, tag: c.chapter + ' · ' + c.title });
-  } else if (a === 'reveal') { st.quiz.status = 'revealed'; render(); }
+  } else if (a === 'reveal') {
+    st.quiz.elapsedSec = timerStop();
+    st.quiz.status = 'revealed';
+    render();
+  } else if (a === 'hint') {
+    const q = st.quiz;
+    fetchHint(q, {
+      problem: q.problem, solution: q.solution,
+      isCurrent: () => st.quiz === q && q.status === 'problem',
+    });
+  } else if (a === 'fav') { toggleFavQuestion(quizFavEntry(st.quiz)); render(); }
   else if (a === 'ok' || a === 'no') { gradeQuiz(st.quiz, a === 'ok'); render(); }
   return true;
 }
