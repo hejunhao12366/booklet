@@ -18,6 +18,8 @@ const state = {
   shownDetail: null,       // sortOrder currently shown in detail view (for enter animation)
   chipsOpen: false,
   inPrint: false,
+  printKind: 'cards',    // print view: 'cards' 册子 | 'wrong' 错题本
+  wrongPrintAns: false,  // 错题导出是否带答案/解析
   detailChapter: null,     // tablet detail view: current chapter name
   detailCard: null,        // tablet detail view: selected card sortOrder
   fChapter: null,          // formula mode (tablet): current chapter name
@@ -93,8 +95,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    提示（AI 三级、逐条展开、不泄露答案，真题提示按年份+题号缓存）；
    错题重练（遮答案重答、做对移出/做错保留更新日期、超 3 天标
    「该复习了」）；收藏题目（题目区星标，左栏收藏题列表与错题本
-   并列）。统计/错题/收藏同存 localStorage，旧存档兼容 */
-const APP_VERSION = 'V2.9';
+   并列）。统计/错题/收藏同存 localStorage，旧存档兼容，
+   V3.0 练一练扩功能第二批：整卷模拟考（3 小时倒计时、答题卡、
+   存疑标记、交卷后解答题滑杆自评、成绩单 + 历史成绩趋势、错题
+   自动入本）、真题按题型（pattern 标签）/按章节跨年份专练、错题本
+   导出打印（A4 打印页，可选带答案，下载打印文件 / 直接打印）；
+   真题数据扩到 2011–2026，pattern 缺失的旧数据降级为「其他」 */
+const APP_VERSION = 'V3.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -199,6 +206,7 @@ function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+function escAttr(s) { return esc(s).replace(/"/g, '&quot;'); }
 function fmtInline(text) {
   let h = esc(text);
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -1199,7 +1207,8 @@ function fmtDate(iso) {
   if (p.length !== 3) return iso;
   return p[0] + '年' + parseInt(p[1], 10) + '月' + parseInt(p[2], 10) + '日';
 }
-function enterPrint() {
+function enterPrint(kind) {
+  state.printKind = kind === 'wrong' ? 'wrong' : 'cards';
   state.inPrint = true;
   $('#app').style.display = 'none';
   hideBottomBarNow();
@@ -1214,7 +1223,25 @@ function exitPrint() {
   $('#printView').hidden = true;
   render();
 }
+/* toolbar extras shared by both print kinds: the 错题 kind swaps the
+   chips row / 清空 for 带答案 + 下载打印文件， and 直接打印 replaces
+   the cards' 打印 / 存为 PDF label */
+function syncPrintToolbar() {
+  const wrong = state.printKind === 'wrong';
+  const chipsRow = $('.print-chips-row');
+  if (chipsRow) chipsRow.hidden = wrong;
+  const clear = $('#btnPrintClear');
+  if (clear) clear.hidden = wrong;
+  const ansWrap = $('#wrongAnsWrap');
+  if (ansWrap) ansWrap.hidden = !wrong;
+  const dl = $('#btnDownloadPrint');
+  if (dl) dl.hidden = !wrong;
+  const dp = $('#btnDoPrint');
+  if (dp) dp.textContent = wrong ? '直接打印' : '打印 / 存为 PDF';
+}
 function buildPrint() {
+  syncPrintToolbar();
+  if (state.printKind === 'wrong') { buildWrongPrint(); return; }
   const sel = cards.filter(c => state.selected.has(c.sortOrder));
   $('#printCount').innerHTML = '已选 <b>' + sel.length + '</b> / ' + cards.length + ' 张';
   const t = $('#chipsToggle');
@@ -1255,6 +1282,116 @@ function buildPrint() {
   });
   bk.innerHTML = h;
   typeset(bk);
+}
+
+/* ---- 错题本导出打印： same A4 print view / booklet styling as the
+   card册子； withAns adds 参考答案 + 已缓存解析 (entries without a
+   cached 解析 show the answer only), without it each question gets
+   blank working lines to redo on paper ---- */
+function enterWrongPrint() {
+  state.wrongPrintAns = false;
+  const cb = $('#wrongAnsCheck');
+  if (cb) cb.checked = false;
+  enterPrint('wrong');
+}
+function buildWrongPrintHTML(withAns) {
+  const wrong = practiceStats.wrong;
+  const today = new Date().toISOString().slice(0, 10);
+  let h = '<div class="booklet-cover"><div class="bch">错题本</div>' +
+    '<div class="bmeta">共 ' + wrong.length + ' 道 · ' + fmtDate(today) +
+    (withAns ? ' · 带答案' : '') + '</div></div>';
+  if (!wrong.length) return h + '<div id="emptyState">错题本是空的。</div>';
+  wrong.forEach((w, i) => {
+    h += '<div class="bcard wrong-print-item"><h3><span class="no">' +
+      String(i + 1).padStart(2, '0') + '</span>' +
+      esc(w.tag || w.chapter || '错题') +
+      (w.date ? ' <span class="wp-date">' + esc(w.date) + '</span>' : '') + '</h3>';
+    h += '<div class="quiz-problem">' + quizProblemHTML(w.problem) + '</div>';
+    if (w.options && w.options.length) {
+      h += '<div class="exam-options">' + w.options.map((o, j) => {
+        const letter = 'ABCD'[j];
+        return '<div class="exam-opt' +
+          (withAns && w.answer === letter ? ' right' : '') + '">' +
+          '<span class="exam-letter">' + letter + '</span>' +
+          '<span class="exam-opt-body">' + fmt(o) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    if (withAns) {
+      if (w.answer) {
+        h += '<div class="exam-answer">参考答案：<strong>' + fmt(w.answer) + '</strong></div>';
+      }
+      const sol = w.solution ||
+        (w.examYear && w.examNo ? examSolGet(w.examYear, w.examNo) : '');
+      if (sol) {
+        h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+          '<div class="example-body">' + exampleBodyHTML(sol) + '</div></div>';
+      }
+    } else {
+      h += '<div class="wrong-workspace"></div>';
+    }
+    h += '</div>';
+  });
+  return h;
+}
+function buildWrongPrint() {
+  const n = practiceStats.wrong.length;
+  $('#printCount').innerHTML = '错题 <b>' + n + '</b> 道';
+  const bk = $('#booklet');
+  bk.innerHTML = buildWrongPrintHTML(state.wrongPrintAns);
+  typeset(bk);
+}
+/* standalone print file: the same booklet HTML in a light A4 page with
+   KaTeX from CDN (formulas stay raw TeX if opened offline) */
+function wrongPrintFileHTML(withAns) {
+  return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+    '<title>错题本</title>' +
+    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">' +
+    '<style>@page{size:A4;margin:16mm 14mm}' +
+    'body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;' +
+    'color:#111;background:#fff;font-size:12.5pt;line-height:1.65;margin:0 auto;' +
+    'max-width:820px;padding:24px 18px}' +
+    '.booklet-cover{border-bottom:2.5px solid #111;padding-bottom:12px;margin-bottom:8px}' +
+    '.booklet-cover .bch{font-size:27px;font-weight:800}' +
+    '.booklet-cover .bmeta{color:#444;margin-top:4px}' +
+    '.bcard{border-top:1px solid #bbb;padding:18px 0 6px;break-inside:avoid-page}' +
+    '.bcard h3{font-size:17px;margin:0 0 8px}' +
+    '.bcard h3 .no{color:#c0272d;margin-right:10px}' +
+    '.wp-date{color:#888;font-size:13px;font-weight:400}' +
+    '.quiz-problem{font-size:16px;line-height:1.9;overflow-wrap:break-word}' +
+    '.quiz-problem .ex-block{margin:0 0 8px}' +
+    '.exam-options{display:flex;flex-direction:column;gap:8px;margin-top:14px}' +
+    '.exam-opt{display:flex;gap:10px;padding:9px 12px;border:1px solid #ccc;border-radius:10px}' +
+    '.exam-opt.right{border-color:#36b98a;background:#eefaf4}' +
+    '.exam-letter{font-weight:700;color:#555;width:18px;text-align:center;flex:none}' +
+    '.exam-answer{margin-top:14px}.exam-answer strong{color:#1d7a57}' +
+    '.quiz-solution{margin-top:14px;border-top:1px solid #ddd;padding-top:12px}' +
+    '.quiz-sol-head{font-weight:700;margin-bottom:8px}' +
+    '.ex-hint{background:#fdf6e3;border-left:3px solid #e8b34b;padding:8px 12px;margin:8px 0}' +
+    '.ex-tag{font-weight:700;color:#c0272d;margin-right:8px}' +
+    '.wrong-workspace{height:118px;margin-top:12px;' +
+    'background:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#ddd 29px,#ddd 30px)}' +
+    '.katex-display{overflow-x:auto;padding:2px 0}' +
+    '@media print{body{padding:0;max-width:none}}</style></head><body>' +
+    buildWrongPrintHTML(withAns) +
+    '<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>' +
+    '<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"><\/script>' +
+    '<script>if(window.renderMathInElement)renderMathInElement(document.body,' +
+    '{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],' +
+    'throwOnError:false});<\/script></body></html>';
+}
+function downloadWrongPrint() {
+  if (!practiceStats.wrong.length) return;
+  const blob = new Blob([wrongPrintFileHTML(state.wrongPrintAns)],
+    { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '错题本-' + new Date().toISOString().slice(0, 10) + '.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
 /* ============ AI 出题 （练一练 + 同类题） ============
@@ -1350,6 +1487,43 @@ function savePracticeStats() {
    (newest last, oldest dropped past the cap). opts.wrongId marks a
    错题重练 grade: 做对 removes that entry instead of filing anything,
    做错 keeps it and refreshes its date (no duplicate entry). */
+/* file one problem into the 错题本 (shared by grading and 模拟考）.
+   A 真题 already in the book (same year+number) is refreshed in place
+   — date bumped, missing answer/解析 filled — instead of duplicated. */
+function addWrongEntry(quiz) {
+  if (quiz.examYear && quiz.examNo) {
+    const w = practiceStats.wrong.find(x =>
+      x.examYear === quiz.examYear && x.examNo === quiz.examNo);
+    if (w) {
+      w.date = new Date().toISOString().slice(0, 10);
+      if (!w.solution && quiz.solution) w.solution = quiz.solution;
+      if (!w.answer && quiz.answer) w.answer = quiz.answer;
+      if (!w.options && quiz.options) w.options = quiz.options;
+      if (!w.qtype && quiz.qtype) w.qtype = quiz.qtype;
+      savePracticeStats();
+      return w;
+    }
+  }
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    problem: quiz.problem,
+    solution: quiz.solution || '',
+    answer: quiz.answer || '',
+    qtype: quiz.qtype || '',
+    options: quiz.options || null,
+    examYear: quiz.examYear || null,
+    examNo: quiz.examNo || null,
+    tag: quiz.tag || quiz.chapter || '',
+    chapter: quiz.chapter || '',
+    cardTitle: quiz.cardTitle || '',
+    difficulty: quiz.difficulty || '基础',
+    date: new Date().toISOString().slice(0, 10),
+  };
+  practiceStats.wrong.push(entry);
+  while (practiceStats.wrong.length > WRONG_CAP) practiceStats.wrong.shift();
+  savePracticeStats();
+  return entry;
+}
 function recordGrade(quiz, ok, seconds, opts) {
   practiceStats.total += 1;
   if (ok) practiceStats.ok += 1;
@@ -1377,22 +1551,7 @@ function recordGrade(quiz, ok, seconds, opts) {
       }
     }
   } else if (!ok) {
-    practiceStats.wrong.push({
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      problem: quiz.problem,
-      solution: quiz.solution || '',
-      answer: quiz.answer || '',
-      qtype: quiz.qtype || '',
-      options: quiz.options || null,
-      examYear: quiz.examYear || null,
-      examNo: quiz.examNo || null,
-      tag: quiz.tag || ch,
-      chapter: ch,
-      cardTitle: quiz.cardTitle || '',
-      difficulty: quiz.difficulty || '基础',
-      date: new Date().toISOString().slice(0, 10),
-    });
-    while (practiceStats.wrong.length > WRONG_CAP) practiceStats.wrong.shift();
+    addWrongEntry(Object.assign({}, quiz, { tag: quiz.tag || ch, chapter: ch }));
   }
   savePracticeStats();
 }
@@ -1550,8 +1709,12 @@ const practice = {
   reviewId: null,      // 错题本 entry open in the review view (tablet)
   favId: null,         // 收藏题 entry open in the review view (tablet)
   redo: null,          // 错题重练 state (see startRedo)
-  examYear: '全部年份', // scope=exam: '全部年份' | '2021'..'2026'
-  examWay: 'rand',     // scope=exam: 'seq' 整卷顺序 | 'rand' 随机抽题
+  examYear: '全部年份', // scope=exam: '全部年份' | '2011'..'2026'
+  examWay: 'rand',     // scope=exam: 'seq' 整卷顺序 | 'rand' 随机抽题 |
+                       // 'pattern' 按题型 | 'chapter' 按章节 | 'mock' 模拟考
+  examPattern: null,   // way=pattern: pattern label being drilled
+  examDrillChapter: null, // way=chapter: chapter being drilled (cross-year)
+  mock: null,          // 模拟考 session (see mockStart), null when idle
 };
 /* 真题 mode state: papers lazy-load from exams.json on first entry
    (kept out of data.json, which the daily sync regenerates); the
@@ -1630,8 +1793,58 @@ async function loadExams() {
 function examYears() {
   return exam.data ? exam.data.years.map(y => y.year) : [];
 }
+/* 题型标签： newer papers carry q.pattern; missing/blank degrades to
+   「其他」 so pre-pattern data still drills as one bucket */
+function patternOf(q) {
+  return q && typeof q.pattern === 'string' && q.pattern.trim()
+    ? q.pattern.trim() : '其他';
+}
+function examAllEntries() {
+  const out = [];
+  if (!exam.data) return out;
+  for (const y of exam.data.years) {
+    for (const q of y.questions) out.push({ year: y.year, q });
+  }
+  return out;
+}
+/* pattern picker order: most questions first, 「其他」 always last */
+function examPatternCounts() {
+  const m = new Map();
+  for (const e of examAllEntries()) {
+    const pat = patternOf(e.q);
+    m.set(pat, (m.get(pat) || 0) + 1);
+  }
+  return [...m.entries()].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => ((a.name === '其他') - (b.name === '其他')) ||
+      b.count - a.count || a.name.localeCompare(b.name, 'zh'));
+}
+/* chapter picker order: 高数九章 in book order, 线性代数 last */
+function examChapterCounts() {
+  const m = new Map();
+  for (const e of examAllEntries()) {
+    m.set(e.q.chapter, (m.get(e.q.chapter) || 0) + 1);
+  }
+  const order = fChapters.map(ch => ch.name).concat(['线性代数']);
+  const rank = (name) => {
+    const i = order.indexOf(name);
+    return i < 0 ? order.length : i;
+  };
+  return [...m.entries()].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => rank(a.name) - rank(b.name) ||
+      a.name.localeCompare(b.name, 'zh'));
+}
 function examPool() {
   if (!exam.data) return [];
+  if (practice.examWay === 'pattern') {
+    const pat = practice.examPattern ||
+      (examPatternCounts()[0] || {}).name;
+    return examAllEntries().filter(e => patternOf(e.q) === pat);
+  }
+  if (practice.examWay === 'chapter') {
+    const ch = practice.examDrillChapter ||
+      (examChapterCounts()[0] || {}).name;
+    return examAllEntries().filter(e => e.q.chapter === ch);
+  }
   const out = [];
   for (const y of exam.data.years) {
     if (practice.examYear !== '全部年份' && String(y.year) !== practice.examYear) continue;
@@ -1678,18 +1891,10 @@ function examSeqGo(idx) {
 /* AI 解析 for a 真题： prompt carries stem + options + reference
    answer; the stepped solution must land on that answer. Cached in
    localStorage so each question is generated at most once. */
-async function examExplain() {
-  if (!exam.cur) return;
-  const { year, q } = exam.cur;
-  const cached = examSolGet(year, q.no);
-  if (cached) { exam.solution = cached; exam.solStatus = 'done'; return; }
-  if (!aiCurrent().key) { exam.solStatus = 'none'; return; }
-  exam.solStatus = 'loading';
-  exam.solError = '';
-  render();
+function buildExamSolPrompt(year, q) {
   const opts = (q.options && q.options.length)
     ? '\n选项：\n' + q.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
-  const messages = [
+  return [
     { role: 'system', content: '你是考研数学二老师，讲解真题时按固定套路分步写，结论必须与给定的参考答案一致。' },
     { role: 'user', content:
       '这是 ' + year + ' 年考研数学二真题第 ' + q.no + ' 题（' + q.type + '题，' + q.chapter + '）。\n' +
@@ -1700,8 +1905,18 @@ async function examExplain() {
       '3. 公式只能用 LaTeX 的 $...$（行内）与 $$...$$（独立公式）两种定界符，禁止使用 \\[...\\] 或 \\(...\\) 定界符；\n' +
       '4. 只输出解析正文，不要重复题干，不要 markdown 代码围栏。' },
   ];
+}
+async function examExplain() {
+  if (!exam.cur) return;
+  const { year, q } = exam.cur;
+  const cached = examSolGet(year, q.no);
+  if (cached) { exam.solution = cached; exam.solStatus = 'done'; return; }
+  if (!aiCurrent().key) { exam.solStatus = 'none'; return; }
+  exam.solStatus = 'loading';
+  exam.solError = '';
+  render();
   try {
-    const text = (await aiChat(messages, 0.3)).trim();
+    const text = (await aiChat(buildExamSolPrompt(year, q), 0.3)).trim();
     if (!text) throw new Error('empty');
     /* the question may have changed while generating */
     if (exam.cur && exam.cur.year === year && exam.cur.q.no === q.no) {
@@ -1727,7 +1942,8 @@ function examEntry() {
     options: q.options || null,
     examYear: year,
     examNo: q.no,
-    tag: year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter,
+    tag: year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter +
+      (patternOf(q) !== '其他' ? ' · ' + patternOf(q) : ''),
     chapter: q.chapter,
     cardTitle: '',
     difficulty: '基础',
@@ -2051,6 +2267,490 @@ function quizBlockHTML(quiz, ctx) {
   return h + '</div>';
 }
 
+/* ---- 整卷模拟考： 3 小时整卷，答题卡 + 存疑，交卷后解答题自评 ----
+   State machine: taking → self （解答题逐道自评） → done （成绩单）.
+   选择/填空 auto-grade on submit （填空用与专练相同的归一化比对，
+   比对不上计 0 分、不做自判兜底，考试口径从严）; 解答题 reference
+   answer shown only in the self phase, scored by slider (0..满分，
+   0.5 步进）. Wrong-book filing: 选择/填空判错（含未答）入本，
+   解答自评低于满分 60% 入本； already-filed 真题 refresh in place
+   (addWrongEntry). Mock results do NOT feed the daily practice
+   stats — they keep their own history (zhaozhao.examHistory.v1).
+   Leaving mid-exam needs a second confirm and records nothing.
+   The session is in-memory only: a page refresh loses the exam. */
+const EXAM_HISTORY_KEY = 'zhaozhao.examHistory.v1';
+const MOCK_DURATION_SEC = 3 * 3600;
+const MOCK_URGENT_SEC = 15 * 60;
+let examHistory = [];   // [{date, year, total, full, seconds, parts}]
+function loadExamHistory() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) || 'null');
+    if (Array.isArray(raw)) {
+      examHistory = raw.filter(h => h && typeof h === 'object' &&
+        typeof h.total === 'number' && h.year);
+    }
+  } catch (e) { /* start clean */ }
+}
+function saveExamHistory() {
+  try {
+    localStorage.setItem(EXAM_HISTORY_KEY,
+      JSON.stringify(examHistory.slice(-50)));
+  } catch (e) { /* won't persist */ }
+}
+loadExamHistory();
+let mockTimerIv = null;
+function fmtHMS(sec) {
+  sec = Math.max(0, Math.ceil(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor(sec % 3600 / 60);
+  const s = sec % 60;
+  const pad = (n) => (n < 10 ? '0' : '') + n;
+  return h + ':' + pad(m) + ':' + pad(s);
+}
+function fmtDuration(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.round(sec % 3600 / 60);
+  if (h && m) return h + ' 小时 ' + m + ' 分';
+  if (h) return h + ' 小时';
+  return Math.max(1, m) + ' 分';
+}
+function mockStart(year, opts) {
+  if (!exam.data) return false;
+  const years = exam.data.years;
+  const y = years.find(v => String(v.year) === String(year)) ||
+    years.slice().sort((a, b) => b.year - a.year)[0];
+  if (!y || !y.questions.length) return false;
+  const durationSec = (opts && opts.durationSec) || MOCK_DURATION_SEC;
+  const now = (opts && opts.now) || Date.now();
+  practice.mock = {
+    phase: 'taking',          // taking | self | done
+    year: y.year,
+    questions: y.questions.slice(),
+    idx: 0,
+    ans: y.questions.map(() => ({ picked: null, fill: '', draft: '', done: false })),
+    flagged: y.questions.map(() => false),
+    startedAt: now,
+    durationSec,
+    deadline: now + durationSec * 1000,
+    elapsedSec: 0,
+    autoSubmitted: false,
+    confirm: null,            // 'submit' | 'exit' | null
+    cardOpen: isTablet(),
+    selfList: [],             // question indices of 解答题
+    selfPos: 0,
+    selfScores: {},           // question index -> score (null until rated)
+    results: null,
+    historySaved: false,
+    detailOpen: new Set(),    // 成绩单 expanded question indices
+    sol: {},                  // question index -> {status, text, error}
+  };
+  if (mockTimerIv) clearInterval(mockTimerIv);
+  mockTimerIv = setInterval(mockTick, 500);
+  return true;
+}
+function mockRemainingSec(now) {
+  const m = practice.mock;
+  if (!m) return 0;
+  return Math.max(0, (m.deadline - (now || Date.now())) / 1000);
+}
+function mockTick() {
+  const m = practice.mock;
+  if (!m || m.phase !== 'taking') return;
+  const left = mockRemainingSec();
+  if (left <= 0) {
+    mockSubmit(true);
+    if (state.mode === 'practice') render();
+    return;
+  }
+  document.querySelectorAll('[data-mock-clock]').forEach(el => {
+    el.textContent = fmtHMS(left);
+    el.classList.toggle('urgent', left <= MOCK_URGENT_SEC);
+  });
+}
+function mockAnswered(i) {
+  const m = practice.mock;
+  if (!m) return false;
+  const q = m.questions[i];
+  const a = m.ans[i];
+  if (q.type === '选择') return !!a.picked;
+  if (q.type === '填空') return !!a.fill.trim();
+  return a.done || !!a.draft.trim();
+}
+function mockAnsweredCount() {
+  const m = practice.mock;
+  return m ? m.questions.filter((q, i) => mockAnswered(i)).length : 0;
+}
+function mockGo(i) {
+  const m = practice.mock;
+  if (!m || m.phase !== 'taking') return;
+  m.idx = Math.max(0, Math.min(m.questions.length - 1, i));
+  m.confirm = null;
+}
+function mockSubmit(auto) {
+  const m = practice.mock;
+  if (!m || m.phase !== 'taking') return;
+  m.elapsedSec = Math.min(m.durationSec,
+    Math.max(0, Math.round((Date.now() - m.startedAt) / 1000)));
+  m.autoSubmitted = !!auto;
+  m.confirm = null;
+  m.selfList = m.questions
+    .map((q, i) => q.type === '解答' ? i : -1).filter(i => i >= 0);
+  m.selfPos = 0;
+  m.phase = 'self';
+  if (mockTimerIv) { clearInterval(mockTimerIv); mockTimerIv = null; }
+  if (!m.selfList.length) mockFinish();
+}
+function mockExit() {
+  if (mockTimerIv) { clearInterval(mockTimerIv); mockTimerIv = null; }
+  practice.mock = null;
+}
+function mockSetSelf(i, score) {
+  const m = practice.mock;
+  if (!m) return;
+  const full = m.questions[i].score || 0;
+  const v = Math.round(Number(score) * 2) / 2;
+  m.selfScores[i] = Math.max(0, Math.min(full, isFinite(v) ? v : 0));
+}
+function mockSelfNext() {
+  const m = practice.mock;
+  if (!m || m.phase !== 'self') return false;
+  const i = m.selfList[m.selfPos];
+  if (m.selfScores[i] == null) return false;   // must rate before moving on
+  if (m.selfPos >= m.selfList.length - 1) mockFinish();
+  else m.selfPos += 1;
+  return true;
+}
+function mockComputeResults() {
+  const m = practice.mock;
+  const parts = {
+    '选择': { got: 0, full: 0 },
+    '填空': { got: 0, full: 0 },
+    '解答': { got: 0, full: 0 },
+  };
+  let total = 0, full = 0;
+  const rows = m.questions.map((q, i) => {
+    const a = m.ans[i];
+    let got = 0, correct = false;
+    if (q.type === '选择') {
+      correct = !!a.picked && a.picked === q.answer;
+      got = correct ? q.score : 0;
+    } else if (q.type === '填空') {
+      correct = !!a.fill.trim() && answersMatch(a.fill, q.answer);
+      got = correct ? q.score : 0;
+    } else {
+      got = m.selfScores[i] == null ? 0 : m.selfScores[i];
+      correct = got >= q.score;
+    }
+    const part = parts[q.type] || (parts[q.type] = { got: 0, full: 0 });
+    part.got += got;
+    part.full += q.score;
+    total += got;
+    full += q.score;
+    return { i, q, got, full: q.score, correct, partial: got > 0 && got < q.score };
+  });
+  return { rows, parts, total, full };
+}
+/* 错题入本口径： 选择/填空判错（含未答）入本；解答自评 < 满分 60% 入本 */
+function mockShouldFile(row) {
+  if (row.q.type === '解答') return row.got < row.full * 0.6;
+  return !row.correct;
+}
+function mockFinish() {
+  const m = practice.mock;
+  if (!m || m.phase === 'done') return;
+  m.results = mockComputeResults();
+  m.phase = 'done';
+  for (const row of m.results.rows) {
+    if (!mockShouldFile(row)) continue;
+    const q = row.q;
+    addWrongEntry({
+      problem: q.stem,
+      solution: examSolGet(m.year, q.no),
+      answer: q.answer,
+      qtype: q.type,
+      options: q.options || null,
+      examYear: m.year,
+      examNo: q.no,
+      tag: m.year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter +
+        (patternOf(q) !== '其他' ? ' · ' + patternOf(q) : ''),
+      chapter: q.chapter,
+      cardTitle: '',
+      difficulty: '基础',
+    });
+  }
+  if (!m.historySaved) {
+    m.historySaved = true;
+    examHistory.push({
+      date: new Date().toISOString(),
+      year: m.year,
+      total: m.results.total,
+      full: m.results.full,
+      seconds: m.elapsedSec,
+      parts: m.results.parts,
+    });
+    saveExamHistory();
+  }
+}
+/* AI 解析 on the 成绩单： same prompt + cache as 专练 */
+async function mockExplain(i) {
+  const m = practice.mock;
+  if (!m) return;
+  const q = m.questions[i];
+  const cached = examSolGet(m.year, q.no);
+  if (cached) { m.sol[i] = { status: 'done', text: cached, error: '' }; render(); return; }
+  if (!aiCurrent().key) { m.sol[i] = { status: 'none', text: '', error: '' }; render(); return; }
+  m.sol[i] = { status: 'loading', text: '', error: '' };
+  render();
+  try {
+    const text = (await aiChat(buildExamSolPrompt(m.year, q), 0.3)).trim();
+    if (!text) throw new Error('empty');
+    examSolPut(m.year, q.no, text);
+    if (practice.mock === m) m.sol[i] = { status: 'done', text, error: '' };
+  } catch (e) {
+    if (practice.mock === m) {
+      m.sol[i] = { status: 'error', text: '',
+        error: (e && e.message) || '解析生成失败，请重试。' };
+    }
+  }
+  if (state.mode === 'practice') render();
+}
+/* ---- mock HTML ---- */
+function mockAnswerCardHTML(m) {
+  let h = '<div class="mock-card-wrap' + (m.cardOpen ? ' open' : '') + '">' +
+    '<button class="mock-card-head" data-mock-act="card-toggle" aria-expanded="' +
+    (m.cardOpen ? 'true' : 'false') + '">' +
+    '<span>答题卡 · 已答 ' + mockAnsweredCount() + '/' + m.questions.length + '</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="mock-card-body"><div class="mock-card-grid">';
+  m.questions.forEach((q, i) => {
+    let cls = 'mock-cell';
+    if (mockAnswered(i)) cls += ' answered';
+    if (m.flagged[i]) cls += ' flagged';
+    if (i === m.idx) cls += ' current';
+    h += '<button class="' + cls + '" data-mock-jump="' + i + '">' + q.no + '</button>';
+  });
+  h += '</div><div class="mock-legend">' +
+    '<span><i class="lg answered"></i>已答</span>' +
+    '<span><i class="lg"></i>未答</span>' +
+    '<span><i class="lg flagged"></i>存疑</span></div></div></div>';
+  return h;
+}
+function mockConfirmHTML(m) {
+  if (m.confirm === 'submit') {
+    const left = m.questions.length - mockAnsweredCount();
+    return '<div class="judge-banner pending mock-confirm">' +
+      (left ? '还有 ' + left + ' 题未答，确定交卷？' : '全部答完，确定交卷？') +
+      '<span class="mock-confirm-btns">' +
+      '<button class="btn btn-accent" data-mock-act="submit-confirm">确定交卷</button>' +
+      '<button class="btn btn-ghost" data-mock-act="confirm-cancel">继续做</button>' +
+      '</span></div>';
+  }
+  if (m.confirm === 'exit') {
+    return '<div class="judge-banner pending mock-confirm">' +
+      '退出后这次模拟考不记成绩，确定退出？' +
+      '<span class="mock-confirm-btns">' +
+      '<button class="btn btn-accent" data-mock-act="exit-confirm">确定退出</button>' +
+      '<button class="btn btn-ghost" data-mock-act="confirm-cancel">继续做</button>' +
+      '</span></div>';
+  }
+  return '';
+}
+function mockTakingHTML(m) {
+  const q = m.questions[m.idx];
+  const a = m.ans[m.idx];
+  const left = mockRemainingSec();
+  let h = '<div class="quiz-box mock-box">';
+  h += '<div class="mock-head">' +
+    '<span class="quiz-tag">' + m.year + ' 真题 · 模拟考</span>' +
+    '<span class="mock-clock' + (left <= MOCK_URGENT_SEC ? ' urgent' : '') +
+    '" data-mock-clock>' + fmtHMS(left) + '</span>' +
+    '<button class="link-btn mock-exit" data-mock-act="exit-req">退出</button></div>';
+  h += mockAnswerCardHTML(m);
+  h += mockConfirmHTML(m);
+  /* chapter / pattern tags are hints — hidden until the 成绩单 */
+  h += '<div class="quiz-head"><span class="quiz-tag">第 ' + q.no + ' 题 · ' +
+    esc(q.type) + '题（' + q.score + ' 分）</span></div>';
+  h += '<div class="quiz-problem">' + quizProblemHTML(q.stem) + '</div>';
+  if (q.type === '选择' && q.options && q.options.length) {
+    h += optionsHTML(q.options, a.picked, false, q.answer, 'data-mock-pick');
+  } else if (q.type === '填空') {
+    h += fillInputHTML(a.fill, false, 'mock');
+  } else if (q.type === '解答') {
+    h += '<textarea class="mock-draft" data-mock-draft rows="5" ' +
+      'placeholder="在这里写解答（纸上做也可以，写完点下面「做完了」）">' +
+      esc(a.draft) + '</textarea>';
+    h += '<div class="quiz-actions mock-done-row">' +
+      '<button class="btn ' + (a.done ? 'btn-accent' : 'btn-ghost') +
+      '" data-mock-act="done-toggle">' +
+      (a.done ? '已做完 ✓' : '做完了') + '</button></div>';
+  }
+  h += '<div class="exam-nav mock-nav">' +
+    '<button class="btn btn-ghost" data-mock-act="prev"' +
+    (m.idx <= 0 ? ' disabled' : '') + '>上一题</button>' +
+    '<button class="btn btn-ghost mock-flag' + (m.flagged[m.idx] ? ' on' : '') +
+    '" data-mock-act="flag">' + (m.flagged[m.idx] ? '已存疑' : '存疑') + '</button>' +
+    (m.idx >= m.questions.length - 1
+      ? '<button class="btn btn-accent" data-mock-act="submit-req">交卷</button>'
+      : '<button class="btn btn-ghost" data-mock-act="next">下一题</button>') +
+    '</div>';
+  if (m.idx < m.questions.length - 1) {
+    h += '<div class="mock-submit-row">' +
+      '<button class="link-btn" data-mock-act="submit-req">交卷</button></div>';
+  }
+  return h + '</div>';
+}
+function mockSelfHTML(m) {
+  const i = m.selfList[m.selfPos];
+  const q = m.questions[i];
+  const a = m.ans[i];
+  const score = m.selfScores[i];
+  let h = '<div class="quiz-box mock-box">';
+  h += '<div class="mock-head"><span class="quiz-tag">' + m.year +
+    ' 真题 · 解答题自评（' + (m.selfPos + 1) + '/' + m.selfList.length + '）</span>' +
+    '<span class="mock-used">用时 ' + fmtDuration(m.elapsedSec) + '</span>' +
+    '<button class="link-btn mock-exit" data-mock-act="exit-req">退出</button></div>';
+  h += mockConfirmHTML(m);
+  if (m.autoSubmitted && m.selfPos === 0) {
+    h += '<div class="judge-banner pending">时间到，已自动交卷。</div>';
+  }
+  h += '<div class="quiz-head"><span class="quiz-tag">第 ' + q.no + ' 题 · 解答题（' +
+    q.score + ' 分）· ' + esc(q.chapter) + '</span></div>';
+  h += '<div class="quiz-problem">' + quizProblemHTML(q.stem) + '</div>';
+  if (a.draft.trim()) {
+    h += '<div class="mock-your"><div class="quiz-sol-head">你的解答</div>' +
+      '<div class="mock-your-body">' + quizProblemHTML(a.draft) + '</div></div>';
+  }
+  h += '<div class="exam-answer">参考答案：<strong>' + fmt(q.answer) + '</strong></div>';
+  h += '<div class="mock-self">' +
+    '<div class="mock-self-score"><span data-mock-selfval-display>' +
+    (score == null ? '未评' : score) + '</span>' +
+    '<span class="mock-self-full"> / ' + q.score + ' 分</span></div>' +
+    '<input class="mock-slider" type="range" min="0" max="' + q.score +
+    '" step="0.5" value="' + (score == null ? 0 : score) +
+    '" data-mock-self aria-label="自评得分">' +
+    '<div class="mock-self-quick">' +
+    '<button class="btn btn-ghost" data-mock-selfquick="0">0 分</button>' +
+    '<button class="btn btn-ghost" data-mock-selfquick="' + (q.score / 2) + '">半分</button>' +
+    '<button class="btn btn-ghost" data-mock-selfquick="' + q.score + '">满分</button>' +
+    '</div></div>';
+  h += '<div class="exam-nav mock-nav">' +
+    '<button class="btn btn-ghost" data-mock-act="self-prev"' +
+    (m.selfPos <= 0 ? ' disabled' : '') + '>上一题</button>' +
+    '<button class="btn btn-accent" data-mock-act="self-next"' +
+    (score == null ? ' disabled' : '') + '>' +
+    (m.selfPos >= m.selfList.length - 1 ? '完成自评，看成绩' : '下一题') +
+    '</button></div>';
+  return h + '</div>';
+}
+function mockYourAnswerText(m, row) {
+  const a = m.ans[row.i];
+  const q = row.q;
+  if (q.type === '选择') return a.picked || '未答';
+  if (q.type === '填空') return a.fill.trim() || '未答';
+  return a.draft.trim() ? '' : (a.done ? '（纸上作答）' : '未答');
+}
+function mockDoneHTML(m) {
+  const r = m.results;
+  let h = '<div class="quiz-box mock-box">';
+  h += '<div class="mock-head"><span class="quiz-tag">' + m.year +
+    ' 真题 · 成绩单</span><span class="mock-used">用时 ' +
+    fmtDuration(m.elapsedSec) + (m.autoSubmitted ? ' · 时间到自动交卷' : '') +
+    '</span></div>';
+  h += '<div class="mock-total">' + r.total +
+    '<span class="mock-total-full"> / ' + r.full + '</span></div>';
+  h += '<div class="mock-parts">' + ['选择', '填空', '解答'].map(t => {
+    const p = r.parts[t];
+    if (!p || !p.full) return '';
+    return '<div class="mock-part"><span>' + t + '</span><b>' + p.got +
+      ' / ' + p.full + '</b></div>';
+  }).join('') + '</div>';
+  h += '<div class="mock-rows">';
+  for (const row of r.rows) {
+    const q = row.q;
+    const mark = row.correct ? '<span class="mock-mark ok">✓</span>'
+      : row.partial ? '<span class="mock-mark part">△</span>'
+      : '<span class="mock-mark no">✗</span>';
+    const open = m.detailOpen.has(row.i);
+    h += '<div class="mock-row-wrap">' +
+      '<button class="mock-row" data-mock-detail="' + row.i + '">' +
+      '<span class="mock-row-no">' + q.no + '</span>' + mark +
+      '<span class="mock-row-type">' + esc(q.type) + ' · ' + esc(q.chapter) +
+      (patternOf(q) !== '其他' ? ' · ' + esc(patternOf(q)) : '') + '</span>' +
+      '<span class="mock-row-score">' + row.got + ' / ' + row.full + '</span>' +
+      '<span class="ch-picker-chev">' + (open ? '▴' : '▾') + '</span></button>';
+    if (open) {
+      h += '<div class="mock-row-detail">';
+      h += '<div class="quiz-problem">' + quizProblemHTML(q.stem) + '</div>';
+      if (q.options && q.options.length) {
+        h += optionsHTML(q.options, m.ans[row.i].picked, true, q.answer,
+          'data-mock-pick');
+      }
+      const yours = mockYourAnswerText(m, row);
+      if (yours) h += '<div class="fill-yours">你的答案：<strong>' + esc(yours) + '</strong></div>';
+      if (q.type === '解答' && m.ans[row.i].draft.trim()) {
+        h += '<div class="mock-your"><div class="quiz-sol-head">你的解答</div>' +
+          '<div class="mock-your-body">' + quizProblemHTML(m.ans[row.i].draft) +
+          '</div></div>';
+      }
+      h += '<div class="exam-answer">参考答案：<strong>' + fmt(q.answer) + '</strong></div>';
+      const sol = m.sol[row.i];
+      const cached = examSolGet(m.year, q.no);
+      if (sol && sol.status === 'done') {
+        h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+          '<div class="example-body">' + exampleBodyHTML(sol.text) + '</div></div>';
+      } else if (cached) {
+        h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+          '<div class="example-body">' + exampleBodyHTML(cached) + '</div></div>';
+      } else if (sol && sol.status === 'loading') {
+        h += '<div class="quiz-solution"><div class="quiz-loading">AI 解析生成中<span class="quiz-dots">…</span></div></div>';
+      } else if (sol && sol.status === 'error') {
+        h += '<div class="quiz-solution"><div class="quiz-error">' + esc(sol.error) + '</div>' +
+          '<div class="quiz-actions"><button class="btn btn-ghost" data-mock-explain="' +
+          row.i + '">重试生成解析</button></div></div>';
+      } else if (sol && sol.status === 'none') {
+        h += '<div class="quiz-solution"><div class="exam-sol-hint">' +
+          '填了 AI 的 API Key 后，这里会按固定套路生成分步解析（点右上角齿轮设置）。</div></div>';
+      } else {
+        h += '<div class="quiz-actions"><button class="btn btn-ghost" data-mock-explain="' +
+          row.i + '">看解析</button></div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-mock-act="done-back">返回</button></div>';
+  return h + '</div>';
+}
+function mockHTML() {
+  const m = practice.mock;
+  if (!m) return '';
+  if (m.phase === 'taking') return mockTakingHTML(m);
+  if (m.phase === 'self') return mockSelfHTML(m);
+  return mockDoneHTML(m);
+}
+/* history at the mock entry: last scores as quiet bars + recent list */
+function mockHistoryHTML() {
+  if (!examHistory.length) return '';
+  const recent = examHistory.slice(-10);
+  let h = '<div class="mock-history"><div class="mock-history-title">模拟考成绩</div>';
+  h += '<div class="mock-bars">' + recent.map(rec => {
+    const pct = rec.full ? Math.max(4, Math.round(rec.total / rec.full * 100)) : 4;
+    return '<div class="mock-bar-wrap" title="' + rec.year + ' 卷 · ' +
+      rec.total + '/' + rec.full + '">' +
+      '<div class="mock-bar" style="height:' + pct + '%"></div>' +
+      '<div class="mock-bar-score">' + rec.total + '</div></div>';
+  }).join('') + '</div>';
+  h += examHistory.slice(-5).reverse().map(rec =>
+    '<div class="mock-history-row"><span>' + esc(String(rec.date).slice(0, 10)) +
+    ' · ' + rec.year + ' 卷</span><b>' + rec.total + ' / ' + rec.full +
+    '</b><span class="mock-history-time">' + fmtDuration(rec.seconds) +
+    '</span></div>').join('');
+  return h + '</div>';
+}
+
 /* ---- 练一练 board ---- */
 const GEAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>';
 function practiceGenerateOpts() {
@@ -2078,17 +2778,28 @@ function practiceGenerateOpts() {
    updates the head label, moves the highlight and collapses again.
    groups: [{label|null, items:[value,...]}] */
 function practicePickerHTML(current, groups) {
+  /* items are plain values, or {v, l} when the label carries a count
+     （按题型/按章节专练）; the head shows the current item's label */
+  const norm = (it) => typeof it === 'string' ? { v: it, l: it } : it;
+  let headLabel = current;
+  for (const g of groups) {
+    for (const it of g.items) {
+      const n = norm(it);
+      if (n.v === current) headLabel = n.l;
+    }
+  }
   let h = '<div class="ch-picker practice-picker" id="practicePicker">' +
     '<button class="ch-picker-head" data-picker-head aria-expanded="false">' +
-    '<span class="ch-picker-name">' + esc(current) + '</span>' +
+    '<span class="ch-picker-name">' + esc(headLabel) + '</span>' +
     '<span class="ch-picker-chev">▾</span></button>' +
     '<div class="ch-picker-listwrap"><div class="ch-picker-list">';
   for (const g of groups) {
     if (g.label) h += '<div class="ch-picker-group">' + esc(g.label) + '</div>';
-    for (const v of g.items) {
-      h += '<button class="ch-picker-item' + (v === current ? ' on' : '') +
-        '" data-picker-value="' + esc(v) + '">' +
-        '<span class="ch-picker-iname">' + esc(v) + '</span></button>';
+    for (const it of g.items) {
+      const n = norm(it);
+      h += '<button class="ch-picker-item' + (n.v === current ? ' on' : '') +
+        '" data-picker-value="' + escAttr(n.v) + '">' +
+        '<span class="ch-picker-iname">' + esc(n.l) + '</span></button>';
     }
   }
   return h + '</div></div></div>';
@@ -2162,9 +2873,13 @@ function favReviewHTML(f) {
 function phoneWrongHTML() {
   const wrong = practiceStats.wrong;
   let h = '<div class="wrong-book" id="wrongBook">' +
+    '<div class="wrong-book-headwrap">' +
     '<button class="wrong-book-head" data-wrong-book-head aria-expanded="false">' +
     '<span>错题本（' + wrong.length + '）</span>' +
     '<span class="ch-picker-chev">▾</span></button>' +
+    (wrong.length
+      ? '<button class="link-btn wrong-export" data-wrong-export>导出打印</button>' : '') +
+    '</div>' +
     '<div class="wrong-book-wrap"><div class="wrong-book-list">';
   if (!wrong.length) {
     h += '<div class="side-wrong-empty">还没有错题</div>';
@@ -2219,8 +2934,18 @@ function buildPracticeSide() {
     h += '<div class="side-ch-row"><span class="side-ch-name">' + esc(ch) + '</span>' +
       '<span class="n">练 ' + s.total + ' · 会 ' + s.ok + '</span></div>';
   }
-  h += '</div><div class="side-wrong"><div class="side-sec-title">错题本（' +
-    st.wrong.length + '）</div>';
+  /* during a live mock the 错题本/收藏题 lists stay hidden: they carry
+     answers, and the exam must not leak them */
+  if (practice.mock && practice.mock.phase !== 'done') {
+    side.innerHTML = h + '</div>';
+    side.onclick = null;
+    return;
+  }
+  h += '</div><div class="side-wrong"><div class="side-sec-head">' +
+    '<div class="side-sec-title">错题本（' + st.wrong.length + '）</div>' +
+    (st.wrong.length
+      ? '<button class="link-btn side-export" data-wrong-export>导出打印</button>' : '') +
+    '</div>';
   if (!st.wrong.length) {
     h += '<div class="side-wrong-empty">还没有错题</div>';
   } else {
@@ -2245,6 +2970,7 @@ function buildPracticeSide() {
   }
   side.innerHTML = h + '</div>';
   side.onclick = (ev) => {
+    if (ev.target.closest('[data-wrong-export]')) { enterWrongPrint(); return; }
     const wb = ev.target.closest('[data-wrong-open]');
     if (wb) {
       practice.reviewId = wb.dataset.wrongOpen;
@@ -2445,16 +3171,27 @@ function examBlockHTML() {
     return '<div class="quiz-box"><div class="quiz-error">' + esc(exam.error) + '</div>' +
       '<div class="quiz-actions"><button class="btn btn-ghost" data-exam-act="reload">重试</button></div></div>';
   }
-  if (!exam.cur) {
+  if (practice.examWay === 'mock') {
     return '<div class="quiz-box"><div class="quiz-loading">' +
-      (practice.examWay === 'seq' ? '选好年份，点「从第 1 题开始」整卷做' : '选好年份，点「抽一道」开始') +
-      '</div></div>';
+      '选好年份，点「开始考试」：3 小时整卷，交卷后解答题自评</div></div>' +
+      mockHistoryHTML();
+  }
+  if (!exam.cur) {
+    const tip = practice.examWay === 'seq' ? '选好年份，点「从第 1 题开始」整卷做'
+      : practice.examWay === 'pattern' ? '选好题型，点「抽一道」开始'
+      : practice.examWay === 'chapter' ? '选好章节，点「抽一道」开始'
+      : '选好年份，点「抽一道」开始';
+    return '<div class="quiz-box"><div class="quiz-loading">' + tip + '</div></div>';
   }
   const { year, q } = exam.cur;
   const total = (exam.data.years.find(y => y.year === year) || { questions: [] }).questions.length;
   let h = '<div class="quiz-box">';
+  const pat = patternOf(q);
+  const tagExtra = practice.examWay === 'pattern' ? esc(pat)
+    : esc(q.chapter) + (practice.examWay === 'chapter' && pat !== '其他'
+      ? ' · ' + esc(pat) : '');
   h += '<div class="quiz-head"><span class="quiz-tag">' + year + ' 真题 · 第 ' + q.no + '/' + total + ' 题 · ' +
-    esc(q.type) + '题（' + q.score + ' 分）· ' + esc(q.chapter) + '</span>' +
+    esc(q.type) + '题（' + q.score + ' 分）· ' + tagExtra + '</span>' +
     '<span class="quiz-head-right">' +
     favStarHTML(examEntry(), 'data-exam-act="fav"') +
     timerSpanHTML(exam.timerKey, exam.elapsedSec, !exam.revealed) +
@@ -2526,7 +3263,8 @@ function renderPractice() {
     '<button class="gear-btn" data-ai-act="settings" aria-label="AI 出题设置" title="AI 出题设置">' +
     GEAR_SVG + '</button></div>';
   h += '<div class="practice-stats">' +
-    (practiceStats.total
+    (practice.mock ? ''
+      : practiceStats.total
       ? '已练 ' + practiceStats.total + ' 题 · 会了 ' + practiceStats.ok + ' 题' +
         (practiceStats.timeCount
           ? ' · 平均用时 ' + fmtClock(practiceStats.timeTotal / practiceStats.timeCount) : '')
@@ -2537,7 +3275,9 @@ function renderPractice() {
   const favReview = practice.favId
     ? practiceStats.favorites.find(f => f.id === practice.favId) : null;
   if (practice.favId && !favReview) practice.favId = null;
-  if (practice.redo) {
+  if (practice.mock) {
+    h += mockHTML();
+  } else if (practice.redo) {
     h += redoHTML(practice.redo);
   } else if (review) {
     h += reviewHTML(review);
@@ -2548,26 +3288,57 @@ function renderPractice() {
   h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型'], ['exam', '真题']]
     .map(([v, l]) => '<button class="seg-btn' + (practice.scope === v ? ' on' : '') +
       '" data-scope="' + v + '">' + l + '</button>').join('') + '</div>';
+  if (practice.scope === 'exam') {
+    h += '<div class="seg seg-sm seg-ways">' +
+      [['seq', '整卷顺序'], ['rand', '随机抽题'], ['pattern', '按题型'],
+       ['chapter', '按章节'], ['mock', '模拟考']].map(([v, l]) =>
+        '<button class="seg-btn' + (practice.examWay === v ? ' on' : '') +
+        '" data-exam-way="' + v + '">' + l + '</button>').join('') + '</div>';
+  }
   if (practice.scope === 'chapter') {
     h += practicePickerHTML(practice.chapter,
       [{ label: null, items: fChapters.map(ch => ch.name) }]);
   } else if (practice.scope === 'card') {
     h += practicePickerHTML(practice.cardTitle,
       chapters.map(ch => ({ label: ch.name, items: ch.cards.map(c => c.title) })));
+  } else if (practice.scope === 'exam' && practice.examWay === 'pattern') {
+    const counts = examPatternCounts();
+    if (counts.length && !counts.some(c => c.name === practice.examPattern)) {
+      practice.examPattern = counts[0].name;
+    }
+    h += practicePickerHTML(practice.examPattern || '真题加载中…',
+      [{ label: null, items: counts.map(c =>
+        ({ v: c.name, l: c.name + '（' + c.count + ' 题）' })) }]);
+  } else if (practice.scope === 'exam' && practice.examWay === 'chapter') {
+    const counts = examChapterCounts();
+    if (counts.length && !counts.some(c => c.name === practice.examDrillChapter)) {
+      practice.examDrillChapter = counts[0].name;
+    }
+    h += practicePickerHTML(practice.examDrillChapter || '真题加载中…',
+      [{ label: null, items: counts.map(c =>
+        ({ v: c.name, l: c.name + '（' + c.count + ' 题）' })) }]);
   } else if (practice.scope === 'exam') {
     const years = examYears().slice().sort((a, b) => b - a).map(String);
-    h += practicePickerHTML(practice.examYear,
-      [{ label: null, items: ['全部年份'].concat(years.length ? years : ['2026', '2025', '2024', '2023', '2022', '2021']) }]);
+    const fallback = ['2026', '2025', '2024', '2023', '2022', '2021'];
+    if (practice.examWay === 'mock') {
+      /* a mock is one whole paper: no 全部年份 */
+      if (!years.includes(practice.examYear)) {
+        practice.examYear = years[0] || fallback[0];
+      }
+      h += practicePickerHTML(practice.examYear,
+        [{ label: null, items: years.length ? years : fallback }]);
+    } else {
+      h += practicePickerHTML(practice.examYear,
+        [{ label: null, items: ['全部年份'].concat(years.length ? years : fallback) }]);
+    }
   }
   if (practice.scope === 'exam') {
-    h += '<div class="practice-row"><div class="seg seg-sm">' +
-      [['seq', '整卷顺序'], ['rand', '随机抽题']].map(([v, l]) =>
-        '<button class="seg-btn' + (practice.examWay === v ? ' on' : '') +
-        '" data-exam-way="' + v + '">' + l + '</button>').join('') + '</div>' +
-      '<button class="btn btn-accent practice-go" data-exam-act="draw"' +
+    h += '<button class="btn btn-accent practice-go" data-exam-act="draw"' +
       (exam.loading ? ' disabled' : '') + '>' +
-      (practice.examWay === 'seq' ? '从第 1 题开始' : (exam.cur ? '换一道' : '抽一道')) +
-      '</button></div>';
+      (practice.examWay === 'seq' ? '从第 1 题开始'
+        : practice.examWay === 'mock' ? '开始考试'
+        : (exam.cur ? '换一道' : '抽一道')) +
+      '</button>';
   } else {
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
@@ -2580,8 +3351,11 @@ function renderPractice() {
   h += '</div>';
   h += practice.scope === 'exam' ? examBlockHTML() : quizBlockHTML(practice.quiz, 'practice');
   }
-  h += phoneWrongHTML();
-  h += phoneFavHTML();
+  /* phone books hidden during a live mock (answers must not leak) */
+  if (!practice.mock || practice.mock.phase === 'done') {
+    h += phoneWrongHTML();
+    h += phoneFavHTML();
+  }
   el.innerHTML = h;
   el.addEventListener('click', onPracticeClick);
   el.addEventListener('input', onPracticeInput);
@@ -2605,8 +3379,12 @@ function onPracticeClick(ev) {
   if (pickerItem) {
     const v = pickerItem.dataset.pickerValue;
     if (practice.scope === 'exam') {
-      practice.examYear = v;
-      if (practice.examWay === 'seq' && v === '全部年份') practice.examWay = 'rand';
+      if (practice.examWay === 'pattern') practice.examPattern = v;
+      else if (practice.examWay === 'chapter') practice.examDrillChapter = v;
+      else {
+        practice.examYear = v;
+        if (practice.examWay === 'seq' && v === '全部年份') practice.examWay = 'rand';
+      }
       exam.cur = null;
       render();
       return;
@@ -2647,6 +3425,55 @@ function onPracticeClick(ev) {
     detail.hidden = !detail.hidden;
     item.classList.toggle('open', !detail.hidden);
     return;
+  }
+  /* 错题本导出打印 (phone head button; sidebar has its own handler) */
+  if (ev.target.closest('[data-wrong-export]')) { enterWrongPrint(); return; }
+  /* 整卷模拟考 */
+  const m = practice.mock;
+  if (m) {
+    const jump = ev.target.closest('[data-mock-jump]');
+    if (jump) { mockGo(parseInt(jump.dataset.mockJump, 10)); render(); return; }
+    const pick = ev.target.closest('[data-mock-pick]');
+    if (pick && m.phase === 'taking' && !pick.disabled) {
+      m.ans[m.idx].picked = pick.dataset.mockPick;
+      m.confirm = null;
+      render();
+      return;
+    }
+    const quick = ev.target.closest('[data-mock-selfquick]');
+    if (quick && m.phase === 'self') {
+      mockSetSelf(m.selfList[m.selfPos], parseFloat(quick.dataset.mockSelfquick));
+      render();
+      return;
+    }
+    const detail = ev.target.closest('[data-mock-detail]');
+    if (detail) {
+      const i = parseInt(detail.dataset.mockDetail, 10);
+      m.detailOpen.has(i) ? m.detailOpen.delete(i) : m.detailOpen.add(i);
+      render();
+      return;
+    }
+    const explain = ev.target.closest('[data-mock-explain]');
+    if (explain) { mockExplain(parseInt(explain.dataset.mockExplain, 10)); return; }
+    const mAct = ev.target.closest('[data-mock-act]');
+    if (mAct) {
+      const a = mAct.dataset.mockAct;
+      if (a === 'prev') mockGo(m.idx - 1);
+      else if (a === 'next') mockGo(m.idx + 1);
+      else if (a === 'flag') m.flagged[m.idx] = !m.flagged[m.idx];
+      else if (a === 'card-toggle') m.cardOpen = !m.cardOpen;
+      else if (a === 'done-toggle') m.ans[m.idx].done = !m.ans[m.idx].done;
+      else if (a === 'submit-req') m.confirm = 'submit';
+      else if (a === 'exit-req') m.confirm = 'exit';
+      else if (a === 'confirm-cancel') m.confirm = null;
+      else if (a === 'submit-confirm') mockSubmit(false);
+      else if (a === 'exit-confirm') mockExit();
+      else if (a === 'self-prev') m.selfPos = Math.max(0, m.selfPos - 1);
+      else if (a === 'self-next') mockSelfNext();
+      else if (a === 'done-back') mockExit();
+      render();
+      return;
+    }
   }
   /* 错题重练 */
   const redoPick = ev.target.closest('[data-redo-pick]');
@@ -2719,7 +3546,8 @@ function onPracticeClick(ev) {
   const wayBtn = ev.target.closest('[data-exam-way]');
   if (wayBtn) {
     practice.examWay = wayBtn.dataset.examWay;
-    if (practice.examWay === 'seq' && practice.examYear === '全部年份') {
+    if ((practice.examWay === 'seq' || practice.examWay === 'mock') &&
+        practice.examYear === '全部年份') {
       const years = examYears();
       practice.examYear = years.length ? String(Math.max(...years)) : '2026';
     }
@@ -2739,6 +3567,7 @@ function onPracticeClick(ev) {
     if (a === 'reload') { exam.error = ''; loadExams(); render(); }
     else if (a === 'draw') {
       if (!exam.data) { loadExams(); render(); }
+      else if (practice.examWay === 'mock') { mockStart(practice.examYear); render(); }
       else if (practice.examWay === 'seq') { examSeqGo(0); render(); }
       else { examDrawRandom(); render(); }
     } else if (a === 'prev' && exam.cur) { examSeqGo(exam.cur.q.no - 2); render(); }
@@ -2790,10 +3619,41 @@ function onPracticeClick(ev) {
 /* 填空输入： keep the typed answer in state across re-renders
    (hint clicks etc. must not wipe it); Enter submits */
 function onPracticeInput(ev) {
+  const m = practice.mock;
+  const slider = ev.target.closest('[data-mock-self]');
+  if (slider && m && m.phase === 'self') {
+    const i = m.selfList[m.selfPos];
+    mockSetSelf(i, parseFloat(slider.value));
+    const disp = document.querySelector('[data-mock-selfval-display]');
+    if (disp) disp.textContent = m.selfScores[i];
+    const next = document.querySelector('[data-mock-act="self-next"]');
+    if (next) next.disabled = false;
+    return;
+  }
+  const draft = ev.target.closest('[data-mock-draft]');
+  if (draft && m && m.phase === 'taking') {
+    m.ans[m.idx].draft = draft.value;
+    mockSyncCardCell(m);
+    return;
+  }
   const inp = ev.target.closest('[data-fill]');
   if (!inp) return;
   if (inp.dataset.fill === 'exam') exam.fill = inp.value;
   else if (inp.dataset.fill === 'redo' && practice.redo) practice.redo.fill = inp.value;
+  else if (inp.dataset.fill === 'mock' && m && m.phase === 'taking') {
+    m.ans[m.idx].fill = inp.value;
+    mockSyncCardCell(m);
+  }
+}
+/* live-update the current 答题卡 cell while typing (no full render,
+   so the input keeps focus) */
+function mockSyncCardCell(m) {
+  const cell = document.querySelector('[data-mock-jump="' + m.idx + '"]');
+  if (cell) cell.classList.toggle('answered', mockAnswered(m.idx));
+  const head = document.querySelector('.mock-card-head span');
+  if (head) {
+    head.textContent = '答题卡 · 已答 ' + mockAnsweredCount() + '/' + m.questions.length;
+  }
 }
 function onPracticeKey(ev) {
   const inp = ev.target.closest('[data-fill]');
@@ -2801,6 +3661,10 @@ function onPracticeKey(ev) {
   ev.preventDefault();
   if (inp.dataset.fill === 'exam') examSubmit();
   else if (inp.dataset.fill === 'redo') redoSubmit();
+  else if (inp.dataset.fill === 'mock' && practice.mock) {
+    mockGo(practice.mock.idx + 1);
+    render();
+  }
 }
 
 /* ---- card detail: AI 出一道同类题 ---- */
@@ -2914,7 +3778,18 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#btnBack').onclick = exitPrint;
   $('#btnPrintClear').onclick = () => { state.selected.clear(); buildPrint(); };
   $('#chipsToggle').onclick = () => { state.chipsOpen = !state.chipsOpen; buildPrint(); };
-  $('#btnDoPrint').onclick = () => { if (state.selected.size) window.print(); };
+  $('#btnDoPrint').onclick = () => {
+    if (state.printKind === 'wrong') {
+      if (practiceStats.wrong.length) window.print();
+    } else if (state.selected.size) window.print();
+  };
+  const dlBtn = $('#btnDownloadPrint');
+  if (dlBtn) dlBtn.onclick = downloadWrongPrint;
+  const ansCheck = $('#wrongAnsCheck');
+  if (ansCheck) ansCheck.onchange = () => {
+    state.wrongPrintAns = ansCheck.checked;
+    buildPrint();
+  };
   $('#sideVersion').textContent = APP_VERSION;
   $('#footVersion').textContent = APP_VERSION;
   const sideToggle = $('#sideToggle');
