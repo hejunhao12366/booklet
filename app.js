@@ -100,8 +100,18 @@ const $ = (s, r) => (r || document).querySelector(s);
    存疑标记、交卷后解答题滑杆自评、成绩单 + 历史成绩趋势、错题
    自动入本）、真题按题型（pattern 标签）/按章节跨年份专练、错题本
    导出打印（A4 打印页，可选带答案，下载打印文件 / 直接打印）；
-   真题数据扩到 2011–2026，pattern 缺失的旧数据降级为「其他」 */
-const APP_VERSION = 'V3.0';
+   真题数据扩到 2011–2026，pattern 缺失的旧数据降级为「其他」,
+   V3.1 练一练扩功能第三批（智能分析）：薄弱点分析（按章节/题型
+   正确率排行，练满 3 题才纳入）+ 智能组卷（一键 10 题真题按
+   薄弱章节/题型加权抽题不重复，逐题判分计时入错题本，做完小结；
+   数据不足时按题型卡所在章出题）；AI 出题难度自适应（默认开，
+   连对 3 题升中档、连错 2 题降基础，手动选难度优先到下一次判分，
+   真题不受影响）；进度图表（近 14 天练习量柱 + 正确率线、九章
+   +线代掌握度横条，纯 SVG/CSS 手绘）；每日目标（默认 5 题，
+   设置里可改 3/5/10，顶部进度 + 连续达标天数，今日推荐按进度
+   章节与薄弱点混合抽真题，全部自动记录）。统计结构扩展
+   byType/daily/goal/adaptive 并兼容旧存档（新维度从现在起记） */
+const APP_VERSION = 'V3.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1449,22 +1459,45 @@ const FAV_CAP = 100;
 const practiceStats = {
   total: 0, ok: 0, byChapter: {}, wrong: [],
   timeTotal: 0, timeCount: 0, favorites: [],
+  /* V3.1: byType （题型 pattern/卡标题）, daily （日期→练/会）,
+     goalTarget/goalDone （每日目标）, adaptive （难度自适应开关+连对连错） */
+  byType: {}, daily: {}, goalTarget: 5, goalDone: [],
+  adaptive: { on: true, streak: 0 },
 };
+function loadCountMap(raw) {
+  const out = {};
+  if (raw && typeof raw === 'object') {
+    for (const k of Object.keys(raw)) {
+      const v = raw[k];
+      if (v && typeof v.total === 'number') {
+        out[k] = { total: v.total, ok: typeof v.ok === 'number' ? v.ok : 0 };
+      }
+    }
+  }
+  return out;
+}
 function loadPracticeStats() {
   try {
     const raw = JSON.parse(localStorage.getItem(PRACTICE_STATS_KEY) || 'null');
     if (!raw || typeof raw !== 'object') return;
     if (typeof raw.total === 'number') practiceStats.total = raw.total;
     if (typeof raw.ok === 'number') practiceStats.ok = raw.ok;
-    if (raw.byChapter && typeof raw.byChapter === 'object') {
-      for (const ch of Object.keys(raw.byChapter)) {
-        const s = raw.byChapter[ch];
-        if (s && typeof s.total === 'number') {
-          practiceStats.byChapter[ch] = {
-            total: s.total,
-            ok: typeof s.ok === 'number' ? s.ok : 0,
-          };
-        }
+    practiceStats.byChapter = loadCountMap(raw.byChapter);
+    practiceStats.byType = loadCountMap(raw.byType);
+    practiceStats.daily = loadCountMap(raw.daily);
+    if ([3, 5, 10].includes(raw.goalTarget)) {
+      practiceStats.goalTarget = raw.goalTarget;
+    }
+    if (Array.isArray(raw.goalDone)) {
+      practiceStats.goalDone = raw.goalDone
+        .filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
+    }
+    if (raw.adaptive && typeof raw.adaptive === 'object') {
+      practiceStats.adaptive.on = raw.adaptive.on !== false;
+      if (typeof raw.adaptive.streak === 'number' &&
+          isFinite(raw.adaptive.streak)) {
+        practiceStats.adaptive.streak =
+          Math.max(-9, Math.min(9, Math.round(raw.adaptive.streak)));
       }
     }
     if (Array.isArray(raw.wrong)) {
@@ -1515,6 +1548,7 @@ function addWrongEntry(quiz) {
     examNo: quiz.examNo || null,
     tag: quiz.tag || quiz.chapter || '',
     chapter: quiz.chapter || '',
+    pattern: quiz.pattern || '',
     cardTitle: quiz.cardTitle || '',
     difficulty: quiz.difficulty || '基础',
     date: new Date().toISOString().slice(0, 10),
@@ -1537,6 +1571,25 @@ function recordGrade(quiz, ok, seconds, opts) {
       (practiceStats.byChapter[ch] = { total: 0, ok: 0 });
     s.total += 1;
     if (ok) s.ok += 1;
+  }
+  const ty = quiz.pattern || quiz.cardTitle || '';
+  if (ty && ty !== '其他') {
+    const s = practiceStats.byType[ty] ||
+      (practiceStats.byType[ty] = { total: 0, ok: 0 });
+    s.total += 1;
+    if (ok) s.ok += 1;
+  }
+  const today = todayKey();
+  const d = practiceStats.daily[today] ||
+    (practiceStats.daily[today] = { total: 0, ok: 0 });
+  d.total += 1;
+  if (ok) d.ok += 1;
+  if (d.total >= practiceStats.goalTarget &&
+      !practiceStats.goalDone.includes(today)) {
+    practiceStats.goalDone.push(today);
+    if (practiceStats.goalDone.length > 400) {
+      practiceStats.goalDone = practiceStats.goalDone.slice(-400);
+    }
   }
   const redoId = opts && opts.wrongId;
   if (redoId) {
@@ -1568,6 +1621,127 @@ function wrongDue(w) {
   return Math.floor((today - then) / 86400000) > 3;
 }
 loadPracticeStats();
+
+/* ---- V3.1 智能分析：薄弱点 / 智能组卷 / 自适应 / 每日目标 ----
+   Pure helpers take their inputs as arguments where practical so the
+   rules (weak ranking, weighted draw, streak thresholds, streak of
+   goal days, trend series) can be stub-tested without the DOM. */
+function dateKeyOf(d) {
+  const p = (n) => (n < 10 ? '0' : '') + n;
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function todayKey(now) { return dateKeyOf(now || new Date()); }
+function dayKeyOffset(key, delta) {
+  const d = new Date(key + 'T00:00:00');
+  d.setDate(d.getDate() + delta);
+  return dateKeyOf(d);
+}
+function goalTodayCount() {
+  const d = practiceStats.daily[todayKey()];
+  return d ? d.total : 0;
+}
+/* consecutive goal days ending today (or yesterday, while today is
+   still in progress) */
+function goalStreak(goalDone, today) {
+  const set = new Set(goalDone || []);
+  let cur = set.has(today) ? today : dayKeyOffset(today, -1);
+  let n = 0;
+  while (set.has(cur)) { n += 1; cur = dayKeyOffset(cur, -1); }
+  return n;
+}
+/* weakest first; a chapter/type needs >=3 graded tries to rank, so
+   one unlucky question never brands a whole area weak */
+function weakRows(map, limit) {
+  return Object.keys(map || {})
+    .map(name => ({ name, total: map[name].total, ok: map[name].ok }))
+    .filter(r => r.total >= 3)
+    .map(r => Object.assign(r, { rate: r.total ? r.ok / r.total : 0 }))
+    .sort((a, b) => a.rate - b.rate || b.total - a.total ||
+      a.name.localeCompare(b.name, 'zh'))
+    .slice(0, limit || 3);
+}
+function weaknessOf(s) {
+  return s && s.total >= 3 ? 1 - s.ok / s.total : 0;
+}
+function hasWeakData(st) {
+  const any = (map) => Object.values(map || {}).some(s => s.total >= 3);
+  return any(st.byChapter) || any(st.byType);
+}
+/* chapters junhao is currently studying = chapters that have 题型卡 */
+function progressChapters() {
+  return new Set(chapters.map(ch => ch.name));
+}
+function smartWeight(entry, st, progress) {
+  const ch = entry.q.chapter;
+  const pat = patternOf(entry.q);
+  if (!hasWeakData(st)) return progress.has(ch) ? 4 : 0.5;
+  let w = 1 + 3 * weaknessOf(st.byChapter[ch]) +
+    3 * weaknessOf(st.byType[pat]);
+  if (progress.has(ch)) w += 0.5;
+  return w;
+}
+/* weighted sampling without replacement (Efraimidis–Spirakis keys),
+   so a smart set never repeats a question */
+function buildSmartSet(n, rng, pool, st, progress) {
+  const rand = rng || Math.random;
+  const entries = pool || examAllEntries();
+  const stats = st || practiceStats;
+  const prog = progress || progressChapters();
+  return entries
+    .map(e => ({ e, k: Math.pow(Math.max(rand(), 1e-12),
+      1 / smartWeight(e, stats, prog)) }))
+    .sort((a, b) => b.k - a.k)
+    .slice(0, Math.max(0, Math.min(n, entries.length)))
+    .map(x => x.e);
+}
+/* last `days` calendar days ending today, zero-filled */
+function trendData(days, daily, today) {
+  const out = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const key = dayKeyOffset(today, -i);
+    const d = (daily || {})[key] || { total: 0, ok: 0 };
+    out.push({
+      key, total: d.total, ok: d.ok,
+      rate: d.total ? d.ok / d.total : null,
+    });
+  }
+  return out;
+}
+/* difficulty adaptation rule: 连对 3 升中档、连错 2 降基础；
+   a manual pick pauses adaptation until the next grade (that grade
+   still updates the streak and may then switch). Returns the next
+   streak/difficulty plus a one-line notice when it switched. */
+function adaptiveStep(streak, ok, difficulty, on, manual) {
+  let s = ok ? Math.max(streak, 0) + 1 : Math.min(streak, 0) - 1;
+  let diff = difficulty;
+  let msg = '';
+  if (on && s >= 3) {
+    if (diff !== '中档') { diff = '中档'; msg = '连对 3 题，难度升到中档'; }
+    s = 0;
+  } else if (on && s <= -2) {
+    if (diff !== '基础') { diff = '基础'; msg = '连错 2 题，难度降回基础'; }
+    s = 0;
+  }
+  return { streak: s, difficulty: diff, msg, manual: false };
+}
+/* apply adaptation after an AI quiz grade; holder is practice or a
+   card-AI state (both carry difficulty/diffManual/diffMsg) */
+function adaptiveAfterGrade(holder, ok) {
+  const ad = practiceStats.adaptive;
+  const r = adaptiveStep(ad.streak, ok, holder.difficulty, ad.on,
+    holder.diffManual);
+  ad.streak = r.streak;
+  holder.difficulty = r.difficulty;
+  holder.diffManual = r.manual;
+  if (r.msg) holder.diffMsg = r.msg;
+  savePracticeStats();
+}
+function adaptiveToggleHTML() {
+  const on = practiceStats.adaptive.on;
+  return '<button class="pill-toggle' + (on ? ' on' : '') +
+    '" data-adaptive-toggle aria-pressed="' + (on ? 'true' : 'false') +
+    '" title="难度自适应：连对 3 题升中档，连错 2 题降基础">自适应</button>';
+}
 
 /* ---- 收藏题 (favorite problems, localStorage with the stats) ---- */
 function favKeyOf(e) {
@@ -1715,6 +1889,9 @@ const practice = {
   examPattern: null,   // way=pattern: pattern label being drilled
   examDrillChapter: null, // way=chapter: chapter being drilled (cross-year)
   mock: null,          // 模拟考 session (see mockStart), null when idle
+  smart: null,         // 智能组卷/今日推荐 session {label,list,idx,results,phase}
+  diffManual: false,   // manual difficulty pick pauses adaptation
+  diffMsg: '',         // last adaptive switch notice
 };
 /* 真题 mode state: papers lazy-load from exams.json on first entry
    (kept out of data.json, which the daily sync regenerates); the
@@ -1945,6 +2122,7 @@ function examEntry() {
     tag: year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter +
       (patternOf(q) !== '其他' ? ' · ' + patternOf(q) : ''),
     chapter: q.chapter,
+    pattern: patternOf(q),
     cardTitle: '',
     difficulty: '基础',
   };
@@ -2063,7 +2241,11 @@ function favStarHTML(entry, actAttr) {
 }
 const cardAI = {};     // card title -> {difficulty, quiz}
 function cardAIState(c) {
-  if (!cardAI[c.title]) cardAI[c.title] = { difficulty: '基础', quiz: newQuiz() };
+  if (!cardAI[c.title]) {
+    cardAI[c.title] = {
+      difficulty: '基础', quiz: newQuiz(), diffManual: false, diffMsg: '',
+    };
+  }
   return cardAI[c.title];
 }
 
@@ -2191,11 +2373,12 @@ async function runQuiz(quiz, opts) {
   }
   render();
 }
-function gradeQuiz(quiz, ok) {
+function gradeQuiz(quiz, ok, holder) {
   if (quiz.status !== 'revealed') return;
   quiz.status = 'graded';
   quiz.graded = ok ? 'ok' : 'no';
   recordGrade(quiz, ok, quiz.elapsedSec);
+  if (holder) adaptiveAfterGrade(holder, ok);
 }
 function quizFavEntry(quiz) {
   return {
@@ -2208,6 +2391,7 @@ function quizFavEntry(quiz) {
     examNo: null,
     tag: quiz.tag || quiz.chapter,
     chapter: quiz.chapter || '',
+    pattern: quiz.pattern || '',
     cardTitle: quiz.cardTitle || '',
     difficulty: quiz.difficulty || '基础',
   };
@@ -2475,6 +2659,7 @@ function mockFinish() {
       tag: m.year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter +
         (patternOf(q) !== '其他' ? ' · ' + patternOf(q) : ''),
       chapter: q.chapter,
+      pattern: patternOf(q),
       cardTitle: '',
       difficulty: '基础',
     });
@@ -2914,8 +3099,202 @@ function phoneFavHTML() {
   }
   return h + '</div></div></div>';
 }
+/* ---- V3.1 分析视图：薄弱点排行 / 近 14 天趋势 / 章节掌握度 ----
+   Hand-drawn CSS bars + one inline SVG, no chart library. Shared by
+   the tablet sidebar and the phone fold block. */
+function rateBarHTML(name, rate, rightText, dim) {
+  const pct = rate == null ? 0 : Math.round(rate * 100);
+  const cls = dim ? ' dim' : rate < 0.5 ? ' low' : rate < 0.75 ? ' mid' : ' high';
+  return '<div class="rate-row' + (dim ? ' dim' : '') + '">' +
+    '<span class="rate-name">' + esc(name) + '</span>' +
+    '<span class="rate-track"><span class="rate-fill' + cls +
+    '" style="width:' + pct + '%"></span></span>' +
+    '<span class="rate-num">' + esc(rightText) + '</span></div>';
+}
+function weakBlockHTML() {
+  const chWeak = weakRows(practiceStats.byChapter, 3);
+  const tyWeak = weakRows(practiceStats.byType, 3);
+  let h = '<div class="analysis-title">薄弱点</div>';
+  if (!chWeak.length && !tyWeak.length) {
+    return h + '<div class="side-wrong-empty">多练几道就能看出薄弱点了</div>';
+  }
+  const row = (r) => rateBarHTML(r.name, r.rate,
+    Math.round(r.rate * 100) + '% · 练' + r.total, false);
+  if (chWeak.length) {
+    h += '<div class="analysis-sub">章节</div>' + chWeak.map(row).join('');
+  }
+  if (tyWeak.length) {
+    h += '<div class="analysis-sub">题型</div>' + tyWeak.map(row).join('');
+  }
+  return h;
+}
+function trendBlockHTML() {
+  const data = trendData(14, practiceStats.daily, todayKey());
+  let h = '<div class="analysis-title">近 14 天</div>';
+  if (!data.some(d => d.total)) {
+    return h + '<div class="side-wrong-empty">每日记录从今天开始，练几道就有趋势了</div>';
+  }
+  const W = 228, base = 70, top = 10, plotH = base - top;
+  const slot = (W - 8) / 14;
+  const maxTotal = Math.max(1, ...data.map(d => d.total));
+  let bars = '', dots = '', segs = [], cur = [];
+  data.forEach((d, i) => {
+    const cx = 4 + slot * i + slot / 2;
+    if (d.total) {
+      const bh = Math.max(2, d.total / maxTotal * plotH);
+      bars += '<rect x="' + (cx - 4.5).toFixed(1) + '" y="' +
+        (base - bh).toFixed(1) + '" width="9" height="' + bh.toFixed(1) +
+        '" rx="2" class="trend-bar"><title>' + d.key + ' 练 ' + d.total +
+        ' · 会 ' + d.ok + '</title></rect>';
+      const ry = base - d.rate * plotH;
+      cur.push(cx.toFixed(1) + ',' + ry.toFixed(1));
+      dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + ry.toFixed(1) +
+        '" r="2.2" class="trend-dot"><title>' + d.key + ' 正确率 ' +
+        Math.round(d.rate * 100) + '%</title></circle>';
+    } else if (cur.length) { segs.push(cur); cur = []; }
+  });
+  if (cur.length) segs.push(cur);
+  const lines = segs.filter(g => g.length > 1).map(g =>
+    '<polyline points="' + g.join(' ') + '" class="trend-line"/>').join('');
+  const first = data[0].key.slice(5).replace('-', '/');
+  h += '<svg class="trend-svg" viewBox="0 0 ' + W + ' 92" role="img" ' +
+    'aria-label="近 14 天练习量与正确率">' +
+    '<line x1="4" y1="' + base + '" x2="' + (W - 4) + '" y2="' + base +
+    '" class="trend-axis"/>' + bars + lines + dots +
+    '<text x="4" y="86" class="trend-lab">' + first + '</text>' +
+    '<text x="' + (W - 4) + '" y="86" text-anchor="end" ' +
+    'class="trend-lab">今天</text></svg>' +
+    '<div class="trend-cap">柱 = 每日题量 · 线 = 正确率</div>';
+  return h;
+}
+function masteryBlockHTML() {
+  const st = practiceStats;
+  const order = fChapters.map(ch => ch.name).concat(['线性代数'])
+    .concat(Object.keys(st.byChapter).filter(ch =>
+      ch !== '线性代数' && !fChapters.some(f => f.name === ch)));
+  let h = '<div class="analysis-title">章节掌握度</div>';
+  for (const ch of order) {
+    const s = st.byChapter[ch];
+    if (!s || !s.total) {
+      h += rateBarHTML(ch, null, '未练', true);
+    } else {
+      h += rateBarHTML(ch, s.ok / s.total,
+        Math.round(s.ok / s.total * 100) + '% · 练' + s.total, false);
+    }
+  }
+  return h;
+}
+function analysisBlocksHTML() {
+  return weakBlockHTML() + trendBlockHTML() + masteryBlockHTML();
+}
+/* phone: analysis in a fold block like 错题本 (hidden on tablet,
+   where the sidebar carries it) */
+function phoneAnalysisHTML() {
+  return '<div class="wrong-book" id="analysisBook">' +
+    '<button class="wrong-book-head" data-analysis-head aria-expanded="false">' +
+    '<span>薄弱点 · 进度</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="wrong-book-wrap"><div class="wrong-book-list analysis-list">' +
+    analysisBlocksHTML() + '</div></div></div>';
+}
+
+/* ---- 智能组卷 / 今日推荐 session ----
+   A set of 真题 drawn weighted toward weak chapters/types (or the
+   current-progress chapters while data is thin), answered through
+   the normal 真题 question area so 判分/计时/提示/错题本 all apply. */
+async function startSmartSet(label, n) {
+  practice.scope = 'exam';
+  practice.reviewId = null;
+  practice.favId = null;
+  practice.redo = null;
+  if (!exam.data) { render(); await loadExams(); }
+  if (!exam.data) { render(); return; }
+  const list = buildSmartSet(n);
+  if (!list.length) { render(); return; }
+  practice.smart = { label, list, idx: 0, results: [], phase: 'doing' };
+  examSetCur(list[0]);
+  render();
+}
+function smartNext() {
+  const sm = practice.smart;
+  if (!sm || sm.phase !== 'doing' || !exam.cur) return;
+  if (exam.selfJudgePending) return; /* resolve 我对了/我错了 first */
+  if (!exam.graded) examFinishGrade(false); /* skip / peek = 没会 */
+  if (sm.results.length === sm.idx) {
+    const { year, q } = exam.cur;
+    sm.results.push({
+      year, no: q.no, chapter: q.chapter, pattern: patternOf(q),
+      ok: exam.graded === 'ok',
+    });
+  }
+  sm.idx += 1;
+  if (sm.idx >= sm.list.length) sm.phase = 'done';
+  else examSetCur(sm.list[sm.idx]);
+  render();
+}
+function smartExit() {
+  practice.smart = null;
+  exam.cur = null;
+  render();
+}
+function smartHeadHTML() {
+  const sm = practice.smart;
+  const okCount = sm.results.filter(r => r.ok).length;
+  return '<div class="practice-controls smart-head">' +
+    '<div class="smart-head-row"><span class="smart-title">' + esc(sm.label) +
+    '</span><span class="smart-pos">第 ' + (sm.idx + 1) + ' / ' +
+    sm.list.length + ' 题 · 已对 ' + okCount + '</span>' +
+    '<button class="link-btn" data-smart-act="exit">退出</button></div>' +
+    '<div class="smart-progress"><span style="width:' +
+    Math.round(sm.idx / sm.list.length * 100) + '%"></span></div></div>';
+}
+function smartDoneHTML() {
+  const sm = practice.smart;
+  const okCount = sm.results.filter(r => r.ok).length;
+  const byCh = {};
+  for (const r of sm.results) {
+    const s = byCh[r.chapter] || (byCh[r.chapter] = { total: 0, ok: 0 });
+    s.total += 1;
+    if (r.ok) s.ok += 1;
+  }
+  const missCh = Object.keys(byCh)
+    .filter(ch => byCh[ch].ok < byCh[ch].total)
+    .sort((a, b) => (byCh[b].total - byCh[b].ok) - (byCh[a].total - byCh[a].ok));
+  let h = '<div class="quiz-box smart-done">' +
+    '<div class="smart-done-score">' + esc(sm.label) + '完成：对 ' + okCount +
+    ' / ' + sm.results.length + ' 题</div>';
+  h += Object.keys(byCh).map(ch =>
+    rateBarHTML(ch, byCh[ch].ok / byCh[ch].total,
+      '对 ' + byCh[ch].ok + '/' + byCh[ch].total, false)).join('');
+  h += '<div class="smart-done-note">' +
+    (missCh.length
+      ? '还要补：' + missCh.map(ch => esc(ch) +
+          '（错 ' + (byCh[ch].total - byCh[ch].ok) + '）').join('、') +
+        '，错题已进错题本'
+      : '全对，状态很好') + '</div>';
+  h += '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-smart-act="again">再来一套</button>' +
+    '<button class="btn btn-ghost" data-smart-act="exit">返回</button></div></div>';
+  return h;
+}
+/* 每日目标 line under the practice title (both layouts) */
+function goalLineHTML() {
+  const target = practiceStats.goalTarget;
+  const done = goalTodayCount();
+  const streak = goalStreak(practiceStats.goalDone, todayKey());
+  const streakText = streak ? ' · 连续达标 ' + streak + ' 天' : '';
+  if (done >= target) {
+    return '<div class="goal-line"><span>今日目标已完成 ✓（' + done + '/' +
+      target + '）' + streakText + '</span></div>';
+  }
+  return '<div class="goal-line"><span>今日目标 <b>' + done + '/' + target +
+    '</b>' + streakText + '</span>' +
+    '<button class="btn btn-outline goal-go" data-smart-act="daily">' +
+    '做今日推荐（' + (target - done) + ' 题）</button></div>';
+}
+
 /* tablet sidebar in practice mode: stats on top （总数 / 会了 / 正确率，
-   then one row per practiced chapter), 错题本 list below */
+   then 薄弱点 / 趋势 / 章节掌握度）, 错题本 list below */
 function buildPracticeSide() {
   const side = $('#practiceSide');
   if (!side) return;
@@ -2926,14 +3305,7 @@ function buildPracticeSide() {
     '<div class="side-stats-rate">正确率 ' + rate +
     (st.timeCount ? ' · 平均用时 ' + fmtClock(st.timeTotal / st.timeCount) : '') +
     '</div>';
-  const order = fChapters.map(ch => ch.name)
-    .concat(Object.keys(st.byChapter).filter(ch => !fChapters.some(f => f.name === ch)));
-  for (const ch of order) {
-    const s = st.byChapter[ch];
-    if (!s || !s.total) continue;
-    h += '<div class="side-ch-row"><span class="side-ch-name">' + esc(ch) + '</span>' +
-      '<span class="n">练 ' + s.total + ' · 会 ' + s.ok + '</span></div>';
-  }
+  h += analysisBlocksHTML();
   /* during a live mock the 错题本/收藏题 lists stay hidden: they carry
      answers, and the exam must not leak them */
   if (practice.mock && practice.mock.phase !== 'done') {
@@ -3011,11 +3383,15 @@ async function startRedo(w) {
   let options = w.options || null;
   let answer = w.answer || '';
   let problem = w.problem;
+  let pattern = w.pattern || '';
   if (w.examYear && w.examNo) {
     if (!exam.data) await loadExams();
     const y = exam.data && exam.data.years.find(v => v.year === w.examYear);
     const q = y && y.questions.find(x => x.no === w.examNo);
-    if (q) { qtype = q.type; options = q.options || null; answer = q.answer; problem = q.stem; }
+    if (q) {
+      qtype = q.type; options = q.options || null; answer = q.answer;
+      problem = q.stem; pattern = patternOf(q);
+    }
   }
   practice.redo = {
     wrongId: w.id,
@@ -3024,7 +3400,7 @@ async function startRedo(w) {
       (w.examYear && w.examNo ? examSolGet(w.examYear, w.examNo) : ''),
     answer, qtype, options,
     examYear: w.examYear || null, examNo: w.examNo || null,
-    tag: w.tag || w.chapter, chapter: w.chapter || '',
+    tag: w.tag || w.chapter, chapter: w.chapter || '', pattern,
     cardTitle: w.cardTitle || '', difficulty: w.difficulty || '基础',
     picked: null, fill: '', submitted: false, revealed: false,
     correct: null, selfJudgePending: false, graded: null,
@@ -3187,7 +3563,9 @@ function examBlockHTML() {
   const total = (exam.data.years.find(y => y.year === year) || { questions: [] }).questions.length;
   let h = '<div class="quiz-box">';
   const pat = patternOf(q);
-  const tagExtra = practice.examWay === 'pattern' ? esc(pat)
+  const tagExtra = practice.smart
+    ? esc(q.chapter) + (pat !== '其他' ? ' · ' + esc(pat) : '')
+    : practice.examWay === 'pattern' ? esc(pat)
     : esc(q.chapter) + (practice.examWay === 'chapter' && pat !== '其他'
       ? ' · ' + esc(pat) : '');
   h += '<div class="quiz-head"><span class="quiz-tag">' + year + ' 真题 · 第 ' + q.no + '/' + total + ' 题 · ' +
@@ -3243,7 +3621,7 @@ function examBlockHTML() {
         '<button class="btn btn-ghost" data-exam-act="no">没会</button></div>';
     }
   }
-  if (practice.examWay === 'seq') {
+  if (practice.examWay === 'seq' && !practice.smart) {
     h += '<div class="exam-nav">' +
       '<button class="btn btn-ghost" data-exam-act="prev"' + (q.no <= 1 ? ' disabled' : '') + '>上一题</button>' +
       '<span class="exam-pos">第 ' + q.no + ' / ' + total + ' 题</span>' +
@@ -3269,6 +3647,7 @@ function renderPractice() {
         (practiceStats.timeCount
           ? ' · 平均用时 ' + fmtClock(practiceStats.timeTotal / practiceStats.timeCount) : '')
       : '还没练过，抽一道试试') + '</div>';
+  if (!practice.mock) h += goalLineHTML();
   const review = practice.reviewId
     ? practiceStats.wrong.find(w => w.id === practice.reviewId) : null;
   if (practice.reviewId && !review) practice.reviewId = null;
@@ -3283,6 +3662,22 @@ function renderPractice() {
     h += reviewHTML(review);
   } else if (favReview) {
     h += favReviewHTML(favReview);
+  } else if (practice.smart) {
+    const sm = practice.smart;
+    if (sm.phase === 'done') {
+      h += smartDoneHTML();
+    } else {
+      h += smartHeadHTML();
+      h += examBlockHTML();
+      const last = sm.idx >= sm.list.length - 1;
+      const nextLabel = exam.selfJudgePending ? '先自判这道题'
+        : exam.graded ? (last ? '完成' : '下一题')
+        : (last ? '没会，完成' : '没会，下一题');
+      h += '<div class="exam-nav"><button class="btn btn-accent" ' +
+        'data-smart-act="next"' +
+        (exam.selfJudgePending ? ' disabled' : '') + '>' + nextLabel +
+        '</button></div>';
+    }
   } else {
   h += '<div class="practice-controls">';
   h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型'], ['exam', '真题']]
@@ -3343,16 +3738,23 @@ function renderPractice() {
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
         '" data-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+      adaptiveToggleHTML() +
       '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
       (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
       (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
       '</button></div>';
+    if (practice.diffMsg) {
+      h += '<div class="diff-msg">' + esc(practice.diffMsg) + '</div>';
+    }
   }
+  h += '<button class="btn btn-outline smart-go" data-smart-act="smart">' +
+    '智能组卷（10 题 · 按薄弱点）</button>';
   h += '</div>';
   h += practice.scope === 'exam' ? examBlockHTML() : quizBlockHTML(practice.quiz, 'practice');
   }
   /* phone books hidden during a live mock (answers must not leak) */
   if (!practice.mock || practice.mock.phase === 'done') {
+    h += phoneAnalysisHTML();
     h += phoneWrongHTML();
     h += phoneFavHTML();
   }
@@ -3536,6 +3938,33 @@ function onPracticeClick(ev) {
     item.classList.toggle('open', !detail.hidden);
     return;
   }
+  const smartAct = ev.target.closest('[data-smart-act]');
+  if (smartAct) {
+    const a = smartAct.dataset.smartAct;
+    if (a === 'smart') startSmartSet('智能组卷', 10);
+    else if (a === 'daily') {
+      const left = Math.max(1, practiceStats.goalTarget - goalTodayCount());
+      startSmartSet('今日推荐', left);
+    } else if (a === 'again' && practice.smart) {
+      startSmartSet(practice.smart.label, practice.smart.list.length);
+    } else if (a === 'next') smartNext();
+    else if (a === 'exit') smartExit();
+    return;
+  }
+  if (ev.target.closest('[data-adaptive-toggle]')) {
+    practiceStats.adaptive.on = !practiceStats.adaptive.on;
+    practice.diffMsg = '';
+    savePracticeStats();
+    render();
+    return;
+  }
+  const analysisHead = ev.target.closest('[data-analysis-head]');
+  if (analysisHead) {
+    const book = analysisHead.closest('.wrong-book');
+    const open = book.classList.toggle('open');
+    analysisHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
   const scopeBtn = ev.target.closest('[data-scope]');
   if (scopeBtn) {
     practice.scope = scopeBtn.dataset.scope;
@@ -3597,7 +4026,13 @@ function onPracticeClick(ev) {
     return;
   }
   const diffBtn = ev.target.closest('[data-diff]');
-  if (diffBtn) { practice.difficulty = diffBtn.dataset.diff; render(); return; }
+  if (diffBtn) {
+    practice.difficulty = diffBtn.dataset.diff;
+    practice.diffManual = true; /* manual pick wins until next grade */
+    practice.diffMsg = '';
+    render();
+    return;
+  }
   const act = ev.target.closest('[data-ai-act]');
   if (!act) return;
   const a = act.dataset.aiAct;
@@ -3614,7 +4049,10 @@ function onPracticeClick(ev) {
       isCurrent: () => practice.quiz === q && q.status === 'problem',
     });
   } else if (a === 'fav') { toggleFavQuestion(quizFavEntry(practice.quiz)); render(); }
-  else if (a === 'ok' || a === 'no') { gradeQuiz(practice.quiz, a === 'ok'); render(); }
+  else if (a === 'ok' || a === 'no') {
+    gradeQuiz(practice.quiz, a === 'ok', practice);
+    render();
+  }
 }
 /* 填空输入： keep the typed answer in state across re-renders
    (hint clicks etc. must not wipe it); Enter submits */
@@ -3675,9 +4113,11 @@ function aiCardSectionHTML(c) {
     '<div class="seg seg-sm">' +
     ['基础', '中档'].map(d => '<button class="seg-btn' + (st.difficulty === d ? ' on' : '') +
       '" data-ai-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+    adaptiveToggleHTML() +
     '<button class="btn btn-outline ai-gen-btn" data-ai-act="generate"' +
     (st.quiz.status === 'loading' ? ' disabled' : '') + '>' +
     (st.quiz.status === 'idle' ? 'AI 出一道同类题' : '再来一道') + '</button></div>';
+  if (st.diffMsg) h += '<div class="diff-msg">' + esc(st.diffMsg) + '</div>';
   h += quizBlockHTML(st.quiz, 'card');
   return h + '</div>';
 }
@@ -3685,7 +4125,21 @@ function aiCardSectionHTML(c) {
    toggling and pager handling must not also fire) */
 function onCardAIClick(ev, c) {
   const diffBtn = ev.target.closest('[data-ai-diff]');
-  if (diffBtn) { cardAIState(c).difficulty = diffBtn.dataset.aiDiff; render(); return true; }
+  if (diffBtn) {
+    const st0 = cardAIState(c);
+    st0.difficulty = diffBtn.dataset.aiDiff;
+    st0.diffManual = true;
+    st0.diffMsg = '';
+    render();
+    return true;
+  }
+  if (ev.target.closest('[data-adaptive-toggle]')) {
+    practiceStats.adaptive.on = !practiceStats.adaptive.on;
+    cardAIState(c).diffMsg = '';
+    savePracticeStats();
+    render();
+    return true;
+  }
   const act = ev.target.closest('[data-ai-act]');
   if (!act) return false;
   const st = cardAIState(c);
@@ -3703,7 +4157,7 @@ function onCardAIClick(ev, c) {
       isCurrent: () => st.quiz === q && q.status === 'problem',
     });
   } else if (a === 'fav') { toggleFavQuestion(quizFavEntry(st.quiz)); render(); }
-  else if (a === 'ok' || a === 'no') { gradeQuiz(st.quiz, a === 'ok'); render(); }
+  else if (a === 'ok' || a === 'no') { gradeQuiz(st.quiz, a === 'ok', st); render(); }
   return true;
 }
 
@@ -3718,6 +4172,10 @@ function fillAISettingsForm() {
   $('#aiBaseInput').value = s.base || '';
   $('#aiModelInput').value = s.model || '';
   $('#aiGlmHint').hidden = aiSettingsProvider !== 'glm';
+  document.querySelectorAll('#goalTargetSeg .seg-btn').forEach(b => {
+    b.classList.toggle('on',
+      parseInt(b.dataset.goalTarget, 10) === practiceStats.goalTarget);
+  });
 }
 function stashAISettingsForm() {
   const s = aiSettings.providers[aiSettingsProvider];
@@ -3746,6 +4204,14 @@ function wireAISettings() {
     aiSettings.provider = aiSettingsProvider;
     saveAISettings();
     closeAISettings();
+  });
+  document.querySelectorAll('#goalTargetSeg .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      practiceStats.goalTarget = parseInt(b.dataset.goalTarget, 10);
+      savePracticeStats();
+      fillAISettingsForm();
+      if (state.mode === 'practice') render();
+    });
   });
   $('#aiSetClose').addEventListener('click', closeAISettings);
   $('#aiSettings').addEventListener('click', (e) => {
