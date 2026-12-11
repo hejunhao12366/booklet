@@ -68,8 +68,11 @@ const $ = (s, r) => (r || document).querySelector(s);
    padding/font so 公式定理 no longer wraps in the sidebar); and the
    practice sidebar (previously empty) holds 统计 + 错题本： grading
    没会 saves the problem (cap 100, localStorage) for later review,
-   with per-chapter practice stats alongside the totals */
-const APP_VERSION = 'V2.5';
+   with per-chapter practice stats alongside the totals,
+   V2.6 motion lightened across the board (junhao: switching felt too
+   heavy): every transition/animation <=200ms ease-out, no overshoot
+   or scale pop, slide/fade offsets shrunk — light and quick, kept */
+const APP_VERSION = 'V2.6';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
