@@ -14,6 +14,7 @@
     <div class="mode-switch">
       <button class="mode-btn on" data-mode="cards">题型卡</button>
       <button class="mode-btn" data-mode="formulas">公式定理</button>
+      <button class="mode-btn" data-mode="practice">练一练</button>
     </div>
     <div class="side-actions">
       <button id="btnPrintAll" class="btn btn-accent">一键打印成册</button>
@@ -39,6 +40,7 @@
       <div class="mode-switch">
         <button class="mode-btn on" data-mode="cards">题型卡</button>
         <button class="mode-btn" data-mode="formulas">公式定理</button>
+        <button class="mode-btn" data-mode="practice">练一练</button>
       </div>
       <div class="top-actions">
         <button id="btnPrintAllM" class="btn btn-accent">一键打印成册</button>
@@ -76,6 +78,34 @@
   <span id="bottomCount"></span>
   <button id="btnBottomPrint" class="btn btn-accent">去打印成册</button>
   <button id="btnBottomDone" class="btn btn-ghost">完成</button>
+</div>
+
+<!-- AI settings: the key is typed by junhao himself and kept in
+     localStorage on this device only — never in code or data.json -->
+<div id="aiSettings" hidden>
+  <div class="ai-panel" role="dialog" aria-label="AI 出题设置">
+    <div class="ai-panel-head">
+      <span class="ai-panel-title">AI 出题设置</span>
+      <button id="aiSetClose" class="ai-panel-x" aria-label="关闭">×</button>
+    </div>
+    <div id="aiSetHint" class="ai-set-hint" hidden>先填 API Key 才能出题。</div>
+    <div class="seg ai-provider-seg" id="aiProviderSeg">
+      <button class="seg-btn" data-provider="deepseek">DeepSeek</button>
+      <button class="seg-btn" data-provider="glm">GLM（智谱）</button>
+    </div>
+    <label class="ai-field"><span>API Key</span>
+      <input id="aiKeyInput" type="password" autocomplete="off" placeholder="粘贴你的 API Key">
+    </label>
+    <label class="ai-field"><span>接口地址</span>
+      <input id="aiBaseInput" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="ai-field"><span>模型</span>
+      <input id="aiModelInput" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <div id="aiGlmHint" class="ai-glm-hint" hidden>提示：GLM 接口不支持浏览器直连（跨域预检未通过），在这个 app 里出题会失败。请用 DeepSeek 出题；或在接口地址填一个可跨域的转发地址。</div>
+    <div class="ai-set-note">Key 只存在这台设备的浏览器里，不会上传到任何服务器（出题时直接发给所选服务商）。两家服务商的 key 分开保存。</div>
+    <button id="aiSetSave" class="btn btn-accent ai-set-save">保存</button>
+  </div>
 </div>
 
 <section id="printView" hidden>
