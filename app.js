@@ -81,8 +81,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    cached in localStorage per year+number (no third-party 解析 text
    is shipped); grading feeds the same stats / 错题本. Same release:
    the tablet sidebar folds away via an edge toggle (state kept in
-   localStorage, shared across all three boards; phones unaffected) */
-const APP_VERSION = 'V2.7';
+   localStorage, shared across all three boards; phones unaffected),
+   V2.8 AI 解析公式定界符归一化：DeepSeek 偶尔用 \[...\] / \(...\)
+   定界公式（原始 LaTeX 直接显示），渲染入口统一转成 $$...$$ /
+   $...$ 再走 KaTeX——既有 $ 内容与真题题干里的 \\( 换行不误伤，
+   旧错题本 / 真题解析缓存自动恢复正常显示；出题与解析提示词同时
+   明令禁止这两种定界符 */
+const APP_VERSION = 'V2.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -192,9 +197,63 @@ function fmtInline(text) {
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return h.replace(/\n/g, '<br>');
 }
+/* AI replies sometimes delimit math with \[...\] / \(...\) instead of
+   $$...$$ / $...$ (DeepSeek does this intermittently), which the KaTeX
+   setup here never sees, so the raw TeX shows through in 解析. Normalize
+   those delimiters to $ form before any splitting or rendering.
+   Existing $...$ / $$...$$ spans are copied verbatim, and a \[ or \(
+   that is really a LaTeX line break \\ followed by a bracket (cases
+   rows like \\(x+1) in the 真题 stems) is left alone. Idempotent, so
+   错题本 / 真题解析 text cached before this fix renders correctly
+   again without clearing storage. */
+function normalizeMathDelims(text) {
+  const s = String(text == null ? '' : text);
+  if (!s.includes('\\[') && !s.includes('\\(')) return s;
+  /* delimiters nested inside an outer \[..\] / \(..\) pair are already
+     math: drop the inner delimiter characters (and any stray $) so the
+     converted $$..$$ / $..$ stays valid KaTeX */
+  const stripInner = (inner) => {
+    let r = '';
+    for (let k = 0; k < inner.length; k++) {
+      const c = inner[k];
+      if (c === '\\' && '[]()'.includes(inner[k + 1] || '') && inner[k - 1] !== '\\') { k++; continue; }
+      if (c === '$' && inner[k - 1] !== '\\') continue;
+      r += c;
+    }
+    return r;
+  };
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    if (s.startsWith('$$', i)) {
+      const end = s.indexOf('$$', i + 2);
+      if (end < 0) { out += s.slice(i); break; }
+      out += s.slice(i, end + 2); i = end + 2; continue;
+    }
+    if (s[i] === '$' && s[i - 1] !== '\\') {
+      const nl = s.indexOf('\n', i + 1);
+      const end = s.indexOf('$', i + 1);
+      if (end > 0 && (nl < 0 || end < nl)) { out += s.slice(i, end + 1); i = end + 1; continue; }
+      out += s[i]; i++; continue;
+    }
+    if (s[i] === '\\' && (s[i + 1] === '[' || s[i + 1] === '(') && s[i - 1] !== '\\') {
+      const disp = s[i + 1] === '[';
+      const close = disp ? '\\]' : '\\)';
+      let j = s.indexOf(close, i + 2);
+      while (j >= 0 && s[j - 1] === '\\') j = s.indexOf(close, j + 1);
+      if (j >= 0) {
+        const inner = stripInner(s.slice(i + 2, j));
+        out += disp ? '$$' + inner + '$$' : '$' + inner + '$';
+        i = j + 2; continue;
+      }
+    }
+    out += s[i]; i++;
+  }
+  return out;
+}
 /* Format a field: display math $$...$$ kept intact for KaTeX, rest as inline text. */
 function fmt(text) {
-  const parts = String(text == null ? '' : text).split(/(\$\$[\s\S]*?\$\$)/g);
+  const parts = normalizeMathDelims(text).split(/(\$\$[\s\S]*?\$\$)/g);
   return parts.map(p => {
     if (p.startsWith('$$') && p.endsWith('$$') && p.length >= 4) {
       return '<span class="dispmath">' + esc(p) + '</span>';
@@ -293,7 +352,9 @@ function segmentHTML(seg, tag) {
    marker stays a single paragraph (the wider .example-body line-height in
    CSS still applies). Hint sentences are lifted out by segmentHTML. */
 function exampleBodyHTML(body) {
-  const text = String(body == null ? '' : body);
+  /* normalize first so splitHints sees $$ boundaries (not \[) and never
+     cuts a hint in the middle of a display formula */
+  const text = normalizeMathDelims(body);
   if (!/(第[一二三四五]步|自检)/.test(text)) return segmentHTML(text, null);
   const parts = text.split(/(第[一二三四五]步|自检)/g);
   let h = segmentHTML(parts[0], null);
@@ -1426,7 +1487,7 @@ async function examExplain() {
       '请写这道题的解析，要求：\n' +
       '1. 先一句话点明题型/考点，再「第一步 ……」「第二步 ……」分步写，每步标明在干什么；\n' +
       '2. 最后一行「自检：……」核对结果，结论必须与参考答案一致；可以带一句「套路：……」提示；\n' +
-      '3. 公式用 LaTeX，行内 $...$，独立公式 $$...$$；\n' +
+      '3. 公式只能用 LaTeX 的 $...$（行内）与 $$...$$（独立公式）两种定界符，禁止使用 \\[...\\] 或 \\(...\\) 定界符；\n' +
       '4. 只输出解析正文，不要重复题干，不要 markdown 代码围栏。' },
   ];
   try {
@@ -1496,7 +1557,7 @@ function buildAIPrompt(opts) {
     '2. 出题后先自己完整算一遍，确认答案正确、结果整齐，再输出。\n' +
     '3. 解析按固定套路格式写：「第一步 ……」「第二步 ……」分步，每步标明在干什么；' +
     '最后一行「自检：……」核对结果；可以带一句「套路：……」提示。\n' +
-    '4. 公式用 LaTeX，行内 $...$，独立公式 $$...$$。\n' +
+    '4. 公式只能用 LaTeX 的 $...$（行内）与 $$...$$（独立公式）两种定界符，禁止使用 \\[...\\] 或 \\(...\\) 定界符。\n' +
     '5. 只输出一个 JSON 对象，不要 markdown 代码围栏，不要任何多余文字：' +
     '{"problem":"题干","solution":"解析"}。JSON 字符串里的换行写 \\n，反斜杠按 JSON 规则转义。';
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
@@ -1599,8 +1660,19 @@ function gradeQuiz(quiz, ok) {
    the solution reuses the example block layout (step tags, self-check
    row, gold hint callouts) via exampleBodyHTML */
 function quizProblemHTML(problem) {
-  return String(problem || '').split('\n').map(s => s.trim()).filter(Boolean)
-    .map(line => '<p class="ex-block">' + fmt(line) + '</p>').join('');
+  /* normalize before the per-line split so a \[...\] pair spanning
+     lines still pairs up; lines inside an unclosed $$...$$ are then
+     rejoined into one paragraph */
+  const lines = normalizeMathDelims(problem).split('\n')
+    .map(s => s.trim()).filter(Boolean);
+  const paras = [];
+  for (const line of lines) {
+    const prev = paras[paras.length - 1];
+    if (prev != null && (prev.match(/\$\$/g) || []).length % 2 === 1) {
+      paras[paras.length - 1] = prev + '\n' + line;
+    } else paras.push(line);
+  }
+  return paras.map(line => '<p class="ex-block">' + fmt(line) + '</p>').join('');
 }
 function quizBlockHTML(quiz, ctx) {
   if (quiz.status === 'idle') return '';
@@ -1677,7 +1749,8 @@ function practicePickerHTML(current, groups) {
 }
 /* ---- 错题本 + 统计 (practice sidebar on tablet, collapsible on phone) ---- */
 function wrongFirstLine(problem) {
-  return String(problem || '').replace(/\$\$?/g, '').replace(/\s+/g, ' ').trim();
+  return String(problem || '').replace(/\$\$?/g, '').replace(/\\[\[\]()]/g, '')
+    .replace(/\s+/g, ' ').trim();
 }
 function wrongActionsHTML(w) {
   return '<div class="quiz-actions">' +
