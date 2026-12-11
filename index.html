@@ -105,6 +105,12 @@
     <label class="ai-field"><span>模型</span>
       <input id="aiModelInput" type="text" autocomplete="off" spellcheck="false">
     </label>
+    <label class="ai-field"><span>每日目标</span></label>
+    <div class="seg ai-provider-seg" id="goalTargetSeg">
+      <button class="seg-btn" data-goal-target="3">3 题</button>
+      <button class="seg-btn" data-goal-target="5">5 题</button>
+      <button class="seg-btn" data-goal-target="10">10 题</button>
+    </div>
     <div id="aiGlmHint" class="ai-glm-hint" hidden>提示：GLM 接口不支持浏览器直连（跨域预检未通过），在这个 app 里出题会失败。请用 DeepSeek 出题；或在接口地址填一个可跨域的转发地址。</div>
     <div class="ai-set-note">Key 只存在这台设备的浏览器里，不会上传到任何服务器（出题时直接发给所选服务商）。两家服务商的 key 分开保存。</div>
     <button id="aiSetSave" class="btn btn-accent ai-set-save">保存</button>
