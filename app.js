@@ -49,8 +49,111 @@ const $ = (s, r) => (r || document).querySelector(s);
    V2.2 fixes: collapsed chapter picker no longer leaves a stray white bar
    under it; example pager restored for cards whose examples arrived merged
    into one body （例题一（…）：…例题二（…）：… is split back into pages at
-   render time); 泰勒公式与常用麦克劳林展开 merged into one formula entry) */
-const APP_VERSION = 'V2.2';
+   render time); 泰勒公式与常用麦克劳林展开 merged into one formula entry,
+   V2.3 收藏 + 置顶 (both modes): star / pin toggles in the detail header
+   (phone: top of the expanded card), small markers in list rows, a
+   「★ 我的收藏」 entry atop the chapter picker listing the current
+   board's favorites across chapters, pinned entries float to the top of
+   their list; marks persist in localStorage only) */
+const APP_VERSION = 'V2.3';
+
+/* ============ favorites & pins （收藏 / 置顶） ============
+   Personal marks live in localStorage only — data.json is public and
+   carries no per-user fields. Cards have no id in data.json and their
+   sortOrder shifts whenever a new card is inserted into an earlier
+   chapter, so cards are keyed by title (unique across the board);
+   formulas carry a stable id and are keyed by that. The two boards are
+   stored separately. Unknown keys (renamed / removed entries) never
+   match anything and are pruned after data load. */
+const FAV_VIEW = '★ 我的收藏';
+const MARKS_KEY = 'zhaozhao.marks.v1';
+const marks = {
+  cards: { fav: new Set(), pin: new Set() },
+  formulas: { fav: new Set(), pin: new Set() },
+};
+function markKey(mode, item) { return mode === 'cards' ? item.title : item.id; }
+function loadMarks() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MARKS_KEY) || 'null');
+    if (!raw) return;
+    for (const mode of ['cards', 'formulas']) {
+      for (const kind of ['fav', 'pin']) {
+        const arr = raw[mode] && raw[mode][kind];
+        if (Array.isArray(arr)) marks[mode][kind] = new Set(arr);
+      }
+    }
+  } catch (e) { /* corrupted storage: start clean */ }
+}
+function saveMarks() {
+  try {
+    const out = {};
+    for (const mode of ['cards', 'formulas']) {
+      out[mode] = { fav: [...marks[mode].fav], pin: [...marks[mode].pin] };
+    }
+    localStorage.setItem(MARKS_KEY, JSON.stringify(out));
+  } catch (e) { /* storage unavailable: marks just won't persist */ }
+}
+function pruneMarks() {
+  let changed = false;
+  const prune = (mode, items) => {
+    if (!items.length) return;
+    const valid = new Set(items.map(it => markKey(mode, it)));
+    for (const kind of ['fav', 'pin']) {
+      for (const k of [...marks[mode][kind]]) {
+        if (!valid.has(k)) { marks[mode][kind].delete(k); changed = true; }
+      }
+    }
+  };
+  prune('cards', cards);
+  prune('formulas', formulas);
+  if (changed) saveMarks();
+}
+function isFav(mode, item) { return marks[mode].fav.has(markKey(mode, item)); }
+function isPin(mode, item) { return marks[mode].pin.has(markKey(mode, item)); }
+function favCount(mode) {
+  const items = mode === 'cards' ? cards : formulas;
+  return items.filter(it => isFav(mode, it)).length;
+}
+/* Pinned entries float to the top of their list; the partition is stable,
+   so pinned entries keep sortOrder among themselves and so do the rest
+   (input lists are already sortOrder-sorted). */
+function pinnedFirst(mode, list) {
+  const pin = [], rest = [];
+  for (const it of list) (isPin(mode, it) ? pin : rest).push(it);
+  return pin.concat(rest);
+}
+let justMarked = null; /* "mode:kind:key" — the toggle button to pop once */
+function toggleMark(mode, kind, item) {
+  const set = marks[mode][kind];
+  const key = markKey(mode, item);
+  set.has(key) ? set.delete(key) : set.add(key);
+  saveMarks();
+  justMarked = mode + ':' + kind + ':' + key;
+  render();
+  justMarked = null;
+}
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+const PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3H4v2h7v6c0 .55.45 1 1 1s1-.45 1-1v-6h7v-2h-1c-1.66 0-3-1.34-3-3z"/></svg>';
+/* The two icon-only toggles shown in a detail header (tablet) or at the
+   top of an expanded card (phone): hollow / grey when off, filled star
+   in warm gold and filled pin in accent red when on. */
+function markButtonsHTML(mode, item) {
+  const key = markKey(mode, item);
+  const btn = (kind, svg, label) =>
+    '<button class="mark-btn ' + kind + (marks[mode][kind].has(key) ? ' on' : '') +
+    (justMarked === mode + ':' + kind + ':' + key ? ' pop' : '') +
+    '" data-mark="' + kind + '" aria-label="' + label + '" title="' + label + '">' + svg + '</button>';
+  return '<span class="mark-btns">' + btn('fav', STAR_SVG, '收藏') + btn('pin', PIN_SVG, '置顶') + '</span>';
+}
+/* Small markers riding on list rows so marked entries are recognisable
+   at a glance without opening them. */
+function markBadgesHTML(mode, item) {
+  let h = '';
+  if (isPin(mode, item)) h += '<span class="mark-badge pin">' + PIN_SVG + '</span>';
+  if (isFav(mode, item)) h += '<span class="mark-badge fav">' + STAR_SVG + '</span>';
+  return h ? '<span class="mark-badges">' + h + '</span>' : '';
+}
+loadMarks();
 
 /* ============ text / math ============ */
 function esc(s) {
@@ -199,6 +302,7 @@ async function load() {
     fmap.get(f.chapter).push(f);
   }
   fChapters = Array.from(fmap, ([name, items]) => ({ name, items }));
+  pruneMarks();
   buildNav();
   render();
 }
@@ -221,25 +325,42 @@ function isTablet() {
 }
 function ensureDetailSelection() {
   if (!chapters.length) return;
+  if (state.detailChapter === FAV_VIEW) {
+    const favs = pinnedFirst('cards', cards.filter(c => isFav('cards', c)));
+    if (favs.length && !favs.some(c => c.sortOrder === state.detailCard)) {
+      state.detailCard = favs[0].sortOrder;
+    }
+    return;
+  }
   if (!state.detailChapter || !chapters.some(ch => ch.name === state.detailChapter)) {
     state.detailChapter = chapters[0].name;
   }
   const ch = chapters.find(x => x.name === state.detailChapter);
   if (ch && ch.cards.length && !ch.cards.some(c => c.sortOrder === state.detailCard)) {
-    state.detailCard = ch.cards[0].sortOrder;
+    state.detailCard = pinnedFirst('cards', ch.cards)[0].sortOrder;
   }
 }
 function detailListCards() {
+  if (state.detailChapter === FAV_VIEW) {
+    /* favorites across chapters, sortOrder order, pinned first;
+       search filters within the favorites */
+    return pinnedFirst('cards',
+      cards.filter(c => isFav('cards', c) && matchesQuery(c)));
+  }
   const ch = chapters.find(x => x.name === state.detailChapter) || chapters[0];
   if (!ch) return [];
-  if (!state.query) return ch.cards;
-  return ch.cards.filter(matchesQuery);
+  return pinnedFirst('cards', ch.cards.filter(matchesQuery));
 }
 function setDetailChapter(name) {
   state.detailChapter = name;
   state.chapter = name;
-  const ch = chapters.find(x => x.name === name);
-  if (ch && ch.cards.length) state.detailCard = ch.cards[0].sortOrder;
+  if (name === FAV_VIEW) {
+    const favs = pinnedFirst('cards', cards.filter(c => isFav('cards', c)));
+    if (favs.length) state.detailCard = favs[0].sortOrder;
+  } else {
+    const ch = chapters.find(x => x.name === name);
+    if (ch && ch.cards.length) state.detailCard = pinnedFirst('cards', ch.cards)[0].sortOrder;
+  }
   render();
 }
 
@@ -253,24 +374,39 @@ function fMatchesQuery(f) {
 }
 function ensureFSelection() {
   if (!fChapters.length) return;
+  if (state.fChapter === FAV_VIEW) {
+    const favs = pinnedFirst('formulas', formulas.filter(f => isFav('formulas', f)));
+    if (favs.length && !favs.some(f => f.sortOrder === state.fItem)) {
+      state.fItem = favs[0].sortOrder;
+    }
+    return;
+  }
   if (!state.fChapter || !fChapters.some(ch => ch.name === state.fChapter)) {
     state.fChapter = fChapters[0].name;
   }
   const ch = fChapters.find(x => x.name === state.fChapter);
   if (ch && ch.items.length && !ch.items.some(f => f.sortOrder === state.fItem)) {
-    state.fItem = ch.items[0].sortOrder;
+    state.fItem = pinnedFirst('formulas', ch.items)[0].sortOrder;
   }
 }
 function fDetailListItems() {
+  if (state.fChapter === FAV_VIEW) {
+    return pinnedFirst('formulas',
+      formulas.filter(f => isFav('formulas', f) && fMatchesQuery(f)));
+  }
   const ch = fChapters.find(x => x.name === state.fChapter) || fChapters[0];
   if (!ch) return [];
-  if (!state.query) return ch.items;
-  return ch.items.filter(fMatchesQuery);
+  return pinnedFirst('formulas', ch.items.filter(fMatchesQuery));
 }
 function setFChapter(name) {
   state.fChapter = name;
-  const ch = fChapters.find(x => x.name === name);
-  if (ch && ch.items.length) state.fItem = ch.items[0].sortOrder;
+  if (name === FAV_VIEW) {
+    const favs = pinnedFirst('formulas', formulas.filter(f => isFav('formulas', f)));
+    if (favs.length) state.fItem = favs[0].sortOrder;
+  } else {
+    const ch = fChapters.find(x => x.name === name);
+    if (ch && ch.items.length) state.fItem = pinnedFirst('formulas', ch.items)[0].sortOrder;
+  }
   render();
 }
 /* A formula body is stored as lines (split on \n): every line renders as
@@ -312,6 +448,11 @@ function formulaBodyHTML(f) {
    current chapter's name plus a chevron; expanding lists every chapter
    one per row (current highlighted), and picking a chapter collapses it
    again. The open flag lives in state so re-renders keep it. */
+/* picker label: the favorites entry's star rides in warm gold */
+function pickerNameHTML(name) {
+  if (name === FAV_VIEW) return '<span class="fav-star">★</span> 我的收藏';
+  return esc(name);
+}
 function buildChapterPicker(container, opts) {
   if (!container) return;
   container.innerHTML = '';
@@ -327,7 +468,7 @@ function buildChapterPicker(container, opts) {
   const head = document.createElement('button');
   head.className = 'ch-picker-head';
   head.setAttribute('aria-expanded', opts.open ? 'true' : 'false');
-  head.innerHTML = '<span class="ch-picker-name">' + esc(opts.current) + '</span>' +
+  head.innerHTML = '<span class="ch-picker-name">' + pickerNameHTML(opts.current) + '</span>' +
     '<span class="ch-picker-chev">▾</span>';
   head.onclick = () => opts.toggle();
   wrap.appendChild(head);
@@ -338,7 +479,7 @@ function buildChapterPicker(container, opts) {
   for (const it of opts.items) {
     const b = document.createElement('button');
     b.className = 'ch-picker-item' + (it.name === opts.current ? ' on' : '');
-    b.innerHTML = '<span class="ch-picker-iname">' + esc(it.name) + '</span>' +
+    b.innerHTML = '<span class="ch-picker-iname">' + pickerNameHTML(it.name) + '</span>' +
       (it.count != null ? '<span class="n">' + it.count + '</span>' : '');
     b.onclick = () => opts.pick(it.name);
     list.appendChild(b);
@@ -349,7 +490,8 @@ function buildChapterPicker(container, opts) {
 }
 function buildSideChapter() {
   buildChapterPicker($('#sideChapter'), {
-    items: chapters.map(ch => ({ name: ch.name, count: ch.cards.length })),
+    items: [{ name: FAV_VIEW, count: favCount('cards') }]
+      .concat(chapters.map(ch => ({ name: ch.name, count: ch.cards.length }))),
     current: state.detailChapter,
     open: state.chPickerOpen,
     toggle: () => { state.chPickerOpen = !state.chPickerOpen; buildNav(); },
@@ -360,7 +502,14 @@ function buildCardNav() {
   const nav = $('#cardNav');
   if (!nav) return;
   nav.innerHTML = '';
-  detailListCards().forEach((c, i) => {
+  const list = detailListCards();
+  if (!list.length && state.detailChapter === FAV_VIEW) {
+    const d = document.createElement('div');
+    d.className = 'nav-empty';
+    d.textContent = favCount('cards') ? '没有匹配的收藏' : '还没有收藏';
+    nav.appendChild(d);
+  }
+  list.forEach((c, i) => {
     const ch = chapters.find(x => x.name === c.chapter);
     const idx = ch ? ch.cards.indexOf(c) + 1 : 0;
     const num = idx > 0 ? idx : i + 1;
@@ -368,7 +517,7 @@ function buildCardNav() {
     const b = document.createElement('button');
     b.className = 'cnav-item' + (c.sortOrder === state.detailCard ? ' on' : '');
     let h = '<span class="num">' + String(num).padStart(2, '0') + '</span>' +
-      '<span class="ttl">' + esc(c.title) + '</span>';
+      '<span class="ttl">' + esc(c.title) + '</span>' + markBadgesHTML('cards', c);
     if (state.selecting) h += '<span class="pick' + (picked ? ' on' : '') + '"></span>';
     b.innerHTML = h;
     b.onclick = () => {
@@ -389,7 +538,8 @@ function buildNav() {
   buildSideChapter();
   buildCardNav();
   buildChapterPicker($('#chapterChips'), {
-    items: [{ name: '全部', count: cards.length }]
+    items: [{ name: FAV_VIEW, count: favCount('cards') },
+      { name: '全部', count: cards.length }]
       .concat(chapters.map(ch => ({ name: ch.name, count: ch.cards.length }))),
     current: state.chapter,
     open: state.mPickerOpen,
@@ -407,7 +557,8 @@ function setChapter(name) {
 function buildFNav() {
   ensureFSelection();
   buildChapterPicker($('#sideChapter'), {
-    items: fChapters.map(ch => ({ name: ch.name, count: ch.items.length })),
+    items: [{ name: FAV_VIEW, count: favCount('formulas') }]
+      .concat(fChapters.map(ch => ({ name: ch.name, count: ch.items.length }))),
     current: state.fChapter,
     open: state.chPickerOpen,
     toggle: () => { state.chPickerOpen = !state.chPickerOpen; buildNav(); },
@@ -416,20 +567,28 @@ function buildFNav() {
   const nav = $('#cardNav');
   if (nav) {
     nav.innerHTML = '';
-    const ch = fChapters.find(x => x.name === state.fChapter);
-    fDetailListItems().forEach((f) => {
+    const list = fDetailListItems();
+    if (!list.length && state.fChapter === FAV_VIEW) {
+      const d = document.createElement('div');
+      d.className = 'nav-empty';
+      d.textContent = favCount('formulas') ? '没有匹配的收藏' : '还没有收藏';
+      nav.appendChild(d);
+    }
+    list.forEach((f) => {
+      const ch = fChapters.find(x => x.name === f.chapter);
       const idx = ch ? ch.items.indexOf(f) + 1 : 0;
       const b = document.createElement('button');
       b.className = 'cnav-item' + (f.sortOrder === state.fItem ? ' on' : '');
       b.innerHTML = '<span class="num">' + String(idx).padStart(2, '0') + '</span>' +
-        '<span class="ttl">' + esc(f.title) + '</span>' +
+        '<span class="ttl">' + esc(f.title) + '</span>' + markBadgesHTML('formulas', f) +
         '<span class="ftag">' + esc(f.category) + '</span>';
       b.onclick = () => { state.fItem = f.sortOrder; render(); };
       nav.appendChild(b);
     });
   }
   buildChapterPicker($('#chapterChips'), {
-    items: [{ name: '全部', count: formulas.length }]
+    items: [{ name: FAV_VIEW, count: favCount('formulas') },
+      { name: '全部', count: formulas.length }]
       .concat(fChapters.map(ch => ({ name: ch.name, count: ch.items.length }))),
     current: state.fPhoneChapter,
     open: state.mPickerOpen,
@@ -534,21 +693,29 @@ function renderList() {
   const content = $('#content');
   content.innerHTML = '';
   let visible = 0;
-  for (const ch of chapters) {
-    const vis = ch.cards.filter(cardMatches);
+  /* favorites view is one cross-chapter group; otherwise chapter groups */
+  const groups = state.chapter === FAV_VIEW
+    ? [{ name: FAV_VIEW, all: cards.filter(c => isFav('cards', c)), favView: true }]
+    : chapters.map(ch => ({ name: ch.name, all: ch.cards, favView: false }));
+  for (const g of groups) {
+    const vis = pinnedFirst('cards',
+      g.all.filter(c => g.favView ? matchesQuery(c) : cardMatches(c)));
     if (!vis.length) continue;
     const head = document.createElement('div');
     head.className = 'chapter-head';
-    let hh = '<h2>' + esc(ch.name) + '</h2><span class="ccount">' + ch.cards.length + ' 张</span><span class="spacer"></span>';
-    hh += '<button class="link-btn" data-expand="' + esc(ch.name) + '">展开本章</button>';
-    if (state.selecting) hh += '<button class="link-btn" data-selall="' + esc(ch.name) + '">全选本章</button>';
+    let hh = '<h2>' + pickerNameHTML(g.name) + '</h2><span class="ccount">' + g.all.length + ' 张</span><span class="spacer"></span>';
+    if (!g.favView) {
+      hh += '<button class="link-btn" data-expand="' + esc(g.name) + '">展开本章</button>';
+      if (state.selecting) hh += '<button class="link-btn" data-selall="' + esc(g.name) + '">全选本章</button>';
+    }
     head.innerHTML = hh;
     content.appendChild(head);
     const grid = document.createElement('div');
     grid.className = 'cards';
     vis.forEach((c) => {
       visible++;
-      const idxInChapter = ch.cards.indexOf(c) + 1;
+      const ch = chapters.find(x => x.name === c.chapter);
+      const idxInChapter = ch ? ch.cards.indexOf(c) + 1 : 0;
       const el = document.createElement('article');
       el.className = 'card' + (state.open.has(c.sortOrder) ? ' open' : '') + (state.selected.has(c.sortOrder) ? ' selected' : '');
       el.id = 'card-' + c.sortOrder;
@@ -557,10 +724,13 @@ function renderList() {
       h += '<span class="card-num">' + String(idxInChapter).padStart(2, '0') + '</span>';
       h += '<div class="card-titles"><div class="card-title">' + esc(c.title) + '</div>';
       h += '<div class="card-mnemonic">口诀：' + fmt(c.mnemonic) + '</div>';
-      h += '<div class="card-meta"><span>' + esc(c.source || '') + '</span>';
+      h += '<div class="card-meta">' + markBadgesHTML('cards', c) + '<span>' + esc(c.source || '') + '</span>';
       if (examplesOf(c).length) h += '<span class="tag">含例题</span>';
       h += '</div></div><span class="card-chev">▾</span></div>';
-      if (state.open.has(c.sortOrder)) h += '<div class="card-body">' + cardBodyHTML(c) + '</div>';
+      if (state.open.has(c.sortOrder)) {
+        h += '<div class="card-body"><div class="card-marks">' + markButtonsHTML('cards', c) + '</div>' +
+          cardBodyHTML(c) + '</div>';
+      }
       el.innerHTML = h;
       el.addEventListener('click', (ev) => onCardClick(ev, c));
       grid.appendChild(el);
@@ -573,15 +743,24 @@ function renderList() {
 }
 function updateChrome() {
   const st = $('#statsText');
+  /* in the favorites view with nothing favorited yet, the empty state
+     says so plainly instead of blaming the search */
+  const favViewEmpty =
+    (state.mode === 'cards' &&
+      (state.chapter === FAV_VIEW || state.detailChapter === FAV_VIEW) &&
+      favCount('cards') === 0) ||
+    (state.mode === 'formulas' &&
+      (state.fPhoneChapter === FAV_VIEW || state.fChapter === FAV_VIEW) &&
+      favCount('formulas') === 0);
   if (state.mode === 'formulas') {
     st.textContent = '共 ' + formulas.length + ' 条 · ' + fChapters.length + ' 章';
-    $('#emptyState').textContent = '没有找到匹配的条目。';
+    $('#emptyState').textContent = favViewEmpty ? '还没有收藏' : '没有找到匹配的条目。';
     $('#btnSelectMode').hidden = true;
     $('#selectTools').hidden = true;
     setBottomBar(false);
     return;
   }
-  $('#emptyState').textContent = '没有找到匹配的卡片。';
+  $('#emptyState').textContent = favViewEmpty ? '还没有收藏' : '没有找到匹配的卡片。';
   if (state.selecting) {
     st.innerHTML = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章&nbsp;&nbsp;·&nbsp;&nbsp;已勾选 <span class="cnt">' +
       state.selected.size + '</span> 张待打印';
@@ -654,10 +833,12 @@ function renderDetail() {
   h += '<div class="card-mnemonic">口诀：' + fmt(c.mnemonic) + '</div>';
   h += '<div class="card-meta"><span>' + esc(c.source || '') + '</span>';
   if (examplesOf(c).length) h += '<span class="tag">含例题</span>';
-  h += '</div></div></div>';
+  h += '</div></div>' + markButtonsHTML('cards', c) + '</div>';
   h += '<div class="detail-body">' + cardBodyHTML(c) + '</div>';
   el.innerHTML = h;
   el.addEventListener('click', (ev) => {
+    const mb = ev.target.closest('[data-mark]');
+    if (mb) { toggleMark('cards', mb.dataset.mark, c); return; }
     const pb = ev.target.closest('[data-pager]');
     if (pb) pagerStep(ev.target.closest('.example-box'), parseInt(pb.dataset.pager, 10));
   });
@@ -689,9 +870,13 @@ function renderFDetail() {
   let h = '<div class="detail-head"><span class="card-num">' + String(num).padStart(2, '0') + '</span><div class="card-titles">';
   h += '<div class="detail-title">' + esc(f.title) + '</div>';
   h += '<div class="card-meta"><span class="ftag big">' + esc(f.category) + '</span><span>' + esc(f.chapter) + '</span></div>';
-  h += '</div></div>';
+  h += '</div>' + markButtonsHTML('formulas', f) + '</div>';
   h += '<div class="detail-body">' + formulaBodyHTML(f) + '</div>';
   el.innerHTML = h;
+  el.addEventListener('click', (ev) => {
+    const mb = ev.target.closest('[data-mark]');
+    if (mb) toggleMark('formulas', mb.dataset.mark, f);
+  });
   content.appendChild(el);
   updateChrome();
   typeset(content);
@@ -702,29 +887,40 @@ function renderFList() {
   const content = $('#content');
   content.innerHTML = '';
   let visible = 0;
-  for (const ch of fChapters) {
-    if (state.fPhoneChapter !== '全部' && ch.name !== state.fPhoneChapter) continue;
-    const vis = ch.items.filter(fMatchesQuery);
+  const groups = state.fPhoneChapter === FAV_VIEW
+    ? [{ name: FAV_VIEW, all: formulas.filter(f => isFav('formulas', f)) }]
+    : fChapters
+      .filter(ch => state.fPhoneChapter === '全部' || ch.name === state.fPhoneChapter)
+      .map(ch => ({ name: ch.name, all: ch.items }));
+  for (const g of groups) {
+    const vis = pinnedFirst('formulas', g.all.filter(fMatchesQuery));
     if (!vis.length) continue;
     const head = document.createElement('div');
     head.className = 'chapter-head';
-    head.innerHTML = '<h2>' + esc(ch.name) + '</h2><span class="ccount">' + ch.items.length + ' 条</span>';
+    head.innerHTML = '<h2>' + pickerNameHTML(g.name) + '</h2><span class="ccount">' + g.all.length + ' 条</span>';
     content.appendChild(head);
     const grid = document.createElement('div');
     grid.className = 'cards';
     vis.forEach((f) => {
       visible++;
-      const idxInChapter = ch.items.indexOf(f) + 1;
+      const ch = fChapters.find(x => x.name === f.chapter);
+      const idxInChapter = ch ? ch.items.indexOf(f) + 1 : 0;
       const el = document.createElement('article');
       el.className = 'card' + (state.fOpen.has(f.sortOrder) ? ' open' : '');
       let h = '<div class="card-head">';
       h += '<span class="card-num">' + String(idxInChapter).padStart(2, '0') + '</span>';
       h += '<div class="card-titles"><div class="card-title">' + esc(f.title) + '</div>';
-      h += '<div class="card-meta"><span class="ftag">' + esc(f.category) + '</span></div></div>';
+      h += '<div class="card-meta">' + markBadgesHTML('formulas', f) +
+        '<span class="ftag">' + esc(f.category) + '</span></div></div>';
       h += '<span class="card-chev">▾</span></div>';
-      if (state.fOpen.has(f.sortOrder)) h += '<div class="card-body">' + formulaBodyHTML(f) + '</div>';
+      if (state.fOpen.has(f.sortOrder)) {
+        h += '<div class="card-body"><div class="card-marks">' + markButtonsHTML('formulas', f) + '</div>' +
+          formulaBodyHTML(f) + '</div>';
+      }
       el.innerHTML = h;
-      el.addEventListener('click', () => {
+      el.addEventListener('click', (ev) => {
+        const mb = ev.target.closest('[data-mark]');
+        if (mb) { toggleMark('formulas', mb.dataset.mark, f); return; }
         state.fOpen.has(f.sortOrder) ? state.fOpen.delete(f.sortOrder) : state.fOpen.add(f.sortOrder);
         render();
       });
@@ -769,6 +965,8 @@ function pagerStep(box, d) {
   }
 }
 function onCardClick(ev, c) {
+  const mb = ev.target.closest('[data-mark]');
+  if (mb) { toggleMark('cards', mb.dataset.mark, c); return; }
   if (ev.target.closest('[data-pager]')) {
     pagerStep(ev.target.closest('.example-box'),
       parseInt(ev.target.closest('[data-pager]').dataset.pager, 10));
