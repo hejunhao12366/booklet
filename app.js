@@ -71,8 +71,18 @@ const $ = (s, r) => (r || document).querySelector(s);
    with per-chapter practice stats alongside the totals,
    V2.6 motion lightened across the board (junhao: switching felt too
    heavy): every transition/animation <=200ms ease-out, no overshoot
-   or scale pop, slide/fade offsets shrunk — light and quick, kept */
-const APP_VERSION = 'V2.6';
+   or scale pop, slide/fade offsets shrunk — light and quick, kept,
+   V2.7 练一练真题模式： scope gains a fourth segment 真题 with the
+   2021–2026 数学二 papers (22 questions each: stem + options +
+   reference answer + chapter tag, lazy-loaded from exams.json so the
+   daily data.json regeneration never touches it); whole-paper order
+   or random draw, answer shown on reveal, and the 解析 is generated
+   on the spot by the user's own AI key in 固定套路 step format and
+   cached in localStorage per year+number (no third-party 解析 text
+   is shipped); grading feeds the same stats / 错题本. Same release:
+   the tablet sidebar folds away via an edge toggle (state kept in
+   localStorage, shared across all three boards; phones unaffected) */
+const APP_VERSION = 'V2.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1271,7 +1281,10 @@ function recordGrade(quiz, ok) {
     practiceStats.wrong.push({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       problem: quiz.problem,
-      solution: quiz.solution,
+      solution: quiz.solution || '',
+      answer: quiz.answer || '',
+      examYear: quiz.examYear || null,
+      examNo: quiz.examNo || null,
       tag: quiz.tag || ch,
       chapter: ch,
       cardTitle: quiz.cardTitle || '',
@@ -1297,13 +1310,161 @@ function newQuiz() {
   };
 }
 const practice = {
-  scope: 'random',     // 'random' | 'chapter' | 'card'
+  scope: 'random',     // 'random' | 'chapter' | 'card' | 'exam'
   chapter: null,       // chapter name for scope=chapter （公式手册九章）
   cardTitle: null,     // card title for scope=card
   difficulty: '基础',   // '基础' | '中档'
   quiz: newQuiz(),
   reviewId: null,      // 错题本 entry open in the review view (tablet)
+  examYear: '全部年份', // scope=exam: '全部年份' | '2021'..'2026'
+  examWay: 'rand',     // scope=exam: 'seq' 整卷顺序 | 'rand' 随机抽题
 };
+/* 真题 mode state: papers lazy-load from exams.json on first entry
+   (kept out of data.json, which the daily sync regenerates); the
+   解析 is AI-generated on reveal and cached per year+number */
+const EXAM_SOL_KEY = 'zhaozhao.examSol.v1';
+const exam = {
+  data: null,          // {years:[{year, questions:[...]}]}
+  loading: false,
+  error: '',
+  cur: null,           // {year, q} currently shown
+  revealed: false,
+  graded: null,        // 'ok' | 'no' for the current question
+  gradedKeys: new Set(), // 'year-no' already graded this session
+  solStatus: 'idle',   // idle | loading | done | none | error
+  solution: '',
+  solError: '',
+};
+function examSolCache() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXAM_SOL_KEY) || 'null');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (e) { return {}; }
+}
+function examSolGet(year, no) {
+  const v = examSolCache()[year + '-' + no];
+  return typeof v === 'string' && v.trim() ? v : '';
+}
+function examSolPut(year, no, text) {
+  try {
+    const cache = examSolCache();
+    cache[year + '-' + no] = text;
+    localStorage.setItem(EXAM_SOL_KEY, JSON.stringify(cache));
+  } catch (e) { /* won't persist */ }
+}
+async function loadExams() {
+  if (exam.data || exam.loading) return;
+  exam.loading = true;
+  exam.error = '';
+  try {
+    const res = await fetch('exams.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    if (!j || !Array.isArray(j.years) || !j.years.length) throw new Error('empty');
+    exam.data = j;
+  } catch (e) {
+    exam.error = '真题数据加载失败，请检查网络后重试。';
+  }
+  exam.loading = false;
+  if (state.mode === 'practice' && practice.scope === 'exam') render();
+}
+function examYears() {
+  return exam.data ? exam.data.years.map(y => y.year) : [];
+}
+function examPool() {
+  if (!exam.data) return [];
+  const out = [];
+  for (const y of exam.data.years) {
+    if (practice.examYear !== '全部年份' && String(y.year) !== practice.examYear) continue;
+    for (const q of y.questions) out.push({ year: y.year, q });
+  }
+  return out;
+}
+function examSetCur(entry) {
+  exam.cur = entry;
+  exam.revealed = false;
+  exam.graded = null;
+  exam.solStatus = 'idle';
+  exam.solution = '';
+  exam.solError = '';
+}
+function examDrawRandom() {
+  const pool = examPool();
+  if (!pool.length) return;
+  let next = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && exam.cur &&
+      next.year === exam.cur.year && next.q.no === exam.cur.q.no) {
+    next = pool[(pool.indexOf(next) + 1) % pool.length];
+  }
+  examSetCur(next);
+}
+function examSeqGo(idx) {
+  const y = exam.data && exam.data.years.find(v => String(v.year) === practice.examYear);
+  if (!y || !y.questions.length) return;
+  const i = Math.max(0, Math.min(y.questions.length - 1, idx));
+  examSetCur({ year: y.year, q: y.questions[i] });
+}
+/* AI 解析 for a 真题： prompt carries stem + options + reference
+   answer; the stepped solution must land on that answer. Cached in
+   localStorage so each question is generated at most once. */
+async function examExplain() {
+  if (!exam.cur) return;
+  const { year, q } = exam.cur;
+  const cached = examSolGet(year, q.no);
+  if (cached) { exam.solution = cached; exam.solStatus = 'done'; return; }
+  if (!aiCurrent().key) { exam.solStatus = 'none'; return; }
+  exam.solStatus = 'loading';
+  exam.solError = '';
+  render();
+  const opts = (q.options && q.options.length)
+    ? '\n选项：\n' + q.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
+  const messages = [
+    { role: 'system', content: '你是考研数学二老师，讲解真题时按固定套路分步写，结论必须与给定的参考答案一致。' },
+    { role: 'user', content:
+      '这是 ' + year + ' 年考研数学二真题第 ' + q.no + ' 题（' + q.type + '题，' + q.chapter + '）。\n' +
+      '题干：\n' + q.stem + opts + '\n参考答案：' + q.answer + '\n' +
+      '请写这道题的解析，要求：\n' +
+      '1. 先一句话点明题型/考点，再「第一步 ……」「第二步 ……」分步写，每步标明在干什么；\n' +
+      '2. 最后一行「自检：……」核对结果，结论必须与参考答案一致；可以带一句「套路：……」提示；\n' +
+      '3. 公式用 LaTeX，行内 $...$，独立公式 $$...$$；\n' +
+      '4. 只输出解析正文，不要重复题干，不要 markdown 代码围栏。' },
+  ];
+  try {
+    const text = (await aiChat(messages, 0.3)).trim();
+    if (!text) throw new Error('empty');
+    /* the question may have changed while generating */
+    if (exam.cur && exam.cur.year === year && exam.cur.q.no === q.no) {
+      exam.solution = text;
+      exam.solStatus = 'done';
+    }
+    examSolPut(year, q.no, text);
+  } catch (e) {
+    if (exam.cur && exam.cur.year === year && exam.cur.q.no === q.no) {
+      exam.solStatus = 'error';
+      exam.solError = (e && e.message) || '解析生成失败，请重试。';
+    }
+  }
+  render();
+}
+function examGrade(ok) {
+  if (!exam.cur || !exam.revealed || exam.graded) return;
+  const { year, q } = exam.cur;
+  exam.graded = ok ? 'ok' : 'no';
+  exam.gradedKeys.add(year + '-' + q.no);
+  const opts = (q.options && q.options.length)
+    ? '\n' + q.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n') : '';
+  recordGrade({
+    problem: q.stem + opts,
+    solution: exam.solStatus === 'done' ? exam.solution : '',
+    answer: q.answer,
+    examYear: year,
+    examNo: q.no,
+    tag: year + ' 真题第 ' + q.no + ' 题 · ' + q.chapter,
+    chapter: q.chapter,
+    cardTitle: '',
+    difficulty: '基础',
+  }, ok);
+}
 const cardAI = {};     // card title -> {difficulty, quiz}
 function cardAIState(c) {
   if (!cardAI[c.title]) cardAI[c.title] = { difficulty: '基础', quiz: newQuiz() };
@@ -1367,7 +1528,9 @@ function parseAIProblem(text) {
   }
   return null;
 }
-async function aiGenerate(opts) {
+/* one chat completion against the selected provider; returns the
+   message text, throws a user-readable Error otherwise */
+async function aiChat(messages, temperature) {
   const s = aiCurrent();
   const url = String(s.base || '').replace(/\/+$/, '') + '/chat/completions';
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -1377,7 +1540,7 @@ async function aiGenerate(opts) {
     res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
-      body: JSON.stringify({ model: s.model, messages: buildAIPrompt(opts), temperature: 0.7 }),
+      body: JSON.stringify({ model: s.model, messages, temperature }),
       signal: ctrl ? ctrl.signal : undefined,
     });
   } catch (e) {
@@ -1395,8 +1558,11 @@ async function aiGenerate(opts) {
     throw new Error('接口报错 HTTP ' + res.status + (msg ? '：' + msg : '') + '，请重试。');
   }
   const j = await res.json().catch(() => null);
-  const content = j && j.choices && j.choices[0] && j.choices[0].message
-    ? j.choices[0].message.content : '';
+  return j && j.choices && j.choices[0] && j.choices[0].message
+    ? String(j.choices[0].message.content || '') : '';
+}
+async function aiGenerate(opts) {
+  const content = await aiChat(buildAIPrompt(opts), 0.7);
   const parsed = parseAIProblem(content);
   if (!parsed || !parsed.solution) throw new Error('AI 返回的内容不完整，没法用，请重试一次。');
   return parsed;
@@ -1519,10 +1685,15 @@ function wrongActionsHTML(w) {
     '<button class="btn btn-ghost" data-wrong-act="again" data-wrong-id="' + esc(w.id) + '">再来一道同类题</button></div>';
 }
 function wrongDetailHTML(w) {
-  return '<div class="quiz-problem">' + quizProblemHTML(w.problem) + '</div>' +
-    '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
-    '<div class="example-body">' + exampleBodyHTML(w.solution) + '</div></div>' +
-    wrongActionsHTML(w);
+  let h = '<div class="quiz-problem">' + quizProblemHTML(w.problem) + '</div>';
+  if (w.answer) {
+    h += '<div class="exam-answer">参考答案：<strong>' + fmt(w.answer) + '</strong></div>';
+  }
+  if (w.solution) {
+    h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+      '<div class="example-body">' + exampleBodyHTML(w.solution) + '</div></div>';
+  }
+  return h + wrongActionsHTML(w);
 }
 /* tablet: review view replaces the controls + quiz area in the right
    pane; the back link at the top always leads back to 出题 */
@@ -1608,6 +1779,70 @@ function regenerateFromWrong(w) {
   }
   runQuiz(practice.quiz, practiceGenerateOpts());
 }
+/* ---- 真题 question area ---- */
+function examBlockHTML() {
+  if (exam.loading) {
+    return '<div class="quiz-box"><div class="quiz-loading">真题加载中<span class="quiz-dots">…</span></div></div>';
+  }
+  if (exam.error) {
+    return '<div class="quiz-box"><div class="quiz-error">' + esc(exam.error) + '</div>' +
+      '<div class="quiz-actions"><button class="btn btn-ghost" data-exam-act="reload">重试</button></div></div>';
+  }
+  if (!exam.cur) {
+    return '<div class="quiz-box"><div class="quiz-loading">' +
+      (practice.examWay === 'seq' ? '选好年份，点「从第 1 题开始」整卷做' : '选好年份，点「抽一道」开始') +
+      '</div></div>';
+  }
+  const { year, q } = exam.cur;
+  const total = (exam.data.years.find(y => y.year === year) || { questions: [] }).questions.length;
+  let h = '<div class="quiz-box">';
+  h += '<div class="quiz-tag">' + year + ' 真题 · 第 ' + q.no + '/' + total + ' 题 · ' +
+    esc(q.type) + '题（' + q.score + ' 分）· ' + esc(q.chapter) + '</div>';
+  h += '<div class="quiz-problem">' + quizProblemHTML(q.stem) + '</div>';
+  if (q.options && q.options.length) {
+    h += '<div class="exam-options">' + q.options.map((o, i) => {
+      const letter = 'ABCD'[i];
+      const right = exam.revealed && q.answer === letter;
+      return '<div class="exam-opt' + (right ? ' right' : '') + '">' +
+        '<span class="exam-letter">' + letter + '</span>' +
+        '<span class="exam-opt-body">' + fmt(o) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  if (!exam.revealed) {
+    h += '<div class="quiz-actions"><button class="btn btn-accent" data-exam-act="reveal">看答案与解析</button></div>';
+  } else {
+    h += '<div class="exam-answer">参考答案：<strong>' + fmt(q.answer) + '</strong></div>';
+    if (exam.solStatus === 'done') {
+      h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
+        '<div class="example-body">' + exampleBodyHTML(exam.solution) + '</div></div>';
+    } else if (exam.solStatus === 'loading') {
+      h += '<div class="quiz-solution"><div class="quiz-loading">AI 解析生成中<span class="quiz-dots">…</span></div></div>';
+    } else if (exam.solStatus === 'error') {
+      h += '<div class="quiz-solution"><div class="quiz-error">' + esc(exam.solError) + '</div>' +
+        '<div class="quiz-actions"><button class="btn btn-ghost" data-exam-act="explain">重试生成解析</button></div></div>';
+    } else {
+      h += '<div class="quiz-solution"><div class="exam-sol-hint">' +
+        '填了 AI 的 API Key 后，这里会按固定套路生成分步解析（点右上角齿轮设置）。</div></div>';
+    }
+    if (exam.graded) {
+      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+        (exam.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') + '</span></div>';
+    } else if (exam.gradedKeys.has(year + '-' + q.no)) {
+      h += '<div class="quiz-actions"><span class="quiz-graded">这道刚才记过了</span></div>';
+    } else {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-exam-act="ok">会了</button>' +
+        '<button class="btn btn-ghost" data-exam-act="no">没会</button></div>';
+    }
+  }
+  if (practice.examWay === 'seq') {
+    h += '<div class="exam-nav">' +
+      '<button class="btn btn-ghost" data-exam-act="prev"' + (q.no <= 1 ? ' disabled' : '') + '>上一题</button>' +
+      '<span class="exam-pos">第 ' + q.no + ' / ' + total + ' 题</span>' +
+      '<button class="btn btn-ghost" data-exam-act="next"' + (q.no >= total ? ' disabled' : '') + '>下一题</button></div>';
+  }
+  return h + '</div>';
+}
 function renderPractice() {
   if (!practice.chapter && fChapters.length) practice.chapter = fChapters[0].name;
   if (!practice.cardTitle && cards.length) practice.cardTitle = cards[0].title;
@@ -1630,7 +1865,7 @@ function renderPractice() {
     h += reviewHTML(review);
   } else {
   h += '<div class="practice-controls">';
-  h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型']]
+  h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型'], ['exam', '真题']]
     .map(([v, l]) => '<button class="seg-btn' + (practice.scope === v ? ' on' : '') +
       '" data-scope="' + v + '">' + l + '</button>').join('') + '</div>';
   if (practice.scope === 'chapter') {
@@ -1639,16 +1874,31 @@ function renderPractice() {
   } else if (practice.scope === 'card') {
     h += practicePickerHTML(practice.cardTitle,
       chapters.map(ch => ({ label: ch.name, items: ch.cards.map(c => c.title) })));
+  } else if (practice.scope === 'exam') {
+    const years = examYears().slice().sort((a, b) => b - a).map(String);
+    h += practicePickerHTML(practice.examYear,
+      [{ label: null, items: ['全部年份'].concat(years.length ? years : ['2026', '2025', '2024', '2023', '2022', '2021']) }]);
   }
-  h += '<div class="practice-row"><div class="seg seg-sm">' +
-    ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
-      '" data-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
-    '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
-    (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
-    (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
-    '</button></div>';
+  if (practice.scope === 'exam') {
+    h += '<div class="practice-row"><div class="seg seg-sm">' +
+      [['seq', '整卷顺序'], ['rand', '随机抽题']].map(([v, l]) =>
+        '<button class="seg-btn' + (practice.examWay === v ? ' on' : '') +
+        '" data-exam-way="' + v + '">' + l + '</button>').join('') + '</div>' +
+      '<button class="btn btn-accent practice-go" data-exam-act="draw"' +
+      (exam.loading ? ' disabled' : '') + '>' +
+      (practice.examWay === 'seq' ? '从第 1 题开始' : (exam.cur ? '换一道' : '抽一道')) +
+      '</button></div>';
+  } else {
+    h += '<div class="practice-row"><div class="seg seg-sm">' +
+      ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
+        '" data-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+      '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
+      (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
+      (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
+      '</button></div>';
+  }
   h += '</div>';
-  h += quizBlockHTML(practice.quiz, 'practice');
+  h += practice.scope === 'exam' ? examBlockHTML() : quizBlockHTML(practice.quiz, 'practice');
   }
   h += phoneWrongHTML();
   el.innerHTML = h;
@@ -1671,6 +1921,13 @@ function onPracticeClick(ev) {
   const pickerItem = ev.target.closest('[data-picker-value]');
   if (pickerItem) {
     const v = pickerItem.dataset.pickerValue;
+    if (practice.scope === 'exam') {
+      practice.examYear = v;
+      if (practice.examWay === 'seq' && v === '全部年份') practice.examWay = 'rand';
+      exam.cur = null;
+      render();
+      return;
+    }
     if (practice.scope === 'chapter') practice.chapter = v;
     else if (practice.scope === 'card') practice.cardTitle = v;
     const picker = pickerItem.closest('.practice-picker');
@@ -1712,7 +1969,43 @@ function onPracticeClick(ev) {
     return;
   }
   const scopeBtn = ev.target.closest('[data-scope]');
-  if (scopeBtn) { practice.scope = scopeBtn.dataset.scope; render(); return; }
+  if (scopeBtn) {
+    practice.scope = scopeBtn.dataset.scope;
+    if (practice.scope === 'exam') loadExams();
+    render();
+    return;
+  }
+  const wayBtn = ev.target.closest('[data-exam-way]');
+  if (wayBtn) {
+    practice.examWay = wayBtn.dataset.examWay;
+    if (practice.examWay === 'seq' && practice.examYear === '全部年份') {
+      const years = examYears();
+      practice.examYear = years.length ? String(Math.max(...years)) : '2026';
+    }
+    exam.cur = null;
+    render();
+    return;
+  }
+  const examAct = ev.target.closest('[data-exam-act]');
+  if (examAct) {
+    const a = examAct.dataset.examAct;
+    if (a === 'reload') { exam.error = ''; loadExams(); render(); }
+    else if (a === 'draw') {
+      if (!exam.data) { loadExams(); render(); }
+      else if (practice.examWay === 'seq') { examSeqGo(0); render(); }
+      else { examDrawRandom(); render(); }
+    } else if (a === 'prev' && exam.cur) { examSeqGo(exam.cur.q.no - 2); render(); }
+    else if (a === 'next' && exam.cur) { examSeqGo(exam.cur.q.no); render(); }
+    else if (a === 'reveal') {
+      exam.revealed = true;
+      render();
+      examExplain().then(() => render());
+    } else if (a === 'explain') {
+      exam.solStatus = 'idle';
+      examExplain().then(() => render());
+    } else if (a === 'ok' || a === 'no') { examGrade(a === 'ok'); render(); }
+    return;
+  }
   const diffBtn = ev.target.closest('[data-diff]');
   if (diffBtn) { practice.difficulty = diffBtn.dataset.diff; render(); return; }
   const act = ev.target.closest('[data-ai-act]');
@@ -1828,6 +2121,13 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#btnDoPrint').onclick = () => { if (state.selected.size) window.print(); };
   $('#sideVersion').textContent = APP_VERSION;
   $('#footVersion').textContent = APP_VERSION;
+  const sideToggle = $('#sideToggle');
+  if (sideToggle) {
+    sideToggle.onclick = () => {
+      const collapsed = document.body.classList.toggle('side-collapsed');
+      try { localStorage.setItem('zhaozhao.sideCollapsed.v1', collapsed ? '1' : '0'); } catch (e) { /* won't persist */ }
+    };
+  }
   wireAISettings();
   load();
 });
