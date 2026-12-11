@@ -1,12 +1,2763 @@
 {
  "years": [
   {
+   "year": 2011,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "已知当 $x\\to0$ 时，$f(x)=3\\sin x-\\sin 3x$ 与 $cx^k$ 是等价无穷小，则（ ）",
+     "options": [
+      "$k=1,c=4$",
+      "$k=1,c=-4$",
+      "$k=3,c=4$",
+      "$k=3,c=-4$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "利用导数定义求极限",
+     "stem": "已知 $f(x)$ 在 $x=0$ 处可导，且 $f(0)=0$，则 $\\lim_{x\\to0}\\frac{x^2f(x)-2f(x^3)}{x^3}=$（ ）",
+     "options": [
+      "$-2f'(0)$",
+      "$-f'(0)$",
+      "$f'(0)$",
+      "$0$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "函数 $f(x)=\\ln\\left|(x-1)(x-2)(x-3)\\right|$ 的驻点个数为（ ）",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "微分方程 $y''-\\lambda^2y=\\mathrm{e}^{\\lambda x}+\\mathrm{e}^{-\\lambda x}$（$\\lambda>0$）的特解形式为（ ）",
+     "options": [
+      "$a(\\mathrm{e}^{\\lambda x}+\\mathrm{e}^{-\\lambda x})$",
+      "$ax(\\mathrm{e}^{\\lambda x}+\\mathrm{e}^{-\\lambda x})$",
+      "$x(a\\mathrm{e}^{\\lambda x}+b\\mathrm{e}^{-\\lambda x})$",
+      "$x^2(a\\mathrm{e}^{\\lambda x}+b\\mathrm{e}^{-\\lambda x})$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "设函数 $f(x)$ 具有二阶连续导数，且 $f(x)>0$，$f'(0)=0$，则函数 $z=f(x)\\ln f(y)$ 在点 $(0,0)$ 处取得极小值的一个充分条件是（ ）",
+     "options": [
+      "$f(0)>1$，$f''(0)>0$",
+      "$f(0)>1$，$f''(0)<0$",
+      "$f(0)<1$，$f''(0)>0$",
+      "$f(0)<1$，$f''(0)<0$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分性质与比较",
+     "stem": "设 $I=\\int_0^{\\pi/4}\\ln\\sin x\\,\\mathrm{d}x$，$J=\\int_0^{\\pi/4}\\ln\\cot x\\,\\mathrm{d}x$，$K=\\int_0^{\\pi/4}\\ln\\cos x\\,\\mathrm{d}x$，则 $I,J,K$ 的大小关系是（ ）",
+     "options": [
+      "$I<J<K$",
+      "$I<K<J$",
+      "$J<I<K$",
+      "$K<J<I$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设 $A$ 为 $3$ 阶矩阵，将 $A$ 的第 $2$ 列加到第 $1$ 列得矩阵 $B$，再交换 $B$ 的第 $2$ 行与第 $3$ 行得单位矩阵，记 $P_1=\\begin{pmatrix}1&0&0\\\\1&1&0\\\\0&0&1\\end{pmatrix}$，$P_2=\\begin{pmatrix}1&0&0\\\\0&0&1\\\\0&1&0\\end{pmatrix}$，则 $A=$（ ）",
+     "options": [
+      "$P_1P_2$",
+      "$P_1^{-1}P_2$",
+      "$P_2P_1$",
+      "$P_2P_1^{-1}$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$ 是 $4$ 阶矩阵，$A^*$ 为 $A$ 的伴随矩阵，若 $(1,0,1,0)^T$ 是方程组 $Ax=0$ 的一个基础解系，则 $A^*x=0$ 的基础解系可为（ ）",
+     "options": [
+      "$\\alpha_1,\\alpha_3$",
+      "$\\alpha_1,\\alpha_2$",
+      "$\\alpha_1,\\alpha_2,\\alpha_3$",
+      "$\\alpha_2,\\alpha_3,\\alpha_4$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "1^∞ 型（考研超级高频）",
+     "stem": "$\\lim_{x\\to0}\\left(\\frac{1+2^x}{2}\\right)^{1/x}=$ ________。",
+     "options": [],
+     "answer": "$\\sqrt2$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "微分方程 $y'+y=\\mathrm{e}^{-x}\\cos x$ 满足条件 $y(0)=0$ 的解为 $y=$ ________。",
+     "options": [],
+     "answer": "$y=\\mathrm{e}^{-x}\\sin x$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "曲线 $y=\\int_0^x\\tan t\\,\\mathrm{d}t$（$0\\le x\\le\\frac{\\pi}{4}$）的弧长 $s=$ ________。",
+     "options": [],
+     "answer": "$\\ln(1+\\sqrt2)$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
+     "stem": "设函数 $f(x)=\\begin{cases}\\lambda\\mathrm{e}^{-\\lambda x},&x>0,\\\\0,&x\\le0,\\end{cases}$ $\\lambda>0$，则 $\\int_{-\\infty}^{+\\infty}xf(x)\\,\\mathrm{d}x=$ ________。",
+     "options": [],
+     "answer": "$1/\\lambda$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设平面区域 $D$ 由直线 $y=x$，圆 $x^2+y^2=2y$ 及 $y$ 轴围成，则二重积分 $\\iint_D xy\\,\\mathrm{d}\\sigma=$ ________。",
+     "options": [],
+     "answer": "$7/12$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "二次型 $f(x_1,x_2,x_3)=x_1^2+3x_2^2+x_3^2+2x_1x_2+2x_1x_3+2x_2x_3$，则 $f$ 的正惯性指数为 ________。",
+     "options": [],
+     "answer": "$2$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "求极限参数 a, b",
+     "stem": "已知函数 $F(x)=\\frac{\\int_0^x\\ln(1+t^2)\\,\\mathrm{d}t}{x^a}$，设 $\\lim_{x\\to+\\infty}F(x)=\\lim_{x\\to0^+}F(x)=0$，试求 $a$ 的取值范围。",
+     "options": [],
+     "answer": "$1<a<3$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=\\frac13t^3+t+\\frac13,\\\\y=\\frac13t^3-t+\\frac13\\end{cases}$ 确定，求 $y=y(x)$ 的极值和曲线 $y=y(x)$ 的凹凸区间及拐点。",
+     "options": [],
+     "answer": "$x=-1$ 处极大值为 $1$，$x=5/3$ 处极小值为 $-1/3$；凸区间 $(-\\infty,1/3)$，凹区间 $(1/3,+\\infty)$；拐点 $(1/3,1/3)$",
+     "score": 11
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $z=f(xy,yg(x))$，其中函数 $f$ 具有二阶连续偏导数，函数 $g(x)$ 可导且在 $x=1$ 处取得极值 $g(1)=1$，求 $\\left.\\frac{\\partial^2z}{\\partial x\\partial y}\\right|_{x=1,y=1}$。",
+     "options": [],
+     "answer": "$f_1(1,1)+f_{11}(1,1)+f_{12}(1,1)$",
+     "score": 9
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设函数 $y(x)$ 具有二阶导数，且曲线 $l:y=y(x)$ 与直线 $y=x$ 相切于原点，记 $\\alpha$ 为曲线 $l$ 在点 $(x,y)$ 处切线的倾角，若 $\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}x}=\\frac{\\mathrm{d}y}{\\mathrm{d}x}$，求 $y(x)$ 的表达式。",
+     "options": [],
+     "answer": "$y(x)=\\arcsin\\frac{\\mathrm{e}^x}{\\sqrt2}-\\frac{\\pi}{4}$（$x<\\ln\\sqrt2$）",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "递推数列求极限（单调有界准则）",
+     "stem": "（1）证明：对任意的正整数 $n$，都有 $\\frac1{n+1}<\\ln\\left(1+\\frac1n\\right)<\\frac1n$ 成立。（2）设 $a_n=1+\\frac12+\\cdots+\\frac1n-\\ln n$（$n=1,2,\\cdots$），证明数列 $\\{a_n\\}$ 收敛。",
+     "options": [],
+     "answer": "（1）不等式成立；（2）$\\{a_n\\}$ 收敛",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "一容器的内侧是由图中曲线绕 $y$ 轴旋转一周而成的曲面，该曲线由 $x^2+y^2=2y$（$y\\ge\\frac12$）与 $x^2+y^2=1$（$y\\le\\frac12$）连接而成。（1）求容器的容积；（2）若将容器内盛满的水从容器顶部全部抽出，至少需要做多少功？（长度单位：$\\mathrm{m}$，重力加速度为 $g\\,\\mathrm{m/s^2}$，水的密度为 $10^3\\,\\mathrm{kg/m^3}$。）",
+     "options": [],
+     "answer": "（1）容积为 $\\frac{9\\pi}{4}\\,\\mathrm{m^3}$；（2）至少做功 $\\frac{27\\pi}{8}\\times10^3g\\,\\mathrm{J}$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "已知函数 $f(x,y)$ 具有二阶连续偏导数，且 $f(1,y)=0$，$f(x,1)=0$，$\\iint_Df(x,y)\\,\\mathrm{d}x\\mathrm{d}y=a$，其中 $D=\\{(x,y)\\mid0\\le x\\le1,0\\le y\\le1\\}$，计算二重积分 $I=\\iint_Dxyf''_{xy}(x,y)\\,\\mathrm{d}x\\mathrm{d}y$。",
+     "options": [],
+     "answer": "$I=a$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "向量组",
+     "stem": "设向量组 $\\alpha_1=(1,0,1)^T$，$\\alpha_2=(0,1,1)^T$，$\\alpha_3=(1,3,5)^T$ 不能由向量组 $\\beta_1=(1,1,1)^T$，$\\beta_2=(1,2,3)^T$，$\\beta_3=(3,4,a)^T$ 线性表示。（1）求 $a$ 的值；（2）将 $\\beta_1,\\beta_2,\\beta_3$ 用 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示。",
+     "options": [],
+     "answer": "（1）$a=5$；（2）$\\beta_1=2\\alpha_1+4\\alpha_2-\\alpha_3$，$\\beta_2=\\alpha_1+2\\alpha_2$，$\\beta_3=5\\alpha_1+10\\alpha_2-2\\alpha_3$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "$A$ 为三阶实对称矩阵，$A$ 的秩 $r(A)=2$，且 $A\\begin{pmatrix}1&1\\\\0&0\\\\-1&1\\end{pmatrix}=\\begin{pmatrix}-1&1\\\\0&0\\\\1&1\\end{pmatrix}$。（1）求 $A$ 的特征值与特征向量；（2）求矩阵 $A$。",
+     "options": [],
+     "answer": "（1）特征值 $-1,1,0$，对应特征向量可取 $(1,0,-1)^T,(1,0,1)^T,(0,1,0)^T$；（2）$A=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\1&0&0\\end{pmatrix}$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2012,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
+     "stem": "曲线 $y=\\frac{x^2+x}{x^2-1}$ 渐近线的条数为（ ）",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "导数概念与性质",
+     "stem": "设函数 $f(x)=(\\mathrm{e}^x-1)(\\mathrm{e}^{2x}-2)\\cdots(\\mathrm{e}^{nx}-n)$，其中 $n$ 为正整数，则 $f'(0)=$（ ）",
+     "options": [
+      "$(-1)^{n-1}(n-1)!$",
+      "$(-1)^n(n-1)!$",
+      "$(-1)^{n-1}n!$",
+      "$(-1)^nn!$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "数列极限",
+     "stem": "设 $a_n>0$（$n=1,2,\\cdots$），$S_n=a_1+a_2+\\cdots+a_n$，则数列 $\\{S_n\\}$ 有界是数列 $\\{a_n\\}$ 收敛的（ ）",
+     "options": [
+      "充分必要条件",
+      "充分非必要条件",
+      "必要非充分条件",
+      "既非充分也非必要条件"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分性质与比较",
+     "stem": "设 $I_k=\\int_0^{k\\pi}\\mathrm{e}^{x^2}\\sin x\\,\\mathrm{d}x$（$k=1,2,3$），则有（ ）",
+     "options": [
+      "$I_1<I_2<I_3$",
+      "$I_3<I_2<I_1$",
+      "$I_2<I_3<I_1$",
+      "$I_2<I_1<I_3$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $f(x,y)$ 可微，且对任意 $x,y$ 都有 $\\frac{\\partial f(x,y)}{\\partial x}>0$，$\\frac{\\partial f(x,y)}{\\partial y}<0$，则使不等式 $f(x_1,y_1)<f(x_2,y_2)$ 成立的一个充分条件是（ ）",
+     "options": [
+      "$x_1>x_2,y_1<y_2$",
+      "$x_1>x_2,y_1>y_2$",
+      "$x_1<x_2,y_1<y_2$",
+      "$x_1<x_2,y_1>y_2$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设区域 $D$ 由曲线 $y=\\sin x$，$x=\\pm\\frac{\\pi}{2}$，$y=1$ 围成，则 $\\iint_D(x^5y-1)\\,\\mathrm{d}x\\mathrm{d}y=$（ ）",
+     "options": [
+      "$\\pi$",
+      "$2$",
+      "$-2$",
+      "$-\\pi$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "向量组",
+     "stem": "设 $\\alpha_1=\\begin{pmatrix}0\\\\0\\\\c_1\\end{pmatrix}$，$\\alpha_2=\\begin{pmatrix}0\\\\1\\\\c_2\\end{pmatrix}$，$\\alpha_3=\\begin{pmatrix}1\\\\-1\\\\c_3\\end{pmatrix}$，$\\alpha_4=\\begin{pmatrix}-1\\\\1\\\\c_4\\end{pmatrix}$，其中 $c_1,c_2,c_3,c_4$ 为任意常数，则下列向量组线性相关的是（ ）",
+     "options": [
+      "$\\alpha_1,\\alpha_2,\\alpha_3$",
+      "$\\alpha_1,\\alpha_2,\\alpha_4$",
+      "$\\alpha_1,\\alpha_3,\\alpha_4$",
+      "$\\alpha_2,\\alpha_3,\\alpha_4$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设 $A$ 为 $3$ 阶矩阵，$P$ 为 $3$ 阶可逆矩阵，且 $P^{-1}AP=\\begin{pmatrix}1&&\\\\&1&\\\\&&2\\end{pmatrix}$，$P=(\\alpha_1,\\alpha_2,\\alpha_3)$，$Q=(\\alpha_1+\\alpha_2,\\alpha_2,\\alpha_3)$，则 $Q^{-1}AQ=$（ ）",
+     "options": [
+      "$\\begin{pmatrix}1&&\\\\&2&\\\\&&1\\end{pmatrix}$",
+      "$\\begin{pmatrix}1&&\\\\&1&\\\\&&2\\end{pmatrix}$",
+      "$\\begin{pmatrix}2&&\\\\&1&\\\\&&2\\end{pmatrix}$",
+      "$\\begin{pmatrix}2&&\\\\&2&\\\\&&1\\end{pmatrix}$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "隐函数求导",
+     "stem": "设 $y=y(x)$ 是由方程 $x^2-y+1=\\mathrm{e}^y$ 所确定的隐函数，则 $\\left.\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{x=0}=$ ________。",
+     "options": [],
+     "answer": "$1$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分定义",
+     "stem": "计算 $\\lim_{n\\to\\infty}n\\left(\\frac1{1+n^2}+\\frac1{2^2+n^2}+\\cdots+\\frac1{n^2+n^2}\\right)=$ ________。",
+     "options": [],
+     "answer": "$\\pi/4$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设 $z=f\\left(\\ln x+\\frac1y\\right)$，其中函数 $f(u)$ 可微，则 $x\\frac{\\partial z}{\\partial x}+y^2\\frac{\\partial z}{\\partial y}=$ ________。",
+     "options": [],
+     "answer": "$0$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "微分方程 $y\\,\\mathrm{d}x+(x-3y^2)\\,\\mathrm{d}y=0$ 满足初始条件 $y|_{x=1}=1$ 的解为 $y=$ ________。",
+     "options": [],
+     "answer": "$y=\\sqrt{x}$（$x>0$）",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
+     "stem": "曲线 $y=x^2+x$（$x<0$）上曲率为 $\\frac{\\sqrt2}{2}$ 的点的坐标是 ________。",
+     "options": [],
+     "answer": "$(-1,0)$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "行列式",
+     "stem": "设 $A$ 为 $3$ 阶矩阵，$|A|=3$，$A^*$ 为 $A$ 的伴随矩阵，若交换 $A$ 的第一行与第二行得到矩阵 $B$，则 $|BA^*|=$ ________。",
+     "options": [],
+     "answer": "$-27$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "已知函数 $f(x)=\\frac{1+x}{\\sin x}-\\frac1x$，记 $a=\\lim_{x\\to0}f(x)$。（1）求 $a$ 的值；（2）若当 $x\\to0$ 时，$f(x)-a$ 是 $x^k$ 的同阶无穷小，求 $k$。",
+     "options": [],
+     "answer": "（1）$a=1$；（2）$k=1$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "求 $f(x,y)=x\\mathrm{e}^{-(x^2+y^2)/2}$ 的极值。",
+     "options": [],
+     "answer": "$(1,0)$ 处极大值为 $\\mathrm{e}^{-1/2}$；$(-1,0)$ 处极小值为 $-\\mathrm{e}^{-1/2}$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "过 $(0,1)$ 点作曲线 $L:y=\\ln x$ 的切线，切点为 $A$，又 $L$ 与 $x$ 轴交于 $B$ 点，区域 $D$ 由 $L$ 与直线 $AB$ 围成，求区域 $D$ 的面积及 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
+     "options": [],
+     "answer": "面积为 $2$；体积为 $\\frac{2\\pi}{3}(\\mathrm{e}^2-1)$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "计算二重积分 $\\iint_Dxy\\,\\mathrm{d}\\sigma$，其中区域 $D$ 为曲线 $r=1+\\cos\\theta$（$0\\le\\theta\\le\\pi$）与极轴围成。",
+     "options": [],
+     "answer": "$16/15$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设函数 $f(x)$ 满足方程 $f''(x)+f'(x)-2f(x)=0$ 及 $f'(x)+f(x)=2\\mathrm{e}^x$。（1）求 $f(x)$ 的表达式；（2）求曲线 $y=f(x^2)\\int_0^xf(-t^2)\\,\\mathrm{d}t$ 的拐点。",
+     "options": [],
+     "answer": "（1）$f(x)=\\mathrm{e}^x$；（2）拐点为 $(0,0)$",
+     "score": 11
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "证明：$x\\ln\\frac{1+x}{1-x}+\\cos x\\ge1+\\frac{x^2}{2}$（$-1<x<1$）。",
+     "options": [],
+     "answer": "不等式成立",
+     "score": 10
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "零点定理判定方程根的存在性",
+     "stem": "（1）证明方程 $x^n+x^{n-1}+\\cdots+x=1$（$n$ 为大于 $1$ 的整数）在区间 $\\left(\\frac12,1\\right)$ 内有且仅有一个实根；（2）记（1）中的实根为 $x_n$，证明 $\\lim_{n\\to\\infty}x_n$ 存在，并求此极限。",
+     "options": [],
+     "answer": "（1）有且仅有一个实根；（2）$\\lim_{n\\to\\infty}x_n=\\frac12$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设 $A=\\begin{pmatrix}1&a&0&0\\\\0&1&a&0\\\\0&0&1&a\\\\a&0&0&1\\end{pmatrix}$，$b=\\begin{pmatrix}1\\\\-1\\\\0\\\\0\\end{pmatrix}$。（1）计算行列式 $|A|$；（2）当实数 $a$ 为何值时，方程组 $Ax=b$ 有无穷多解，并求其通解。",
+     "options": [],
+     "answer": "（1）$|A|=1-a^4$；（2）$a=-1$ 时有无穷多解，通解为 $x=(0,-1,0,0)^T+t(1,1,1,1)^T$（$t$ 为任意常数）",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设 $A=\\begin{pmatrix}1&0&1\\\\0&1&1\\\\-1&0&a\\\\0&a&-1\\end{pmatrix}$，二次型 $f(x_1,x_2,x_3)=x^TA^TAx$ 的秩为 $2$。（1）求实数 $a$ 的值；（2）求正交变换 $x=Qy$ 将二次型 $f$ 化为标准形。",
+     "options": [],
+     "answer": "（1）$a=-1$；（2）可取 $Q=\\begin{pmatrix}-1/\\sqrt2&1/\\sqrt6&-1/\\sqrt3\\\\1/\\sqrt2&1/\\sqrt6&-1/\\sqrt3\\\\0&2/\\sqrt6&1/\\sqrt3\\end{pmatrix}$，标准形为 $f=2y_1^2+6y_2^2$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2013,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "设 $\\cos x-1=x\\sin\\alpha(x)$，其中 $|\\alpha(x)|<\\frac{\\pi}{2}$，则当 $x\\to0$ 时，$\\alpha(x)$ 是（ ）",
+     "options": [
+      "比 $x$ 高阶的无穷小",
+      "比 $x$ 低阶的无穷小",
+      "与 $x$ 同阶但不等价的无穷小",
+      "与 $x$ 等价的无穷小"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "利用导数定义求极限",
+     "stem": "设函数 $y=f(x)$ 由方程 $\\cos(xy)+\\ln y-x=1$ 确定，则 $\\lim_{n\\to\\infty}n\\left[f\\left(\\frac2n\\right)-1\\right]=$（ ）",
+     "options": [
+      "$2$",
+      "$1$",
+      "$-1$",
+      "$-2$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
+     "stem": "设函数 $f(x)=\\begin{cases}\\sin x,&0\\le x<\\pi,\\\\2,&\\pi\\le x\\le2\\pi,\\end{cases}$ $F(x)=\\int_0^xf(t)\\,\\mathrm{d}t$，则（ ）",
+     "options": [
+      "$x=\\pi$ 是函数 $F(x)$ 的跳跃间断点",
+      "$x=\\pi$ 是函数 $F(x)$ 的可去间断点",
+      "$F(x)$ 在 $x=\\pi$ 处连续但不可导",
+      "$F(x)$ 在 $x=\\pi$ 处可导"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
+     "stem": "设函数 $f(x)=\\begin{cases}\\frac1{(x-1)^{\\alpha-1}},&1<x<e,\\\\\\frac1{x\\ln^{\\alpha+1}x},&x\\ge e,\\end{cases}$ 若反常积分 $\\int_1^{+\\infty}f(x)\\,\\mathrm{d}x$ 收敛，则（ ）",
+     "options": [
+      "$\\alpha<-2$",
+      "$\\alpha>2$",
+      "$-2<\\alpha<0$",
+      "$0<\\alpha<2$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设 $z=\\frac{y}{x}f(xy)$，其中函数 $f$ 可微，则 $\\frac{x}{y}\\frac{\\partial z}{\\partial x}+\\frac{\\partial z}{\\partial y}=$（ ）",
+     "options": [
+      "$2yf'(xy)$",
+      "$-2yf'(xy)$",
+      "$\\frac2x f(xy)$",
+      "$-\\frac2x f(xy)$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设 $D_k$ 是圆域 $D=\\{(x,y)\\mid x^2+y^2\\le1\\}$ 在第 $k$ 象限的部分，记 $I_k=\\iint_{D_k}(y-x)\\,\\mathrm{d}x\\mathrm{d}y$（$k=1,2,3,4$），则（ ）",
+     "options": [
+      "$I_1>0$",
+      "$I_2>0$",
+      "$I_3>0$",
+      "$I_4>0$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "向量组",
+     "stem": "设矩阵 $A,B,C$ 均为 $n$ 阶矩阵，若 $AB=C$，且 $B$ 可逆，则（ ）",
+     "options": [
+      "矩阵 $C$ 的行向量组与矩阵 $A$ 的行向量组等价",
+      "矩阵 $C$ 的列向量组与矩阵 $A$ 的列向量组等价",
+      "矩阵 $C$ 的行向量组与矩阵 $B$ 的行向量组等价",
+      "矩阵 $C$ 的行向量组与矩阵 $B$ 的列向量组等价"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "矩阵 $\\begin{pmatrix}1&a&1\\\\a&b&a\\\\1&a&1\\end{pmatrix}$ 与 $\\begin{pmatrix}2&0&0\\\\0&b&0\\\\0&0&0\\end{pmatrix}$ 相似的充分必要条件为（ ）",
+     "options": [
+      "$a=0$，$b=2$",
+      "$a=0$，$b$ 为任意常数",
+      "$a=2$，$b=0$",
+      "$a=2$，$b$ 为任意常数"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "1^∞ 型（考研超级高频）",
+     "stem": "$\\lim_{x\\to0}\\left(2-\\frac{\\ln(1+x)}{x}\\right)^{1/x}=$ ________。",
+     "options": [],
+     "answer": "$e^{1/2}$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "反函数求导",
+     "stem": "设函数 $f(x)=\\int_{-1}^x\\sqrt{1-e^t}\\,\\mathrm{d}t$，则 $y=f(x)$ 的反函数 $x=f^{-1}(y)$ 在 $y=0$ 处的导数 $\\left.\\frac{\\mathrm{d}x}{\\mathrm{d}y}\\right|_{y=0}=$ ________。",
+     "options": [],
+     "answer": "$\\frac1{\\sqrt{1-e^{-1}}}$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设封闭曲线 $L$ 的极坐标方程为 $r=\\cos3\\theta$（$-\\frac{\\pi}{6}\\le\\theta\\le\\frac{\\pi}{6}$），则 $L$ 所围成的平面图形的面积为 ________。",
+     "options": [],
+     "answer": "$\\pi/12$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "曲线 $\\begin{cases}x=\\arctan t,\\\\y=\\ln\\sqrt{1+t^2}\\end{cases}$ 上对应于 $t=1$ 的点处的法线方程为 ________。",
+     "options": [],
+     "answer": "$x+y-\\frac{\\pi}{4}-\\ln\\sqrt2=0$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知 $y_1=e^{3x}-xe^{2x}$，$y_2=e^x-xe^{2x}$，$y_3=-xe^{2x}$ 是某二阶常系数非齐次线性微分方程的 $3$ 个解，该方程满足条件 $y|_{x=0}=0$，$y'|_{x=0}=1$ 的解为 $y=$ ________。",
+     "options": [],
+     "answer": "$y=e^{3x}-e^x-xe^{2x}$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "行列式",
+     "stem": "设 $A=(a_{ij})$ 是三阶非零矩阵，$|A|$ 为 $A$ 的行列式，$A_{ij}$ 为 $a_{ij}$ 的代数余子式，若 $a_{ij}+A_{ij}=0$（$i,j=1,2,3$），则 $|A|=$ ________。",
+     "options": [],
+     "answer": "$-1$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "当 $x\\to0$ 时，$1-\\cos x\\cos2x\\cos3x$ 与 $ax^n$ 为等价无穷小，求 $n$ 与 $a$ 的值。",
+     "options": [],
+     "answer": "$n=2$，$a=7$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设 $D$ 是由曲线 $y=x^{1/3}$，直线 $x=a$（$a>0$）及 $x$ 轴所围成的平面图形，$V_x,V_y$ 分别是 $D$ 绕 $x$ 轴、$y$ 轴旋转一周所得旋转体的体积，若 $V_y=10V_x$，求 $a$ 的值。",
+     "options": [],
+     "answer": "$a=7\\sqrt7$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设平面区域 $D$ 由直线 $x=3y$，$y=3x$ 及 $x+y=8$ 围成，计算 $\\iint_Dx^2\\,\\mathrm{d}x\\mathrm{d}y$。",
+     "options": [],
+     "answer": "$416/3$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "设奇函数 $f(x)$ 在 $[-1,1]$ 上具有 $2$ 阶导数，且 $f(1)=1$。证明：（1）存在 $\\xi\\in(0,1)$，使得 $f'(\\xi)=1$；（2）存在 $\\eta\\in(-1,1)$，使得 $f''(\\eta)+f'(\\eta)=1$。",
+     "options": [],
+     "answer": "（1）（2）两结论均成立",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "求曲线 $x^3-xy+y^3=1$（$x\\ge0$，$y\\ge0$）上的点到坐标原点的最长距离与最短距离。",
+     "options": [],
+     "answer": "最长距离为 $\\sqrt2$，在点 $(1,1)$ 处取得；最短距离为 $1$，在点 $(1,0),(0,1)$ 处取得",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "递推数列求极限（单调有界准则）",
+     "stem": "设函数 $f(x)=\\ln x+\\frac1x$。（1）求 $f(x)$ 的最小值；（2）设数列 $\\{x_n\\}$ 满足 $\\ln x_n+\\frac1{x_{n+1}}<1$，证明 $\\lim_{n\\to\\infty}x_n$ 存在，并求此极限。",
+     "options": [],
+     "answer": "（1）最小值为 $1$；（2）极限存在且为 $1$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设曲线 $L$ 的方程为 $y=\\frac14x^2-\\frac12\\ln x$（$1\\le x\\le e$）。（1）求 $L$ 的弧长；（2）设 $D$ 是由曲线 $L$，直线 $x=1,x=e$ 及 $x$ 轴所围平面图形，求 $D$ 的形心的横坐标。",
+     "options": [],
+     "answer": "（1）弧长 $s=\\frac{e^2+1}{4}$；（2）形心横坐标 $\\bar{x}=\\frac{3(e^4-2e^2-3)}{4(e^3-7)}$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设 $A=\\begin{pmatrix}1&a\\\\1&0\\end{pmatrix}$，$B=\\begin{pmatrix}0&1\\\\1&b\\end{pmatrix}$，当 $a,b$ 为何值时，存在矩阵 $C$ 使得 $AC-CA=B$，并求所有矩阵 $C$。",
+     "options": [],
+     "answer": "$a=-1$，$b=0$；$C=\\begin{pmatrix}s+t+1&-s\\\\s&t\\end{pmatrix}$（$s,t$ 为任意常数）",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型 $f(x_1,x_2,x_3)=2(a_1x_1+a_2x_2+a_3x_3)^2+(b_1x_1+b_2x_2+b_3x_3)^2$，记 $\\alpha=\\begin{pmatrix}a_1\\\\a_2\\\\a_3\\end{pmatrix}$，$\\beta=\\begin{pmatrix}b_1\\\\b_2\\\\b_3\\end{pmatrix}$。（1）证明二次型 $f$ 对应的矩阵为 $2\\alpha\\alpha^T+\\beta\\beta^T$；（2）若 $\\alpha,\\beta$ 正交且均为单位向量，证明二次型 $f$ 在正交变换下的标准形为 $2y_1^2+y_2^2$。",
+     "options": [],
+     "answer": "（1）对应矩阵为 $2\\alpha\\alpha^T+\\beta\\beta^T$；（2）标准形为 $2y_1^2+y_2^2$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2014,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "当 $x\\to0^+$ 时，若 $\\ln^{\\alpha}(1+2x)$，$(1-\\cos x)^{1/\\alpha}$ 均是比 $x$ 高阶的无穷小，则 $\\alpha$ 的可能取值范围是（ ）",
+     "options": [
+      "$(2,+\\infty)$",
+      "$(1,2)$",
+      "$\\left(\\frac12,1\\right)$",
+      "$\\left(0,\\frac12\\right)$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
+     "stem": "下列曲线有渐近线的是（ ）",
+     "options": [
+      "$y=x+\\sin x$",
+      "$y=x^2+\\sin x$",
+      "$y=x+\\sin\\frac1x$",
+      "$y=x^2+\\sin\\frac1x$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "设函数 $f(x)$ 具有二阶导数，$g(x)=f(0)(1-x)+f(1)x$，则在区间 $[0,1]$ 上（ ）",
+     "options": [
+      "当 $f'(x)\\ge0$ 时，$f(x)\\ge g(x)$",
+      "当 $f'(x)\\ge0$ 时，$f(x)\\le g(x)$",
+      "当 $f''(x)\\ge0$ 时，$f(x)\\ge g(x)$",
+      "当 $f''(x)\\ge0$ 时，$f(x)\\le g(x)$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
+     "stem": "曲线 $\\begin{cases}x=t^2+7,\\\\y=t^2+4t+1\\end{cases}$ 上对应于 $t=1$ 的点处的曲率半径是（ ）",
+     "options": [
+      "$\\frac{\\sqrt{10}}{50}$",
+      "$\\frac{\\sqrt{10}}{100}$",
+      "$10\\sqrt{10}$",
+      "$5\\sqrt{10}$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "泰勒公式求极限（麦克劳林展开）",
+     "stem": "设函数 $f(x)=\\arctan x$，若 $f(x)=xf'(\\xi)$，则 $\\lim_{x\\to0}\\frac{\\xi^2}{x^2}=$（ ）",
+     "options": [
+      "$1$",
+      "$\\frac23$",
+      "$\\frac12$",
+      "$\\frac13$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "设 $u(x,y)$ 在平面有界闭区域 $D$ 上连续，在 $D$ 的内部具有二阶连续偏导数，且满足 $\\frac{\\partial^2u}{\\partial x\\partial y}\\ne0$ 及 $\\frac{\\partial^2u}{\\partial x^2}+\\frac{\\partial^2u}{\\partial y^2}=0$，则（ ）",
+     "options": [
+      "$u(x,y)$ 的最大值点和最小值点必定都在区域 $D$ 的边界上",
+      "$u(x,y)$ 的最大值点和最小值点必定都在区域 $D$ 的内部",
+      "$u(x,y)$ 的最大值点在区域 $D$ 的内部，最小值点在区域 $D$ 的边界上",
+      "$u(x,y)$ 的最小值点在区域 $D$ 的内部，最大值点在区域 $D$ 的边界上"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "行列式",
+     "stem": "行列式 $\\begin{vmatrix}0&a&b&0\\\\a&0&0&b\\\\0&c&d&0\\\\c&0&0&d\\end{vmatrix}=$（ ）",
+     "options": [
+      "$(ad-bc)^2$",
+      "$-(ad-bc)^2$",
+      "$a^2d^2-b^2c^2$",
+      "$b^2c^2-a^2d^2$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "向量组",
+     "stem": "设 $\\alpha_1,\\alpha_2,\\alpha_3$ 均为 $3$ 维向量，则对任意常数 $k,l$，向量组 $\\alpha_1+k\\alpha_3$，$\\alpha_2+l\\alpha_3$ 线性无关是向量组 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关的（ ）",
+     "options": [
+      "必要非充分条件",
+      "充分非必要条件",
+      "充分必要条件",
+      "既非充分也非必要条件"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
+     "stem": "$\\int_{-\\infty}^{1}\\frac1{x^2+2x+5}\\,\\mathrm{d}x=$ ________。",
+     "options": [],
+     "answer": "$3\\pi/8$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "导数概念与性质",
+     "stem": "设 $f(x)$ 是周期为 $4$ 的可导奇函数，且 $f'(x)=2(x-1)$，$x\\in[0,2]$，则 $f(7)=$ ________。",
+     "options": [],
+     "answer": "$1$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设 $z=z(x,y)$ 是由方程 $e^{2yz}+x+y^2+z=\\frac74$ 确定的函数，则 $\\left.\\mathrm{d}z\\right|_{(1/2,1/2)}=$ ________。",
+     "options": [],
+     "answer": "$-\\frac12\\mathrm{d}x-\\frac12\\mathrm{d}y$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "曲线 $L$ 的极坐标方程为 $r=\\theta$，则 $L$ 在点 $(r,\\theta)=\\left(\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ 处的切线方程为 ________。",
+     "options": [],
+     "answer": "$2x+\\pi y-\\frac{\\pi^2}{2}=0$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "一根长为 $1$ 的细棒位于 $x$ 轴的区间 $[0,1]$ 上，若其线密度 $\\rho(x)=-x^2+2x+1$，则该细棒的质心坐标 $\\bar{x}=$ ________。",
+     "options": [],
+     "answer": "$11/20$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型 $f(x_1,x_2,x_3)=x_1^2-x_2^2+2ax_1x_3+4x_2x_3$ 的负惯性指数是 $1$，则 $a$ 的取值范围是 ________。",
+     "options": [],
+     "answer": "$-2\\le a\\le2$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "洛必达法则求极限",
+     "stem": "求极限 $\\lim_{x\\to+\\infty}\\frac{\\int_1^x\\left[t^2\\left(e^{1/t}-1\\right)-t\\right]\\mathrm{d}t}{x^2\\ln\\left(1+\\frac1x\\right)}$。",
+     "options": [],
+     "answer": "$1/2$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知函数 $y=y(x)$ 满足微分方程 $x^2+y^2y'=1-y'$，且 $y(2)=0$，求 $y(x)$ 的极大值和极小值。",
+     "options": [],
+     "answer": "极小值为 $0$（$x=-1$ 处取得）；极大值为 $1$（$x=1$ 处取得）",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设平面区域 $D=\\{(x,y)\\mid1\\le x^2+y^2\\le4,x\\ge0,y\\ge0\\}$，计算 $\\iint_D\\frac{x\\sin(\\pi\\sqrt{x^2+y^2})}{x+y}\\,\\mathrm{d}x\\mathrm{d}y$。",
+     "options": [],
+     "answer": "$-3/4$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $f(u)$ 具有二阶连续导数，$z=f(e^x\\cos y)$ 满足 $\\frac{\\partial^2z}{\\partial x^2}+\\frac{\\partial^2z}{\\partial y^2}=(4z+e^x\\cos y)e^{2x}$。若 $f(0)=0$，$f'(0)=0$，求 $f(u)$ 的表达式。",
+     "options": [],
+     "answer": "$f(u)=\\frac{e^{2u}-e^{-2u}}{16}-\\frac{u}{4}$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "中值定理证明",
+     "stem": "设函数 $f(x),g(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)$ 单调增加，$0\\le g(x)\\le1$，证明：（1）$0\\le\\int_a^xg(t)\\,\\mathrm{d}t\\le x-a$，$x\\in[a,b]$；（2）$\\int_a^{a+\\int_a^bg(t)\\,\\mathrm{d}t}f(x)\\,\\mathrm{d}x\\le\\int_a^bf(x)g(x)\\,\\mathrm{d}x$。",
+     "options": [],
+     "answer": "（1）（2）两不等式均成立",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设函数 $f(x)=\\frac{x}{1+x}$，$x\\in[0,1]$。定义函数列 $f_1(x)=f(x)$，$f_2(x)=f(f_1(x))$，$\\cdots$，$f_n(x)=f(f_{n-1}(x))$，$\\cdots$。设 $S_n$ 是曲线 $y=f_n(x)$，直线 $x=1$，$y=0$ 所围平面图形的面积，求极限 $\\lim_{n\\to\\infty}nS_n$。",
+     "options": [],
+     "answer": "$\\lim_{n\\to\\infty}nS_n=1$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "已知函数 $f(x,y)$ 满足 $\\frac{\\partial f}{\\partial y}=2(y+1)$，且 $f(y,y)=(y+1)^2-(2-y)\\ln y$，求曲线 $f(x,y)=0$ 所围成的图形绕直线 $y=-1$ 旋转所成的旋转体的体积。",
+     "options": [],
+     "answer": "$V=\\pi\\left(2\\ln2-\\frac54\\right)$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设矩阵 $A=\\begin{pmatrix}1&-2&3&-4\\\\0&1&-1&1\\\\1&2&0&-3\\end{pmatrix}$，$E$ 为 $3$ 阶单位矩阵。（1）求方程组 $Ax=0$ 的一个基础解系；（2）求满足 $AB=E$ 的所有矩阵 $B$。",
+     "options": [],
+     "answer": "（1）基础解系可取 $(-1,2,3,1)^T$；（2）$B=\\begin{pmatrix}2&6&-1\\\\-1&-3&1\\\\-1&-4&1\\\\0&0&0\\end{pmatrix}+(-1,2,3,1)^T(k_1,k_2,k_3)$（$k_1,k_2,k_3$ 为任意常数）",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "证明 $n$ 阶矩阵 $\\begin{pmatrix}1&1&\\cdots&1\\\\1&1&\\cdots&1\\\\\\vdots&\\vdots&\\vdots&\\vdots\\\\1&1&\\cdots&1\\end{pmatrix}$ 与 $\\begin{pmatrix}0&\\cdots&0&1\\\\0&\\cdots&0&2\\\\\\vdots&\\vdots&\\vdots&\\vdots\\\\0&\\cdots&0&n\\end{pmatrix}$ 相似。",
+     "options": [],
+     "answer": "两矩阵相似",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2015,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
+     "stem": "下列反常积分收敛的是（ ）",
+     "options": [
+      "$\\int_2^{+\\infty} \\frac{1}{\\sqrt{x}}\\,\\mathrm{d}x$",
+      "$\\int_2^{+\\infty} \\frac{\\ln x}{x}\\,\\mathrm{d}x$",
+      "$\\int_2^{+\\infty} \\frac{1}{x\\ln x}\\,\\mathrm{d}x$",
+      "$\\int_2^{+\\infty} \\frac{x}{e^x}\\,\\mathrm{d}x$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "间断点分类",
+     "stem": "函数 $f(x) = \\lim_{t \\to 0} \\left(1 + \\frac{\\sin t}{x} \\right)^{\\frac{x^2}{t}}$ 在 $(-\\infty , +\\infty)$ 内（ ）",
+     "options": [
+      "连续",
+      "有可去间断点",
+      "有跳跃间断点",
+      "有无穷间断点"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "分段函数在衔接点处的可导性判定",
+     "stem": "设函数 $f(x) = \\begin{cases} x^{\\alpha}\\cos \\frac{1}{x^{\\beta}}, & x > 0 \\\\ 0, & x \\le 0 \\end{cases}$（$\\alpha > 0,\\beta > 0$），若 $f'(x)$ 在 $x = 0$ 处连续，则（ ）",
+     "options": [
+      "$\\alpha - \\beta > 1$",
+      "$0 < \\alpha - \\beta \\le 1$",
+      "$\\alpha - \\beta > 2$",
+      "$0 < \\alpha - \\beta \\le 2$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数凹凸性",
+     "stem": "设函数 $f(x)$ 在 $\\left(-\\infty , +\\infty \\right)$ 内连续，其二阶导数 $f''(x)$ 的图形如图所示（图略），则曲线 $y = f(x)$ 的拐点的个数为（ ）",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $f\\left(u,v \\right)$ 满足 $f\\left(x + y,\\frac{y}{x}\\right) = x^2 - y^2$，则 $\\frac{\\partial f}{\\partial u}\\big|_{u = 1,\\,v = 1}$ 与 $\\frac{\\partial f}{\\partial v}\\big|_{u = 1,\\,v = 1}$ 依次是（ ）",
+     "options": [
+      "$\\frac{1}{2},0$",
+      "$0,\\frac{1}{2}$",
+      "$- \\frac{1}{2},0$",
+      "$0, - \\frac{1}{2}$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设 $D$ 是第一象限由曲线 $2xy = 1$，$4xy = 1$，与直线 $y = x$，$y = \\sqrt{3} x$ 围成的平面区域，函数 $f(x,y)$ 在 $D$ 上连续，则 $\\iint_D f(x,y)\\,\\mathrm{d}x\\,\\mathrm{d}y =$（ ）",
+     "options": [
+      "$\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}} \\mathrm{d}\\theta \\int_{\\frac{1}{2\\sin 2\\theta}}^{\\frac{1}{\\sin 2\\theta}} f(r\\cos \\theta ,r\\sin \\theta)r\\,\\mathrm{d}r$",
+      "$\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}} \\mathrm{d}\\theta \\int_{\\frac{1}{\\sqrt{2\\sin 2\\theta}}}^{\\frac{1}{\\sqrt{\\sin 2\\theta}}} f(r\\cos \\theta ,r\\sin \\theta)r\\,\\mathrm{d}r$",
+      "$\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}} \\mathrm{d}\\theta \\int_{\\frac{1}{2\\sin 2\\theta}}^{\\frac{1}{\\sin 2\\theta}} f(r\\cos \\theta ,r\\sin \\theta)\\,\\mathrm{d}r$",
+      "$\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{3}} \\mathrm{d}\\theta \\int_{\\frac{1}{\\sqrt{2\\sin 2\\theta}}}^{\\frac{1}{\\sqrt{\\sin 2\\theta}}} f(r\\cos \\theta ,r\\sin \\theta)\\,\\mathrm{d}r$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设矩阵 $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & a \\\\ 1 & 4 & a^2 \\end{pmatrix}$，$b = \\begin{pmatrix} 1 \\\\ d \\\\ d^2 \\end{pmatrix}$．若集合 $\\Omega = \\{1,2\\}$，则线性方程组 $Ax = b$ 有无穷多解的充分必要条件为（ ）",
+     "options": [
+      "$a \\notin \\Omega ,d \\notin \\Omega$",
+      "$a \\notin \\Omega ,d \\in \\Omega$",
+      "$a \\in \\Omega ,d \\notin \\Omega$",
+      "$a \\in \\Omega ,d \\in \\Omega$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型 $f\\left(x_1,x_2,x_3 \\right)$ 在正交变换 $x = Py$ 下的标准形为 $2y_1^2 + y_2^2 - y_3^2$，其中 $P = \\left(e_1,e_2,e_3 \\right)$，若 $Q = \\left(e_1, - e_3,e_2 \\right)$，则 $f\\left(x_1,x_2,x_3 \\right)$ 在正交变换 $x = Qy$ 下的标准形为（ ）",
+     "options": [
+      "$2y_1^2 - y_2^2 + y_3^2$",
+      "$2y_1^2 + y_2^2 - y_3^2$",
+      "$2y_1^2 - y_2^2 - y_3^2$",
+      "$2y_1^2 + y_2^2 + y_3^2$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "设 $\\begin{cases} x = \\arctan t, \\\\ y = 3t + t^3, \\end{cases}$ 则 $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\big|_{t = 1} =$ ________．",
+     "options": [],
+     "answer": "$48$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "高阶导数（莱布尼茨公式与常用 n 阶导数）",
+     "stem": "函数 $f(x) = x^2 \\cdot 2^x$ 在 $x = 0$ 处的 $n$ 阶导数 $f^{(n)}(0) =$ ________．",
+     "options": [],
+     "answer": "$n(n-1)(\\ln2)^{n-2}$（$n\\ge2$）",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
+     "stem": "设 $f(x)$ 连续，$\\varphi (x) = \\int_0^{x^2} x f(t)\\,\\mathrm{d}t$，若 $\\varphi (1) = 1$，$\\varphi'(1) = 5$，则 $f(1) =$ ________．",
+     "options": [],
+     "answer": "$2$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设函数 $y = y(x)$ 是微分方程 $y'' + y' - 2y = 0$ 的解，且在 $x = 0$ 处 $y(x)$ 取得极值 $3$，则 $y(x) =$ ________．",
+     "options": [],
+     "answer": "$y=2e^x+e^{-2x}$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "若函数 $z = z(x,y)$ 由方程 $e^{x + 2y + 3z} + xyz = 1$ 确定，则 $\\mathrm{d}z\\big|_{(0,0)} =$ ________．",
+     "options": [],
+     "answer": "$\\mathrm{d}z=-\\frac13\\,\\mathrm{d}x-\\frac23\\,\\mathrm{d}y$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "若 $3$ 阶矩阵 $A$ 的特征值为 $2, -2, 1$，$B = A^2 - A + E$，其中 $E$ 为 $3$ 阶单位阵，则行列式 $|B| =$ ________．",
+     "options": [],
+     "answer": "$21$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "等价无穷小替换求极限",
+     "stem": "设函数 $f(x) = x + a\\ln(1 + x) + bx\\sin x$，$g(x) = kx^3$，若 $f(x)$ 与 $g(x)$ 在 $x \\to 0$ 时是等价无穷小，求 $a,b,k$ 的值．",
+     "options": [],
+     "answer": "$a=-1,\\ b=-1/2,\\ k=-1/3$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设 $A > 0$，$D$ 是由曲线段 $y = A\\sin x$（$0 \\le x \\le \\frac{\\pi}{2}$）及直线 $y = 0$，$x = \\frac{\\pi}{2}$ 所围成的平面区域，$V_1$，$V_2$ 分别表示 $D$ 绕 $x$ 轴与绕 $y$ 轴旋转成旋转体的体积，若 $V_1 = V_2$，求 $A$ 的值．",
+     "options": [],
+     "answer": "$A=\\frac{8}{\\pi}$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "已知函数 $f(x,y)$ 满足 $f''_{xy}(x,y) = 2(y + 1)e^x,\\quad f'_x(x,0) = (x + 1)e^x,\\quad f(0,y) = y^2 + 2y$．求 $f(x,y)$ 的极值．",
+     "options": [],
+     "answer": "在 $(0,-1)$ 取得极小值 $-1$，无极大值",
+     "score": 11
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "计算二重积分 $\\iint_D x(x + y)\\,\\mathrm{d}x\\,\\mathrm{d}y$，其中 $D = \\left\\{(x,y) \\middle| x^2 + y^2 \\le 2,\\ y \\ge x^2 \\right\\}$．",
+     "options": [],
+     "answer": "$\\frac{\\pi}{4}-\\frac{2}{5}$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "零点定理判定方程根的存在性",
+     "stem": "已知函数 $f(x) = \\int_x^1 \\sqrt{1 + t^2} \\,\\mathrm{d}t + \\int_1^{x^2} \\sqrt{1 + t} \\,\\mathrm{d}t$，求 $f(x)$ 的零点个数．",
+     "options": [],
+     "answer": "$2$ 个零点",
+     "score": 11
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知高温物体置于低温介质中，任一时刻该物体温度对时间的变化率与该时刻物体和介质的温差成正比，现将一初始温度为 $120^{\\circ}C$ 的物体在 $20^{\\circ}C$ 的恒温介质中冷却，$30$ min 后该物体降至 $30^{\\circ}C$，若要将该物体的温度继续降至 $21^{\\circ}C$，还需冷却多长时间？",
+     "options": [],
+     "answer": "还需冷却 $30$ 分钟",
+     "score": 10
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "已知函数 $f(x)$ 在区间 $[a,+\\infty)$ 上具有 $2$ 阶导数，$f(a) = 0$，$f'(x) > 0$，$f''(x) > 0$．设 $b > a$，曲线 $y = f(x)$ 在点 $(b,f(b))$ 处的切线与 $x$ 轴的交点是 $(x_0,0)$，证明 $a < x_0 < b$．",
+     "options": [],
+     "answer": "$a<x_0<b$",
+     "score": 10
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设矩阵 $A = \\begin{pmatrix} a & 1 & 0 \\\\ 1 & a & -1 \\\\ 0 & 1 & a \\end{pmatrix}$ 且 $A^3 = O$．（1）求 $a$ 的值；（2）若矩阵 $X$ 满足 $X - XA^2 - AX + AXA^2 = E$，$E$ 为 $3$ 阶单位阵，求 $X$．",
+     "options": [],
+     "answer": "（1）$a=0$；（2）$X=\\begin{pmatrix}3&1&-2\\\\1&1&-1\\\\2&1&-1\\end{pmatrix}$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设矩阵 $A = \\begin{pmatrix} 0 & 2 & -3 \\\\ -1 & 3 & -3 \\\\ 1 & -2 & a \\end{pmatrix}$ 相似于矩阵 $B = \\begin{pmatrix} 1 & -2 & 0 \\\\ 0 & b & 0 \\\\ 0 & 3 & 1 \\end{pmatrix}$．（1）求 $a,b$ 的值；（2）求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵．",
+     "options": [],
+     "answer": "（1）$a=4,\\ b=5$；（2）可取 $P=\\begin{pmatrix}2&-3&-1\\\\1&0&-1\\\\0&1&1\\end{pmatrix}$，$P^{-1}AP=\\operatorname{diag}(1,1,5)$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2016,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "设 $a_1 = x(\\cos \\sqrt{x} - 1)$，$a_2 = \\sqrt{x} \\ln(1 + \\sqrt[3]{x})$，$a_3 = \\sqrt[3]{x + 1} - 1$．当 $x \\to 0^+$ 时，以上 $3$ 个无穷小量按照从低阶到高阶的排序是（ ）",
+     "options": [
+      "$a_1,a_2,a_3$",
+      "$a_2,a_3,a_1$",
+      "$a_2,a_1,a_3$",
+      "$a_3,a_2,a_1$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第四章 不定积分",
+     "pattern": "不定积分计算",
+     "stem": "已知函数 $f(x) = \\begin{cases} 2(x - 1), & x < 1, \\\\ \\ln x, & x \\ge 1, \\end{cases}$ 则 $f(x)$ 的一个原函数是（ ）",
+     "options": [
+      "$F(x) = \\begin{cases} (x - 1)^2, & x < 1 \\\\ x\\left(\\ln x - 1 \\right), & x \\ge 1 \\end{cases}$",
+      "$F(x) = \\begin{cases} (x - 1)^2, & x < 1 \\\\ x\\left(\\ln x + 1 \\right) - 1, & x \\ge 1 \\end{cases}$",
+      "$F(x) = \\begin{cases} (x - 1)^2, & x < 1 \\\\ x\\left(\\ln x + 1 \\right) + 1, & x \\ge 1 \\end{cases}$",
+      "$F(x) = \\begin{cases} (x - 1)^2, & x < 1 \\\\ x\\left(\\ln x - 1 \\right) + 1, & x \\ge 1 \\end{cases}$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
+     "stem": "反常积分 ① $\\int_{-\\infty}^0 \\frac{1}{x^2}e^{\\frac{1}{x}} \\,\\mathrm{d}x$，② $\\int_0^{+\\infty} \\frac{1}{x^2}e^{\\frac{1}{x}} \\,\\mathrm{d}x$ 的敛散性为（ ）",
+     "options": [
+      "①收敛，②收敛",
+      "①收敛，②发散",
+      "①发散，②收敛",
+      "①发散，②发散"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "设函数 $f(x)$ 在 $(-\\infty , +\\infty)$ 内连续，其导函数的图形如图所示（图略），则（ ）",
+     "options": [
+      "函数 $f(x)$ 有 $2$ 个极值点，曲线 $y = f(x)$ 有 $2$ 个拐点",
+      "函数 $f(x)$ 有 $2$ 个极值点，曲线 $y = f(x)$ 有 $3$ 个拐点",
+      "函数 $f(x)$ 有 $3$ 个极值点，曲线 $y = f(x)$ 有 $1$ 个拐点",
+      "函数 $f(x)$ 有 $3$ 个极值点，曲线 $y = f(x)$ 有 $2$ 个拐点"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
+     "stem": "设函数 $f_i(x)$（$i = 1,2$）具有二阶连续导数，且 $f_i''(x_0) < 0$（$i = 1,2$），若两条曲线 $y = f_i(x)$（$i = 1,2$）在点 $(x_0,y_0)$ 处具有公切线 $y = g(x)$，且在该点处曲线 $y = f_1(x)$ 的曲率大于曲线 $y = f_2(x)$ 的曲率，则在 $x_0$ 的某个邻域内，有（ ）",
+     "options": [
+      "$f_1(x) \\le f_2(x) \\le g(x)$",
+      "$f_2(x) \\le f_1(x) \\le g(x)$",
+      "$f_1(x) \\le g(x) \\le f_2(x)$",
+      "$f_2(x) \\le g(x) \\le f_1(x)$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "已知函数 $f(x,y) = \\frac{e^x}{x - y}$，则（ ）",
+     "options": [
+      "$f'_x - f'_y = 0$",
+      "$f'_x + f'_y = 0$",
+      "$f'_x - f'_y = f$",
+      "$f'_x + f'_y = f$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设 $A$，$B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（ ）",
+     "options": [
+      "$A^T$ 与 $B^T$ 相似",
+      "$A^{-1}$ 与 $B^{-1}$ 相似",
+      "$A + A^T$ 与 $B + B^T$ 相似",
+      "$A + A^{-1}$ 与 $B + B^{-1}$ 相似"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型 $f(x_1,x_2,x_3) = a(x_1^2 + x_2^2 + x_3^2) + 2x_1x_2 + 2x_2x_3 + 2x_1x_3$ 的正负惯性指数分别为 $1,2$，则（ ）",
+     "options": [
+      "$a > 1$",
+      "$a < -2$",
+      "$-2 < a < 1$",
+      "$a = 1$ 或 $a = -2$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
+     "stem": "曲线 $y = \\frac{x^3}{1 + x^2} + \\arctan(1 + x^2)$ 的斜渐近线方程为 ________．",
+     "options": [],
+     "answer": "$y=x+\\frac{\\pi}{2}$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分定义",
+     "stem": "极限 $\\lim_{n \\to \\infty} \\frac{1}{n^2}\\left(\\sin\\frac{1}{n} + 2\\sin\\frac{2}{n} + \\cdots + n\\sin\\frac{n}{n}\\right) =$ ________．",
+     "options": [],
+     "answer": "$\\sin1-\\cos1$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "以 $y = x^2 - e^x$ 和 $y = x^2$ 为特解的一阶非齐次线性微分方程为 ________．",
+     "options": [],
+     "answer": "$y'-y=2x-x^2$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "高阶导数（莱布尼茨公式与常用 n 阶导数）",
+     "stem": "已知函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $f(x) = (x + 1)^2 + 2\\int_0^x f(t) \\,\\mathrm{d}t$，则当 $n \\ge 2$ 时，$f^{(n)}(0) =$ ________．",
+     "options": [],
+     "answer": "$5\\cdot2^{n-1}$（$n\\ge2$）",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "相关变化率",
+     "stem": "已知动点 $P$ 在曲线 $y = x^3$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$．若点 $P$ 的横坐标对时间的变化率为常数 $v_0$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是 ________．",
+     "options": [],
+     "answer": "$2\\sqrt{2}\\,v_0$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设矩阵 $\\begin{pmatrix} a & -1 & -1 \\\\ -1 & a & -1 \\\\ -1 & -1 & a \\end{pmatrix}$ 与 $\\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & -1 & 1 \\\\ 1 & 0 & 1 \\end{pmatrix}$ 等价，则 $a =$ ________．",
+     "options": [],
+     "answer": "$a=2$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "泰勒公式求极限（麦克劳林展开）",
+     "stem": "求极限 $\\lim_{x \\to 0} (\\cos 2x + 2x\\sin x)^{\\frac{1}{x^4}}$．",
+     "options": [],
+     "answer": "$e^{1/3}$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
+     "stem": "设函数 $f(x) = \\int_0^1 \\left| t^2 - x^2 \\right|\\,\\mathrm{d}t$（$x > 0$），求 $f'(x)$ 并求 $f(x)$ 的最小值．",
+     "options": [],
+     "answer": "$f'(x)=\\begin{cases}4x^2-2x,&0<x<1,\\\\2x,&x\\ge1,\\end{cases}$ 最小值为 $\\frac{1}{6}$，在 $x=\\frac{1}{2}$ 取得",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "已知函数 $z = z(x,y)$ 由方程 $(x^2 + y^2)z + \\ln z + 2(x + y + 1) = 0$ 确定，求 $z = z(x,y)$ 的极值．",
+     "options": [],
+     "answer": "在 $(-1,-1)$ 取得极大值 $1$，无极小值",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设 $D$ 是由直线 $y = 1$，$y = x$，$y = -x$ 围成的有界区域，计算二重积分 $\\iint_D \\frac{x^2 - xy - y^2}{x^2 + y^2}\\,\\mathrm{d}x\\,\\mathrm{d}y$．",
+     "options": [],
+     "answer": "$1-\\frac{\\pi}{2}$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知 $y_1(x) = e^x$，$y_2(x) = u(x) e^x$ 是二阶微分方程 $(2x - 1)y'' - (2x + 1)y' + 2y = 0$ 的解，若 $u(-1) = e$，$u(0) = -1$，求 $u(x)$，并写出该微分方程的通解．",
+     "options": [],
+     "answer": "$u(x)=-(2x+1)e^{-x}$；通解为 $y=C_1e^x+C_2(2x+1)$",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设 $D$ 是由曲线 $y = \\sqrt{1 - x^2}$（$0 \\le x \\le 1$）与 $\\begin{cases} x = \\cos^3 t \\\\ y = \\sin^3 t \\end{cases}$（$0 \\le t \\le \\frac{\\pi}{2}$）围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积．",
+     "options": [],
+     "answer": "体积 $V=\\frac{18\\pi}{35}$，表面积 $S=\\frac{16\\pi}{5}$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分的应用",
+     "stem": "已知 $f(x)$ 在 $\\left[0,\\frac{3\\pi}{2} \\right]$ 上连续，在 $\\left(0,\\frac{3\\pi}{2} \\right)$ 内是函数 $\\frac{\\cos x}{2x - 3\\pi}$ 的一个原函数，且 $f(0) = 0$．（1）求 $f(x)$ 在区间 $\\left[0,\\frac{3\\pi}{2} \\right]$ 上的平均值；（2）证明 $f(x)$ 在区间 $\\left(0,\\frac{3\\pi}{2} \\right)$ 内存在唯一零点．",
+     "options": [],
+     "answer": "（1）平均值为 $\\frac{1}{3\\pi}$；（2）在 $\\left(0,\\frac{3\\pi}{2}\\right)$ 内存在唯一零点",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设矩阵 $A = \\begin{pmatrix} 1 & 1 & 1 - a \\\\ 1 & 0 & a \\\\ a + 1 & 1 & a + 1 \\end{pmatrix}$，$\\beta = \\begin{pmatrix} 0 \\\\ 1 \\\\ 2a - 2 \\end{pmatrix}$，且方程组 $Ax = \\beta$ 无解．（1）求 $a$ 的值；（2）求方程组 $A^T Ax = A^T\\beta$ 的通解．",
+     "options": [],
+     "answer": "（1）$a=0$；（2）$x=\\begin{pmatrix}1\\\\-2\\\\0\\end{pmatrix}+t\\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix}$，$t\\in\\mathbb{R}$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "已知矩阵 $A = \\begin{pmatrix} 0 & -1 & 1 \\\\ 2 & -3 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$．（1）求 $A^{99}$；（2）设 $3$ 阶矩阵 $B = (\\alpha_1,\\alpha_2,\\alpha_3)$ 满足 $B^2 = BA$，记 $B^{100} = (\\beta_1,\\beta_2,\\beta_3)$，将 $\\beta_1,\\beta_2,\\beta_3$ 分别表示为 $\\alpha_1,\\alpha_2,\\alpha_3$ 的线性组合．",
+     "options": [],
+     "answer": "（1）$A^{99}=\\begin{pmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{pmatrix}$；（2）$\\beta_1=(2^{99}-2)\\alpha_1+(2^{100}-2)\\alpha_2$，$\\beta_2=(1-2^{99})\\alpha_1+(1-2^{100})\\alpha_2$，$\\beta_3=(2-2^{98})\\alpha_1+(2-2^{99})\\alpha_2$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "连续性判定与求连续参数",
+     "stem": "若函数 $f(x) = \\begin{cases} \\frac{1 - \\cos \\sqrt{x}}{ax}, & x > 0 \\\\ b, & x \\le 0 \\end{cases}$ 在 $x = 0$ 处连续，则（ ）",
+     "options": [
+      "$ab = \\frac{1}{2}$",
+      "$ab = - \\frac{1}{2}$",
+      "$ab = 0$",
+      "$ab = 2$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分性质与比较",
+     "stem": "设二阶可导函数 $f(x)$ 满足 $f(1) = f(-1) = 1$，$f(0) = -1$，且 $f''(x) > 0$，则（ ）",
+     "options": [
+      "$\\int_{-1}^1 f(x)\\,\\mathrm{d}x > 0$",
+      "$\\int_{-1}^1 f(x)\\,\\mathrm{d}x < 0$",
+      "$\\int_{-1}^0 f(x)\\,\\mathrm{d}x > \\int_0^1 f(x)\\,\\mathrm{d}x$",
+      "$\\int_{-1}^0 f(x)\\,\\mathrm{d}x < \\int_0^1 f(x)\\,\\mathrm{d}x$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "数列极限",
+     "stem": "设数列 $\\left\\{x_n \\right\\}$ 收敛，则（ ）",
+     "options": [
+      "当 $\\lim_{n \\to \\infty} \\sin x_n = 0$ 时，$\\lim_{n \\to \\infty} x_n = 0$",
+      "当 $\\lim_{n \\to \\infty} (x_n + \\sqrt{\\left| x_n \\right|}) = 0$ 时，$\\lim_{n \\to \\infty} x_n = 0$",
+      "当 $\\lim_{n \\to \\infty} (x_n + x_n^2) = 0$ 时，$\\lim_{n \\to \\infty} x_n = 0$",
+      "当 $\\lim_{n \\to \\infty} (x_n + \\sin x_n) = 0$ 时，$\\lim_{n \\to \\infty} x_n = 0$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "微分方程 $y'' - 4y' + 8y = e^{2x}(1 + \\cos 2x)$ 的特解可设为 $y^* =$（ ）",
+     "options": [
+      "$Ae^{2x} + e^{2x}\\left(B\\cos 2x + C\\sin 2x \\right)$",
+      "$Ax e^{2x} + e^{2x}\\left(B\\cos 2x + C\\sin 2x \\right)$",
+      "$Ae^{2x} + xe^{2x}\\left(B\\cos 2x + C\\sin 2x \\right)$",
+      "$Ax e^{2x} + xe^{2x}\\left(B\\cos 2x + C\\sin 2x \\right)$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设 $f(x,y)$ 具有一阶偏导数，且对任意的 $(x,y)$，都有 $\\frac{\\partial f(x,y)}{\\partial x} > 0$，$\\frac{\\partial f(x,y)}{\\partial y} < 0$，则（ ）",
+     "options": [
+      "$f(0,0) > f(1,1)$",
+      "$f(0,0) < f(1,1)$",
+      "$f(0,1) > f(1,0)$",
+      "$f(0,1) < f(1,0)$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "甲、乙两人赛跑，计时开始时，甲在乙前方 $10$（单位：m）处，图中实线表示甲的速度曲线 $v = v_1(t)$（单位：m/s），虚线表示乙的速度 $v = v_2(t)$，三块阴影部分面积的数值依次为 $10$、$20$、$3$，计时开始后乙追上甲的时刻记为 $t_0$（单位：s），则（ ）（图略）",
+     "options": [
+      "$t_0 = 10$",
+      "$15 < t_0 < 20$",
+      "$t_0 = 25$",
+      "$t_0 > 25$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设 $A$ 为 $3$ 阶矩阵，$P = (\\alpha_1,\\alpha_2,\\alpha_3)$ 为可逆矩阵，使得 $P^{-1}AP = \\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$，则 $A(\\alpha_1 + \\alpha_2 + \\alpha_3) =$（ ）",
+     "options": [
+      "$\\alpha_1 + \\alpha_2$",
+      "$\\alpha_2 + 2\\alpha_3$",
+      "$\\alpha_2 + \\alpha_3$",
+      "$\\alpha_1 + 2\\alpha_2$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设矩阵 $A = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$，$B = \\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$，$C = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$，则（ ）",
+     "options": [
+      "$A$ 与 $C$ 相似，$B$ 与 $C$ 相似",
+      "$A$ 与 $C$ 相似，$B$ 与 $C$ 不相似",
+      "$A$ 与 $C$ 不相似，$B$ 与 $C$ 相似",
+      "$A$ 与 $C$ 不相似，$B$ 与 $C$ 不相似"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
+     "stem": "曲线 $y = x\\left(1 + \\arcsin \\frac{2}{x} \\right)$ 的斜渐近线方程为 ________．",
+     "options": [],
+     "answer": "$y=x+2$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "设函数 $y = y(x)$ 由参数方程 $\\begin{cases} x = t + e^t \\\\ y = \\sin t \\end{cases}$ 确定，则 $\\left.\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{t=0} =$ ________．",
+     "options": [],
+     "answer": "$-\\frac{1}{8}$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
+     "stem": "$\\int_0^{+\\infty} \\frac{\\ln(1 + x)}{(1 + x)^2}\\,\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$1$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $f(x,y)$ 具有一阶连续偏导数，且 $\\mathrm{d}f(x,y) = ye^y \\,\\mathrm{d}x + x(1 + y) e^y \\,\\mathrm{d}y$，$f(0,0) = 0$，则 $f(x,y) =$ ________．",
+     "options": [],
+     "answer": "$f(x,y)=xye^y$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "$\\int_0^1 \\,\\mathrm{d}y \\int_y^1 \\frac{\\tan x}{x}\\,\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$-\\ln(\\cos1)$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设矩阵 $A = \\begin{pmatrix} 4 & 1 & -2 \\\\ 1 & 2 & a \\\\ 3 & 1 & -1 \\end{pmatrix}$ 的一个特征向量为 $\\begin{pmatrix} 1 \\\\ 1 \\\\ 2 \\end{pmatrix}$，则 $a =$ ________．",
+     "options": [],
+     "answer": "$a=-1$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
+     "stem": "求极限 $\\lim_{x \\to 0^+} \\frac{\\int_0^x \\sqrt{x - t} e^t \\,\\mathrm{d}t}{\\sqrt{x^3}}$．",
+     "options": [],
+     "answer": "$\\frac{2}{3}$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数 $f(u,v)$ 具有 $2$ 阶连续偏导数，$y = f(e^x,\\cos x)$，求 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\big|_{x = 0}$，$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\big|_{x = 0}$．",
+     "options": [],
+     "answer": "$y'(0)=f_u(1,1)$，$y''(0)=f_{uu}(1,1)+f_u(1,1)-f_v(1,1)$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分定义",
+     "stem": "求 $\\lim_{n \\to \\infty} \\sum_{k = 1}^n \\frac{k}{n^2} \\ln \\left(1 + \\frac{k}{n} \\right)$．",
+     "options": [],
+     "answer": "$\\frac{1}{4}$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "已知函数 $y(x)$ 由方程 $x^3 + y^3 - 3x + 3y - 2 = 0$ 确定，求 $y(x)$ 的极值．",
+     "options": [],
+     "answer": "在 $x=-1$ 取得极小值 $0$，在 $x=1$ 取得极大值 $1$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "设函数 $f(x)$ 在区间 $[0,1]$ 上具有二阶导数，且 $f(1) > 0$，$\\lim_{x \\to 0^+} \\frac{f(x)}{x} < 0$．证明：（1）方程 $f(x) = 0$ 在区间 $(0,1)$ 内至少存在一个实根．（2）方程 $f(x)f''(x) + \\left(f'(x) \\right)^2 = 0$ 在区间 $(0,1)$ 内至少存在两个不同实根．",
+     "options": [],
+     "answer": "（1）至少有一个实根；（2）至少有两个不同实根",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "已知平面区域 $D = \\left\\{(x,y)|x^2 + y^2 \\le 2y \\right\\}$，计算二重积分 $\\iint_D (x + 1)^2 \\,\\mathrm{d}x\\,\\mathrm{d}y$．",
+     "options": [],
+     "answer": "$\\frac{5\\pi}{4}$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设 $y(x)$ 是区间 $\\left(0,\\frac{3}{2} \\right)$ 内的可导函数，且 $y(1) = 0$．点 $P$ 是曲线 $L:y = y(x)$ 上的任意一点．$L$ 在 $P$ 处的切线与 $y$ 轴相交于点 $\\left(0,Y_p\\right)$，法线与 $x$ 轴相交于点 $\\left(X_p,0 \\right)$，若 $X_p = Y_p$，求 $L$ 上点的坐标 $(x,y)$ 满足的方程．",
+     "options": [],
+     "answer": "$\\ln(x^2+y^2)+2\\arctan\\frac{y}{x}=0$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设 $3$ 阶矩阵 $A = (\\alpha_1,\\alpha_2,\\alpha_3)$ 有 $3$ 个不同的特征值，且 $\\alpha_3 = \\alpha_1 + 2\\alpha_2$．（1）证明：$r(A) = 2$；（2）若 $\\beta = \\alpha_1 + \\alpha_2 + \\alpha_3$，求方程组 $Ax = \\beta$ 的通解．",
+     "options": [],
+     "answer": "（1）$r(A)=2$；（2）$x=(1,1,1)^T+t(1,2,-1)^T$，$t\\in\\mathbb{R}$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型 $f(x_1,x_2,x_3) = 2x_1^2 - x_2^2 + ax_3^2 + 2x_1x_2 - 8x_1x_3 + 2x_2x_3$ 在正交变换 $x = Qy$ 下的标准型为 $\\lambda_1 y_1^2 + \\lambda_2 y_2^2$，求 $a$ 的值及一个正交矩阵 $Q$．",
+     "options": [],
+     "answer": "$a=2$，可取 $Q=\\begin{pmatrix}\\frac{1}{\\sqrt{3}}&-\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\\\-\\frac{1}{\\sqrt{3}}&0&\\frac{2}{\\sqrt{6}}\\\\\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\end{pmatrix}$，对应标准形为 $-3y_1^2+6y_2^2$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "求极限参数 a, b",
+     "stem": "若$\\lim_{x \\to 0} \\left(e^x + ax^2 + bx \\right)^{\\frac{1}{x^2}} = 1$，则（ ）",
+     "options": [
+      "$a = \\frac{1}{2}\\;,\\;b = - 1$",
+      "$a = - \\frac{1}{2}\\;,\\;b = - 1$",
+      "$a = \\frac{1}{2}\\;,\\;b = 1$",
+      "$a = - \\frac{1}{2}\\;,\\;b = 1$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "导数概念与性质",
+     "stem": "下列函数中，在$x = 0$处不可导的是（ ）",
+     "options": [
+      "$f(x) = |x|\\sin |x|$",
+      "$f(x) = |x|\\sin \\sqrt{|x|}$",
+      "$f(x) = \\cos |x|$",
+      "$f(x) = \\cos \\sqrt{|x|}$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "连续性判定与求连续参数",
+     "stem": "设函数$f(x) = \\begin{cases} -1, & x < 0, \\\\ 1, & x \\ge 0; \\end{cases}$，$g(x) = \\begin{cases} 2 - ax, & x \\le - 1, \\\\ x, & -1 < x < 0, \\\\ x - b, & x \\ge 0. \\end{cases}$若$f(x) + g(x)$在$R$上连续，则（ ）",
+     "options": [
+      "$a = 3\\;,\\;b = 1$",
+      "$a = 3\\;,\\;b = 2$",
+      "$a = - 3\\;,\\;b = 1$",
+      "$a = - 3\\;,\\;b = 2$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数凹凸性",
+     "stem": "设函数$f(x)$在$[0,1]$上二阶可导，且$\\int_0^1 f(x)\\,\\mathrm{d}x = 0$，则（ ）",
+     "options": [
+      "当$f'(x) < 0$时，$f\\left(\\frac{1}{2} \\right) < 0$",
+      "当$f''(x) < 0$时，$f\\left(\\frac{1}{2} \\right) < 0$",
+      "当$f'(x) > 0$时，$f\\left(\\frac{1}{2} \\right) < 0$",
+      "当$f''(x) > 0$时，$f\\left(\\frac{1}{2} \\right) < 0$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分性质与比较",
+     "stem": "设$M = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{\\left(1 + x \\right)^2}{1 + x^2}\\,\\mathrm{d}x$，$N = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\frac{1 + x}{e^x}\\,\\mathrm{d}x$，$K = \\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\left(1 + \\sqrt{\\cos x}\\right)\\,\\mathrm{d}x$，则（ ）",
+     "options": [
+      "$M > N > K$",
+      "$M > K > N$",
+      "$K > M > N$",
+      "$K > N > M$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "$\\int_{-1}^0\\,\\mathrm{d}x \\int_{-x}^{2 - x^2}(1 - xy)\\,\\mathrm{d}y + \\int_0^1\\,\\mathrm{d}x \\int_x^{2 - x^2}(1 - xy)\\,\\mathrm{d}y =$（ ）",
+     "options": [
+      "$\\frac{5}{3}$",
+      "$\\frac{5}{6}$",
+      "$\\frac{7}{3}$",
+      "$\\frac{7}{6}$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "下列矩阵中，与矩阵$\\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$相似的为（ ）",
+     "options": [
+      "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "设$A,B$为$n$阶矩阵，记$r(X)$为矩阵$X$的秩，$(X,Y)$表示分块矩阵，则（ ）",
+     "options": [
+      "$r(A,AB) = r(A)$",
+      "$r(A,BA) = r(A)$",
+      "$r(A,B) = \\max\\{r(A),r(B)\\}$",
+      "$r(A,B) = r(A^T,B^T)$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "∞ − ∞ 型",
+     "stem": "$\\lim_{x \\to +\\infty} x^2[\\arctan(x + 1) - \\arctan x] =$ ________．",
+     "options": [],
+     "answer": "$1$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "导数的几何意义——求切线方程",
+     "stem": "曲线$y = x^2 + 2\\ln x$在其拐点处的切线方程是 ________．",
+     "options": [],
+     "answer": "$y=4x-3$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
+     "stem": "$\\int_5^{+\\infty} \\frac{1}{x^2 - 4x + 3}\\,\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$\\frac12\\ln2$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
+     "stem": "曲线$\\begin{cases} x = \\cos^3 t \\\\ y = \\sin^3 t \\end{cases}$在$t = \\frac{\\pi}{4}$对应点的曲率为 ________．",
+     "options": [],
+     "answer": "$\\frac{2}{3}$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数$z = z(x,y)$由方程$\\ln z + e^{z - 1} = xy$确定，则$\\left.\\frac{\\partial z}{\\partial x}\\right|_{\\left(2,\\frac{1}{2}\\right)} =$ ________．",
+     "options": [],
+     "answer": "$\\frac{1}{4}$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设$A$为$3$阶矩阵，$\\alpha_1,\\alpha_2,\\alpha_3$为线性无关的向量组，若$A\\alpha_1 = 2\\alpha_1 + \\alpha_2 + \\alpha_3$，$A\\alpha_2 = \\alpha_2 + 2\\alpha_3$，$A\\alpha_3 = - \\alpha_2 + \\alpha_3$，则$A$的实特征值为 ________．",
+     "options": [],
+     "answer": "$2$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第四章 不定积分",
+     "pattern": "不定积分计算",
+     "stem": "求不定积分$\\int e^{2x}\\arctan \\sqrt{e^x - 1} \\,\\mathrm{d}x$．",
+     "options": [],
+     "answer": "$\\frac12e^{2x}\\arctan\\sqrt{e^x-1}-\\frac16(e^x+2)\\sqrt{e^x-1}+C$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知连续函数$f(x)$满足$\\int_0^x f(t)\\,\\mathrm{d}t + \\int_0^x tf(x - t)\\,\\mathrm{d}t = ax^2$．（1）求$f(x)$；（2）若$f(x)$在区间$[0,1]$上的平均值为$1$，求$a$的值．",
+     "options": [],
+     "answer": "（1）$f(x)=2a(1-e^{-x})$；（2）$a=\\frac{e}{2}$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设平面区域$D$由曲线$\\begin{cases} x = t - \\sin t \\\\ y = 1 - \\cos t \\end{cases}$（$0 \\le t \\le 2\\pi$）与$x$轴围成，计算二重积分$\\iint_D \\left(x + 2y \\right)\\,\\mathrm{d}x\\,\\mathrm{d}y$．",
+     "options": [],
+     "answer": "$3\\pi^2+5\\pi$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "已知常数$k \\ge \\ln 2 - 1$，证明：$(x - 1)\\left(x - \\ln^2 x + 2k\\ln x - 1 \\right) \\ge 0$．",
+     "options": [],
+     "answer": "对所有$x>0$，题中不等式成立",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "将长为$2m$的铁丝分成三段，依次围成圆、正方形与正三角形，三个图形的面积之和是否存在最小值？若存在，求出最小值．",
+     "options": [],
+     "answer": "存在最小值，为$\\frac{1}{\\pi+4+3\\sqrt3}\\,\\mathrm m^2$",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "已知曲线$L:y = \\frac{4}{9}x^2\\left(x \\ge 0 \\right)$，点$O\\left(0,0 \\right)$，点$A\\left(0,1 \\right)$．设$P$是$L$上的动点，$S$是直线$OA$与直线$AP$及曲线$L$所围图形的面积．若$P$运动到$\\left(3,4 \\right)$时沿$x$轴正向的速度是$4$，求此时$S$关于时间$t$的变化率．",
+     "options": [],
+     "answer": "$\\frac{\\mathrm dS}{\\mathrm dt}=10$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "递推数列求极限（单调有界准则）",
+     "stem": "设数列$\\left\\{x_n \\right\\}$满足：$x_1 > 0$，$x_n e^{x_{n + 1}} = e^{x_n} - 1$（$n = 1,2, \\cdots$）．证明$\\left\\{x_n \\right\\}$收敛，并求$\\lim_{n \\to \\infty} x_n$．",
+     "options": [],
+     "answer": "数列收敛，极限为$0$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设实二次型$f(x_1,x_2,x_3) = (x_1 - x_2 + x_3)^2 + (x_2 + x_3)^2 + (x_1 + ax_3)^2$，其中$a$是参数．（1）求$f(x_1,x_2,x_3) = 0$的解；（2）求$f(x_1,x_2,x_3)$的规范形．",
+     "options": [],
+     "answer": "（1）$a\\ne2$时只有零解；$a=2$时全部解为$t(-2,-1,1)^T$。（2）$a\\ne2$时规范形为$y_1^2+y_2^2+y_3^2$；$a=2$时为$y_1^2+y_2^2$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "矩阵",
+     "stem": "已知$a$是常数，且矩阵$A = \\begin{pmatrix} 1 & 2 & a \\\\ 1 & 3 & 0 \\\\ 2 & 7 & -a \\end{pmatrix}$可经初等列变换化为矩阵$B = \\begin{pmatrix} 1 & a & 2 \\\\ 0 & 1 & 1 \\\\ -1 & 1 & 1 \\end{pmatrix}$．（1）求$a$；（2）求满足$AP = B$的可逆矩阵$P$．",
+     "options": [],
+     "answer": "（1）$a=2$；（2）可取$P=\\begin{pmatrix}3&4&-2\\\\-1&-1&1\\\\0&0&1\\end{pmatrix}$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "当$x \\to 0$时，若$x - \\tan x$与$x^k$是同阶无穷小，则$k =$（ ）",
+     "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数凹凸性",
+     "stem": "曲线$y = x\\sin x + 2\\cos x$（$- \\frac{\\pi}{2} < x < \\frac{3\\pi}{2}$）的拐点是（ ）",
+     "options": [
+      "$\\left(\\frac{\\pi}{2},\\frac{\\pi}{2} \\right)$",
+      "$(0,2)$",
+      "$(\\pi , - 2)$",
+      "$\\left(\\frac{3\\pi}{2}, - \\frac{3\\pi}{2} \\right)$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
+     "stem": "下列反常积分发散的是（ ）",
+     "options": [
+      "$\\int_0^{+\\infty} xe^{- x} \\,\\mathrm{d}x$",
+      "$\\int_0^{+\\infty} xe^{- x^2} \\,\\mathrm{d}x$",
+      "$\\int_0^{+\\infty} \\frac{\\arctan x}{1 + x^2}\\,\\mathrm{d}x$",
+      "$\\int_0^{+\\infty} \\frac{x}{1 + x^2}\\,\\mathrm{d}x$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "已知微分方程$y'' + ay' + by = ce^x$的通解为$y = (C_1 + C_2 x) e^{- x} + e^x$，则$a,b,c$依次为（ ）",
+     "options": [
+      "$1,0,1$",
+      "$1,0,2$",
+      "$2,1,3$",
+      "$2,1,4$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "已知平面区域$D = \\left\\{(x,y)\\middle||x| + |y| \\le \\frac{\\pi}{2} \\right\\}$，记$I_1 = \\iint_D \\sqrt{x^2 + y^2} \\,\\mathrm{d}x\\,\\mathrm{d}y$，$I_2 = \\iint_D \\sin \\sqrt{x^2 + y^2} \\,\\mathrm{d}x\\,\\mathrm{d}y$，$I_3 = \\iint_D \\left(1 - \\cos \\sqrt{x^2 + y^2} \\right) \\,\\mathrm{d}x\\,\\mathrm{d}y$，则（ ）",
+     "options": [
+      "$I_3 < I_2 < I_1$",
+      "$I_2 < I_1 < I_3$",
+      "$I_1 < I_2 < I_3$",
+      "$I_2 < I_3 < I_1$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
+     "stem": "设函数$f(x),g(x)$的二阶导函数在$x = a$处连续，则$\\lim_{x \\to a} \\frac{f(x) - g(x)}{(x - a)^2} = 0$是两条曲线$y = f(x)$，$y = g(x)$在$x = a$对应的点处相切及曲率相等的（ ）",
+     "options": [
+      "充分不必要条件",
+      "充分必要条件",
+      "必要不充分条件",
+      "既不充分也不必要条件"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设$A$是四阶矩阵，$A^*$为其伴随矩阵，若线性方程组$Ax = 0$的基础解系中只有两个向量，则$r(A^*) =$（ ）",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设$A$是三阶实对称矩阵，$E$是三阶单位矩阵，若$A^2 + A = 2E$，且$|A|=4$，则二次型$x^TAx$的规范形是（ ）",
+     "options": [
+      "$y_1^2 + y_2^2 + y_3^2$",
+      "$y_1^2 + y_2^2 - y_3^2$",
+      "$y_1^2 - y_2^2 - y_3^2$",
+      "$- y_1^2 - y_2^2 - y_3^2$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第一章 极限与连续",
+     "pattern": "1^∞ 型（考研超级高频）",
+     "stem": "$\\lim_{x \\to 0} \\left(x + 2^x \\right)^{\\frac{2}{x}} =$ ________．",
+     "options": [],
+     "answer": "$4e^2$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "曲线$\\begin{cases} x = t - \\sin t \\\\ y = 1 - \\cos t \\end{cases}$在$t = \\frac{3\\pi}{2}$对应点处的切线在$y$轴的截距为 ________．",
+     "options": [],
+     "answer": "$2+\\frac{3\\pi}{2}$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设函数$f(u)$可导，$z = yf\\left(\\frac{y^2}{x} \\right)$，则$2x\\frac{\\partial z}{\\partial x} + y\\frac{\\partial z}{\\partial y} =$ ________．",
+     "options": [],
+     "answer": "$yf\\left(\\frac{y^2}{x}\\right)=z$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "曲线$y = \\ln \\cos x$（$0 \\le x \\le \\frac{\\pi}{6}$）的弧长为 ________．",
+     "options": [],
+     "answer": "$\\ln\\sqrt3$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
+     "stem": "已知函数$f(x) = x\\int_1^x \\frac{\\sin t^2}{t} \\,\\mathrm{d}t$，则$\\int_0^1 f(x)\\,\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$\\frac{\\cos1-1}{4}$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "行列式",
+     "stem": "已知矩阵$A = \\begin{pmatrix} 1 & -1 & 0 & 0 \\\\ -2 & 1 & -1 & 1 \\\\ 3 & -2 & 2 & -1 \\\\ 0 & 0 & 3 & 4 \\end{pmatrix}$，$A_{ij}$表示$|A|$中$(i,j)$元的代数余子式，则$A_{11} - A_{12} =$ ________．",
+     "options": [],
+     "answer": "$-4$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
+     "stem": "已知函数$f(x) = \\begin{cases} x^{2x}, & x > 0, \\\\ xe^x + 1, & x \\le 0. \\end{cases}$求$f'(x)$，并求函数$f(x)$的极值．",
+     "options": [],
+     "answer": "$f'(x)=\\begin{cases}(x+1)e^x,&x<0,\\\\2x^{2x}(\\ln x+1),&x>0,\\end{cases}$ $x=0$处不可导。极小值为$1-e^{-1}$和$e^{-2/e}$，分别在$x=-1,e^{-1}$取得；$x=0$处取得极大值$1$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第四章 不定积分",
+     "pattern": "不定积分计算",
+     "stem": "求不定积分$\\int \\frac{3x + 6}{(x - 1)^2(x^2 + x + 1)}\\,\\mathrm{d}x$．",
+     "options": [],
+     "answer": "$\\ln(x^2+x+1)-2\\ln|x-1|-\\frac{3}{x-1}+C$",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设函数$y(x)$是微分方程$y'-xy=\\frac{1}{2\\sqrt{x}}e^{\\frac{x^2}{2}}$满足条件$y(1)=\\sqrt{e}$的特解．（1）求$y(x)$的表达式；（2）设平面区域$D = \\{(x,y)|1 \\le x \\le 2,0 \\le y \\le y(x)\\}$，求$D$绕$x$轴旋转一周所形成的旋转体的体积．",
+     "options": [],
+     "answer": "（1）$y(x)=\\sqrt x\\,e^{x^2/2}$，$x>0$；（2）$V=\\frac{\\pi}{2}(e^4-e)$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "设平面区域$D = \\left\\{(x,y)\\middle||x| \\le y, (x^2 + y^2)^3 \\le y^4\\right\\}$，计算二重积分$\\iint_D \\frac{x + y}{\\sqrt{x^2 + y^2}}\\,\\mathrm{d}x\\,\\mathrm{d}y$．",
+     "options": [],
+     "answer": "$\\frac{43\\sqrt2}{120}$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设$n$是正整数，记$S_n$为曲线$y = e^{- x}\\sin x$（$0 \\le x \\le n\\pi$）与$x$轴所围成图形的面积，求$S_n$，并求$\\lim_{n \\to \\infty} S_n$．",
+     "options": [],
+     "answer": "$S_n=\\frac{e^\\pi+1}{2(e^\\pi-1)}(1-e^{-n\\pi})$，$\\lim_{n\\to\\infty}S_n=\\frac{e^\\pi+1}{2(e^\\pi-1)}$",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "已知函数$u(x,y)$满足关系式$2\\frac{\\partial^2 u}{\\partial x^2} - 2\\frac{\\partial^2 u}{\\partial y^2} + 3\\frac{\\partial u}{\\partial x} + 3\\frac{\\partial u}{\\partial y} = 0$．求$a$, $b$的值，使得在变换$u(x,y) = v(x,y) e^{ax + by}$之下，上述等式可化为函数$v(x,y)$的不含一阶偏导数的等式．",
+     "options": [],
+     "answer": "$a=-\\frac{3}{4},b=\\frac{3}{4}$；变换后为$2v_{xx}-2v_{yy}=0$",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "已知函数$f(x)$在$[0,1]$上具有二阶导数，且$f(0) = 0,\\quad f(1) = 1,\\quad \\int_0^1 f(x)\\,\\mathrm{d}x = 1$．证明：（1）存在$\\xi \\in(0,1)$，使得$f'(\\xi) = 0$；（2）存在$\\eta \\in(0,1)$，使得$f''(\\eta) < - 2$．",
+     "options": [],
+     "answer": "两个存在性结论均成立",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "向量组",
+     "stem": "已知向量组Ⅰ：$\\alpha_1 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 4 \\end{pmatrix}$, $\\alpha_2 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix}$, $\\alpha_3 = \\begin{pmatrix} 1 \\\\ 2 \\\\ a^2 + 3 \\end{pmatrix}$；向量组Ⅱ：$\\beta_1 = \\begin{pmatrix} 1 \\\\ 1 \\\\ a + 3 \\end{pmatrix}$, $\\beta_2 = \\begin{pmatrix} 0 \\\\ 2 \\\\ 1 - a \\end{pmatrix}$, $\\beta_3 = \\begin{pmatrix} 1 \\\\ 3 \\\\ a^2 + 3 \\end{pmatrix}$．若向量组Ⅰ和向量组Ⅱ等价，求常数$a$的值，并将$\\beta_3$用$\\alpha_1,\\alpha_2,\\alpha_3$线性表示．",
+     "options": [],
+     "answer": "$a\\ne-1$；可取$\\beta_3=\\alpha_1-\\alpha_2+\\alpha_3$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "已知矩阵$A = \\begin{pmatrix} -2 & -2 & 1 \\\\ 2 & x & -2 \\\\ 0 & 0 & -2 \\end{pmatrix}$与$B = \\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & y \\end{pmatrix}$相似．（1）求$x,y$之值；（2）求可逆矩阵$P$，使得$P^{-1} AP = B$．",
+     "options": [],
+     "answer": "（1）$x=3,y=-2$；（2）可取$P=\\begin{pmatrix}-1&-1&-1\\\\2&1&2\\\\0&0&4\\end{pmatrix}$",
+     "score": 11
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
+     "stem": "当$x\\to 0^{+}$时，下列无穷小量中最高阶的是（ ）．",
+     "options": [
+      "$\\int_{0}^{x} (\\mathrm{e}^{t^2} - 1) \\, \\mathrm{d}t$",
+      "$\\int_{0}^{x}\\ln (1 + \\sqrt{t^3})\\mathrm{d}t$",
+      "$\\int_{0}^{\\sin x}\\sin t^{2}\\mathrm{d}t$",
+      "$\\int_{0}^{1 - \\cos x}\\sqrt{\\sin^3t}\\mathrm{d}t$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "间断点分类",
+     "stem": "$f(x) = \\frac{\\mathrm{e}^{\\frac{1}{x - 1}}\\ln|1 + x|}{(\\mathrm{e}^x - 1)(x - 2)}$的第二类间断点的个数为（ ）．",
+     "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
+     "stem": "$\\int_{0}^{1} \\frac{\\arcsin \\sqrt{x}}{\\sqrt{x(1 - x)}} \\mathrm{d}x = (\\quad)$．",
+     "options": [
+      "$\\frac{\\pi^2}{4}$",
+      "$\\frac{\\pi^2}{8}$",
+      "$\\frac{\\pi}{4}$",
+      "$\\frac{\\pi}{8}$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "高阶导数（莱布尼茨公式与常用 n 阶导数）",
+     "stem": "设$f(x)=x^2\\ln(1-x)$，当$n\\ge3$时，$f^{(n)}(0)=$（ ）．",
+     "options": [
+      "$-\\frac{n!}{n-2}$",
+      "$\\frac{n!}{n-2}$",
+      "$-\\frac{(n-2)!}{n}$",
+      "$\\frac{(n-2)!}{n}$"
+     ],
+     "answer": "A",
+     "score": 4
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "关于函数$f(x,y) = \\begin{cases}xy, & xy\\neq 0,\\\\ x, & y = 0,\\\\ y, & x = 0,\\end{cases}$给出如下结论：① $\\left.\\frac{\\partial f}{\\partial x}\\right|_{(0,0)} = 1$；② $\\left.\\frac{\\partial^2f}{\\partial x\\partial y}\\right|_{(0,0)} = 1$；③ $\\lim_{(x,y)\\to (0,0)}f(x,y) = 0$；④ $\\lim_{y\\to 0}\\lim_{x\\to 0}f(x,y) = 0$．其中正确的个数是（ ）．",
+     "options": [
+      "$4$",
+      "$3$",
+      "$2$",
+      "$1$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数单调性",
+     "stem": "设函数$f(x)$在$[-2,2]$上可导，且$f^{\\prime}(x) > f(x) > 0$，则（ ）．",
+     "options": [
+      "$\\frac{f(-2)}{f(-1)} > 1$",
+      "$\\frac{f(0)}{f(-1)} >\\mathrm{e}$",
+      "$\\frac{f(1)}{f(-1)} < \\mathrm{e}^2$",
+      "$\\frac{f(2)}{f(-1)} < \\mathrm{e}^3$"
+     ],
+     "answer": "B",
+     "score": 4
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "线性方程组",
+     "stem": "设$4$阶矩阵$A = (a_{ij})_{4\\times 4}$不可逆，$a_{12}$的代数余子式$A_{12}\\neq 0$，$\\boldsymbol{\\alpha}_{1},\\boldsymbol{\\alpha}_{2},\\boldsymbol{\\alpha}_{3},\\boldsymbol{\\alpha}_{4}$为矩阵$\\mathbf{A}$的列向量组，$A^{*}$为$\\mathbf{A}$的伴随矩阵，则方程组$A^{*}X = 0$的通解为（ ）．",
+     "options": [
+      "$X = k_{1}\\boldsymbol{\\alpha}_{1} + k_{2}\\boldsymbol{\\alpha}_{2} + k_{3}\\boldsymbol{\\alpha}_{3}$，其中$k_{1}, k_{2}, k_{3}$为任意常数",
+      "$X = k_{1}\\boldsymbol{\\alpha}_{1} + k_{2}\\boldsymbol{\\alpha}_{2} + k_{3}\\boldsymbol{\\alpha}_{4}$，其中$k_{1}, k_{2}, k_{3}$为任意常数",
+      "$X = k_{1}\\boldsymbol{\\alpha}_{1} + k_{2}\\boldsymbol{\\alpha}_{3} + k_{3}\\boldsymbol{\\alpha}_{4}$，其中$k_{1}, k_{2}, k_{3}$为任意常数",
+      "$X = k_{1}\\boldsymbol{\\alpha}_{2} + k_{2}\\boldsymbol{\\alpha}_{3} + k_{3}\\boldsymbol{\\alpha}_{4}$，其中$k_{1}, k_{2}, k_{3}$为任意常数"
+     ],
+     "answer": "C",
+     "score": 4
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设$\\mathbf{A}$为$3$阶矩阵，$\\alpha_{1}, \\alpha_{2}$为$\\mathbf{A}$的属于特征值$1$的线性无关的特征向量，$\\alpha_{3}$为$\\mathbf{A}$的属于特征值$-1$的特征向量，则使得$P^{-1}AP = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$的可逆矩阵$\\mathbf{P}$为（ ）．",
+     "options": [
+      "$(\\boldsymbol{\\alpha}_{1} + \\boldsymbol{\\alpha}_{3}, \\boldsymbol{\\alpha}_{2}, -\\boldsymbol{\\alpha}_{3})$",
+      "$(\\boldsymbol{\\alpha}_{1} + \\boldsymbol{\\alpha}_{2}, \\boldsymbol{\\alpha}_{2}, -\\boldsymbol{\\alpha}_{3})$",
+      "$(\\boldsymbol{\\alpha}_{1} + \\boldsymbol{\\alpha}_{3}, - \\boldsymbol{\\alpha}_{3},\\boldsymbol{\\alpha}_{2})$",
+      "$(\\boldsymbol{\\alpha}_{1} + \\boldsymbol{\\alpha}_{2}, - \\boldsymbol{\\alpha}_{3},\\boldsymbol{\\alpha}_{2})$"
+     ],
+     "answer": "D",
+     "score": 4
+    },
+    {
+     "no": 9,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
+     "stem": "设$\\begin{cases}x = \\sqrt{t^2 + 1},\\\\ y = \\ln (t + \\sqrt{t^2 + 1})\\end{cases}$则$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\bigg|_{t = 1} =$ ________．",
+     "options": [],
+     "answer": "$-\\sqrt2$",
+     "score": 4
+    },
+    {
+     "no": 10,
+     "type": "填空",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "$\\int_{0}^{1}\\mathrm{d}y\\int_{\\sqrt{y}}^{1}\\sqrt{x^3 + 1}\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$\\frac{2(2\\sqrt2-1)}{9}$",
+     "score": 4
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
+     "stem": "设$z = \\arctan [xy + \\sin (x + y)]$，则$\\mathrm{d}z|_{(0,\\pi)} =$ ________．",
+     "options": [],
+     "answer": "$(\\pi-1)\\,\\mathrm dx-\\mathrm dy$",
+     "score": 4
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "斜边长为$2a$的等腰直角三角形平板铅直地沉入水中，且斜边与水面相齐，记重力加速度为$g$，水密度为$\\rho$，则该平板一侧所受的水压力为 ________．",
+     "options": [],
+     "answer": "$\\frac{\\rho ga^3}{3}$",
+     "score": 4
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设$y = y(x)$满足$y^{\\prime \\prime} + 2y^{\\prime} + y = 0$，且$y(0) = 0,y'(0) = 1$，则$\\int_0^{+\\infty}y(x)\\mathrm{d}x =$ ________．",
+     "options": [],
+     "answer": "$1$",
+     "score": 4
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "行列式",
+     "stem": "行列式$\\begin{vmatrix}a & 0 & -1 & 1\\\\ 0 & a & 1 & -1\\\\ -1 & 1 & a & 0\\\\ 1 & -1 & 0 & a\\end{vmatrix} =$ ________．",
+     "options": [],
+     "answer": "$a^2(a^2-4)$",
+     "score": 4
+    },
+    {
+     "no": 15,
+     "type": "解答",
+     "chapter": "第一章 极限与连续",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
+     "stem": "求曲线$y = \\frac{x^{1 + x}}{(1 + x)^x} (x > 0)$的斜渐近线方程．",
+     "options": [],
+     "answer": "$y=\\frac{x}{e}+\\frac{1}{2e}$",
+     "score": 10
+    },
+    {
+     "no": 16,
+     "type": "解答",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
+     "stem": "已知函数$f(x)$连续且$\\lim_{x\\to 0}\\frac{f(x)}{x} = 1$，$g(x) = \\int_0^1 f(xt)\\mathrm{d}t$，求$g^{\\prime}(x)$，并证明$g^{\\prime}(x)$在$x = 0$处连续．",
+     "options": [],
+     "answer": "$g'(x)=\\begin{cases}\\frac{xf(x)-\\int_0^xf(u)\\,\\mathrm du}{x^2},&x\\ne0,\\\\ \\frac{1}{2},&x=0,\\end{cases}$ $g'$在$0$连续",
+     "score": 10
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
+     "stem": "求函数$f(x,y) = x^3 + 8y^3 - xy$的极值．",
+     "options": [],
+     "answer": "在$\\left(\\frac{1}{6},\\frac{1}{12}\\right)$取得极小值$-\\frac{1}{216}$，无极大值",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
+     "stem": "设函数$f(x)$的定义域为$(0, +\\infty)$且满足$2f(x) + x^{2}f\\left(\\frac{1}{x}\\right) = \\frac{x^{2} + 2x}{\\sqrt{1 + x^{2}}}$，求$f(x)$，并求曲线$y = f(x)$，$y = \\frac{1}{2}$，$y = \\frac{\\sqrt{3}}{2}$及$y$轴所围图形绕$x$轴旋转所成旋转体的体积．",
+     "options": [],
+     "answer": "$f(x)=\\frac{x}{\\sqrt{1+x^2}}$，体积$V=\\frac{\\pi^2}{6}$",
+     "score": 10
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "平面区域$D$由直线$x = 1, x = 2, y = x$与$x$轴围成，计算$\\iint_{D} \\frac{\\sqrt{x^2 + y^2}}{x} \\mathrm{d}x \\mathrm{d}y$．",
+     "options": [],
+     "answer": "$\\frac{3}{4}\\bigl(\\sqrt2+\\ln(1+\\sqrt2)\\bigr)$",
+     "score": 10
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
+     "stem": "设$f(x) = \\int_{1}^{x}\\mathrm{e}^{t^2}\\mathrm{d}t$．（I）证明：存在$\\xi \\in (1,2)$，使得$f(\\xi) = (2 - \\xi)\\mathrm{e}^{\\xi^2}$；（II）证明：存在$\\eta \\in (1,2)$，使得$f(2) = \\ln 2\\cdot \\eta \\mathrm{e}^{\\eta^2}$．",
+     "options": [],
+     "answer": "两个存在性结论均成立",
+     "score": 11
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
+     "stem": "设曲线$y = f(x)$（$x \\geqslant 0$）经过坐标原点$O$，且在$x>0$时可导、$f^{\\prime}(x)>0$。其上任意一点$M$（横坐标$x>0$）处的切线与$x$轴交于$T$，又$MP$垂直$x$轴于点$P$。已知由曲线$y = f(x)$、直线$MP$以及$x$轴所围图形的面积与$\\triangle MTP$的面积之比恒为$3:2$，求满足上述条件的曲线方程．",
+     "options": [],
+     "answer": "$y=cx^3$，$c>0$",
+     "score": 11
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型",
+     "stem": "设二次型$f(x_{1},x_{2},x_{3}) = x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + 2ax_{1}x_{2} + 2ax_{1}x_{3} + 2ax_{2}x_{3}$经可逆线性变换$x=Py,\\quad x=(x_1,x_2,x_3)^T,\\ y=(y_1,y_2,y_3)^T$化为二次型$g(y_{1},y_{2},y_{3}) = y_{1}^{2} + y_{2}^{2} + 4y_{3}^{2} + 2y_{1}y_{2}$．（I）求$a$的值；（II）求可逆矩阵$\\boldsymbol{P}$．",
+     "options": [],
+     "answer": "（I）$a=-\\frac{1}{2}$；（II）可取$P=\\begin{pmatrix}1+\\frac{1}{\\sqrt3}&-1+\\frac{1}{\\sqrt3}&\\frac{2}{3}\\\\1-\\frac{1}{\\sqrt3}&-1-\\frac{1}{\\sqrt3}&\\frac{2}{3}\\\\1&-1&-\\frac{4}{3}\\end{pmatrix}$",
+     "score": 11
+    },
+    {
+     "no": 23,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
+     "stem": "设$\\mathbf{A}$为$2$阶矩阵，$P = (\\alpha ,A\\alpha)$，其中$\\boldsymbol{\\alpha}$是非零向量且不是$\\mathbf{A}$的特征向量．（I）证明：$P$为可逆矩阵；（II）若$A^2\\alpha + A\\alpha - 6\\alpha = 0$，求$P^{-1}AP$，并判断$A$是否相似于对角矩阵．",
+     "options": [],
+     "answer": "（I）$P$可逆；（II）$P^{-1}AP=\\begin{pmatrix}0&6\\\\1&-1\\end{pmatrix}$，$A$可相似对角化，对角特征值为$2,-3$",
+     "score": 11
+    }
+   ]
+  },
+  {
    "year": 2021,
    "questions": [
     {
      "no": 1,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
      "stem": "当 $x\\to0$ 时，$\\int_0^{x^2}(e^{t^3}-1)\\,\\mathrm{d}t$ 是 $x^7$ 的（ ）。",
      "options": [
       "低阶无穷小",
@@ -21,6 +2772,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第二章 导数与微分",
+     "pattern": "分段函数在衔接点处的可导性判定",
      "stem": "函数 $f(x)=\\begin{cases}(e^x-1)/x,&x\\ne0,\\\\1,&x=0\\end{cases}$ 在 $x=0$ 处（ ）。",
      "options": [
       "连续且取得极大值",
@@ -35,6 +2787,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "相关变化率",
      "stem": "有一圆柱体，底面半径与高随时间变化的速率分别为 $2\\,\\mathrm{cm/s},-3\\,\\mathrm{cm/s}$。当底面半径为 $10\\,\\mathrm{cm}$、高为 $5\\,\\mathrm{cm}$ 时，体积与表面积随时间变化的速率分别为（ ）。",
      "options": [
       "$125\\pi\\,\\mathrm{cm^3/s},40\\pi\\,\\mathrm{cm^2/s}$",
@@ -49,6 +2802,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数单调性",
      "stem": "设 $f(x)=ax-b\\ln x\\ (a>0)$ 有两个零点，则 $b/a$ 的取值范围是（ ）。",
      "options": [
       "$(e,+\\infty)$",
@@ -63,6 +2817,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "泰勒公式应用",
      "stem": "设 $f(x)=\\sec x$ 在 $x=0$ 处的二次泰勒多项式为 $1+ax+bx^2$，则（ ）。",
      "options": [
       "$a=1,b=-1/2$",
@@ -77,6 +2832,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "设函数 $f(x,y)$ 可微，且 $f(x+1,e^x)=x(x+1)^2$，$f(x,x^2)=2x^2\\ln x$，则 $\\mathrm{d}f(1,1)=$（ ）。",
      "options": [
       "$\\mathrm{d}x+\\mathrm{d}y$",
@@ -91,6 +2847,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
      "stem": "设 $f(x)$ 在 $[0,1]$ 上连续，则 $\\int_0^1f(x)\\,\\mathrm{d}x=$（ ）。",
      "options": [
       "$\\lim_{n\\to\\infty}\\sum_{k=1}^nf\\left(\\frac{2k-1}{2n}\\right)\\frac1{2n}$",
@@ -105,6 +2862,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "二次型",
      "stem": "二次型 $f=(x_1+x_2)^2+(x_2+x_3)^2-(x_3-x_1)^2$ 的正惯性指数与负惯性指数依次为（ ）。",
      "options": [
       "$2,0$",
@@ -119,6 +2877,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "设三阶矩阵 $A=(\\alpha_1,\\alpha_2,\\alpha_3)$，$B=(\\beta_1,\\beta_2,\\beta_3)$。若 $\\alpha_1,\\alpha_2,\\alpha_3$ 可以由 $\\beta_1,\\beta_2$ 线性表出，则（ ）。",
      "options": [
       "$Ax=0$ 的解均为 $Bx=0$ 的解",
@@ -133,6 +2892,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "已知 $A=\\begin{pmatrix}1&0&-1\\\\2&-1&1\\\\-1&2&-5\\end{pmatrix}$，下三角可逆矩阵 $P$ 和上三角可逆矩阵 $Q$ 使 $PAQ$ 为对角矩阵，则 $P,Q$ 可以分别取（ ）。",
      "options": [
       "$E,\\begin{pmatrix}1&0&1\\\\0&1&3\\\\0&0&1\\end{pmatrix}$",
@@ -147,6 +2907,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
      "stem": "$\\int_{-\\infty}^{+\\infty}|x|3^{-x^2}\\,\\mathrm{d}x=$ ________。",
      "options": [],
      "answer": "$1/\\ln3$",
@@ -156,6 +2917,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
      "stem": "设 $y=y(x)$ 由参数方程 $x=2e^t+t+1$，$y=4(t-1)e^t+t^2$ 确定，则 $\\left.\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{t=0}=$ ________。",
      "options": [],
      "answer": "$2/3$",
@@ -165,6 +2927,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "隐函数求导",
      "stem": "设 $z=z(x,y)$ 由方程 $(x+1)z+y\\ln z-\\arctan(2xy)=1$ 确定，则 $\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0,2)}=$ ________。",
      "options": [],
      "answer": "$1$",
@@ -174,6 +2937,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "已知 $f(t)=\\int_1^{t^2}\\mathrm{d}x\\int_{\\sqrt x}^{t}\\sin(x/y)\\,\\mathrm{d}y$，则 $f'(\\pi/2)=$ ________。",
      "options": [],
      "answer": "$\\displaystyle\\frac\\pi2\\cos\\frac2\\pi$",
@@ -183,6 +2947,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "微分方程 $y'''-y=0$ 的通解为 $y=$ ________。",
      "options": [],
      "answer": "$y=C_1e^x+e^{-x/2}\\left(C_2\\cos\\frac{\\sqrt3x}2+C_3\\sin\\frac{\\sqrt3x}2\\right)$",
@@ -192,6 +2957,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "行列式",
      "stem": "多项式 $f(x)=\\begin{vmatrix}x&x&1&2x\\\\1&x&2&-1\\\\2&1&x&1\\\\2&-1&1&x\\end{vmatrix}$ 中 $x^3$ 项的系数为 ________。",
      "options": [],
      "answer": "$-5$",
@@ -201,6 +2967,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第一章 极限与连续",
+     "pattern": "∞ − ∞ 型",
      "stem": "求极限 $\\lim_{x\\to0}\\left(\\frac{1+\\int_0^xe^{t^2}\\,\\mathrm{d}t}{e^x-1}-\\frac1{\\sin x}\\right)$。",
      "options": [],
      "answer": "$1/2$",
@@ -210,6 +2977,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
      "stem": "已知 $f(x)=x|x|/(1+x)$，求曲线 $y=f(x)$ 的凹凸区间及渐近线。",
      "options": [],
      "answer": "凹向上（$f''>0$）区间为 $(-\\infty,-1),(0,\\infty)$；凹向下（$f''<0$）区间为 $(-1,0)$。渐近线为 $x=-1$、$y=-x+1$（左端）、$y=x-1$（右端）。",
@@ -219,6 +2987,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "设 $f(x)$ 满足 $\\int\\frac{f(x)}{\\sqrt x}\\,\\mathrm{d}x=x^2/6-x+C$，$L$ 为曲线 $y=f(x)\\ (4\\le x\\le9)$，记其弧长为 $S$，绕 $x$ 轴旋转一周所成旋转曲面面积为 $A$，求 $S,A$。",
      "options": [],
      "answer": "$\\displaystyle S=\\frac{22}3$，$\\displaystyle A=\\frac{425\\pi}9$",
@@ -228,6 +2997,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "设 $y=y(x)\\ (x>0)$ 是微分方程 $xy'-6y=-6$ 满足条件 $y(\\sqrt3)=10$ 的解。\n（1）求 $y(x)$。\n（2）设 $P$ 为曲线上一点，其法线在 $y$ 轴上的截距为 $I_P$。当 $I_P$ 最小时，求点 $P$ 的坐标。",
      "options": [],
      "answer": "（1）$y=1+x^6/3$；（2）$P=(1,4/3)$",
@@ -237,6 +3007,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "设平面区域 $D$ 由曲线 $(x^2+y^2)^2=x^2-y^2\\ (x\\ge0,y\\ge0)$ 与 $x$ 轴围成，计算 $\\iint_Dxy\\,\\mathrm{d}x\\,\\mathrm{d}y$。",
      "options": [],
      "answer": "$1/48$",
@@ -246,6 +3017,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "设 $A=\\begin{pmatrix}2&1&0\\\\1&2&0\\\\1&a&b\\end{pmatrix}$ 仅有两个不同的特征值。若 $A$ 相似于对角矩阵，求 $a,b$，并求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵。",
      "options": [],
      "answer": "有两种情况：$(a,b)=(-1,3)$，可取 $P=\\begin{pmatrix}1&0&-1\\\\1&0&1\\\\0&1&1\\end{pmatrix}$，对角阵为 $\\operatorname{diag}(3,3,1)$；$(a,b)=(1,1)$，可取 $P=\\begin{pmatrix}-1&0&1\\\\1&0&1\\\\0&1&1\\end{pmatrix}$，对角阵为 $\\operatorname{diag}(1,1,3)$。",
@@ -260,6 +3032,7 @@
      "no": 1,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
      "stem": "当 $x\\to0$ 时，$\\alpha(x),\\beta(x)$ 是非零无穷小量，给出命题：\n①若 $\\alpha\\sim\\beta$，则 $\\alpha^2\\sim\\beta^2$；\n②若 $\\alpha^2\\sim\\beta^2$，则 $\\alpha\\sim\\beta$；\n③若 $\\alpha\\sim\\beta$，则 $\\alpha-\\beta=o(\\alpha)$；\n④若 $\\alpha-\\beta=o(\\alpha)$，则 $\\alpha\\sim\\beta$。\n正确的序号是（ ）。",
      "options": [
       "①②",
@@ -274,6 +3047,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "$\\int_0^2\\mathrm{d}y\\int_y^2\\frac{y}{\\sqrt{1+x^3}}\\,\\mathrm{d}x=$（ ）。",
      "options": [
       "$\\sqrt2/6$",
@@ -288,6 +3062,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "导数概念与性质",
      "stem": "设 $f(x)$ 在 $x=x_0$ 处有二阶导数，则（ ）。",
      "options": [
       "当 $f$ 在 $x_0$ 的某邻域内单调增加时，$f'(x_0)>0$",
@@ -302,6 +3077,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "设 $f(t)$ 连续，$F(x,y)=\\int_0^{x-y}(x-y-t)f(t)\\,\\mathrm{d}t$，则（ ）。",
      "options": [
       "$F_x=F_y,F_{xx}=F_{yy}$",
@@ -316,6 +3092,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
      "stem": "设 $p$ 为常数，若 $\\int_0^1\\frac{\\ln x}{x^p(1-x)^{1-p}}\\,\\mathrm{d}x$ 收敛，则 $p$ 的取值范围是（ ）。",
      "options": [
       "$(-1,1)$",
@@ -330,6 +3107,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "数列极限",
      "stem": "设数列 $\\{x_n\\}$ 满足 $-\\pi/2\\le x_n\\le\\pi/2$，则（ ）。\n各极限均指 $n\\to\\infty$。",
      "options": [
       "若 $\\lim\\cos(\\sin x_n)$ 存在，则 $\\lim x_n$ 存在",
@@ -344,6 +3122,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分性质与比较",
      "stem": "已知 $I_1=\\int_0^1\\frac{x}{2(1+\\cos x)}\\,\\mathrm{d}x$，$I_2=\\int_0^1\\frac{\\ln(1+x)}{1+\\cos x}\\,\\mathrm{d}x$，$I_3=\\int_0^1\\frac{2x}{1+\\sin x}\\,\\mathrm{d}x$，则（ ）。",
      "options": [
       "$I_1<I_2<I_3$",
@@ -358,6 +3137,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "设 $A$ 为三阶矩阵，$\\Lambda=\\operatorname{diag}(1,-1,0)$，则 $A$ 的特征值为 $1,-1,0$ 的充分必要条件是（ ）。",
      "options": [
       "存在可逆矩阵 $P,Q$，使 $A=P\\Lambda Q$",
@@ -372,6 +3152,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "线性方程组",
      "stem": "设 $A=\\begin{pmatrix}1&1&1\\\\1&a&a^2\\\\1&b&b^2\\end{pmatrix}$，$\\beta=(1,2,4)^T$，则 $Ax=\\beta$ 的解的情况为（ ）。",
      "options": [
       "无解",
@@ -386,6 +3167,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "设 $\\alpha_1=(\\lambda,1,1)^T$，$\\alpha_2=(1,\\lambda,1)^T$，$\\alpha_3=(1,1,\\lambda)^T$，$\\alpha_4=(1,\\lambda,\\lambda^2)^T$。若 $\\alpha_1,\\alpha_2,\\alpha_3$ 与 $\\alpha_1,\\alpha_2,\\alpha_4$ 等价，则 $\\lambda$ 的取值范围是（ ）。",
      "options": [
       "$\\{0,1\\}$",
@@ -400,6 +3182,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第一章 极限与连续",
+     "pattern": "1^∞ 型（考研超级高频）",
      "stem": "$\\lim_{x\\to0}\\left(\\frac{1+e^x}{2}\\right)^{\\cot x}=$ ________。",
      "options": [],
      "answer": "$\\mathrm{e}^{1/2}$",
@@ -409,6 +3192,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第二章 导数与微分",
+     "pattern": "隐函数求导",
      "stem": "已知 $y=y(x)$ 由方程 $x^2+xy+y^3=3$ 确定，则 $y''(1)=$ ________。",
      "options": [],
      "answer": "$y''(1)=-31/32$",
@@ -418,6 +3202,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
      "stem": "$\\int_0^1\\frac{2x+3}{x^2-x+1}\\,\\mathrm{d}x=$ ________。",
      "options": [],
      "answer": "$8\\pi\\sqrt3/9$",
@@ -427,6 +3212,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "微分方程 $y'''-2y''+5y'=0$ 的通解为 ________。",
      "options": [],
      "answer": "$y=C_1+\\mathrm{e}^x(C_2\\cos2x+C_3\\sin2x)$",
@@ -436,6 +3222,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "曲线 $L$ 的极坐标方程为 $r=\\sin3\\theta\\ (0\\le\\theta\\le\\pi/3)$，则曲线围成的面积为 ________。",
      "options": [],
      "answer": "$\\pi/12$",
@@ -445,6 +3232,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设 $A$ 为三阶矩阵，交换第二行和第三行，再将第二列的 $-1$ 倍加到第一列，得到 $\\begin{pmatrix}-2&1&-1\\\\1&-1&0\\\\-1&0&0\\end{pmatrix}$，则 $\\operatorname{tr}(A^{-1})=$ ________。",
      "options": [],
      "answer": "$\\operatorname{tr}(A^{-1})=-1$",
@@ -454,6 +3242,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第二章 导数与微分",
+     "pattern": "利用导数定义求极限",
      "stem": "已知 $f$ 在 $x=1$ 处可导，且 $\\lim_{x\\to0}\\frac{f(e^{x^2})-3f(1+\\sin^2x)}{x^2}=2$，求 $f'(1)$。",
      "options": [],
      "answer": "$f'(1)=-1$",
@@ -463,6 +3252,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "设 $y(x)$ 是方程 $2xy'-4y=2\\ln x-1$ 满足 $y(1)=1/4$ 的解，求曲线 $y=y(x)\\ (1\\le x\\le e)$ 的弧长。",
      "options": [],
      "answer": "弧长 $L=(\\mathrm{e}^2+1)/4$",
@@ -472,6 +3262,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "已知 $D=\\{(x,y):y-2\\le x\\le\\sqrt{4-y^2},0\\le y\\le2\\}$，计算 $I=\\iint_D\\frac{(x-y)^2}{x^2+y^2}\\,\\mathrm{d}x\\,\\mathrm{d}y$。",
      "options": [],
      "answer": "$I=2\\pi-2$",
@@ -481,6 +3272,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "已知可微函数 $f(u,v)$ 满足 $f_u-f_v=2(u-v)e^{-(u+v)}$，且 $f(u,0)=u^2e^{-u}$。\n（1）记 $g(x,y)=f(x,y-x)$，求 $g_x$。\n（2）求 $f(u,v)$ 的表达式和极值。",
      "options": [],
      "answer": "（1）$g_x=2(2x-y)\\mathrm{e}^{-y}$；（2）$f(u,v)=(u^2+v^2)\\mathrm{e}^{-(u+v)}$，原点取得极小值 $0$，$(1,1)$ 为鞍点，无极大值。",
@@ -490,6 +3282,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
      "stem": "设 $f(x)$ 在 $\\mathbb R$ 上有二阶连续导数，证明 $f''(x)\\ge0$ 的充要条件是：对不同实数 $a,b$，有 $f((a+b)/2)\\le\\frac1{b-a}\\int_a^bf(x)\\,\\mathrm{d}x$。",
      "options": [],
      "answer": "所给积分不等式与 $f''(x)\\ge0$ 互为充要条件。",
@@ -499,6 +3292,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "二次型",
      "stem": "已知二次型 $f=3x_1^2+4x_2^2+3x_3^2+2x_1x_3$。\n（1）求正交变换 $x=Qy$ 化二次型为标准形。\n（2）证明 $\\min_{x\\ne0}\\frac{f(x)}{x^Tx}=2$。",
      "options": [],
      "answer": "（1）可取 $Q=\\begin{pmatrix}0&1/\\sqrt2&1/\\sqrt2\\\\1&0&0\\\\0&1/\\sqrt2&-1/\\sqrt2\\end{pmatrix}$，$f=4y_1^2+4y_2^2+2y_3^2$；（2）最小比值为 $2$。",
@@ -513,6 +3307,7 @@
      "no": 1,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
      "stem": "曲线 $y=x\\ln(e+1/(x-1))$ 的斜渐近线为（ ）。",
      "options": [
       "$y=x+e$",
@@ -527,6 +3322,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第四章 不定积分",
+     "pattern": "不定积分计算",
      "stem": "函数 $f(x)=\\begin{cases}1/\\sqrt{1+x^2},&x\\le0,\\\\(x+1)\\cos x,&x>0\\end{cases}$ 的一个原函数是（ ）。",
      "options": [
       "$F(x)=\\begin{cases}\\ln(\\sqrt{1+x^2}-x),&x\\le0,\\\\(x+1)\\cos x-\\sin x,&x>0\\end{cases}$",
@@ -541,6 +3337,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "递推数列求极限（单调有界准则）",
      "stem": "已知 $x_1=y_1=1/2$，$x_{n+1}=\\sin x_n$，$y_{n+1}=y_n^2$，则 $n\\to\\infty$ 时（ ）。",
      "options": [
       "$x_n$ 是 $y_n$ 的高阶无穷小",
@@ -555,6 +3352,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "若方程 $y''+ay'+by=0$ 的解在 $(-\\infty,+\\infty)$ 上有界，则（ ）。",
      "options": [
       "$a<0,b>0$",
@@ -569,6 +3367,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
      "stem": "设 $y=f(x)$ 由参数方程 $x=2t+|t|$，$y=|t|\\sin t$ 确定，则（ ）。",
      "options": [
       "$f$ 连续，$f'(0)$ 不存在",
@@ -583,6 +3382,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
      "stem": "若 $f(\\alpha)=\\int_2^{+\\infty}\\frac1{x(\\ln x)^{\\alpha+1}}\\,\\mathrm{d}x$ 在 $\\alpha=\\alpha_0$ 取得最小值，则 $\\alpha_0=$（ ）。",
      "options": [
       "$-1/\\ln(\\ln2)$",
@@ -597,6 +3397,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "极值与最值",
      "stem": "设 $f(x)=(x^2+a)e^x$ 没有极值点，但图像有拐点，则 $a$ 的取值范围是（ ）。",
      "options": [
       "$[0,1)$",
@@ -611,6 +3412,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，星号表示伴随矩阵，则 $\\begin{pmatrix}A&E\\\\O&B\\end{pmatrix}^*=$（ ）。",
      "options": [
       "$\\begin{pmatrix}|A|B^*&-B^*A^*\\\\O&|B|A^*\\end{pmatrix}$",
@@ -625,6 +3427,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "二次型",
      "stem": "二次型 $f=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$ 的规范形为（ ）。",
      "options": [
       "$y_1^2+y_2^2$",
@@ -639,6 +3442,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "已知 $\\alpha_1=(1,2,3)^T$，$\\alpha_2=(2,1,1)^T$，$\\beta_1=(2,5,9)^T$，$\\beta_2=(1,0,1)^T$。若 $\\gamma$ 可由两组向量各自线性表示，则 $\\gamma=$（ ），其中 $k\\in\\mathbb R$。",
      "options": [
       "$k(3,3,4)^T$",
@@ -653,6 +3457,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第一章 极限与连续",
+     "pattern": "等价无穷小替换求极限",
      "stem": "当 $x\\to0$ 时，$f(x)=ax+bx^2+\\ln(1+x)$ 与 $g(x)=e^{x^2}-\\cos x$ 等价，则 $ab=$ ________。",
      "options": [],
      "answer": "$ab=-2$",
@@ -662,6 +3467,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "曲线 $y=\\int_{-\\sqrt3}^x\\sqrt{3-t^2}\\,\\mathrm{d}t$ 的弧长为 ________。",
      "options": [],
      "answer": "$\\sqrt3+4\\pi/3$",
@@ -671,6 +3477,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "隐函数求导",
      "stem": "设 $z=z(x,y)$ 由 $e^z+xz=2x-y$ 确定，则 $\\left.z_{xx}\\right|_{(1,1)}=$ ________。",
      "options": [],
      "answer": "$\\left.z_{xx}\\right|_{(1,1)}=-3/2$",
@@ -680,6 +3487,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第二章 导数与微分",
+     "pattern": "隐函数求导",
      "stem": "曲线 $3x^3=y^5+2y^3$ 在 $x=1$ 对应点处的法线斜率为 ________。",
      "options": [],
      "answer": "法线斜率为 $-11/9$",
@@ -689,6 +3497,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
      "stem": "连续函数 $f$ 满足 $f(x+2)-f(x)=x$，$\\int_0^2f(x)\\,\\mathrm{d}x=0$，则 $\\int_1^3f(x)\\,\\mathrm{d}x=$ ________。",
      "options": [],
      "answer": "$1/2$",
@@ -698,6 +3507,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "线性方程组",
      "stem": "方程组 $ax_1+x_3=1$，$x_1+ax_2+x_3=0$，$x_1+2x_2+ax_3=0$，$ax_1+bx_2=2$ 有解。若 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4$，则 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=$ ________。",
      "options": [],
      "answer": "$8$",
@@ -707,6 +3517,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "曲线 $L:y=y(x)\\ (x>e)$ 经过 $(e^2,0)$。其上任一点到 $y$ 轴的距离等于该点切线在 $y$ 轴上的截距。\n（1）求 $y(x)$。\n（2）求一点，使切线与两坐标轴围成的三角形面积最小，并求最小面积。",
      "options": [],
      "answer": "（1）$y(x)=x(2-\\ln x)$，$x>e$。（2）所求点为 $(e^{3/2},e^{3/2}/2)$，最小三角形面积为 $e^3$。",
@@ -716,6 +3527,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
      "stem": "求 $f(x,y)=xe^{\\cos y}+x^2/2$ 的极值。",
      "options": [],
      "answer": "在 $(-e,2k\\pi)$，$k\\in\\mathbb Z$，取得极小值 $-e^2/2$，这也是全局最小值；无极大值。点 $(-e^{-1},(2k+1)\\pi)$ 是鞍点。",
@@ -725,6 +3537,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "已知 $D=\\{(x,y):0\\le y\\le1/[x\\sqrt{1+x^2}],x\\ge1\\}$。\n（1）求面积。\n（2）求绕 $x$ 轴旋转所成旋转体的体积。",
      "options": [],
      "answer": "（1）面积为 $\\ln(1+\\sqrt2)$。（2）旋转体体积为 $\\pi(1-\\pi/4)$。",
@@ -734,6 +3547,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$、$x^2+y^2-xy=2$ 与直线 $y=\\sqrt3x$、$y=0$ 围成，计算 $\\iint_D\\frac1{3x^2+y^2}\\,\\mathrm{d}x\\,\\mathrm{d}y$。",
      "options": [],
      "answer": "$\\pi\\ln2/(8\\sqrt3)$",
@@ -743,6 +3557,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
      "stem": "设 $f$ 在 $[-a,a]\\ (a>0)$ 上具有二阶连续导数。\n（1）若 $f(0)=0$，证明存在 $\\xi\\in(-a,a)$，使 $f''(\\xi)=[f(a)+f(-a)]/a^2$。\n（2）若 $f$ 在 $(-a,a)$ 内取得极值，证明存在 $\\eta\\in(-a,a)$，使 $|f''(\\eta)|\\ge|f(a)-f(-a)|/(2a^2)$。",
      "options": [],
      "answer": "（1）存在 $\\xi\\in(-a,a)$，使 $f''(\\xi)=[f(a)+f(-a)]/a^2$。（2）存在 $\\eta\\in(-a,a)$，使 $|f''(\\eta)|\\ge|f(a)-f(-a)|/(2a^2)$。",
@@ -752,6 +3567,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "矩阵 $A$ 满足对任意 $x_1,x_2,x_3$，$A(x_1,x_2,x_3)^T=(x_1+x_2+x_3,2x_1-x_2+x_3,x_2-x_3)^T$。\n（1）求 $A$。\n（2）求可逆矩阵 $P$ 与对角矩阵 $\\Lambda$，使 $P^{-1}AP=\\Lambda$。",
      "options": [],
      "answer": "（1）$A=\\begin{pmatrix}1&1&1\\\\2&-1&1\\\\0&1&-1\\end{pmatrix}$。（2）可取 $P=\\begin{pmatrix}0&-1&4\\\\-1&0&3\\\\1&2&1\\end{pmatrix}$，$\\Lambda=\\begin{pmatrix}-2&0&0\\\\0&-1&0\\\\0&0&2\\end{pmatrix}$。",
@@ -766,6 +3582,7 @@
      "no": 1,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "间断点分类",
      "stem": "函数 $f(x) = \\left|x\\right|^{\\frac{1}{(1 - x)(x - 2)}}$ 的第一类间断点的个数为（ ）。",
      "options": [
       "3",
@@ -780,6 +3597,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
      "stem": "函数 $y=f(x)$ 由参数方程 $\\left\\{ \\begin{array}{l} x = 1 + t^3 \\\\ y = e^{t^2} \\end{array} \\right.$ ，则 $\\lim_{x \\to +\\infty} x[f(2 + \\frac{2}{x}) - f(2)] =$ （）",
      "options": [
       "$2 e$",
@@ -794,6 +3612,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "无穷小的比较（阶的比较）",
      "stem": "已知 $f(x) = \\int_{0}^{\\sin x} \\sin t^{3} dt$ ， $g(x) = \\int_{0}^{x} f(t) dt$ ，则（ ）",
      "options": [
       "$f(x)$ 为奇函数， $g(x)$ 为奇函数；",
@@ -808,6 +3627,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "数列极限",
      "stem": "已知数列 $\\{a_{n}\\} (a_{n}\\neq 0)$ ，若数列 $\\{a_{n}\\}$ 发散，则（ ）。",
      "options": [
       "$\\left\\{a_{n} + \\frac{1}{a_{n}}\\right\\}$ 发散",
@@ -822,6 +3642,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "已知函数 $f(x, y) = \\begin{cases} (x^2 + y^2) \\sin \\frac{1}{xy}, & xy \\neq 0 \\\\ 0, & xy = 0 \\end{cases}$ ，则在点(0,0)处（）",
      "options": [
       "$\\frac{\\partial f(x, y)}{\\partial x}$ 连续， $f(x, y)$ 可微；",
@@ -836,6 +3657,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "设 $f(x, y)$ 是连续函数，则 $\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{2}} dx \\int_{\\sin x}^{1} f(x, y) dy = (\\quad)$",
      "options": [
       "$\\int_{\\frac{1}{2}}^{1}dy\\int_{\\frac{\\pi}{6}}^{\\arcsin y}f(x,y)dx;$",
@@ -850,6 +3672,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
      "stem": "设非负函数 $f(x)$ 在 $[0, +\\infty)$ 上连续，给定以下三个命题：\n（1）若 $\\int_0^{+\\infty}f^2 (x)dx$ 收敛，则 $\\int_0^{+\\infty}f(x)dx$ 收敛；\n（2）若存在 $p > 1$ ，使极限 $\\lim_{x\\to +\\infty}x^{p}f(x)$ 存在，则 $\\int_0^{+\\infty}f(x)dx$ 收敛；\n（3）若 $\\int_0^{+\\infty}f(x)dx$ 收敛，则存在 $p > 1$ ，使极限 $\\lim_{x\\to +\\infty}x^p f(x)$ 存在。\n其中正确的个数为（ ）。",
      "options": [
       "0",
@@ -864,6 +3687,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设 $A$ 为3阶矩阵， $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix}$ ，若 $P^T A P^2 = \\begin{pmatrix} a + 2c & 0 & c \\\\ 0 & b & 0 \\\\ 2c & 0 & c \\end{pmatrix}$ ，则矩阵 $A$ 为（）",
      "options": [
       "$\\left( \\begin{array}{lll}c & 0 & 0\\\\ 0 & a & 0\\\\ 0 & 0 & b \\end{array} \\right)$",
@@ -878,6 +3702,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设 $A$ 为四阶矩阵， $A^{*}$ 为 $A$ 的伴随矩阵，若 $A(A - A^{*}) = 0$ ，且 $A \\neq A^{*}$ ，则 $r(A)$ 的可能取值为（）",
      "options": [
       "0 或 1",
@@ -892,6 +3717,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "设 $A, B$ 均为 2 阶矩阵，且 $AB = BA$ ，则“ $A$ 有两个不相等的特征值”是“ $B$ 可对角化”的（）",
      "options": [
       "充要条件;",
@@ -906,6 +3732,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
      "stem": "曲线 $y^{2} = x$ 在(0,0)点处的曲率圆方程为________。",
      "options": [],
      "answer": "$\\left(x-\\frac12\\right)^2+y^2=\\frac14$",
@@ -915,6 +3742,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
      "stem": "函数 $f(x, y) = 2x^{3} - 9x^{2} - 6y^{4} + 12x + 24y$ 的极值点是________。",
      "options": [],
      "answer": "极值点为 $(1,1)$，它是极大值点，极大值为 $23$；无极小值点。",
@@ -924,6 +3752,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "微分方程 $y' = \\frac{1}{(x + y)^2}$ 满足 $y(1) = 0$ 的解为________。",
      "options": [],
      "answer": "$\\arctan(x+y)-y=\\frac\\pi4$，$x+y>0$",
@@ -933,6 +3762,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第二章 导数与微分",
+     "pattern": "高阶导数（莱布尼茨公式与常用 n 阶导数）",
      "stem": "已知函数 $f(x) = (e^{x} + 1)x^{2}$ ，则 $f^{(5)}(1) =$ ________。",
      "options": [],
      "answer": "$31e$",
@@ -942,6 +3772,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "某物体以速度 $v(t) = t + k \\sin \\pi t$ 做直线运动，若它从 $t = 0$ 到 $t = 3$ 的时间段内平均速度是 $\\frac{5}{2}$ ，则 $k =$ ________。",
      "options": [],
      "answer": "$k=\\dfrac{3\\pi}{2}$",
@@ -951,6 +3782,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "设向量 $\\alpha_{1} = \\begin{pmatrix} a \\\\ 1 \\\\ -1 \\\\ 1 \\end{pmatrix}, \\alpha_{2} = \\begin{pmatrix} 1 \\\\ 1 \\\\ b \\\\ a \\end{pmatrix}, \\alpha_{3} = \\begin{pmatrix} 1 \\\\ a \\\\ -1 \\\\ 1 \\end{pmatrix}$ ，若 $\\alpha_{1}, \\alpha_{2}, \\alpha_{3}$ 线性相关，且其中任意两个向量均线性无关，则 $ab =$________。",
      "options": [],
      "answer": "$ab=-4$，其中 $a=-2$、$b=2$",
@@ -960,6 +3792,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "设已知区域 $D$ 是第一象限内的有界区域，它由 $xy = \\frac{1}{3}, xy = 3, y = \\frac{1}{3} x, y = 3x$ 围成，计算 $\\iint_{D}(1 + x - y)dxdy$ 。",
      "options": [],
      "answer": "$\\iint_D(1+x-y)\\,\\mathrm{d}x\\,\\mathrm{d}y=\\frac83\\ln3$",
@@ -969,6 +3802,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "设 $y = y(x)$ 满足方程 $x^2y'' + xy' - 9y = 0$ ，且 $y|_{x=1} = 2, y'|_{x=1} = 6$\n（1）利用变换 $x = e^{t}$ 化简方程，并求 $y = y(x)$ 的表达式；\n（2）求 $\\int_{1}^{2}y(x)\\sqrt{4 - x^2} dx$",
      "options": [],
      "answer": "（1）变换后的方程为 $Y''(t)-9Y(t)=0$，其中 $Y(t)=y(e^t)$；初值解为 $y(x)=2x^3$，$x>0$。（2）$\\int_1^2y(x)\\sqrt{4-x^2}\\,\\mathrm{d}x=\\frac{22\\sqrt3}{5}$。",
@@ -978,6 +3812,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "已知 $t > 0$ ，曲线 $y = \\sqrt{x} e^{-x}$ 与 $x = t,x = 2t$ 及 $x$ 轴所围平面图形，绕 $x$ 轴旋转所得的旋转体体积为 $V(t)$ ，求 $V(t)$ 的最大值。",
      "options": [],
      "answer": "$V(t)$ 在 $t=\\ln2$ 时取得最大值 $V_{\\max}=\\frac{\\pi(4\\ln2+3)}{64}$。",
@@ -987,6 +3822,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "设 $f(u,v)$ 具有二阶连续偏导， $g(x,y) = f(2x + y,3x - y)$ ，且 $\\frac{\\partial^2g}{\\partial x^2} +\\frac{\\partial^2g}{\\partial x\\partial y} -6\\frac{\\partial^2g}{\\partial y^2} = 1$\n（1）求 $\\frac{\\partial^2f}{\\partial u\\partial v}$\n（2）若 $\\frac{\\partial f(u,0)}{\\partial u} = ue^{-u}$ ，且 $f(0,v) = \\frac{1}{50} v^2 - 1$ ，求 $f(u,v)$ 的表达式。",
      "options": [],
      "answer": "（1）$f_{uv}(u,v)=\\dfrac1{25}$。（2）$f(u,v)=\\frac{uv}{25}-(u+1)e^{-u}+\\frac{v^2}{50}$。",
@@ -996,6 +3832,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
      "stem": "设函数 $f(x)$ 有二阶导数， $f^{\\prime}(0) = f^{\\prime}(1),\\left|f^{\\prime \\prime}(x)\\right|\\leq 1$\n证明：\n（1）当 $x \\in (0,1)$ 时， $\\left|f(x) - f(0)(1 - x) - f(1)x\\right| \\leq \\frac{x(1 - x)}{2}$\n（2）$\\left|\\int_0^1 f(x)dx - \\frac{f(0) + f(1)}{2}\\right|\\leq \\frac{1}{12}.$",
      "options": [],
      "answer": "（1）$\\left|f(x)-f(0)(1-x)-f(1)x\\right|\\le\\frac{x(1-x)}2$，$0<x<1$；（2）$\\left|\\int_0^1 f(x)\\,\\mathrm{d}x-\\frac{f(0)+f(1)}2\\right|\\le\\frac1{12}$。",
@@ -1005,6 +3842,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设矩阵 $A = \\begin{pmatrix} 0 & 1 & a \\\\ 1 & 0 & 1 \\end{pmatrix}$ , $B = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\\\ b & 2 \\end{pmatrix}$ , 二次型 $f(x_{1},x_{2},x_{3}) = x^{T}BAx$ , 已知方程组 $Ax = 0$ 的解都是 $B^{T}x = 0$ 的解，但两个方程组不同解。\n（1）求 $a,b$ 的值；\n（2）求正交变换 $x=Qy$ 将 $f(x_{1},x_{2},x_{3})$ 化为标准型。",
      "options": [],
      "answer": "（1）$a=1$，$b=2$。（2）可取正交矩阵 $Q=\\begin{pmatrix}\\dfrac1{\\sqrt6}&\\dfrac1{\\sqrt2}&\\dfrac1{\\sqrt3}\\\\ \\dfrac1{\\sqrt6}&-\\dfrac1{\\sqrt2}&\\dfrac1{\\sqrt3}\\\\ \\dfrac2{\\sqrt6}&0&-\\dfrac1{\\sqrt3}\\end{pmatrix}$，作正交变换 $x=Qy$，得到标准型 $f=6y_1^2$。",
@@ -1019,6 +3857,7 @@
      "no": 1,
      "type": "选择",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "隐函数求导",
      "stem": "设 $z=z(x,y)$ 由 $z+\\ln z-\\displaystyle\\int_y^x e^{-t^2}\\,\\mathrm dt=0$ 确定，则 $\\frac{\\partial z}{\\partial x}+\\frac{\\partial z}{\\partial y}$ 等于（ ）。",
      "options": [
       "$\\frac z{z+1}(e^{-x^2}-e^{-y^2})$",
@@ -1033,6 +3872,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "无穷小的比较（阶的比较）",
      "stem": "已知 $f(x)=\\displaystyle\\int_0^x e^{t^2}\\sin t\\,\\mathrm dt$，$g(x)=\\left(\\displaystyle\\int_0^x e^{t^2}\\,\\mathrm dt\\right)\\sin^2x$，则（ ）。",
      "options": [
       "$x=0$ 是 $f$ 的极值点，也是 $g$ 的极值点。",
@@ -1047,6 +3887,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "若对微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\displaystyle\\int_0^{+\\infty}y(x)\\,\\mathrm dx$ 均收敛，则 $a$ 的取值范围为（ ）。",
      "options": [
       "$(-2,-1]$",
@@ -1061,6 +3902,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "无穷小的比较（阶的比较）",
      "stem": "设 $f(x),g(x)$ 在 $x=0$ 的某去心邻域内有定义且恒不为零。当 $x\\to0$ 时，$f(x)$ 是 $g(x)$ 的高阶无穷小，则（ ）。",
      "options": [
       "$f(x)+g(x)=o(g(x))$",
@@ -1075,6 +3917,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "设 $f(x,y)$ 连续，则 $\\displaystyle\\int_{-2}^2\\mathrm dx\\int_{4-x^2}^4 f(x,y)\\,\\mathrm dy$ 等于（ ）。",
      "options": [
       "$\\displaystyle\\int_0^4\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,\\mathrm dx+\\int_{\\sqrt{4-y}}^2f(x,y)\\,\\mathrm dx\\right]\\mathrm dy$",
@@ -1089,6 +3932,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "单位质点 $P,Q$ 分别在 $(0,0)$、$(0,1)$。$P$ 从 $(0,0)$ 沿 $x$ 轴正向移动。设 $G$ 为引力常量，当 $P$ 移动到 $(l,0)$ 时，克服 $Q$ 的引力所做的功为（ ）。",
      "options": [
       "$\\displaystyle\\int_0^l\\frac G{x^2+1}\\,\\mathrm dx$",
@@ -1103,6 +3947,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第二章 导数与微分",
+     "pattern": "导数概念与性质",
      "stem": "设 $f(x)$ 连续，给出以下四个条件（“存在”指有限的双侧极限）：\n① $\\displaystyle\\lim_{x\\to0}\\frac{|f(x)|-f(0)}x$ 存在；\n② $\\displaystyle\\lim_{x\\to0}\\frac{f(x)-|f(0)|}x$ 存在；\n③ $\\displaystyle\\lim_{x\\to0}\\frac{|f(x)|}x$ 存在；\n④ $\\displaystyle\\lim_{x\\to0}\\frac{|f(x)-f(0)|}x$ 存在。\n其中能推出“$f$ 在 $x=0$ 处可导”的条件个数为（ ）。",
      "options": [
       "1",
@@ -1117,6 +3962,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "设矩阵 $\\begin{pmatrix}1&2&0\\\\2&a&0\\\\0&0&b\\end{pmatrix}$ 有一个正特征值和两个负特征值，则（ ）。",
      "options": [
       "$a>4,\\ b>0$",
@@ -1131,6 +3977,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "下列矩阵中，可以经过若干次初等行变换得到矩阵 $\\begin{pmatrix}1&1&0&1\\\\0&0&1&2\\\\0&0&0&0\\end{pmatrix}$ 的是（ ）。",
      "options": [
       "$\\begin{pmatrix}1&1&0&1\\\\1&2&1&3\\\\2&3&1&4\\end{pmatrix}$",
@@ -1145,6 +3992,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设三阶矩阵 $A,B$ 满足 $r(AB)=r(BA)+1$，则（ ）。",
      "options": [
       "方程组 $(A+B)\\boldsymbol x=\\boldsymbol0$ 只有零解。",
@@ -1159,6 +4007,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
      "stem": "设 $\\displaystyle\\int_1^{+\\infty}\\frac a{x(2x+a)}\\,\\mathrm dx=\\ln2$，则 $a=$ ______。",
      "options": [],
      "answer": "$a=2$",
@@ -1168,6 +4017,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数的渐近线（水平、垂直与斜渐近线）",
      "stem": "曲线 $y=\\sqrt[3]{x^3-3x^2+1}$ 的渐近线方程为 ______。",
      "options": [],
      "answer": "$y=x-1$",
@@ -1177,6 +4027,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分定义",
      "stem": "$\\displaystyle\\lim_{n\\to\\infty}\\frac1{n^2}\\left[\\ln\\frac1n+2\\ln\\frac2n+\\cdots+(n-1)\\ln\\frac{n-1}n\\right]=$ ______。",
      "options": [],
      "answer": "$-\\dfrac14$",
@@ -1186,6 +4037,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导（一阶与二阶）",
      "stem": "已知 $y=y(x)$ 由\n$\\begin{cases}x=\\ln(1+2t),\\\\2t-\\displaystyle\\int_1^{y+t^2}e^{-u^2}\\,\\mathrm du=0\\end{cases}$\n确定，则 $\\left.\\frac{\\mathrm dy}{\\mathrm dx}\\right|_{t=0}=$ ______。",
      "options": [],
      "answer": "$e$",
@@ -1195,6 +4047,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "微分方程 $(2y-3x)\\,\\mathrm dx+(2x-5y)\\,\\mathrm dy=0$ 满足 $y(1)=1$ 的解为 ______。",
      "options": [],
      "answer": "$3x^2-4xy+5y^2=4$；作为满足初值的函数分支，$\\displaystyle y=\\frac{2x+\\sqrt{20-11x^2}}5$，在 $x=1$ 附近成立",
@@ -1204,6 +4057,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "设 $A=(\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3,\\boldsymbol a_4)$，$\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3$ 线性无关，且 $\\boldsymbol a_1+\\boldsymbol a_2=\\boldsymbol a_3+\\boldsymbol a_4$。方程组 $A\\boldsymbol x=\\boldsymbol a_1+4\\boldsymbol a_4$ 的通解为 ______。",
      "options": [],
      "answer": "$\\boldsymbol x=\\begin{pmatrix}1\\\\0\\\\0\\\\4\\end{pmatrix}+c\\begin{pmatrix}1\\\\1\\\\-1\\\\-1\\end{pmatrix},\\qquad c\\in\\mathbb R$",
@@ -1213,6 +4067,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分计算",
      "stem": "计算 $\\displaystyle\\int_0^1\\frac{\\mathrm dx}{(x+1)(x^2-2x+2)}$。",
      "options": [],
      "answer": "$\\displaystyle\\frac3{10}\\ln2+\\frac\\pi{10}$",
@@ -1222,6 +4077,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第二章 导数与微分",
+     "pattern": "利用导数定义求极限",
      "stem": "设 $f$ 在 $x=0$ 处连续，且\n$\\lim_{x\\to0}\\frac{xf(x)-e^{2\\sin x}+1}{\\ln(1+x)+\\ln(1-x)}=-3.$\n证明 $f$ 在 $x=0$ 处可导，并求 $f'(0)$。",
      "options": [],
      "answer": "$f$ 在 $x=0$ 处可导，且 $f(0)=2$、$f'(0)=5$",
@@ -1231,6 +4087,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "设 $f(x,y)$ 可微且满足\n$\\mathrm df(x,y)=-2xe^{-y}\\,\\mathrm dx+e^{-y}(x^2-y-1)\\,\\mathrm dy,\\qquad f(0,0)=2.$\n求 $f(x,y)$，并求其极值。",
      "options": [],
      "answer": "$f(x,y)=(y+2-x^2)e^{-y}$。在 $(0,-1)$ 处取得极大值 $e$，这也是全局最大值；没有极小值",
@@ -1240,6 +4097,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "已知平面有界区域 $D=\\{(x,y):x^2+y^2\\le4x,\\ x^2+y^2\\le4y\\}$。计算 $\\displaystyle\\iint_D(x-y)^2\\,\\mathrm dx\\,\\mathrm dy$。",
      "options": [],
      "answer": "$\\displaystyle12\\pi-\\frac{112}3$",
@@ -1249,6 +4107,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "中值定理证明",
      "stem": "设 $f$ 在 $(a,b)$ 内可导。证明导函数 $f'$ 在 $(a,b)$ 内严格单调增加的充分必要条件是：对任意 $x_1,x_2,x_3\\in(a,b)$，当 $x_1<x_2<x_3$ 时，\n$\\frac{f(x_2)-f(x_1)}{x_2-x_1}<\\frac{f(x_3)-f(x_2)}{x_3-x_2}.$",
      "options": [],
      "answer": "所给差商不等式与 $f'$ 在 $(a,b)$ 内严格单调增加等价",
@@ -1258,6 +4117,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "特征值与特征向量",
      "stem": "已知矩阵 $A=\\begin{pmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{pmatrix}$ 与 $B=\\begin{pmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{pmatrix}$ 合同。\n（1）求 $a$ 的值及 $k$ 的取值范围。\n（2）若存在正交矩阵 $Q$，使 $Q^{\\mathrm T}AQ=B$，求 $k$ 及 $Q$。",
      "options": [],
      "answer": "（1）$a=4$，$k>0$。（2）$k=3$，可取 $Q=\\begin{pmatrix}\\dfrac1{\\sqrt3}&-\\dfrac1{\\sqrt2}&\\dfrac1{\\sqrt6}\\\\\\dfrac1{\\sqrt3}&0&-\\dfrac2{\\sqrt6}\\\\\\dfrac1{\\sqrt3}&\\dfrac1{\\sqrt2}&\\dfrac1{\\sqrt6}\\end{pmatrix}$",
@@ -1272,6 +4132,7 @@
      "no": 1,
      "type": "选择",
      "chapter": "第一章 极限与连续",
+     "pattern": "等价无穷小替换求极限",
      "stem": "已知当 $x\\to0$ 时，$ax^2+bx+\\arcsin x$ 与 $\\sqrt[3]{1+x^2}-1$ 是等价无穷小，则（ ）。",
      "options": [
       "$a=\\frac13,\\ b=-1$",
@@ -1286,6 +4147,7 @@
      "no": 2,
      "type": "选择",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "设 $y_1(x),y_2(x)$ 是某二阶非齐次线性微分方程的两个特解。若常数 $\\lambda,\\mu$ 使得 $2\\lambda y_1(x)+\\mu y_2(x)$ 是该方程的解，$\\lambda y_1(x)-2\\mu y_2(x)$ 是对应齐次方程的解，则（ ）。",
      "options": [
       "$\\lambda=\\frac15,\\ \\mu=\\frac25$",
@@ -1300,6 +4162,7 @@
      "no": 3,
      "type": "选择",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "隐函数求导",
      "stem": "设函数 $z=z(x,y)$ 由方程 $x-az=e^{y+az}$（$a$ 为非零常数）确定，则（ ）。",
      "options": [
       "$\\frac{\\partial z}{\\partial x}-\\frac{\\partial z}{\\partial y}=\\frac1a$",
@@ -1314,6 +4177,7 @@
      "no": 4,
      "type": "选择",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "线密度为 $1$ 的细直棒的两个端点分别在 $(-1,0)$ 和 $(1,0)$，质量为 $m$ 的质点在 $(0,1)$。设 $G$ 为引力常量，则细直棒对该质点的引力大小为（ ）。",
      "options": [
       "$\\displaystyle\\int_0^1\\frac{2Gmx}{(x^2+1)^{1/2}}\\,\\mathrm dx$",
@@ -1328,6 +4192,7 @@
      "no": 5,
      "type": "选择",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "函数凹凸性",
      "stem": "设函数 $f(x)$ 在 $[-1,1]$ 上有定义，则（ ）。\n本题中“凹曲线”指任意两点间的图形位于连接这两点的割线下方或与割线重合的情形。",
      "options": [
       "当 $f(x)$ 在 $(-1,0)$ 单调递减、在 $(0,1)$ 单调递增时，$f(0)$ 是极小值。",
@@ -1342,6 +4207,7 @@
      "no": 6,
      "type": "选择",
      "chapter": "第二章 导数与微分",
+     "pattern": "反函数求导",
      "stem": "已知 $f(x)=\\displaystyle\\int_1^{x^3}\\frac{e^t}{1+t^2}\\,\\mathrm dt$，$f$ 的反函数为 $g$，则（ ）。",
      "options": [
       "$g(0)=1,\\ g'(0)=\\frac32e$",
@@ -1356,6 +4222,7 @@
      "no": 7,
      "type": "选择",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "设 $f(x,y)$ 在 $D=\\{(x,y):0\\le x\\le y\\le1\\}$ 上连续，且 $f(x,y)=f(y,x)$。则 $\\displaystyle\\iint_D f(x,y)\\,\\mathrm dx\\,\\mathrm dy$ 等于（ ）。",
      "options": [
       "$\\displaystyle 2\\lim_{n\\to\\infty}\\sum_{i=1}^n\\sum_{j=n+1-i}^n f\\left(\\frac in,\\frac jn\\right)\\frac1{n^2}$",
@@ -1370,6 +4237,7 @@
      "no": 8,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "单位矩阵经若干次互换两行得到的矩阵称为置换矩阵。设 $A$ 是 $n$ 阶置换矩阵，$A^*$ 是 $A$ 的伴随矩阵，则（ ）。",
      "options": [
       "$A^*$ 是置换矩阵。",
@@ -1384,6 +4252,7 @@
      "no": 9,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "线性方程组",
      "stem": "设 $A=\\begin{pmatrix}1&0&1\\\\0&0&1\\\\1&1&3\\\\1&1&1\\end{pmatrix},\\qquad C=\\begin{pmatrix}2&0\\\\1&1\\\\1&1\\\\a&b\\end{pmatrix}.$\n若存在矩阵 $B$ 满足 $AB=C$，则（ ）。",
      "options": [
       "$a=-1,\\ b=-1$",
@@ -1398,6 +4267,7 @@
      "no": 10,
      "type": "选择",
      "chapter": "线性代数",
+     "pattern": "矩阵",
      "stem": "设三阶矩阵 $A,B$ 满足 $AB+BA=A^2+B^2$，且 $A\\ne B$。下列结论错误的是（ ）。",
      "options": [
       "$(A-B)^3=O$。",
@@ -1412,6 +4282,7 @@
      "no": 11,
      "type": "填空",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分敛散性",
      "stem": "设 $p$ 为常数，若反常积分 $\\displaystyle\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(x+1)}\\,\\mathrm dx$ 收敛，则 $p$ 的取值范围为 ______。",
      "options": [],
      "answer": "$0<p<2$",
@@ -1421,6 +4292,7 @@
      "no": 12,
      "type": "填空",
      "chapter": "第一章 极限与连续",
+     "pattern": "∞ − ∞ 型",
      "stem": "$\\displaystyle\\lim_{x\\to0}\\left(\\frac1x-\\frac{\\ln(1+x)}{x\\sin x}\\right)=$ ______。",
      "options": [],
      "answer": "$\\frac12$",
@@ -1430,6 +4302,7 @@
      "no": 13,
      "type": "填空",
      "chapter": "第三章 微分中值定理及导数应用",
+     "pattern": "曲率",
      "stem": "曲线 $x^2+2\\sqrt3xy+y^2=1$ 在点 $(0,1)$ 处的曲率半径为 ______。",
      "options": [],
      "answer": "$4$",
@@ -1439,6 +4312,7 @@
      "no": 14,
      "type": "填空",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数微分",
      "stem": "已知 $f(x,y)$ 可微，且 $\\mathrm df(0,0)=\\pi\\,\\mathrm dx+3\\,\\mathrm dy$。记 $g(x)=f(\\ln x,\\sin\\pi x)$，则 $g'(1)=$ ______。",
      "options": [],
      "answer": "$-2\\pi$",
@@ -1448,6 +4322,7 @@
      "no": 15,
      "type": "填空",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "函数 $f(x)=\\ln(2+x)$ 在 $[0,2]$ 上的平均值为 ______。",
      "options": [],
      "answer": "$3\\ln2-1$",
@@ -1457,6 +4332,7 @@
      "no": 16,
      "type": "填空",
      "chapter": "线性代数",
+     "pattern": "二次型",
      "stem": "设 $A=\\begin{pmatrix}1&b&-1\\\\a+2&3&-3a\\end{pmatrix}$。若二次型 $\\boldsymbol x^{\\mathrm T}(AA^{\\mathrm T})\\boldsymbol x$ 的规范形为 $y_1^2$，则 $a+b=$ ______。",
      "options": [],
      "answer": "$a+b=2$",
@@ -1466,6 +4342,7 @@
      "no": 17,
      "type": "解答",
      "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
      "stem": "计算\n$I=\\int_{-1}^1\\mathrm dx\\int_{|x|}^{\\sqrt{2-x^2}}y\\sin\\sqrt{x^2+y^2}\\,\\mathrm dy.$",
      "options": [],
      "answer": "$I=4\\sin\\sqrt2-2\\sqrt2$",
@@ -1475,6 +4352,7 @@
      "no": 18,
      "type": "解答",
      "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分求导",
      "stem": "已知 $g(x)$ 连续，设 $f(x)=\\displaystyle\\int_0^{x^2}g(xt)\\,\\mathrm dt$。求 $f'(x)$ 的表达式，并判断 $f'(x)$ 在 $x=0$ 处的连续性。",
      "options": [],
      "answer": "$f'(x)=\\begin{cases}3xg(x^3)-\\dfrac1{x^2}\\displaystyle\\int_0^{x^3}g(u)\\,\\mathrm du,&x\\ne0,\\\\0,&x=0.\\end{cases}$ $f'$ 在零点连续",
@@ -1484,6 +4362,7 @@
      "no": 19,
      "type": "解答",
      "chapter": "第八章 多元函数微分学",
+     "pattern": "极值与最值",
      "stem": "求函数 $f(x,y)=(2x^2-y^2)e^x$ 的极值。",
      "options": [],
      "answer": "$(-2,0)$ 处有极大值 $8/e^2$；没有极小值",
@@ -1493,6 +4372,7 @@
      "no": 20,
      "type": "解答",
      "chapter": "第六章 定积分的应用",
+     "pattern": "定积分的应用",
      "stem": "已知 $M(x_0,y_0)$ 是曲线 $y=\\frac1{1+x^2}$（$x\\ge0$）的拐点，$O$ 为坐标原点。记 $D$ 为第一象限内由该曲线、线段 $OM$ 及 $x$ 轴正半轴为边界的无界区域。求 $D$ 绕 $x$ 轴旋转所成旋转体的体积。",
      "options": [],
      "answer": "$\\displaystyle V=\\frac{\\pi^2}{6}-\\frac{\\sqrt3\\pi}{16}$",
@@ -1502,6 +4382,7 @@
      "no": 21,
      "type": "解答",
      "chapter": "第七章 微分方程",
+     "pattern": "微分方程求解",
      "stem": "求微分方程\n$x^2y''-2xy'-(y')^2=0\\qquad(x>2)$\n满足 $y(3)=\\frac12,\\ y'(3)=-9$ 的解。",
      "options": [],
      "answer": "$\\displaystyle y=-\\frac12x^2-2x-4\\ln(x-2)+11$，$x>2$",
@@ -1511,6 +4392,7 @@
      "no": 22,
      "type": "解答",
      "chapter": "线性代数",
+     "pattern": "向量组",
      "stem": "已知向量组 $\\boldsymbol\\alpha_1=\\begin{pmatrix}1\\\\0\\\\-1\\\\-1\\end{pmatrix},\\quad \\boldsymbol\\alpha_2=\\begin{pmatrix}1\\\\-1\\\\0\\\\-2\\end{pmatrix},\\quad \\boldsymbol\\alpha_3=\\begin{pmatrix}0\\\\-1\\\\1\\\\-1\\end{pmatrix},\\quad \\boldsymbol\\alpha_4=\\begin{pmatrix}0\\\\1\\\\-1\\\\1\\end{pmatrix}.$\n记 $A=(\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3,\\boldsymbol\\alpha_4)$，$G=(\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2)$。\n（1）证明 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2$ 是该向量组的极大线性无关组。\n（2）求矩阵 $H$ 使 $A=GH$，并求 $A^{10}$。",
      "options": [],
      "answer": "（1）$\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2$ 构成极大线性无关组；（2）$H=\\begin{pmatrix}1&0&-1&1\\\\0&1&1&-1\\end{pmatrix},\\qquad A^{10}=\\begin{pmatrix}1&-8&-9&9\\\\0&-1&-1&1\\\\-1&9&10&-10\\\\-1&7&8&-8\\end{pmatrix}$",
