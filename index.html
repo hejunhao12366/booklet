@@ -8,11 +8,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>try{if(localStorage.getItem('zhaozhao.sideCollapsed.v1')==='1')document.body.classList.add('side-collapsed');}catch(e){}</script>
+<script>try{if(localStorage.getItem('zhaozhao.sideCollapsed.v1')==='1')document.body.classList.add('side-collapsed');if(localStorage.getItem('zhaozhao.subject.v1')==='english')document.body.classList.add('subject-english');}catch(e){}</script>
 <button id="sideToggle" aria-label="折叠/展开左栏" title="折叠/展开左栏"><span class="side-toggle-chev">‹</span></button>
 <div id="app">
   <aside id="sidebar">
     <div class="side-title">招招致题</div>
+    <div class="subject-switch">
+      <button class="subj-btn on" data-subject="math">数学</button>
+      <button class="subj-btn" data-subject="english">英语</button>
+    </div>
     <div class="mode-switch">
       <button class="mode-btn on" data-mode="cards">题型卡</button>
       <button class="mode-btn" data-mode="formulas">公式定理</button>
@@ -40,6 +44,10 @@
   <main id="main">
     <header id="topbar">
       <div class="top-title">招招致题</div>
+      <div class="subject-switch">
+        <button class="subj-btn on" data-subject="math">数学</button>
+        <button class="subj-btn" data-subject="english">英语</button>
+      </div>
       <div class="mode-switch">
         <button class="mode-btn on" data-mode="cards">题型卡</button>
         <button class="mode-btn" data-mode="formulas">公式定理</button>
