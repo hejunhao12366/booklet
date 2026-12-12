@@ -101,6 +101,25 @@ a{color:inherit; text-decoration:none;}
 .ch-picker-item.on{background:#f2f2f3; color:#111; font-weight:700;}
 .ch-picker-item.on .n{color:#555;}
 
+/* ---------- subject switch （数学 | 英语， V4.0) ---------- */
+.subject-switch{
+  display:flex; gap:3px; padding:3px; margin-bottom:10px;
+  background:var(--surface2); border:1px solid var(--border); border-radius:11px;
+}
+#topbar .subject-switch{margin:0 0 10px;}
+.subj-btn{
+  flex:1; min-width:0; padding:6px 2px; border-radius:8px; font-size:14px; font-weight:600;
+  white-space:nowrap; color:var(--muted);
+  transition:background .12s ease-out, color .12s ease-out;
+}
+.subj-btn.on{background:#3a3a42; color:#fff;}
+/* english mode: math-only chrome （打印 / skill / 练一练左栏） stays hidden */
+body.subject-english .side-actions,
+body.subject-english .top-actions,
+body.subject-english #skillPanel,
+body.subject-english #skillPanelM,
+body.subject-english #practiceSide{display:none !important;}
+
 /* ---------- section mode switch （题型卡 | 公式定理） ---------- */
 .mode-switch{
   display:flex; gap:3px; padding:3px; margin-bottom:14px;
