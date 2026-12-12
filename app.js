@@ -118,8 +118,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    V3.4 错题本/收藏题列表预览不再漏原始 LaTeX：题干预览把公式展平
    成可读文本（√、上下标、希腊字母、(a)/(b) 分式），平板左栏与
    手机折叠区块同修；全站审计其余预览处（成绩单/组卷小结/薄弱点/
-   搜索）只显示章节题型名，无泄漏 */
-const APP_VERSION = 'V3.4';
+   搜索）只显示章节题型名，无泄漏，
+   V3.5 日期统一本地时区：错题本/收藏题/错题打印/模拟考历史的日期
+   原用 UTC（toISOString），凌晨 0–8 点会记成前一天、「该复习了」
+   也会早一天触发，全部改用与每日目标相同的 todayKey() 本地日期
+   （旧存档日期字符串不变、照常显示）；题型卡搜索纳入固定套路
+   正文与前提条件，按方法关键词也能搜到卡 */
+const APP_VERSION = 'V3.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -431,7 +436,8 @@ async function load() {
 function matchesQuery(c) {
   if (!state.query) return true;
   const q = state.query.toLowerCase();
-  const hay = [c.title, c.mnemonic, c.template, c.essence, c.features, c.pitfalls, c.example]
+  const hay = [c.title, c.mnemonic, c.template, c.essence, c.features,
+    c.methods, c.preconditions, c.pitfalls, c.example]
     .join('\n').toLowerCase();
   return hay.includes(q);
 }
@@ -1314,7 +1320,7 @@ function enterWrongPrint() {
 }
 function buildWrongPrintHTML(withAns) {
   const wrong = practiceStats.wrong;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKey();
   let h = '<div class="booklet-cover"><div class="bch">错题本</div>' +
     '<div class="bmeta">共 ' + wrong.length + ' 道 · ' + fmtDate(today) +
     (withAns ? ' · 带答案' : '') + '</div></div>';
@@ -1405,7 +1411,7 @@ function downloadWrongPrint() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = '错题本-' + new Date().toISOString().slice(0, 10) + '.html';
+  a.download = '错题本-' + todayKey() + '.html';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1536,7 +1542,7 @@ function addWrongEntry(quiz) {
     const w = practiceStats.wrong.find(x =>
       x.examYear === quiz.examYear && x.examNo === quiz.examNo);
     if (w) {
-      w.date = new Date().toISOString().slice(0, 10);
+      w.date = todayKey();
       if (!w.solution && quiz.solution) w.solution = quiz.solution;
       if (!w.answer && quiz.answer) w.answer = quiz.answer;
       if (!w.options && quiz.options) w.options = quiz.options;
@@ -1559,7 +1565,7 @@ function addWrongEntry(quiz) {
     pattern: quiz.pattern || '',
     cardTitle: quiz.cardTitle || '',
     difficulty: quiz.difficulty || '基础',
-    date: new Date().toISOString().slice(0, 10),
+    date: todayKey(),
   };
   practiceStats.wrong.push(entry);
   while (practiceStats.wrong.length > WRONG_CAP) practiceStats.wrong.shift();
@@ -1606,7 +1612,7 @@ function recordGrade(quiz, ok, seconds, opts) {
     } else {
       const w = practiceStats.wrong.find(x => x.id === redoId);
       if (w) {
-        w.date = new Date().toISOString().slice(0, 10);
+        w.date = todayKey();
         if (!w.solution && quiz.solution) w.solution = quiz.solution;
         if (!w.answer && quiz.answer) w.answer = quiz.answer;
       }
@@ -1769,7 +1775,7 @@ function toggleFavQuestion(e) {
     practiceStats.favorites.push(Object.assign({}, e, {
       key: k,
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      date: new Date().toISOString().slice(0, 10),
+      date: todayKey(),
     }));
     while (practiceStats.favorites.length > FAV_CAP) practiceStats.favorites.shift();
   }
@@ -2763,7 +2769,7 @@ function mockFinish() {
   if (!m.historySaved) {
     m.historySaved = true;
     examHistory.push({
-      date: new Date().toISOString(),
+      date: todayKey(),
       year: m.year,
       total: m.results.total,
       full: m.results.full,
