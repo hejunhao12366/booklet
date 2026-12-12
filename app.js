@@ -6,8 +6,21 @@ let cards = [];            // sorted by sortOrder
 let chapters = [];         // [{name, cards:[...]}]
 let formulas = [];         // sorted by sortOrder
 let fChapters = [];        // [{name, items:[...]}]
+const SUBJECT_KEY = 'zhaozhao.subject.v1';
+function loadSubject() {
+  try { return localStorage.getItem(SUBJECT_KEY) === 'english' ? 'english' : 'math'; }
+  catch (e) { return 'math'; }
+}
 const state = {
-  mode: 'cards',           // 'cards' | 'formulas' | 'practice'
+  subject: loadSubject(),  // 'math' | 'english' (V4.0, persisted)
+  mode: 'cards',           // math: 'cards' | 'formulas' | 'practice'
+  eMode: 'methods',        // english: 'methods' | 'grammar' | 'writing'
+  enSel: {                 // english per-board selection (mirrors cards/formulas)
+    methods: { group: null, item: null, phoneGroup: '全部', open: new Set(), shown: null },
+    grammar: { group: null, item: null, phoneGroup: '全部', open: new Set(), shown: null },
+    writing: { group: null, item: null, phoneGroup: '全部', open: new Set(), shown: null },
+  },
+  enPager: {},             // english method sortOrder -> example index
   query: '',
   chapter: '全部',
   open: new Set(),         // sortOrder ids
@@ -129,8 +142,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    都会重建该节点，整张卡片跟着重播动画、看着别扭。去掉容器动画，
    卡片切换时保持静止；新选中的按钮带一次性 just-on/just-off 类做
    背景与文字色的轻过渡（重渲染下普通 transition 不会触发），
-   下拉展开与题目区动画不变 */
-const APP_VERSION = 'V3.6';
+   下拉展开与题目区动画不变,
+   V4.0 英语模式：左栏顶部「数学 | 英语」模式切换（记 localStorage，
+   默认数学）；英语镜像数学三段——解题方法（方法卡，结构同题型卡）|
+   语法公式（条目同公式手册）| 写作套路（模板条目），左栏列表+右栏
+   详情、分组折叠、搜索、收藏置顶（与数学分开记）、左栏折叠全部
+   复用；英语数据独立 english.json 懒加载，不进 data.json */
+const APP_VERSION = 'V4.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -145,13 +163,16 @@ const MARKS_KEY = 'zhaozhao.marks.v1';
 const marks = {
   cards: { fav: new Set(), pin: new Set() },
   formulas: { fav: new Set(), pin: new Set() },
+  enMethods: { fav: new Set(), pin: new Set() },
+  enGrammar: { fav: new Set(), pin: new Set() },
+  enWriting: { fav: new Set(), pin: new Set() },
 };
 function markKey(mode, item) { return mode === 'cards' ? item.title : item.id; }
 function loadMarks() {
   try {
     const raw = JSON.parse(localStorage.getItem(MARKS_KEY) || 'null');
     if (!raw) return;
-    for (const mode of ['cards', 'formulas']) {
+    for (const mode of Object.keys(marks)) {
       for (const kind of ['fav', 'pin']) {
         const arr = raw[mode] && raw[mode][kind];
         if (Array.isArray(arr)) marks[mode][kind] = new Set(arr);
@@ -162,7 +183,7 @@ function loadMarks() {
 function saveMarks() {
   try {
     const out = {};
-    for (const mode of ['cards', 'formulas']) {
+    for (const mode of Object.keys(marks)) {
       out[mode] = { fav: [...marks[mode].fav], pin: [...marks[mode].pin] };
     }
     localStorage.setItem(MARKS_KEY, JSON.stringify(out));
@@ -181,13 +202,25 @@ function pruneMarks() {
   };
   prune('cards', cards);
   prune('formulas', formulas);
+  if (enData) {
+    prune('enMethods', enBoards.methods);
+    prune('enGrammar', enBoards.grammar);
+    prune('enWriting', enBoards.writing);
+  }
   if (changed) saveMarks();
 }
 function isFav(mode, item) { return marks[mode].fav.has(markKey(mode, item)); }
 function isPin(mode, item) { return marks[mode].pin.has(markKey(mode, item)); }
+function boardItems(mode) {
+  if (mode === 'cards') return cards;
+  if (mode === 'formulas') return formulas;
+  if (mode === 'enMethods') return enBoards.methods;
+  if (mode === 'enGrammar') return enBoards.grammar;
+  if (mode === 'enWriting') return enBoards.writing;
+  return [];
+}
 function favCount(mode) {
-  const items = mode === 'cards' ? cards : formulas;
-  return items.filter(it => isFav(mode, it)).length;
+  return boardItems(mode).filter(it => isFav(mode, it)).length;
 }
 /* Pinned entries float to the top of their list; the partition is stable,
    so pinned entries keep sortOrder among themselves and so do the rest
@@ -565,9 +598,9 @@ function fBodyBlocks(body) {
       fmt(line) + '</div>';
   }).join('');
 }
-function formulaBodyHTML(f) {
+function formulaBodyHTML(f, condLabel) {
   let h = '<div class="f-body">' + fBodyBlocks(f.body) + '</div>';
-  if (f.conditions) h += sectionHTML('成立条件', fmt(f.conditions));
+  if (f.conditions) h += sectionHTML(condLabel || '成立条件', fmt(f.conditions));
   if (f.note) {
     h += '<div class="ex-hint f-note"><span class="hint-mark">备注：</span>' +
       fmt(String(f.note).replace(/^\s+/, '')) + '</div>';
@@ -666,6 +699,7 @@ function buildCardNav() {
   });
 }
 function buildNav() {
+  if (state.subject === 'english') { buildEnNav(); return; }
   if (state.mode === 'practice') {
     /* the practice board has no chapter nav; clear the containers so
        nothing stale shows when switching back */
@@ -787,13 +821,14 @@ function examplesOf(c) {
   }
   return splitMergedExamples(c.example) || [{ title: '', body: c.example || '' }];
 }
-function exampleHTML(c) {
+function exampleHTML(c, en) {
   const exs = examplesOf(c);
-  const idx = Math.min(state.pager[c.sortOrder] || 0, exs.length - 1);
+  const pager = en ? state.enPager : state.pager;
+  const idx = Math.min(pager[c.sortOrder] || 0, exs.length - 1);
   const ex = exs[idx];
   const dir = (state.pagerDir && state.pagerDir.id === c.sortOrder) ? state.pagerDir.dir : 0;
   if (dir) state.pagerDir = null;
-  let h = '<div class="example-box" data-card="' + c.sortOrder + '">';
+  let h = '<div class="example-box" data-card="' + c.sortOrder + '"' + (en ? ' data-en="1"' : '') + '>';
   h += '<div class="example-head"><span class="t">例题 · 完整过程</span>';
   if (ex.title) h += '<span class="method">' + fmt(ex.title) + '</span>';
   h += '</div>';
@@ -886,6 +921,21 @@ function renderList() {
 }
 function updateChrome() {
   const st = $('#statsText');
+  if (state.subject === 'english') {
+    const board = state.eMode;
+    const items = enBoards[board];
+    const groups = enGroups[board];
+    const sel = state.enSel[board];
+    const favEmpty = (sel.group === FAV_VIEW || sel.phoneGroup === FAV_VIEW) &&
+      favCount(EN_MARK_MODE[board]) === 0;
+    const unit = board === 'methods' ? '张' : '条';
+    st.textContent = '共 ' + items.length + ' ' + unit + ' · ' + groups.length + ' 组';
+    $('#emptyState').textContent = favEmpty ? '还没有收藏' : '没有找到匹配的内容。';
+    $('#btnSelectMode').hidden = true;
+    $('#selectTools').hidden = true;
+    setBottomBar(false);
+    return;
+  }
   if (state.mode === 'practice') {
     $('#btnSelectMode').hidden = true;
     $('#selectTools').hidden = true;
@@ -1082,11 +1132,329 @@ function renderFList() {
   updateChrome();
   typeset(content);
 }
+/* ============ english mode （英语模式， V4.0) ============
+   Mirrors the math boards: 解题方法 (method cards, same shape as 题型卡
+   minus the AI section) | 语法公式 (entries, same shape as 公式定理) |
+   写作套路 (template entries). Data lives in english.json, lazy-loaded
+   on first entry so the daily math sync (which regenerates data.json)
+   never touches it. Marks are stored per english board, separate from
+   math. */
+let enData = null;
+let enLoading = false;
+let enLoadFailed = false;
+const enBoards = { methods: [], grammar: [], writing: [] };
+const enGroups = { methods: [], grammar: [], writing: [] }; // [{name, items}]
+const EN_MARK_MODE = { methods: 'enMethods', grammar: 'enGrammar', writing: 'enWriting' };
+const EN_BOARD_LABEL = { methods: '解题方法', grammar: '语法公式', writing: '写作套路' };
+const EN_COND_LABEL = { grammar: '使用场合', writing: '适用场合' };
+
+async function loadEnglish() {
+  if (enData || enLoading) return;
+  enLoading = true;
+  try {
+    const res = await fetch('english.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    enData = await res.json();
+    for (const board of Object.keys(enBoards)) {
+      const items = (enData[board] || []).slice().sort((a, b) => a.sortOrder - b.sortOrder);
+      enBoards[board] = items;
+      const map = new Map();
+      for (const it of items) {
+        if (!map.has(it.group)) map.set(it.group, []);
+        map.get(it.group).push(it);
+      }
+      enGroups[board] = Array.from(map, ([name, its]) => ({ name, items: its }));
+    }
+    enLoadFailed = false;
+    pruneMarks();
+  } catch (e) {
+    enLoadFailed = true;
+  }
+  enLoading = false;
+  if (state.subject === 'english') render();
+}
+function setSubject(s) {
+  if (state.subject === s) return;
+  if (state.selecting) exitSelect();
+  state.subject = s;
+  try { localStorage.setItem(SUBJECT_KEY, s); } catch (e) { /* won't persist */ }
+  state.chPickerOpen = false;
+  state.mPickerOpen = false;
+  /* search does not carry across subjects */
+  state.query = '';
+  for (const sel of ['#searchInput', '#searchInputM']) { const n = $(sel); if (n) n.value = ''; }
+  for (const sel of ['#searchClear', '#searchClearM']) { const n = $(sel); if (n) n.hidden = true; }
+  syncSubjectSwitch();
+  if (s === 'english') loadEnglish();
+  render();
+}
+function syncSubjectSwitch() {
+  const en = state.subject === 'english';
+  document.body.classList.toggle('subject-english', en);
+  document.querySelectorAll('.subj-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.subject === state.subject);
+  });
+  /* math-only body classes must not leak into english mode */
+  document.body.classList.toggle('mode-formulas', !en && state.mode === 'formulas');
+  document.body.classList.toggle('mode-practice', !en && state.mode === 'practice');
+  syncModeSwitch();
+}
+function enMatches(board, it) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  const fields = board === 'methods'
+    ? [it.title, it.group, it.template, it.essence, it.features, it.methods,
+       it.preconditions, it.pitfalls, it.mnemonic,
+       (it.examples || []).map(e => e.title + '\n' + e.body).join('\n')]
+    : [it.title, it.group, it.category, it.body, it.conditions, it.note];
+  return fields.join('\n').toLowerCase().includes(q);
+}
+function ensureEnSelection(board) {
+  const groups = enGroups[board];
+  if (!groups.length) return;
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  if (sel.group === FAV_VIEW) {
+    const favs = pinnedFirst(mm, enBoards[board].filter(it => isFav(mm, it)));
+    if (favs.length && !favs.some(it => it.sortOrder === sel.item)) {
+      sel.item = favs[0].sortOrder;
+    }
+    return;
+  }
+  if (!sel.group || !groups.some(g => g.name === sel.group)) {
+    sel.group = groups[0].name;
+  }
+  const g = groups.find(x => x.name === sel.group);
+  if (g && g.items.length && !g.items.some(it => it.sortOrder === sel.item)) {
+    sel.item = pinnedFirst(mm, g.items)[0].sortOrder;
+  }
+}
+function enDetailList(board) {
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  if (sel.group === FAV_VIEW) {
+    return pinnedFirst(mm,
+      enBoards[board].filter(it => isFav(mm, it) && enMatches(board, it)));
+  }
+  const g = enGroups[board].find(x => x.name === sel.group) || enGroups[board][0];
+  if (!g) return [];
+  return pinnedFirst(mm, g.items.filter(it => enMatches(board, it)));
+}
+function setEnGroup(board, name) {
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  sel.group = name;
+  if (name === FAV_VIEW) {
+    const favs = pinnedFirst(mm, enBoards[board].filter(it => isFav(mm, it)));
+    if (favs.length) sel.item = favs[0].sortOrder;
+  } else {
+    const g = enGroups[board].find(x => x.name === name);
+    if (g && g.items.length) sel.item = pinnedFirst(mm, g.items)[0].sortOrder;
+  }
+  render();
+}
+function buildEnNav() {
+  const board = state.eMode;
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  if (!enData) {
+    for (const selq of ['#sideChapter', '#cardNav', '#chapterChips']) {
+      const n = $(selq);
+      if (n) n.innerHTML = '';
+    }
+    return;
+  }
+  ensureEnSelection(board);
+  buildChapterPicker($('#sideChapter'), {
+    items: [{ name: FAV_VIEW, count: favCount(mm) }]
+      .concat(enGroups[board].map(g => ({ name: g.name, count: g.items.length }))),
+    current: sel.group,
+    open: state.chPickerOpen,
+    toggle: () => { state.chPickerOpen = !state.chPickerOpen; buildNav(); },
+    pick: (name) => { state.chPickerOpen = false; setEnGroup(board, name); },
+  });
+  const nav = $('#cardNav');
+  if (nav) {
+    nav.innerHTML = '';
+    const list = enDetailList(board);
+    if (!list.length && sel.group === FAV_VIEW) {
+      const d = document.createElement('div');
+      d.className = 'nav-empty';
+      d.textContent = favCount(mm) ? '没有匹配的收藏' : '还没有收藏';
+      nav.appendChild(d);
+    }
+    list.forEach((it) => {
+      const g = enGroups[board].find(x => x.name === it.group);
+      const idx = g ? g.items.indexOf(it) + 1 : 0;
+      const b = document.createElement('button');
+      b.className = 'cnav-item' + (it.sortOrder === sel.item ? ' on' : '');
+      let h = '<span class="num">' + String(idx).padStart(2, '0') + '</span>' +
+        '<span class="ttl">' + esc(it.title) + '</span>' + markBadgesHTML(mm, it);
+      if (board !== 'methods' && it.category) {
+        h += '<span class="ftag">' + esc(it.category) + '</span>';
+      }
+      b.innerHTML = h;
+      b.onclick = () => { sel.item = it.sortOrder; render(); };
+      nav.appendChild(b);
+    });
+  }
+  buildChapterPicker($('#chapterChips'), {
+    items: [{ name: FAV_VIEW, count: favCount(mm) },
+      { name: '全部', count: enBoards[board].length }]
+      .concat(enGroups[board].map(g => ({ name: g.name, count: g.items.length }))),
+    current: sel.phoneGroup,
+    open: state.mPickerOpen,
+    toggle: () => { state.mPickerOpen = !state.mPickerOpen; buildNav(); },
+    pick: (name) => { state.mPickerOpen = false; sel.phoneGroup = name; render(); },
+  });
+}
+function enMethodBodyHTML(c) {
+  let h = '';
+  h += sectionHTML('题型总述', fmt(c.template));
+  h += sectionHTML('本质', fmt(c.essence));
+  h += sectionHTML('题干特征', fmt(c.features));
+  h += sectionHTML('固定套路', methodsHTML(c.methods));
+  if (c.preconditions) h += sectionHTML('前提条件', fmt(c.preconditions));
+  h += sectionHTML('例题', exampleHTML(c, true));
+  h += sectionHTML('易错点', fmt(c.pitfalls), 'warn');
+  h += '<div class="sec"><div class="sec-label">口诀</div><div class="mnemonic-banner">' + fmt(c.mnemonic) + '</div></div>';
+  return h;
+}
+function enBodyHTML(board, it) {
+  return board === 'methods'
+    ? enMethodBodyHTML(it)
+    : formulaBodyHTML(it, EN_COND_LABEL[board]);
+}
+function renderEn(t) {
+  const board = state.eMode;
+  const content = $('#content');
+  if (!enData) {
+    content.innerHTML = '<div class="nav-empty">' +
+      (enLoadFailed ? '英语数据加载失败：请确认 english.json 与本页在同一目录。' : '英语内容加载中…') +
+      '</div>';
+    $('#emptyState').hidden = true;
+    updateChrome();
+    return;
+  }
+  if (t) renderEnDetail(board);
+  else renderEnList(board);
+}
+function renderEnDetail(board) {
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  ensureEnSelection(board);
+  const list = enDetailList(board);
+  if (list.length && !list.some(it => it.sortOrder === sel.item)) {
+    sel.item = list[0].sortOrder;
+  }
+  const content = $('#content');
+  content.innerHTML = '';
+  const it = enBoards[board].find(x => x.sortOrder === sel.item);
+  if (!it || !list.length) {
+    $('#emptyState').hidden = false;
+    updateChrome();
+    return;
+  }
+  $('#emptyState').hidden = true;
+  const g = enGroups[board].find(x => x.name === it.group);
+  const num = g ? g.items.indexOf(it) + 1 : 0;
+  const el = document.createElement('article');
+  el.className = 'detail' + (sel.shown !== it.sortOrder ? ' enter' : '');
+  sel.shown = it.sortOrder;
+  let h = '<div class="detail-head"><span class="card-num">' + String(num).padStart(2, '0') + '</span><div class="card-titles">';
+  h += '<div class="detail-title">' + esc(it.title) + '</div>';
+  if (board === 'methods') {
+    h += '<div class="card-mnemonic">口诀：' + fmt(it.mnemonic) + '</div>';
+    h += '<div class="card-meta"><span>' + esc(it.group) + '</span>';
+    if (examplesOf(it).length) h += '<span class="tag">含例题</span>';
+    h += '</div>';
+  } else {
+    h += '<div class="card-meta"><span class="ftag big">' + esc(it.category || '') + '</span><span>' + esc(it.group) + '</span></div>';
+  }
+  h += '</div>' + markButtonsHTML(mm, it) + '</div>';
+  h += '<div class="detail-body">' + enBodyHTML(board, it) + '</div>';
+  el.innerHTML = h;
+  el.addEventListener('click', (ev) => {
+    const mb = ev.target.closest('[data-mark]');
+    if (mb) { toggleMark(mm, mb.dataset.mark, it); return; }
+    const pb = ev.target.closest('[data-pager]');
+    if (pb) pagerStep(ev.target.closest('.example-box'), parseInt(pb.dataset.pager, 10));
+  });
+  content.appendChild(el);
+  updateChrome();
+  typeset(content);
+}
+function renderEnList(board) {
+  const sel = state.enSel[board];
+  const mm = EN_MARK_MODE[board];
+  sel.shown = null;
+  const content = $('#content');
+  content.innerHTML = '';
+  let visible = 0;
+  const groups = sel.phoneGroup === FAV_VIEW
+    ? [{ name: FAV_VIEW, items: enBoards[board].filter(it => isFav(mm, it)) }]
+    : enGroups[board]
+      .filter(g => sel.phoneGroup === '全部' || g.name === sel.phoneGroup);
+  for (const g of groups) {
+    const vis = pinnedFirst(mm, g.items.filter(it => enMatches(board, it)));
+    if (!vis.length) continue;
+    const head = document.createElement('div');
+    head.className = 'chapter-head';
+    head.innerHTML = '<h2>' + pickerNameHTML(g.name) + '</h2><span class="ccount">' +
+      g.items.length + (board === 'methods' ? ' 张' : ' 条') + '</span>';
+    content.appendChild(head);
+    const grid = document.createElement('div');
+    grid.className = 'cards';
+    vis.forEach((it) => {
+      visible++;
+      const gg = enGroups[board].find(x => x.name === it.group);
+      const idxInGroup = gg ? gg.items.indexOf(it) + 1 : 0;
+      const el = document.createElement('article');
+      el.className = 'card' + (sel.open.has(it.sortOrder) ? ' open' : '');
+      let h = '<div class="card-head">';
+      h += '<span class="card-num">' + String(idxInGroup).padStart(2, '0') + '</span>';
+      h += '<div class="card-titles"><div class="card-title">' + esc(it.title) + '</div>';
+      if (board === 'methods') {
+        h += '<div class="card-mnemonic">口诀：' + fmt(it.mnemonic) + '</div>';
+        h += '<div class="card-meta">' + markBadgesHTML(mm, it) + '<span>' + esc(it.group) + '</span>';
+        if (examplesOf(it).length) h += '<span class="tag">含例题</span>';
+        h += '</div>';
+      } else {
+        h += '<div class="card-meta">' + markBadgesHTML(mm, it) +
+          '<span class="ftag">' + esc(it.category || '') + '</span></div>';
+      }
+      h += '</div><span class="card-chev">▾</span></div>';
+      if (sel.open.has(it.sortOrder)) {
+        h += '<div class="card-body"><div class="card-marks">' + markButtonsHTML(mm, it) + '</div>' +
+          enBodyHTML(board, it) + '</div>';
+      }
+      el.innerHTML = h;
+      el.addEventListener('click', (ev) => {
+        const mb = ev.target.closest('[data-mark]');
+        if (mb) { toggleMark(mm, mb.dataset.mark, it); return; }
+        const pb = ev.target.closest('[data-pager]');
+        if (pb) {
+          pagerStep(ev.target.closest('.example-box'), parseInt(pb.dataset.pager, 10));
+          return;
+        }
+        sel.open.has(it.sortOrder) ? sel.open.delete(it.sortOrder) : sel.open.add(it.sortOrder);
+        render();
+      });
+      grid.appendChild(el);
+    });
+    content.appendChild(grid);
+  }
+  $('#emptyState').hidden = visible > 0;
+  updateChrome();
+  typeset(content);
+}
+
 let lastTablet = null;
 function render() {
   const t = isTablet();
   if (lastTablet === null) lastTablet = t;
   buildNav();
+  if (state.subject === 'english') { renderEn(t); return; }
   if (state.mode === 'practice') { renderPractice(); return; }
   if (state.mode === 'formulas') {
     if (t) renderFDetail();
@@ -1104,13 +1472,17 @@ window.addEventListener('resize', () => {
 function pagerStep(box, d) {
   if (!box) return;
   const id = parseInt(box.dataset.card, 10);
-  const c = cards.find(x => x.sortOrder === id);
+  const en = !!box.dataset.en;
+  const c = en
+    ? enBoards.methods.find(x => x.sortOrder === id)
+    : cards.find(x => x.sortOrder === id);
   if (!c) return;
+  const pager = en ? state.enPager : state.pager;
   const exs = examplesOf(c);
-  let idx = (state.pager[id] || 0) + d;
+  let idx = (pager[id] || 0) + d;
   idx = Math.max(0, Math.min(exs.length - 1, idx));
-  if (idx !== (state.pager[id] || 0)) {
-    state.pager[id] = idx;
+  if (idx !== (pager[id] || 0)) {
+    pager[id] = idx;
     state.pagerDir = { id, dir: d };
     render();
   }
@@ -1146,14 +1518,18 @@ document.addEventListener('touchend', (e) => {
   touchX = null;
   if (!box || Math.abs(dx) < 42) return;
   const id = parseInt(box.dataset.card, 10);
-  const c = cards.find(x => x.sortOrder === id);
+  const en = !!box.dataset.en;
+  const c = en
+    ? enBoards.methods.find(x => x.sortOrder === id)
+    : cards.find(x => x.sortOrder === id);
   if (!c) return;
+  const pager = en ? state.enPager : state.pager;
   const exs = examplesOf(c);
   const d = dx < 0 ? 1 : -1;
-  let idx = (state.pager[id] || 0) + d;
+  let idx = (pager[id] || 0) + d;
   idx = Math.max(0, Math.min(exs.length - 1, idx));
-  if (idx !== (state.pager[id] || 0)) {
-    state.pager[id] = idx;
+  if (idx !== (pager[id] || 0)) {
+    pager[id] = idx;
     state.pagerDir = { id, dir: d };
     render();
   }
@@ -1197,15 +1573,44 @@ function bindSearch(inputEl, clearEl, otherInput, otherClear) {
 }
 
 /* ============ section mode switch （题型卡 | 公式定理 | 练一练） ============ */
+const MATH_BOARDS = [
+  { mode: 'cards', label: '题型卡' },
+  { mode: 'formulas', label: '公式定理' },
+  { mode: 'practice', label: '练一练' },
+];
+const EN_BOARDS = [
+  { mode: 'methods', label: '解题方法' },
+  { mode: 'grammar', label: '语法公式' },
+  { mode: 'writing', label: '写作套路' },
+];
 function syncModeSwitch() {
-  document.querySelectorAll('.mode-btn').forEach(b => {
-    b.classList.toggle('on', b.dataset.mode === state.mode);
+  const en = state.subject === 'english';
+  const boards = en ? EN_BOARDS : MATH_BOARDS;
+  const cur = en ? state.eMode : state.mode;
+  document.querySelectorAll('.mode-switch').forEach(sw => {
+    sw.querySelectorAll('.mode-btn').forEach((b, i) => {
+      b.dataset.mode = boards[i].mode;
+      b.textContent = boards[i].label;
+      b.classList.toggle('on', boards[i].mode === cur);
+    });
   });
-  const ph = state.mode === 'formulas' ? '搜索公式、定理、定义…' : '搜索题型、口诀、易错点…';
+  const ph = en
+    ? (state.eMode === 'methods' ? '搜索方法、口诀、易错点…'
+      : state.eMode === 'grammar' ? '搜索语法、结构、例句…' : '搜索模板、功能句…')
+    : (state.mode === 'formulas' ? '搜索公式、定理、定义…' : '搜索题型、口诀、易错点…');
   const si = $('#searchInput'); if (si) si.placeholder = ph;
   const sm = $('#searchInputM'); if (sm) sm.placeholder = ph;
 }
 function setMode(m) {
+  if (state.subject === 'english') {
+    if (state.eMode === m) return;
+    state.eMode = m;
+    state.chPickerOpen = false;
+    state.mPickerOpen = false;
+    syncModeSwitch();
+    render();
+    return;
+  }
   if (state.mode === m) return;
   if (state.selecting) exitSelect();
   state.mode = m;
@@ -4568,6 +4973,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.mode-btn').forEach(b => {
     b.addEventListener('click', () => setMode(b.dataset.mode));
   });
+  document.querySelectorAll('.subj-btn').forEach(b => {
+    b.addEventListener('click', () => setSubject(b.dataset.subject));
+  });
+  syncSubjectSwitch();
+  if (state.subject === 'english') loadEnglish();
   const printAll = () => { state.selected = new Set(cards.map(c => c.sortOrder)); enterPrint(); };
   $('#btnPrintAll').onclick = printAll;
   $('#btnPrintAllM').onclick = printAll;
