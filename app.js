@@ -123,8 +123,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    原用 UTC（toISOString），凌晨 0–8 点会记成前一天、「该复习了」
    也会早一天触发，全部改用与每日目标相同的 todayKey() 本地日期
    （旧存档日期字符串不变、照常显示）；题型卡搜索纳入固定套路
-   正文与前提条件，按方法关键词也能搜到卡 */
-const APP_VERSION = 'V3.5';
+   正文与前提条件，按方法关键词也能搜到卡，
+   V3.6 练一练控制区切换动画收敛到按钮本身：.practice 容器原带
+   fadeUp 入场动画，而每次点切换按钮（范围/真题方式/难度/自适应）
+   都会重建该节点，整张卡片跟着重播动画、看着别扭。去掉容器动画，
+   卡片切换时保持静止；新选中的按钮带一次性 just-on/just-off 类做
+   背景与文字色的轻过渡（重渲染下普通 transition 不会触发），
+   下拉展开与题目区动画不变 */
+const APP_VERSION = 'V3.6';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1750,9 +1756,10 @@ function adaptiveAfterGrade(holder, ok) {
   if (r.msg) holder.diffMsg = r.msg;
   savePracticeStats();
 }
-function adaptiveToggleHTML() {
+function adaptiveToggleHTML(justClass) {
   const on = practiceStats.adaptive.on;
   return '<button class="pill-toggle' + (on ? ' on' : '') +
+    (justClass ? ' ' + justClass : '') +
     '" data-adaptive-toggle aria-pressed="' + (on ? 'true' : 'false') +
     '" title="难度自适应：连对 3 题升中档，连错 2 题降基础">自适应</button>';
 }
@@ -1906,6 +1913,10 @@ const practice = {
   smart: null,         // 智能组卷/今日推荐 session {label,list,idx,results,phase}
   diffManual: false,   // manual difficulty pick pauses adaptation
   diffMsg: '',         // last adaptive switch notice
+  justSwitched: null,  // one-shot {kind, value} for the button colour
+                       // fade on the next render (V3.6); consumed and
+                       // cleared by renderPractice so later re-renders
+                       // (grading, hints…) never replay it
 };
 /* 真题 mode state: papers lazy-load from exams.json on first entry
    (kept out of data.json, which the daily sync regenerates); the
@@ -3934,6 +3945,13 @@ function examBlockHTML() {
 function renderPractice() {
   if (!practice.chapter && fChapters.length) practice.chapter = fChapters[0].name;
   if (!practice.cardTitle && cards.length) practice.cardTitle = cards[0].title;
+  /* one-shot switch feedback: only the render right after a control
+     tap carries it; cleared here whatever branch renders (V3.6) */
+  const justSwitched = practice.justSwitched;
+  practice.justSwitched = null;
+  const justOn = (kind, value) =>
+    justSwitched && justSwitched.kind === kind && justSwitched.value === value
+      ? ' just-on' : '';
   const content = $('#content');
   content.innerHTML = '';
   $('#emptyState').hidden = true;
@@ -3984,12 +4002,14 @@ function renderPractice() {
   h += '<div class="practice-controls">';
   h += '<div class="seg">' + [['random', '随机'], ['chapter', '按章节'], ['card', '按题型'], ['exam', '真题']]
     .map(([v, l]) => '<button class="seg-btn' + (practice.scope === v ? ' on' : '') +
+      justOn('scope', v) +
       '" data-scope="' + v + '">' + l + '</button>').join('') + '</div>';
   if (practice.scope === 'exam') {
     h += '<div class="seg seg-sm seg-ways">' +
       [['seq', '整卷顺序'], ['rand', '随机抽题'], ['pattern', '按题型'],
        ['chapter', '按章节'], ['mock', '模拟考']].map(([v, l]) =>
         '<button class="seg-btn' + (practice.examWay === v ? ' on' : '') +
+        justOn('way', v) +
         '" data-exam-way="' + v + '">' + l + '</button>').join('') + '</div>';
   }
   if (practice.scope === 'chapter') {
@@ -4039,8 +4059,10 @@ function renderPractice() {
   } else {
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (practice.difficulty === d ? ' on' : '') +
+        justOn('diff', d) +
         '" data-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
-      adaptiveToggleHTML() +
+      adaptiveToggleHTML(justSwitched && justSwitched.kind === 'adaptive'
+        ? (practiceStats.adaptive.on ? 'just-on' : 'just-off') : '') +
       '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
       (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
       (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
@@ -4261,6 +4283,7 @@ function onPracticeClick(ev) {
   if (ev.target.closest('[data-adaptive-toggle]')) {
     practiceStats.adaptive.on = !practiceStats.adaptive.on;
     practice.diffMsg = '';
+    practice.justSwitched = { kind: 'adaptive', value: practiceStats.adaptive.on };
     savePracticeStats();
     render();
     return;
@@ -4274,6 +4297,9 @@ function onPracticeClick(ev) {
   }
   const scopeBtn = ev.target.closest('[data-scope]');
   if (scopeBtn) {
+    if (scopeBtn.dataset.scope !== practice.scope) {
+      practice.justSwitched = { kind: 'scope', value: scopeBtn.dataset.scope };
+    }
     practice.scope = scopeBtn.dataset.scope;
     if (practice.scope === 'exam') loadExams();
     render();
@@ -4281,6 +4307,9 @@ function onPracticeClick(ev) {
   }
   const wayBtn = ev.target.closest('[data-exam-way]');
   if (wayBtn) {
+    if (wayBtn.dataset.examWay !== practice.examWay) {
+      practice.justSwitched = { kind: 'way', value: wayBtn.dataset.examWay };
+    }
     practice.examWay = wayBtn.dataset.examWay;
     if ((practice.examWay === 'seq' || practice.examWay === 'mock') &&
         practice.examYear === '全部年份') {
@@ -4334,6 +4363,9 @@ function onPracticeClick(ev) {
   }
   const diffBtn = ev.target.closest('[data-diff]');
   if (diffBtn) {
+    if (diffBtn.dataset.diff !== practice.difficulty) {
+      practice.justSwitched = { kind: 'diff', value: diffBtn.dataset.diff };
+    }
     practice.difficulty = diffBtn.dataset.diff;
     practice.diffManual = true; /* manual pick wins until next grade */
     practice.diffMsg = '';
