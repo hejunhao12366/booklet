@@ -169,6 +169,49 @@ body.mode-practice #statsRow{display:none !important;}
 .f-cell{flex:1 1 190px; min-width:0;}
 .f-note{margin-top:16px;}
 
+/* ---------- english entry typography (V4.2) ----------
+   Grammar / writing bodies are grouped into shallow blocks under a
+   bold section head (accent bar), lead-in labels （结构：/例：/标志词：)
+   are bold and coloured, template sentences stay bright with their
+   Chinese annotation muted, and ___ blanks are highlighted — no
+   english entry reads as one flat article. */
+.en-blocks{display:flex; flex-direction:column; gap:12px;}
+.en-block{
+  background:rgba(255,255,255,.025); border:1px solid var(--border);
+  border-radius:12px; padding:13px 16px 9px; overflow-wrap:break-word;
+}
+.en-h{
+  font-size:17px; font-weight:800; line-height:1.45;
+  border-left:3px solid var(--accent); padding-left:10px; margin:0 0 9px;
+}
+.en-subh{font-size:15.5px; font-weight:700; color:#ffb3b5; margin:2px 0 7px;}
+.en-row{margin:0 0 7px; line-height:1.8;}
+.en-block>.en-row:last-child{margin-bottom:4px;}
+.en-lab{font-weight:700; color:#ffb3b5;}
+.en-lab.struct{color:#ff8589;}
+.en-lab.ex{color:#e8b34b;}
+.en-lab.ans{color:#36b98a;}
+.en-pattern{font-weight:600;}
+.en-note{color:#d8d8de;}
+.en-en{color:var(--text);}
+.en-zh{color:var(--muted);}
+.en-ann{color:var(--muted); font-size:.94em; font-weight:400;}
+.en-blank{color:#ff8589; font-weight:700; letter-spacing:1px;}
+.en-exrow{margin-bottom:9px;}
+.en-opt{display:flex; align-items:flex-start; gap:10px; margin:0 0 6px 2px; line-height:1.7;}
+.en-optlet{
+  flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%;
+  background:#26262c; color:#ffb3b5; font-size:13px; font-weight:700; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.en-pit{display:flex; align-items:flex-start; gap:10px; margin:0 0 7px; line-height:1.8;}
+.en-pit:last-child{margin-bottom:0;}
+.en-pitnum{
+  flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%;
+  background:rgba(229,72,77,.18); color:#ffb3b5; font-size:13px; font-weight:700;
+  line-height:1; display:inline-flex; align-items:center; justify-content:center;
+}
+
 /* ---------- favorites & pins （收藏 / 置顶） ----------
    Icon-only toggles in the detail header (tablet) or at the top of an
    expanded card (phone): hollow star / grey pin when off, filled warm
