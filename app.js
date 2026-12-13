@@ -165,8 +165,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    V4.4 平板分栏顶部对齐（junhao：左右高度不一致）：两栏同为
    24px 顶距 + 40px 标题/信息行 + 12px 间隔，卡片上边缘与
    数学|英语切换器上边缘同在 76px，练一练控制卡与三段切换
-   上边缘对齐；只动 ≥768px 顶部 CSS，手机单列不受影响 */
-const APP_VERSION = 'V4.4';
+   上边缘对齐；只动 ≥768px 顶部 CSS，手机单列不受影响,
+   V4.5 练一练题目区填满 + 手写草稿区（junhao 方案 C）：平板题目卡
+   拉伸占满控制区下方剩余高度，题干在上、操作按钮贴底，中间是
+   canvas 草稿区（手指/触控笔 Pointer Events、笔压线宽、防误触、
+   清空/撤销）；笔迹按题目 timerKey 保存，整页重渲染（提示/看解析/
+   判分）重绘不丢、换题自动清空、看解析保留对照；手机草稿区
+   40vh 自然高度，同类题区只加草稿不拉伸，模拟考不动 */
+const APP_VERSION = 'V4.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1664,15 +1670,15 @@ function render() {
   const t = isTablet();
   if (lastTablet === null) lastTablet = t;
   buildNav();
-  if (state.subject === 'english') { renderEn(t); return; }
-  if (state.mode === 'practice') { renderPractice(); return; }
-  if (state.mode === 'formulas') {
+  if (state.subject === 'english') renderEn(t);
+  else if (state.mode === 'practice') renderPractice();
+  else if (state.mode === 'formulas') {
     if (t) renderFDetail();
     else renderFList();
-    return;
   }
-  if (t && !state.selecting) renderDetail();
+  else if (t && !state.selecting) renderDetail();
   else renderList();
+  initScratchPads();
 }
 window.addEventListener('resize', () => {
   const t = isTablet();
@@ -3055,16 +3061,154 @@ function quizProblemHTML(problem) {
   }
   return paras.map(line => '<p class="ex-block">' + fmt(line) + '</p>').join('');
 }
+/* ---- 手写草稿区 (V4.5, junhao 方案 C): the practice question card
+   stretches to fill the pane and the space under the problem is a
+   scratch canvas instead of an empty void. Strokes live in a small
+   per-question store keyed by the question's timerKey (unique per
+   draw / generate / redo), so the board's full re-renders (hint /
+   reveal / grade) redraw the ink instead of wiping it, a new
+   question starts blank, and the 解析 can be read against the
+   scratch work. Points are normalized to the canvas box, so resize
+   or folding the sidebar just rescales the ink. ---- */
+const scratchStore = new Map();
+function scratchStrokes(key) {
+  let s = scratchStore.get(key);
+  if (!s) {
+    s = [];
+    scratchStore.set(key, s);
+    while (scratchStore.size > 12) {
+      scratchStore.delete(scratchStore.keys().next().value);
+    }
+  }
+  return s;
+}
+function scratchHTML(key) {
+  return '<div class="scratch"><div class="scratch-head">' +
+    '<span class="scratch-title">草稿</span>' +
+    '<span class="scratch-tools">' +
+    '<button type="button" class="scratch-btn" data-scratch-undo>撤销</button>' +
+    '<button type="button" class="scratch-btn" data-scratch-clear>清空</button>' +
+    '</span></div>' +
+    '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas></div>';
+}
+function initScratchPads() {
+  document.querySelectorAll('canvas[data-scratch]').forEach(setupScratchCanvas);
+}
+function setupScratchCanvas(cv) {
+  if (cv.dataset.scratchReady) return;
+  cv.dataset.scratchReady = '1';
+  const strokes = scratchStrokes(cv.dataset.scratch);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, rect = null, active = null;
+  function seg(a, b) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.strokeStyle = '#e9e9ee';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.lineWidth = b[2];
+    ctx.moveTo(a[0] * W, a[1] * H);
+    ctx.lineTo(b[0] * W, b[1] * H);
+    ctx.stroke();
+  }
+  function redraw() {
+    if (!W || !H) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const st of strokes) {
+      const pts = st.pts;
+      if (pts.length === 1) seg(pts[0], pts[0]);
+      else for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i]);
+    }
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (Math.abs(r.width - W) < 0.5 && Math.abs(r.height - H) < 0.5) return;
+    W = r.width;
+    H = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    redraw();
+  }
+  function point(e) {
+    const w = e.pointerType === 'pen' && e.pressure > 0
+      ? 1.3 + e.pressure * 2.2 : 2.3;
+    return [
+      Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+      Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+      w,
+    ];
+  }
+  cv.addEventListener('pointerdown', (e) => {
+    if (active) {
+      /* palm landed first and the pen takes over: drop the touch
+         stroke; any other second pointer (palm while the pen is
+         down, second finger) is ignored — basic palm rejection */
+      if (e.pointerType === 'pen' && active.type !== 'pen') {
+        const i = strokes.indexOf(active.stroke);
+        if (i >= 0) strokes.splice(i, 1);
+        active = null;
+        redraw();
+      } else return;
+    }
+    e.preventDefault();
+    rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    const stroke = { pts: [point(e)] };
+    strokes.push(stroke);
+    active = { id: e.pointerId, type: e.pointerType, stroke };
+    seg(stroke.pts[0], stroke.pts[0]);
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!active || e.pointerId !== active.id) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    const pts = active.stroke.pts;
+    for (const ev of evs) {
+      const p = point(ev);
+      const prev = pts[pts.length - 1];
+      const dx = (p[0] - prev[0]) * W, dy = (p[1] - prev[1]) * H;
+      if (dx * dx + dy * dy < 0.8) continue;
+      pts.push(p);
+      seg(prev, p);
+    }
+  });
+  const endStroke = (e) => {
+    if (active && e.pointerId === active.id) active = null;
+  };
+  cv.addEventListener('pointerup', endStroke);
+  cv.addEventListener('pointercancel', endStroke);
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
+  /* writing must not toggle the card open/closed on the phone list */
+  cv.addEventListener('click', (e) => e.stopPropagation());
+  const wrap = cv.closest('.scratch');
+  if (wrap) {
+    wrap.querySelectorAll('[data-scratch-clear],[data-scratch-undo]')
+      .forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (btn.hasAttribute('data-scratch-clear')) strokes.length = 0;
+        else strokes.pop();
+        redraw();
+      }));
+  }
+  resize();
+  if (window.ResizeObserver) new window.ResizeObserver(resize).observe(cv);
+}
 function quizBlockHTML(quiz, ctx) {
   if (quiz.status === 'idle') return '';
+  const fill = ctx === 'practice' ? ' fill' : '';
   if (quiz.status === 'loading') {
-    return '<div class="quiz-box"><div class="quiz-loading">出题中<span class="quiz-dots">…</span></div></div>';
+    return '<div class="quiz-box' + fill + '"><div class="quiz-loading">出题中<span class="quiz-dots">…</span></div></div>';
   }
   if (quiz.status === 'error') {
-    return '<div class="quiz-box"><div class="quiz-error">' + esc(quiz.error) + '</div>' +
+    return '<div class="quiz-box' + fill + '"><div class="quiz-error">' + esc(quiz.error) + '</div>' +
       '<div class="quiz-actions"><button class="btn btn-ghost" data-ai-act="retry">重试</button></div></div>';
   }
-  let h = '<div class="quiz-box">';
+  let h = '<div class="quiz-box' + fill + '">';
   h += '<div class="quiz-head"><span class="quiz-tag">' + esc(quiz.tag) + '</span>' +
     '<span class="quiz-head-right">' +
     favStarHTML(quizFavEntry(quiz), 'data-ai-act="fav"') +
@@ -3072,24 +3216,28 @@ function quizBlockHTML(quiz, ctx) {
     '</span></div>';
   h += '<div class="quiz-problem">' + quizProblemHTML(quiz.problem) + '</div>';
   h += hintsHTML(quiz);
+  let actions = '';
   if (quiz.status === 'problem') {
-    h += '<div class="quiz-actions">' + hintButtonHTML(quiz, 'data-ai-act="hint"') +
+    actions = '<div class="quiz-actions">' + hintButtonHTML(quiz, 'data-ai-act="hint"') +
       '<button class="btn btn-accent" data-ai-act="reveal">看解析</button></div>';
   } else {
     h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
       '<div class="example-body">' + exampleBodyHTML(quiz.solution) + '</div></div>';
     if (quiz.status === 'revealed') {
-      h += '<div class="quiz-actions">' +
+      actions = '<div class="quiz-actions">' +
         '<button class="btn btn-accent" data-ai-act="ok">会了</button>' +
         '<button class="btn btn-ghost" data-ai-act="no">没会</button></div>';
     } else if (quiz.status === 'graded') {
-      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+      actions = '<div class="quiz-actions"><span class="quiz-graded">' +
         (quiz.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') + '</span>';
-      if (ctx === 'practice') h += '<button class="btn btn-accent" data-ai-act="next">下一题</button>';
-      h += '</div>';
+      if (ctx === 'practice') actions += '<button class="btn btn-accent" data-ai-act="next">下一题</button>';
+      actions += '</div>';
     }
   }
-  return h + '</div>';
+  /* scratch sits between the 解析 and the buttons: while solving it
+     is right under the problem, after reveal it stays for 对照 */
+  h += scratchHTML(quiz.timerKey || 'quiz');
+  return h + actions + '</div>';
 }
 
 /* ---- 整卷模拟考： 3 小时整卷，答题卡 + 存疑，交卷后解答题自评 ----
@@ -3966,7 +4114,7 @@ function favDetailHTML(f) {
 /* tablet: review view replaces the controls + quiz area in the right
    pane; the back link at the top always leads back to 出题 */
 function reviewHTML(w) {
-  return '<div class="quiz-box review-box">' +
+  return '<div class="quiz-box review-box fill">' +
     '<div class="review-head">' +
     '<button class="link-btn review-back" data-wrong-act="back">← 返回出题</button>' +
     '<span class="quiz-tag">' + esc(w.tag || w.chapter) +
@@ -3974,7 +4122,7 @@ function reviewHTML(w) {
     wrongDetailHTML(w) + '</div>';
 }
 function favReviewHTML(f) {
-  return '<div class="quiz-box review-box">' +
+  return '<div class="quiz-box review-box fill">' +
     '<div class="review-head">' +
     '<button class="link-btn review-back" data-fav-act="back">← 返回出题</button>' +
     '<span class="quiz-tag">★ ' + esc(f.tag || f.chapter) +
@@ -4188,7 +4336,7 @@ function smartDoneHTML() {
   const missCh = Object.keys(byCh)
     .filter(ch => byCh[ch].ok < byCh[ch].total)
     .sort((a, b) => (byCh[b].total - byCh[b].ok) - (byCh[a].total - byCh[a].ok));
-  let h = '<div class="quiz-box smart-done">' +
+  let h = '<div class="quiz-box smart-done fill">' +
     '<div class="smart-done-score">' + esc(sm.label) + '完成：对 ' + okCount +
     ' / ' + sm.results.length + ' 题</div>';
   h += Object.keys(byCh).map(ch =>
@@ -4420,7 +4568,7 @@ function judgeBannerHTML(correct, selfJudgePending) {
   return '';
 }
 function redoHTML(r) {
-  let h = '<div class="quiz-box review-box">';
+  let h = '<div class="quiz-box review-box fill">';
   h += '<div class="review-head">' +
     '<button class="link-btn review-back" data-redo-act="back">← 返回出题</button>' +
     '<span class="quiz-tag">错题重练 · ' + esc(r.tag) + '</span>' +
@@ -4432,13 +4580,14 @@ function redoHTML(r) {
   }
   if (r.qtype === '填空') h += fillInputHTML(r.fill, r.submitted, 'redo');
   h += hintsHTML(r);
+  let actions = '';
   if (!r.revealed) {
-    h += '<div class="quiz-actions">';
+    actions = '<div class="quiz-actions">';
     if (r.qtype === '选择' || r.qtype === '填空') {
-      h += '<button class="btn btn-accent" data-redo-act="submit">提交判分</button>';
+      actions += '<button class="btn btn-accent" data-redo-act="submit">提交判分</button>';
     }
-    h += hintButtonHTML(r, 'data-redo-act="hint"');
-    h += '<button class="btn ' +
+    actions += hintButtonHTML(r, 'data-redo-act="hint"');
+    actions += '<button class="btn ' +
       (r.qtype === '选择' || r.qtype === '填空' ? 'btn-ghost' : 'btn-accent') +
       '" data-redo-act="reveal">看答案与解析</button></div>';
   } else {
@@ -4451,28 +4600,29 @@ function redoHTML(r) {
         '<div class="example-body">' + exampleBodyHTML(r.solution) + '</div></div>';
     }
     if (r.selfJudgePending) {
-      h += '<div class="quiz-actions">' +
+      actions = '<div class="quiz-actions">' +
         '<button class="btn btn-accent" data-redo-act="self-ok">我对了（等价写法）</button>' +
         '<button class="btn btn-ghost" data-redo-act="self-no">我错了</button></div>';
     } else if (r.graded) {
-      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+      actions = '<div class="quiz-actions"><span class="quiz-graded">' +
         (r.graded === 'ok' ? '做对了，已移出错题本 ✓' : '还不对，留在错题本里，下次再练') +
         '</span><button class="btn btn-accent" data-redo-act="back">返回</button></div>';
     } else {
-      h += '<div class="quiz-actions">' +
+      actions = '<div class="quiz-actions">' +
         '<button class="btn btn-accent" data-redo-act="ok">会了，移出错题本</button>' +
         '<button class="btn btn-ghost" data-redo-act="no">没会，保留</button></div>';
     }
   }
-  return h + '</div>';
+  h += scratchHTML(r.timerKey);
+  return h + actions + '</div>';
 }
 /* ---- 真题 question area ---- */
 function examBlockHTML() {
   if (exam.loading) {
-    return '<div class="quiz-box"><div class="quiz-loading">真题加载中<span class="quiz-dots">…</span></div></div>';
+    return '<div class="quiz-box fill"><div class="quiz-loading">真题加载中<span class="quiz-dots">…</span></div></div>';
   }
   if (exam.error) {
-    return '<div class="quiz-box"><div class="quiz-error">' + esc(exam.error) + '</div>' +
+    return '<div class="quiz-box fill"><div class="quiz-error">' + esc(exam.error) + '</div>' +
       '<div class="quiz-actions"><button class="btn btn-ghost" data-exam-act="reload">重试</button></div></div>';
   }
   if (practice.examWay === 'mock') {
@@ -4485,11 +4635,11 @@ function examBlockHTML() {
       : practice.examWay === 'pattern' ? '选好题型，点「抽一道」开始'
       : practice.examWay === 'chapter' ? '选好章节，点「抽一道」开始'
       : '选好年份，点「抽一道」开始';
-    return '<div class="quiz-box"><div class="quiz-loading">' + tip + '</div></div>';
+    return '<div class="quiz-box fill"><div class="quiz-loading">' + tip + '</div></div>';
   }
   const { year, q } = exam.cur;
   const total = (exam.data.years.find(y => y.year === year) || { questions: [] }).questions.length;
-  let h = '<div class="quiz-box">';
+  let h = '<div class="quiz-box fill">';
   const pat = patternOf(q);
   const tagExtra = practice.smart
     ? esc(q.chapter) + (pat !== '其他' ? ' · ' + esc(pat) : '')
@@ -4508,13 +4658,14 @@ function examBlockHTML() {
   }
   if (q.type === '填空') h += fillInputHTML(exam.fill, exam.submitted, 'exam');
   h += hintsHTML(exam);
+  let actions = '';
   if (!exam.revealed) {
-    h += '<div class="quiz-actions">';
+    actions = '<div class="quiz-actions">';
     if (q.type === '选择' || q.type === '填空') {
-      h += '<button class="btn btn-accent" data-exam-act="submit">提交判分</button>';
+      actions += '<button class="btn btn-accent" data-exam-act="submit">提交判分</button>';
     }
-    h += hintButtonHTML(exam, 'data-exam-act="hint"');
-    h += '<button class="btn ' +
+    actions += hintButtonHTML(exam, 'data-exam-act="hint"');
+    actions += '<button class="btn ' +
       (q.type === '选择' || q.type === '填空' ? 'btn-ghost' : 'btn-accent') +
       '" data-exam-act="reveal">看答案与解析</button></div>';
   } else {
@@ -4533,22 +4684,24 @@ function examBlockHTML() {
         '填了 AI 的 API Key 后，这里会按固定套路生成分步解析（点右上角齿轮设置）。</div></div>';
     }
     if (exam.selfJudgePending) {
-      h += '<div class="quiz-actions">' +
+      actions = '<div class="quiz-actions">' +
         '<button class="btn btn-accent" data-exam-act="self-ok">我对了（等价写法）</button>' +
         '<button class="btn btn-ghost" data-exam-act="self-no">我错了</button></div>';
     } else if (exam.graded) {
-      h += '<div class="quiz-actions"><span class="quiz-graded">' +
+      actions = '<div class="quiz-actions"><span class="quiz-graded">' +
         (exam.wasGraded ? '这道刚才记过了'
           : exam.graded === 'ok' ? '记下了：会了 ✓' : '记下了：没会，已加入错题本') +
         '</span></div>';
     } else if (exam.gradedKeys.has(year + '-' + q.no)) {
-      h += '<div class="quiz-actions"><span class="quiz-graded">这道刚才记过了</span></div>';
+      actions = '<div class="quiz-actions"><span class="quiz-graded">这道刚才记过了</span></div>';
     } else {
-      h += '<div class="quiz-actions">' +
+      actions = '<div class="quiz-actions">' +
         '<button class="btn btn-accent" data-exam-act="ok">会了</button>' +
         '<button class="btn btn-ghost" data-exam-act="no">没会</button></div>';
     }
   }
+  h += scratchHTML(exam.timerKey);
+  h += actions;
   if (practice.examWay === 'seq' && !practice.smart) {
     h += '<div class="exam-nav">' +
       '<button class="btn btn-ghost" data-exam-act="prev"' + (q.no <= 1 ? ' disabled' : '') + '>上一题</button>' +
@@ -4571,7 +4724,9 @@ function renderPractice() {
   content.innerHTML = '';
   $('#emptyState').hidden = true;
   const el = document.createElement('div');
-  el.className = 'practice';
+  /* fill-board: tablet question card stretches to the pane bottom
+     (V4.5); the mock exam keeps its own layout untouched */
+  el.className = 'practice' + (practice.mock ? '' : ' fill-board');
   let h = '<div class="practice-head"><div class="practice-title">练一练</div>' +
     '<button class="gear-btn" data-ai-act="settings" aria-label="AI 出题设置" title="AI 出题设置">' +
     GEAR_SVG + '</button></div>';
