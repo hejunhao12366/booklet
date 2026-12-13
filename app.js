@@ -157,8 +157,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    例：/标志词：」等行首标签加粗上色、块与块浅底分组分隔；写作
    模板句加粗、中文注退灰、留空 ___ 高亮；方法卡例题的段落/题目/
    选项/答案行首标签突出、选项带字母徽章，易错点编号分行。数学侧
-   渲染不动，english.json 内容文字不改 */
-const APP_VERSION = 'V4.2';
+   渲染不动，english.json 内容文字不改，
+   V4.3 英语内容按名师公开技巧整理优化（刘晓燕/唐迟/田静/宋逸轩/
+   潘赟等，条数结构不变）：阅读串题干与六病排除、完形词性与情绪
+   方向、长难句去插入先主句、语法加判断法、写作每段总分总与
+   万能原因、句型组装 */
+const APP_VERSION = 'V4.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
