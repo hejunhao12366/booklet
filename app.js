@@ -147,8 +147,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    默认数学）；英语镜像数学三段——解题方法（方法卡，结构同题型卡）|
    语法公式（条目同公式手册）| 写作套路（模板条目），左栏列表+右栏
    详情、分组折叠、搜索、收藏置顶（与数学分开记）、左栏折叠全部
-   复用；英语数据独立 english.json 懒加载，不进 data.json */
-const APP_VERSION = 'V4.0';
+   复用；英语数据独立 english.json 懒加载，不进 data.json,
+   V4.1 每日自检小修：题型总述正文不再重复「题型总述：」前缀（渲染层
+   剥离，卡片数据不动）；例题翻页箭头提亮；章节掌握度章名不再截断；
+   搜索时统计行显示匹配数；搜索占位符去掉会被裁切的省略号；首屏加
+   加载提示；收藏星标去掉缩放动画（守 ≤200ms 无缩放规范） */
+const APP_VERSION = 'V4.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -450,7 +454,7 @@ async function load() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     DATA = await res.json();
   } catch (e) {
-    $('#content').innerHTML = '<div id="emptyState">数据加载失败：请确认 data.json 与本页在同一目录。</div>';
+    $('#content').innerHTML = '<div class="nav-empty">数据加载失败：请确认 data.json 与本页在同一目录。</div>';
     return;
   }
   cards = (DATA.cards || []).slice().sort((a, b) => a.sortOrder - b.sortOrder);
@@ -853,9 +857,15 @@ function exampleHTML(c, en) {
   }
   return h + '</div>';
 }
+/* card data's template field carries its own 「题型总述：」 lead-in;
+   the section label already says it, so strip the duplicate prefix
+   at render time (data.json / space content stay untouched) */
+function templateText(c) {
+  return String(c.template || '').replace(/^题型总述[:：]\s*/, '');
+}
 function cardBodyHTML(c) {
   let h = '';
-  h += sectionHTML('题型总述', fmt(c.template));
+  h += sectionHTML('题型总述', fmt(templateText(c)));
   h += sectionHTML('本质', fmt(c.essence));
   h += sectionHTML('题干特征', fmt(c.features));
   h += sectionHTML('固定套路', methodsHTML(c.methods));
@@ -929,7 +939,8 @@ function updateChrome() {
     const favEmpty = (sel.group === FAV_VIEW || sel.phoneGroup === FAV_VIEW) &&
       favCount(EN_MARK_MODE[board]) === 0;
     const unit = board === 'methods' ? '张' : '条';
-    st.textContent = '共 ' + items.length + ' ' + unit + ' · ' + groups.length + ' 组';
+    st.textContent = '共 ' + items.length + ' ' + unit + ' · ' + groups.length + ' 组' +
+      (state.query ? ' · 匹配 ' + items.filter(it => enMatches(board, it)).length + ' ' + unit : '');
     $('#emptyState').textContent = favEmpty ? '还没有收藏' : '没有找到匹配的内容。';
     $('#btnSelectMode').hidden = true;
     $('#selectTools').hidden = true;
@@ -952,7 +963,8 @@ function updateChrome() {
       (state.fPhoneChapter === FAV_VIEW || state.fChapter === FAV_VIEW) &&
       favCount('formulas') === 0);
   if (state.mode === 'formulas') {
-    st.textContent = '共 ' + formulas.length + ' 条 · ' + fChapters.length + ' 章';
+    st.textContent = '共 ' + formulas.length + ' 条 · ' + fChapters.length + ' 章' +
+      (state.query ? ' · 匹配 ' + formulas.filter(fMatchesQuery).length + ' 条' : '');
     $('#emptyState').textContent = favViewEmpty ? '还没有收藏' : '没有找到匹配的条目。';
     $('#btnSelectMode').hidden = true;
     $('#selectTools').hidden = true;
@@ -964,7 +976,8 @@ function updateChrome() {
     st.innerHTML = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章&nbsp;&nbsp;·&nbsp;&nbsp;已勾选 <span class="cnt">' +
       state.selected.size + '</span> 张待打印';
   } else {
-    st.textContent = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章';
+    st.textContent = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章' +
+      (state.query ? ' · 匹配 ' + cards.filter(matchesQuery).length + ' 张' : '');
   }
   $('#btnSelectMode').hidden = state.selecting;
   $('#selectTools').hidden = !state.selecting;
@@ -1310,7 +1323,7 @@ function buildEnNav() {
 }
 function enMethodBodyHTML(c) {
   let h = '';
-  h += sectionHTML('题型总述', fmt(c.template));
+  h += sectionHTML('题型总述', fmt(templateText(c)));
   h += sectionHTML('本质', fmt(c.essence));
   h += sectionHTML('题干特征', fmt(c.features));
   h += sectionHTML('固定套路', methodsHTML(c.methods));
@@ -1595,9 +1608,9 @@ function syncModeSwitch() {
     });
   });
   const ph = en
-    ? (state.eMode === 'methods' ? '搜索方法、口诀、易错点…'
-      : state.eMode === 'grammar' ? '搜索语法、结构、例句…' : '搜索模板、功能句…')
-    : (state.mode === 'formulas' ? '搜索公式、定理、定义…' : '搜索题型、口诀、易错点…');
+    ? (state.eMode === 'methods' ? '搜索方法、口诀、易错点'
+      : state.eMode === 'grammar' ? '搜索语法、结构、例句' : '搜索模板、功能句')
+    : (state.mode === 'formulas' ? '搜索公式、定理、定义' : '搜索题型、口诀、易错点');
   const si = $('#searchInput'); if (si) si.placeholder = ph;
   const sm = $('#searchInputM'); if (sm) sm.placeholder = ph;
 }
@@ -1700,7 +1713,7 @@ function buildPrint() {
     '<div class="ti"><span class="no">' + String(i + 1).padStart(2, '0') + '</span>' + esc(c.title) + '</div>').join('') + '</div>';
   sel.forEach((c, i) => {
     h += '<div class="bcard"><h3><span class="no">' + String(i + 1).padStart(2, '0') + '</span>' + esc(c.title) + '</h3>';
-    h += sectionHTML('题型总述', fmt(c.template));
+    h += sectionHTML('题型总述', fmt(templateText(c)));
     h += sectionHTML('本质', fmt(c.essence));
     h += sectionHTML('题干特征', fmt(c.features));
     h += sectionHTML('固定套路', methodsHTML(c.methods));
