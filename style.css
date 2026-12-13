@@ -718,6 +718,49 @@ body.selecting .ai-box{display:none;}
 .ai-gen-btn{padding:8px 16px;}
 .ai-box .quiz-box{margin-top:14px;}
 
+/* ---------- 手写草稿区 (V4.5, 方案 C) ----------
+   The question card fills the pane on tablet and the middle is a
+   scratch canvas; on phones the card keeps its natural height and
+   the canvas gets a fixed 40vh. Ink is light on the dark card. */
+.scratch{
+  margin-top:16px; display:flex; flex-direction:column; overflow:hidden;
+  border:1px dashed #34343d; border-radius:10px;
+  background:rgba(255,255,255,.015);
+}
+.scratch-head{display:flex; align-items:center; padding:5px 6px 0 12px;}
+.scratch-title{flex:1; color:var(--muted); font-size:13px; font-weight:600;}
+.scratch-tools{display:inline-flex; gap:2px;}
+.scratch-btn{
+  color:var(--muted); font-size:13.5px; padding:3px 9px; border-radius:7px;
+  transition:background .12s ease-out, color .12s ease-out;
+}
+.scratch-btn:active{background:var(--surface2); color:var(--text);}
+.scratch-canvas{
+  display:block; width:100%; height:40vh; min-height:220px; max-height:460px;
+  touch-action:none; cursor:crosshair;
+}
+/* card 同类题： scratch only, no stretch (space is tight) */
+.ai-box .scratch-canvas{height:230px; min-height:0;}
+@media (min-width:768px){
+  /* no bottom bar in practice mode: the board owns the full height */
+  body.mode-practice #main{padding-bottom:24px;}
+  .practice.fill-board{
+    display:flex; flex-direction:column;
+    min-height:calc(100vh - 48px);
+    min-height:calc(100dvh - 48px);
+  }
+  .practice.fill-board>.quiz-box.fill{
+    flex:1; display:flex; flex-direction:column;
+  }
+  .quiz-box.fill .scratch{flex:1; min-height:200px;}
+  .quiz-box.fill .scratch-canvas{flex:1; height:auto; min-height:150px; max-height:none;}
+  /* buttons pinned to the card bottom; padding keeps the gap when
+     a long 解析 makes the card grow past the viewport (page scrolls,
+     nothing is clipped) */
+  .quiz-box.fill .quiz-actions{margin-top:auto; padding-top:16px;}
+  .quiz-box.fill .quiz-loading{margin:auto;}
+}
+
 /* settings overlay */
 #aiSettings{
   position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.62);
