@@ -190,8 +190,6 @@ body.mode-practice #statsRow{display:none !important;}
 .mark-btn.fav.on svg path{fill:currentColor; stroke:none;}
 .mark-btn.pin svg path{fill:currentColor;}
 .mark-btn.pin.on{color:var(--accent);}
-.mark-btn.pop svg{animation:markPop .18s ease-out;}
-@keyframes markPop{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
 .mark-badges{display:inline-flex; align-items:center; gap:3px; flex:none;}
 .mark-badge{display:inline-flex; flex:none;}
 .mark-badge svg{width:14px; height:14px; display:block;}
@@ -309,7 +307,7 @@ body.selecting .card-check{display:block;}
 .example-body.slide-next{animation:exNext .18s ease-out both;}
 .example-body.slide-prev{animation:exPrev .18s ease-out both;}
 .pager-nav{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
-.pager-arrow{color:#6d6d76; font-size:26px; line-height:1; padding:2px 14px;}
+.pager-arrow{color:var(--muted); font-size:26px; line-height:1; padding:2px 14px;}
 .pager-arrow:active{color:var(--text);}
 .pager-dots{display:flex; gap:6px; align-items:center;}
 .dot{width:7px; height:7px; border-radius:99px; background:#3d3d45; transition:width .14s ease-out, background .14s ease-out;}
@@ -868,7 +866,7 @@ body.selecting .ai-box{display:none;}
 .analysis-sub{font-size:12.5px; font-weight:600; color:var(--muted); margin:8px 2px 2px;}
 .analysis-list{padding-top:4px;}
 .rate-row{display:flex; align-items:center; gap:8px; padding:3px 2px; font-size:13.5px;}
-.rate-name{flex:0 1 96px; min-width:0; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.rate-name{flex:0 1 132px; min-width:0; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .rate-track{flex:1; min-width:24px; height:7px; border-radius:99px; background:var(--surface2); overflow:hidden;}
 .rate-fill{display:block; height:100%; border-radius:99px; background:#36b98a; transition:width .18s ease-out;}
 .rate-fill.low{background:var(--accent);}
