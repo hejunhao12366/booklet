@@ -151,8 +151,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    V4.1 每日自检小修：题型总述正文不再重复「题型总述：」前缀（渲染层
    剥离，卡片数据不动）；例题翻页箭头提亮；章节掌握度章名不再截断；
    搜索时统计行显示匹配数；搜索占位符去掉会被裁切的省略号；首屏加
-   加载提示；收藏星标去掉缩放动画（守 ≤200ms 无缩放规范） */
-const APP_VERSION = 'V4.1';
+   加载提示；收藏星标去掉缩放动画（守 ≤200ms 无缩放规范）,
+   V4.2 英语内容排版落实分块标识（junhao 批评语法条目正文平铺如长
+   文章）：渲染层逐行分类——小节头成加粗标题（红竖条）、「结构：/
+   例：/标志词：」等行首标签加粗上色、块与块浅底分组分隔；写作
+   模板句加粗、中文注退灰、留空 ___ 高亮；方法卡例题的段落/题目/
+   选项/答案行首标签突出、选项带字母徽章，易错点编号分行。数学侧
+   渲染不动，english.json 内容文字不改 */
+const APP_VERSION = 'V4.2';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -612,6 +618,188 @@ function formulaBodyHTML(f, condLabel) {
   return h;
 }
 
+/* ============ english typography (V4.2) ============
+   junhao's standing rule (math 例题分块 V1.8 / 提示特显 V1.9 / 公式
+   一条一行 V2.1): no entry body may read as one flat article — every
+   sub-section head must be visibly marked, lead-in labels （结构：/
+   例：/标志词：…) must stand out, blocks must be clearly separated.
+   English grammar/writing bodies are stored as plain lines, so the
+   renderer classifies each line (head / label row / pattern row /
+   note row) and groups rows under their head into shallow blocks.
+   Content text in english.json is untouched. */
+function enInline(s) {
+  return fmt(s).replace(/_{2,}/g, '<span class="en-blank">___</span>');
+}
+/* One text run with quiet structure: a trailing （…）annotation goes
+   muted, and an English sentence followed by its Chinese gloss keeps
+   the English bright and the gloss muted. */
+function enTextHTML(s) {
+  let t = String(s == null ? '' : s).trim();
+  let ann = '';
+  const am = t.match(/^([\s\S]*?)（([^（）]*)）$/);
+  if (am && am[1].trim()) { t = am[1].trim(); ann = am[2]; }
+  let h;
+  const gm = t.match(/^([\x20-\x7e—]+[.!?])\s+([一-鿿][\s\S]*)$/);
+  if (gm) {
+    h = '<span class="en-en">' + enInline(gm[1]) + '</span> ' +
+      '<span class="en-zh">' + enInline(gm[2]) + '</span>';
+  } else {
+    h = enInline(t);
+  }
+  if (ann) h += '<span class="en-ann">（' + enInline(ann) + '）</span>';
+  return h;
+}
+const EN_LABEL_RE = /^([^，。；、：:（(]{1,20})[:：]\s*(\S[\s\S]*)$/;
+function enClassify(line) {
+  const l = line.trim();
+  /* 框架： / 模板一（感谢信）： / 上升： — a short line ending in a
+     colon is a section head */
+  if (/[:：]$/.test(l) && l.length <= 26 && !l.includes('。')) {
+    return { kind: 'head', text: l.replace(/[:：]$/, '') };
+  }
+  const m = l.match(EN_LABEL_RE);
+  if (m) {
+    const pre = m[1].trim();
+    if (/[一-鿿]/.test(pre) ||
+        /^(it|this|that|they\/them|that\/those|one|itself|can\/could|may\/might|must|should\/ought to|Time|Place|Present)$/.test(pre) ||
+        (/^[A-Za-z][A-Za-z /+']{1,18}$/.test(pre) && /[一-鿿]/.test(m[2]))) {
+      return { kind: 'label', label: pre, text: m[2].trim() };
+    }
+  }
+  if (/[。！？]$/.test(l) && /[一-鿿]/.test(l) && !/^[A-Za-z]/.test(l)) {
+    return { kind: 'note', text: l };
+  }
+  /* English pattern / template sentence lines (when = 时间…,
+     remember to do = …, Dear ___ ,…, when/while/as…) */
+  if (!/[一-鿿]/.test(l) || /^[A-Za-z_]/.test(l)) {
+    return { kind: 'pattern', text: l };
+  }
+  /* a short Chinese phrase with no label colon is a section head
+     （经常、习惯、客观真理 / 将要发生 / 作主语 …) */
+  return { kind: 'head', text: l };
+}
+function enRowHTML(r) {
+  if (r.kind === 'subhead') {
+    return '<div class="en-subh">' + enInline(r.text) + '</div>';
+  }
+  if (r.kind === 'label') {
+    const cls = r.label === '例' ? 'en-lab ex'
+      : (r.label === '结构' || r.label === '核心公式' || r.label === '共同骨架')
+        ? 'en-lab struct' : 'en-lab';
+    return '<p class="en-row"><span class="' + cls + '">' + esc(r.label) + '：</span>' +
+      '<span class="en-rowtext">' + enTextHTML(r.text) + '</span></p>';
+  }
+  if (r.kind === 'pattern') {
+    return '<p class="en-row en-pattern">' + enTextHTML(r.text) + '</p>';
+  }
+  return '<p class="en-row en-note">' + enTextHTML(r.text) + '</p>';
+}
+/* Grammar / writing entry body: heads open a block, rows group under
+   it; a head immediately after another head (框架：→ 第一段…：,
+   当名词用… → 作主语） becomes a sub-head inside the block instead of
+   an empty block of its own. 使用场合 keeps its section label and
+   易错 keeps the gold callout, with the mark de-duplicated. */
+function enEntryBodyHTML(it, condLabel) {
+  const lines = String(it.body || '').split('\n')
+    .map(s => s.trim()).filter(Boolean);
+  const blocks = [];
+  let cur = null;
+  const open = (head) => { cur = { head: head || '', rows: [] }; blocks.push(cur); };
+  for (const line of lines) {
+    const c = enClassify(line);
+    if (c.kind === 'head') {
+      if (cur && cur.head && !cur.rows.length) {
+        cur.rows.push({ kind: 'subhead', text: c.text });
+      } else {
+        open(c.text);
+      }
+      continue;
+    }
+    if (!cur) open('');
+    cur.rows.push(c);
+  }
+  let h = '<div class="en-blocks">' + blocks.map(b => {
+    let bh = '<div class="en-block">';
+    if (b.head) bh += '<div class="en-h">' + enInline(b.head) + '</div>';
+    bh += b.rows.map(enRowHTML).join('');
+    return bh + '</div>';
+  }).join('') + '</div>';
+  if (it.conditions) {
+    h += sectionHTML(condLabel || '使用场合', enParaHTML(it.conditions));
+  }
+  if (it.note) {
+    const note = String(it.note).trim();
+    const warn = /^易错[:：]/.test(note);
+    h += '<div class="ex-hint f-note"><span class="hint-mark">' +
+      (warn ? '易错：' : '备注：') + '</span>' +
+      enInline(note.replace(/^易错[:：]\s*/, '')) + '</div>';
+  }
+  return h;
+}
+/* A prose field （题干特征 / 本质 / 使用场合…): a lead-in label
+   （题干常见问法：/ 识别信号：/ 把握程度：…) is bolded and coloured,
+   and 识别信号 starts its own row instead of trailing the paragraph. */
+function enParaHTML(text) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  return t.split(/(?=识别信号[:：])/).map(p => {
+    const s = p.trim();
+    const m = s.match(/^([^，。；、：:（(]{2,12})[:：]([\s\S]+)$/);
+    if (m && /[一-鿿]/.test(m[1])) {
+      return '<p class="en-row"><span class="en-lab">' + esc(m[1].trim()) + '：</span>' +
+        '<span class="en-rowtext">' + enTextHTML(m[2].trim()) + '</span></p>';
+    }
+    return '<p class="en-row">' + enTextHTML(s) + '</p>';
+  }).join('');
+}
+/* 易错点 stored as 1. …。2. …。3. … — one numbered row each, never
+   one running paragraph. */
+function enPitfallsHTML(text) {
+  const t = String(text || '').trim();
+  const parts = t.split(/(?=\d+[.、]\s)/).filter(s => s.trim());
+  if (parts.length < 2) return enParaHTML(t);
+  return parts.map(p => {
+    const m = p.trim().match(/^(\d+)[.、]\s*([\s\S]*)$/);
+    return '<p class="en-pit"><span class="en-pitnum">' + m[1] + '</span>' +
+      '<span class="en-rowtext">' + enTextHTML(m[2].trim()) + '</span></p>';
+  }).join('');
+}
+/* English method-card example body: 段落/题目/答案 lead-ins get the
+   same label treatment, options get letter badges, steps keep the
+   red step tags and 套路/注意/记住 keep the gold callout — the same
+   standard as the math example blocks. */
+function enExampleBodyHTML(body) {
+  const lines = String(body || '').split('\n')
+    .map(s => s.trim()).filter(Boolean);
+  return lines.map(line => {
+    let m;
+    if ((m = line.match(/^(第[一二三四五]步)[:：]\s*([\s\S]*)$/))) {
+      return '<p class="ex-block ex-step"><span class="ex-tag">' + m[1] + '</span>' +
+        '<span class="ex-text">' + enTextHTML(m[2]) + '</span></p>';
+    }
+    if ((m = line.match(/^自检[:：]\s*([\s\S]*)$/))) {
+      return '<p class="ex-block ex-check"><span class="ex-tag check">自检</span>' +
+        '<span class="ex-text">' + enTextHTML(m[1]) + '</span></p>';
+    }
+    if ((m = line.match(/^(套路|注意|记住)[:：]\s*([\s\S]*)$/))) {
+      return '<div class="ex-hint"><span class="hint-mark">' + m[1] + '：</span>' +
+        enTextHTML(m[2]) + '</div>';
+    }
+    if ((m = line.match(/^([A-D])[.、]\s*([\s\S]*)$/))) {
+      return '<p class="en-opt"><span class="en-optlet">' + m[1] + '</span>' +
+        '<span class="en-rowtext">' + enTextHTML(m[2]) + '</span></p>';
+    }
+    if ((m = line.match(/^(段落|原句|中文大意|题目|答案|参考译文|答案大意)[:：]\s*([\s\S]*)$/))) {
+      const cls = (m[1] === '答案' || m[1] === '参考译文' || m[1] === '答案大意')
+        ? 'en-lab ans' : 'en-lab';
+      const tcls = m[1] === '中文大意' ? 'en-rowtext en-zh' : 'en-rowtext';
+      return '<p class="en-row en-exrow"><span class="' + cls + '">' + m[1] + '：</span>' +
+        '<span class="' + tcls + '">' + enTextHTML(m[2]) + '</span></p>';
+    }
+    return '<p class="ex-block">' + enTextHTML(line) + '</p>';
+  }).join('');
+}
+
 /* ============ nav (sidebar: chapter picker + card list; phone: picker) ============ */
 /* Collapsible chapter picker, shared by the sidebar (tablet) and the top
    bar (phone) in both modes: collapsed it is a single quiet row — the
@@ -847,7 +1035,8 @@ function exampleHTML(c, en) {
       cls += ' active';
       if (dir) cls += dir > 0 ? ' slide-next' : ' slide-prev';
     }
-    h += '<div class="' + cls + '">' + exampleBodyHTML(e.body) + '</div>';
+    h += '<div class="' + cls + '">' +
+      (en ? enExampleBodyHTML(e.body) : exampleBodyHTML(e.body)) + '</div>';
   });
   h += '</div>';
   if (exs.length > 1) {
@@ -1323,20 +1512,20 @@ function buildEnNav() {
 }
 function enMethodBodyHTML(c) {
   let h = '';
-  h += sectionHTML('题型总述', fmt(templateText(c)));
-  h += sectionHTML('本质', fmt(c.essence));
-  h += sectionHTML('题干特征', fmt(c.features));
+  h += sectionHTML('题型总述', enParaHTML(templateText(c)));
+  h += sectionHTML('本质', enParaHTML(c.essence));
+  h += sectionHTML('题干特征', enParaHTML(c.features));
   h += sectionHTML('固定套路', methodsHTML(c.methods));
-  if (c.preconditions) h += sectionHTML('前提条件', fmt(c.preconditions));
+  if (c.preconditions) h += sectionHTML('前提条件', enParaHTML(c.preconditions));
   h += sectionHTML('例题', exampleHTML(c, true));
-  h += sectionHTML('易错点', fmt(c.pitfalls), 'warn');
+  h += sectionHTML('易错点', enPitfallsHTML(c.pitfalls), 'warn');
   h += '<div class="sec"><div class="sec-label">口诀</div><div class="mnemonic-banner">' + fmt(c.mnemonic) + '</div></div>';
   return h;
 }
 function enBodyHTML(board, it) {
   return board === 'methods'
     ? enMethodBodyHTML(it)
-    : formulaBodyHTML(it, EN_COND_LABEL[board]);
+    : enEntryBodyHTML(it, EN_COND_LABEL[board]);
 }
 function renderEn(t) {
   const board = state.eMode;
