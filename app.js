@@ -161,8 +161,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    V4.3 英语内容按名师公开技巧整理优化（刘晓燕/唐迟/田静/宋逸轩/
    潘赟等，条数结构不变）：阅读串题干与六病排除、完形词性与情绪
    方向、长难句去插入先主句、语法加判断法、写作每段总分总与
-   万能原因、句型组装 */
-const APP_VERSION = 'V4.3';
+   万能原因、句型组装,
+   V4.4 平板分栏顶部对齐（junhao：左右高度不一致）：两栏同为
+   24px 顶距 + 40px 标题/信息行 + 12px 间隔，卡片上边缘与
+   数学|英语切换器上边缘同在 76px，练一练控制卡与三段切换
+   上边缘对齐；只动 ≥768px 顶部 CSS，手机单列不受影响 */
+const APP_VERSION = 'V4.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
