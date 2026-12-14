@@ -175,8 +175,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    V4.6 每日自检（2026-12-14）：实点走查数学三段+英语三段全通过、
    无原始 LaTeX 泄漏；练一练「自适应」开关开启色由红改绿，与难度
    选中红区分、不再像双选；英语每日优化 3 条（主谓一致三原则+判断
-   三步、道歉信审题与任务三点、小标题转折后是重点），条数结构不变 */
-const APP_VERSION = 'V4.6';
+   三步、道歉信审题与任务三点、小标题转折后是重点），条数结构不变,
+   V4.7 草稿区放大 + 可折叠（junhao 平板实测：太小、有时用不上）：
+   平板练一练放宽到 1020px、题目卡内边距收窄、草稿贴近卡片边缘
+   并 flex 吃满剩余高度，手机 45dvh、同类题加高；点头部整行折叠/
+   展开（只剩细栏、撤销清空隐藏），折叠状态记 localStorage，
+   笔迹跨折叠与旋转保留重绘 */
+const APP_VERSION = 'V4.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -3075,6 +3080,30 @@ function quizProblemHTML(problem) {
    scratch work. Points are normalized to the canvas box, so resize
    or folding the sidebar just rescales the ink. ---- */
 const scratchStore = new Map();
+/* V4.7: one remembered fold state for every scratch pad — junhao
+   sometimes does not need it, so a folded pad stays folded across
+   questions and visits until he opens it again. */
+const SCRATCH_COLLAPSED_KEY = 'zhaozhao.scratchCollapsed.v1';
+let scratchCollapsed = false;
+try { scratchCollapsed = localStorage.getItem(SCRATCH_COLLAPSED_KEY) === '1'; }
+catch (e) { /* start expanded */ }
+function setScratchCollapsed(collapsed) {
+  scratchCollapsed = !!collapsed;
+  try {
+    localStorage.setItem(SCRATCH_COLLAPSED_KEY, scratchCollapsed ? '1' : '0');
+  } catch (e) { /* won't persist */ }
+  document.querySelectorAll('.scratch').forEach(wrap => {
+    wrap.classList.toggle('collapsed', scratchCollapsed);
+    const toggle = wrap.querySelector('[data-scratch-toggle]');
+    if (toggle) toggle.setAttribute('aria-expanded', String(!scratchCollapsed));
+    const cv = wrap.querySelector('canvas[data-scratch]');
+    /* the ResizeObserver redraws through the height animation; one
+       forced pass after expanding also covers same-size restores */
+    if (cv && cv._scratchResize && !scratchCollapsed) {
+      requestAnimationFrame(() => cv._scratchResize(true));
+    }
+  });
+}
 function scratchStrokes(key) {
   let s = scratchStore.get(key);
   if (!s) {
@@ -3087,13 +3116,19 @@ function scratchStrokes(key) {
   return s;
 }
 function scratchHTML(key) {
-  return '<div class="scratch"><div class="scratch-head">' +
+  return '<div class="scratch' + (scratchCollapsed ? ' collapsed' : '') + '">' +
+    '<div class="scratch-head">' +
+    '<button type="button" class="scratch-toggle" data-scratch-toggle ' +
+    'aria-expanded="' + String(!scratchCollapsed) + '" aria-label="折叠或展开草稿区">' +
     '<span class="scratch-title">草稿</span>' +
+    '<span class="scratch-chev" aria-hidden="true">›</span></button>' +
     '<span class="scratch-tools">' +
     '<button type="button" class="scratch-btn" data-scratch-undo>撤销</button>' +
     '<button type="button" class="scratch-btn" data-scratch-clear>清空</button>' +
     '</span></div>' +
-    '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas></div>';
+    '<div class="scratch-body">' +
+    '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas>' +
+    '</div></div>';
 }
 function initScratchPads() {
   document.querySelectorAll('canvas[data-scratch]').forEach(setupScratchCanvas);
@@ -3125,10 +3160,11 @@ function setupScratchCanvas(cv) {
       else for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i]);
     }
   }
-  function resize() {
+  function resize(force) {
     const r = cv.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    if (Math.abs(r.width - W) < 0.5 && Math.abs(r.height - H) < 0.5) return;
+    if (!force && Math.abs(r.width - W) < 0.5 &&
+        Math.abs(r.height - H) < 0.5) return;
     W = r.width;
     H = r.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -3136,6 +3172,7 @@ function setupScratchCanvas(cv) {
     cv.height = Math.round(H * dpr);
     redraw();
   }
+  cv._scratchResize = resize;
   function point(e) {
     const w = e.pointerType === 'pen' && e.pressure > 0
       ? 1.3 + e.pressure * 2.2 : 2.3;
@@ -3190,6 +3227,14 @@ function setupScratchCanvas(cv) {
   cv.addEventListener('click', (e) => e.stopPropagation());
   const wrap = cv.closest('.scratch');
   if (wrap) {
+    const head = wrap.querySelector('.scratch-head');
+    if (head) head.addEventListener('click', (e) => {
+      /* whole head row toggles; undo/clear keep their own action */
+      if (e.target.closest('[data-scratch-clear],[data-scratch-undo]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setScratchCollapsed(!scratchCollapsed);
+    });
     wrap.querySelectorAll('[data-scratch-clear],[data-scratch-undo]')
       .forEach(btn => btn.addEventListener('click', (e) => {
         e.preventDefault();
