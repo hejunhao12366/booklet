@@ -427,6 +427,14 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
   from{background:var(--accent); color:#fff; border-color:var(--accent);}
   to{background:var(--surface2); color:var(--muted); border-color:var(--border);}
 }
+@keyframes pillOn{
+  from{background:var(--surface2); color:var(--muted); border-color:var(--border);}
+  to{background:#178a63; color:#fff; border-color:#178a63;}
+}
+@keyframes pillOff{
+  from{background:#178a63; color:#fff; border-color:#178a63;}
+  to{background:var(--surface2); color:var(--muted); border-color:var(--border);}
+}
 
 /* ---------- sidebar layout: tablet & desktop (left: chapter's card list / right: card detail) ---------- */
 @media (min-width:768px){
@@ -550,8 +558,8 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
    feedback lives on the buttons (.just-on/.just-off) only. */
 .practice{max-width:760px; margin:0 auto;}
 .practice-controls .seg-btn.just-on{animation:segOn .14s ease-out both;}
-.practice-controls .pill-toggle.just-on{animation:segOn .14s ease-out both;}
-.practice-controls .pill-toggle.just-off{animation:segOff .14s ease-out both;}
+.practice-controls .pill-toggle.just-on{animation:pillOn .14s ease-out both;}
+.practice-controls .pill-toggle.just-off{animation:pillOff .14s ease-out both;}
 .practice-head{display:flex; align-items:center; gap:12px; margin-top:6px;}
 .practice-title{flex:1; font-size:24px; font-weight:700;}
 .gear-btn{
@@ -1004,6 +1012,8 @@ body.selecting .ai-box{display:none;}
   color:var(--muted); border:1px solid var(--border); background:var(--surface2);
   transition:background .12s ease-out, color .12s ease-out, border-color .12s ease-out;
 }
-.pill-toggle.on{color:#fff; background:var(--accent); border-color:var(--accent);}
+/* adaptive is an on/off switch, not a difficulty choice: green when on
+   so it never reads as a second red selection next to 基础/中档 (V4.6) */
+.pill-toggle.on{color:#fff; background:#178a63; border-color:#178a63;}
 .diff-msg{color:#e8b34b; font-size:13.5px; padding:0 2px;}
 .ai-box .diff-msg{margin-top:8px;}
