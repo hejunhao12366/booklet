@@ -293,10 +293,10 @@
       "features": "英语二新题型另一常见形式：若干段落配小标题，选项多于段落数。标题多为名词短语或简短句。",
       "group": "新题型",
       "id": "m13",
-      "methods": "1. 只读每段首句和末句，写下本段关键词（首选）\n2. 先配最确定的段落，配掉的标题划掉，剩下的范围越来越小\n3. 标题里含本段高频词的优先\n4. 太窄（只说一个例子）和太宽（整篇主题）的排除",
-      "mnemonic": "读首尾，抓高频，太窄太宽都排除。",
-      "pitfalls": "1. 拿例子细节当标题。2. 标题太宽，能套到任何一段。3. 每段都纠结，不先配确定的。",
-      "preconditions": "段落首句是例子时看段尾总结句；标题与段落感情色彩要一致。",
+      "methods": "1. 只读每段首句和末句，写下本段关键词（首选）\n2. 段中出现 but / however，重点在转折后面，标题跟转折后的意思走\n3. 先配最确定的段落，配掉的标题划掉，剩下的范围越来越小\n4. 标题常是段落主旨的同义改写，换个说法但意思对上就选\n5. 太窄（只说一个例子）和太宽（整篇主题）的排除",
+      "mnemonic": "读首尾，抓高频，转折看后面，太窄太宽都排除。",
+      "pitfalls": "1. 拿例子细节当标题。2. 标题太宽，能套到任何一段。3. 每段都纠结，不先配确定的。4. 只看段首不看转折，but 后面的才是本段重点。",
+      "preconditions": "段落首句是例子时看段尾总结句；标题与段落感情色彩要一致。标题里有段落高频词是加分信号，但原词照搬、只对上一个细节的标题要小心。",
       "sortOrder": 13,
       "template": "给每段配一个小标题，或给段落选最佳概括。考段落主旨的快速抓取。",
       "title": "新题型小标题"
@@ -590,12 +590,12 @@
       "title": "省略与反意疑问句"
     },
     {
-      "body": "核心：谓语动词随主语单复数变\n单数主语 + 动词单数（is/has/动词+s）\n复数主语 + 动词复数（are/have/动词原形）\n谓语随最近的主语变\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n谓语随前面主语变\nwith / as well as / together with / except\n例：The teacher, with his students, is coming. 老师带着学生来了。\nnews / maths / physics；不定式、动名词作主语\n例：The news is good. 这消息很好。\nfamily/team 作整体单数，作个体复数\n例：My family is big. 我的家很大。\na number of + 复数名词 + 复数动词\nthe number of + 复数名词 + 单数动词",
+      "body": "判断三步\n第一步：圈出谓语动词，向前找真正的主语\n第二步：括掉 of 短语、with 短语、定语从句等修饰，它们不决定单复数\n第三步：按下面三原则定单复数\n三原则\n语法一致：单数主语用单数谓语，复数主语用复数谓语\n意义一致：看实际意思，形式单数、意思复数就用复数\n就近一致：谓语跟离它最近的主语走\n就近一致的标志\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n例：There are two books on the desk. 桌上有两本书。\n谓语随前面主语变\nwith / as well as / together with / except 后面跟谁都不算数\n例：The teacher, with his students, is coming. 老师带着学生来了。\n例：The list of names is long. 名单很长。（主语是 list，不是 names）\n固定单数\nnews / maths / physics 形式像复数，谓语用单数\n作主语用单数：不定式、动名词、从句\neach / every / one of + 复数名词，谓语仍用单数\n例：The news is good. 这消息很好。\n集合名词看意思\nfamily / team 作整体用单数，指成员用复数\n例：My family is big. 我的家很大。\na number of 与 the number of\na number of + 复数名词 + 复数动词（许多……）\nthe number of + 复数名词 + 单数动词（……的数量）\nand 连接\nand 连接两个主语，一般用复数\n例：Tom and Jerry are friends. 汤姆和杰瑞是朋友。",
       "category": "规则",
-      "conditions": "长主语先找核心名词：划掉介词短语、定语从句等修饰，剩下的主语决定谓语单复数。",
+      "conditions": "长主语先找核心名词：划掉介词短语、定语从句等修饰，剩下的主语决定谓语单复数。阅读里反过来用：谓语和哪个名词单复数对得上，哪个就是句子主干。",
       "group": "词法与一致",
       "id": "g25",
-      "note": "易错：each/every/one of 后接复数名词时，谓语仍用单数。",
+      "note": "易错：离谓语最近的名词不一定是主语，如 The list of names is long，names 离得近但主语是 list。",
       "sortOrder": 25,
       "title": "主谓一致"
     },
@@ -676,8 +676,8 @@
       "group": "小作文",
       "category": "模板",
       "title": "道歉信",
-      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n替换说明：\n顺序固定：道歉 → 原因 → 补救，三步缺一不可。\n原因只写一句，简单可信即可，不要编太长。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）",
-      "conditions": "英语二小作文约 100 词；迟到、爽约、弄坏东西、无法赴约等。",
+      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n审题先行：\n题目没说收到对方来信，就是主动写信，不要套「感谢您的来信」开头。\n任务三点缺一不可：道歉 → 原因 → 补救，写完逐点打勾。\n替换说明：\n原因只写一句，简单可信即可，不要编太长。\n结尾选一句收尾就够，不要把道歉句堆三遍。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）\nI am sorry for any inconvenience caused.（给您添麻烦了，很抱歉）\nIf that time does not suit you, please let me know.（改约时用：时间不合适请告诉我）",
+      "conditions": "英语二小作文约 100 词；迟到、爽约、弄坏东西、无法赴约等。先审题：是回信还是主动写信，开头句别套错。",
       "note": "apologize for 后面接名词或动词 -ing，如 apologize for being late。",
       "sortOrder": 3
     },
