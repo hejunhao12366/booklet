@@ -171,8 +171,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    canvas 草稿区（手指/触控笔 Pointer Events、笔压线宽、防误触、
    清空/撤销）；笔迹按题目 timerKey 保存，整页重渲染（提示/看解析/
    判分）重绘不丢、换题自动清空、看解析保留对照；手机草稿区
-   40vh 自然高度，同类题区只加草稿不拉伸，模拟考不动 */
-const APP_VERSION = 'V4.5';
+   40vh 自然高度，同类题区只加草稿不拉伸，模拟考不动,
+   V4.6 每日自检（2026-12-14）：实点走查数学三段+英语三段全通过、
+   无原始 LaTeX 泄漏；练一练「自适应」开关开启色由红改绿，与难度
+   选中红区分、不再像双选；英语每日优化 3 条（主谓一致三原则+判断
+   三步、道歉信审题与任务三点、小标题转折后是重点），条数结构不变 */
+const APP_VERSION = 'V4.6';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
