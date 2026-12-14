@@ -726,33 +726,70 @@ body.selecting .ai-box{display:none;}
 .ai-gen-btn{padding:8px 16px;}
 .ai-box .quiz-box{margin-top:14px;}
 
-/* ---------- 手写草稿区 (V4.5, 方案 C) ----------
+/* ---------- 手写草稿区 (V4.5 方案 C; V4.7 放大 + 可折叠) ----------
    The question card fills the pane on tablet and the middle is a
    scratch canvas; on phones the card keeps its natural height and
-   the canvas gets a fixed 40vh. Ink is light on the dark card. */
+   the canvas gets 45dvh. V4.7 (junhao: 太小、有时用不上): the pad
+   hugs the card edges, the head row folds it to a thin bar (state
+   remembered), and ink survives folding via the normalized store. */
+.quiz-box.fill{padding:14px 12px 12px;}
+.ai-box .quiz-box{padding:16px 12px 12px;}
 .scratch{
-  margin-top:16px; display:flex; flex-direction:column; overflow:hidden;
+  margin:12px -6px 0; display:flex; flex-direction:column; overflow:hidden;
   border:1px dashed #34343d; border-radius:10px;
   background:rgba(255,255,255,.015);
 }
-.scratch-head{display:flex; align-items:center; padding:5px 6px 0 12px;}
-.scratch-title{flex:1; color:var(--muted); font-size:13px; font-weight:600;}
-.scratch-tools{display:inline-flex; gap:2px;}
+.scratch-head{
+  display:flex; align-items:center; min-height:34px;
+  padding:2px 6px 2px 12px; cursor:pointer;
+}
+.scratch-toggle{
+  flex:1; min-width:0; display:flex; align-items:center; gap:6px;
+  padding:4px 0; text-align:left; color:var(--muted);
+}
+.scratch-title{color:var(--muted); font-size:13px; font-weight:600;}
+.scratch-chev{
+  display:inline-block; font-size:17px; line-height:1; color:var(--muted);
+  transform:rotate(90deg); transition:transform .18s ease-out;
+}
+.scratch.collapsed .scratch-chev{transform:rotate(0deg);}
+.scratch-tools{
+  display:inline-flex; gap:2px; flex:none;
+  transition:opacity .14s ease-out, visibility 0s;
+}
+.scratch.collapsed .scratch-tools{
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .14s ease-out, visibility 0s linear .14s;
+}
 .scratch-btn{
   color:var(--muted); font-size:13.5px; padding:3px 9px; border-radius:7px;
   transition:background .12s ease-out, color .12s ease-out;
 }
 .scratch-btn:active{background:var(--surface2); color:var(--text);}
+/* grid-rows fold: 1fr <-> 0fr animates the real height in <=200ms;
+   the canvas keeps min-height:0 so the row can fully close */
+.scratch-body{
+  display:grid; grid-template-rows:1fr; min-height:0; overflow:hidden;
+  transition:grid-template-rows .18s ease-out, visibility 0s;
+}
+.scratch.collapsed .scratch-body{
+  grid-template-rows:0fr; visibility:hidden;
+  transition:grid-template-rows .18s ease-out, visibility 0s linear .18s;
+}
 .scratch-canvas{
-  display:block; width:100%; height:40vh; min-height:220px; max-height:460px;
+  display:block; width:100%; min-height:0; overflow:hidden;
+  height:45vh; height:min(560px, max(240px, 45dvh));
   touch-action:none; cursor:crosshair;
 }
-/* card 同类题： scratch only, no stretch (space is tight) */
-.ai-box .scratch-canvas{height:230px; min-height:0;}
+/* card 同类题： scratch only, no stretch, but taller than V4.5 */
+.ai-box .scratch-canvas{height:340px;}
 @media (min-width:768px){
   /* no bottom bar in practice mode: the board owns the full height */
   body.mode-practice #main{padding-bottom:24px;}
+  /* V4.7: practice uses the pane width (was capped at 760px) so the
+     scratch pad gets the room; mock exam has no fill-board class */
   .practice.fill-board{
+    max-width:1020px;
     display:flex; flex-direction:column;
     min-height:calc(100vh - 48px);
     min-height:calc(100dvh - 48px);
@@ -760,12 +797,20 @@ body.selecting .ai-box{display:none;}
   .practice.fill-board>.quiz-box.fill{
     flex:1; display:flex; flex-direction:column;
   }
-  .quiz-box.fill .scratch{flex:1; min-height:200px;}
-  .quiz-box.fill .scratch-canvas{flex:1; height:auto; min-height:150px; max-height:none;}
+  .quiz-box.fill .scratch{flex:1; min-height:0;}
+  .quiz-box.fill .scratch:not(.collapsed){min-height:240px;}
+  .quiz-box.fill .scratch-body{flex:1;}
+  .quiz-box.fill .scratch-canvas{height:100%; max-height:none;}
+  .ai-box .scratch-canvas{height:380px;}
+  /* folded pad: the card stops stretching, buttons move up and the
+     board takes only the height the question actually needs */
+  .practice.fill-board:has(.scratch.collapsed){min-height:0;}
+  .practice.fill-board>.quiz-box.fill:has(.scratch.collapsed){flex:none;}
+  .quiz-box.fill .scratch.collapsed{flex:none;}
   /* buttons pinned to the card bottom; padding keeps the gap when
      a long 解析 makes the card grow past the viewport (page scrolls,
      nothing is clipped) */
-  .quiz-box.fill .quiz-actions{margin-top:auto; padding-top:16px;}
+  .quiz-box.fill .quiz-actions{margin-top:auto; padding-top:12px;}
   .quiz-box.fill .quiz-loading{margin:auto;}
 }
 
