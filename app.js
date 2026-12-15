@@ -180,8 +180,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    平板练一练放宽到 1020px、题目卡内边距收窄、草稿贴近卡片边缘
    并 flex 吃满剩余高度，手机 45dvh、同类题加高；点头部整行折叠/
    展开（只剩细栏、撤销清空隐藏），折叠状态记 localStorage，
-   笔迹跨折叠与旋转保留重绘 */
-const APP_VERSION = 'V4.7';
+   笔迹跨折叠与旋转保留重绘,
+   V4.8 每日自检（2026-12-15）：实点走查数学三段+英语三段全通过、
+   无原始 LaTeX 泄漏、草稿折叠与判分反馈正常；英语每日优化 3 条
+   （词义猜测补 refer to 指代往前找+词缀兜底、被动语态判断三步+
+   进行时被动+need doing、邀请信审题分对象+任务三点打勾），
+   条数结构不变 15/30/12 */
+const APP_VERSION = 'V4.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
