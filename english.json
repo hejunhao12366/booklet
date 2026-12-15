@@ -104,15 +104,19 @@
         {
           "body": "段落：Unlike his brother, who talks a lot, Jack is reserved. He seldom speaks in class and prefers to listen.\n中文大意：和话多的哥哥不同，杰克很内向。他很少在课堂上说话，更喜欢倾听。\n题目：The word “reserved” most probably means ___.\nA. quiet and shy\nB. rich and famous\nC. angry and rude\nD. busy and tired\n第一步：Unlike 说明杰克和话多的哥哥相反。\n第二步：后一句 seldom speaks 再次印证他话少。\n第三步：选 quiet and shy。\n答案：A\n记住：Unlike、but、however 两边意思相反。\n自检：代回原句和后一句矛盾吗？不矛盾。",
           "title": "例题二 · 反义给线索"
+        },
+        {
+          "title": "例题三 · 指代往前找",
+          "body": "段落：Tom bought a new bike last week. It is red and very light, so he rides it to school every day.\n中文大意：汤姆上周买了一辆新自行车。它是红色的、很轻，所以他每天骑它上学。\n题目：The word “It” in the second sentence refers to ___.（第二句的 It 指什么）\nA. the school\nB. the new bike\nC. last week\nD. Tom\n第一步：It 是单数代词，往前找最近的单数名词：a new bike。\n第二步：代回去读——「这辆车是红色的、很轻」，通顺。\n第三步：Tom 是人要用 he，school 和 last week 都不能是 red。\n答案：B\n套路：refer to 就往前找最近的名词，单复数、人还是物都要对上。\n自检：代回原句通顺吗？通顺。"
         }
       ],
       "features": "题干常见问法：The word “___” in Paragraph 2 most probably means ___ / What does “___” refer to? 识别信号：word、means、refer to，加引号的词。",
       "group": "阅读理解",
       "id": "m5",
-      "methods": "1. 回原文找到该词，读它前后各一句（首选）\n2. 找线索：or、that is、for example、but、because\n3. 看逻辑方向：与前后同义就找同义词，but/unlike 两边就找反义词\n4. 把每个选项代回原句，读起来通顺且符合上下文的选\n5. 熟词僻义要小心：认识的意思代不通，就换一个意思",
-      "mnemonic": "不认识别慌，前后句找线索，代入通顺就是它。",
-      "pitfalls": "1. 只看生词本身，不看上下文。2. 熟词只想第一义。3. 选与上下文感情色彩相反的选项。",
-      "preconditions": "不要用词典第一义硬套；代入法是保底办法，四个选项都代一遍。生词是名词先用「某物」、是动词先用「做某事」代替读通整句，再猜。",
+      "methods": "1. 回原文找到该词，读它前后各一句（首选，别只盯生词本身）\n2. 找线索词：or、that is、for example（同义/举例）；but、however、unlike（反义）；because、so（因果）\n3. 定方向：同义线索就找近义词，反义线索就找反义词，再看感情色彩是褒是贬\n4. 问 refer to（指代）时往前找：它指的通常是前面最近的那个名词，单复数要对得上\n5. 把四个选项逐个代回原句，通顺且不跟上下文打架的选\n6. 熟词僻义要小心：认识的意思代不通，就换一个意思再代",
+      "mnemonic": "不认识别慌，前后句找线索；指代往前找，代入通顺就是它。",
+      "pitfalls": "1. 只看生词本身，不看上下文。2. 熟词只想第一义。3. 选与上下文感情色彩相反的选项。4. refer to 往后找——指代的答案几乎都在它前面。",
+      "preconditions": "不要用词典第一义硬套；代入法是保底办法，四个选项都代一遍。生词是名词先用「某物」、是动词先用「做某事」代替读通整句，再猜。实在没线索再看词根词缀：un- / dis- 多表否定，-less 表「没有」，re- 表「再一次」——只作最后参考，不能代替上下文。",
       "sortOrder": 5,
       "template": "问某个生词或短语在文中是什么意思。不认识这个词也能靠上下文猜。",
       "title": "词义猜测题"
@@ -380,12 +384,12 @@
       "title": "完成时总表：现在 / 过去 / 将来完成"
     },
     {
-      "body": "核心公式：be + 过去分词，be 随时态和主语变\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n动作发出者：by + 人（不重要时可省）",
+      "body": "核心公式：be + 过去分词（be 随时态和主语变，过去分词不变）\n判断三步：① 主语是被做的那个吗 ② 动词是及物动词吗 ③ 套 be + done\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n现在进行：am/is/are being + done（正在被……，长难句常考）\n例：The road is being repaired. 这条路正在修。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n动作发出者：by + 人（不重要时可省）；工具用 with，不用 by",
       "category": "公式",
-      "conditions": "主语是动作的承受者、或不知道/不强调谁做时用被动。",
+      "conditions": "主语是动作的承受者、或不知道/不强调谁做时用被动。翻译长难句看到 be + done 先译成「被……」，句子骨架立刻清楚。",
       "group": "时态与语态",
       "id": "g4",
-      "note": "易错：不及物动词（happen / occur / belong）没有被动语态。",
+      "note": "易错：① 不及物动词（happen / occur / belong / rise）没有被动语态，不能加 be。\n② 主动表被动——The book sells well.（这本书卖得好）不用被动。\n高频：need / want / require + doing = need to be done，如 The room needs cleaning.（房间需要打扫）",
       "sortOrder": 4,
       "title": "被动语态"
     },
@@ -666,9 +670,9 @@
       "group": "小作文",
       "category": "模板",
       "title": "邀请信",
-      "body": "模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nLooking forward to seeing you then.\nYours sincerely,\nLi Ming\n替换说明：\n三要素必须齐全：什么活动、什么时间地点、做什么。\n时间地点一句写完，不要漏。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师时用）\nPlease reply before ___ .（请在……前回复，填日期）",
+      "body": "审题先分清：邀请谁（老师/长辈用 honor 句，朋友同学用普通句）+ 邀请做什么\n模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nLooking forward to seeing you then.\nYours sincerely,\nLi Ming\n任务三点逐点打勾：① 什么活动 ② 什么时间地点 ③ 做什么、有什么好处——漏一点扣一点分。\n时间地点一句写完，不要漏；活动内容至少写两件小事，凑字数又具体。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师/长辈时用）\nPlease reply before ___ .（请在……前回复，填日期；题目给了回复要求时必写）\nIf you have any questions, please call me at ___ .（有问题打我电话，填号码）",
       "conditions": "英语二小作文约 100 词；邀请参加活动、聚会、讲座、比赛等。",
-      "note": "活动时间用将来时 will be held；不要忘记写地点。",
+      "note": "活动时间用将来时 will be held；不要忘记写地点。题目若要求「请对方确认能否参加」，结尾的 reply 句必须写，这是任务点不是客套。",
       "sortOrder": 2
     },
     {
