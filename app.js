@@ -185,8 +185,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    无原始 LaTeX 泄漏、草稿折叠与判分反馈正常；英语每日优化 3 条
    （词义猜测补 refer to 指代往前找+词缀兜底、被动语态判断三步+
    进行时被动+need doing、邀请信审题分对象+任务三点打勾），
-   条数结构不变 15/30/12 */
-const APP_VERSION = 'V4.8';
+   条数结构不变 15/30/12,
+   V4.9 每日自检（2026-12-16）：修搜索跨组不一致——详情模式在当前
+   章/组搜不到但别组有匹配时自动跳到首个匹配所在组（数学题型卡/
+   公式/英语三板块同修，收藏夹内搜索不跳出），手机列表搜索跨组
+   显示全部匹配；英语每日优化 3 条（完形逻辑词先判方向+otherwise
+   例题、定语从句判断三步+that 禁用情形+整句指代、建议信审题分
+   对象+任务三点打勾），条数结构不变 15/30/12 */
+const APP_VERSION = 'V4.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -519,7 +525,7 @@ function matchesQuery(c) {
   return hay.includes(q);
 }
 function cardMatches(c) {
-  if (state.chapter !== '全部' && c.chapter !== state.chapter) return false;
+  if (!state.query && state.chapter !== '全部' && c.chapter !== state.chapter) return false;
   return matchesQuery(c);
 }
 
@@ -542,6 +548,10 @@ function ensureDetailSelection() {
   const ch = chapters.find(x => x.name === state.detailChapter);
   if (ch && ch.cards.length && !ch.cards.some(c => c.sortOrder === state.detailCard)) {
     state.detailCard = pinnedFirst('cards', ch.cards)[0].sortOrder;
+  }
+  if (state.query && ch && !ch.cards.some(matchesQuery)) {
+    const hit = cards.find(matchesQuery);
+    if (hit) { state.detailChapter = hit.chapter; state.detailCard = hit.sortOrder; }
   }
 }
 function detailListCards() {
@@ -591,6 +601,10 @@ function ensureFSelection() {
   const ch = fChapters.find(x => x.name === state.fChapter);
   if (ch && ch.items.length && !ch.items.some(f => f.sortOrder === state.fItem)) {
     state.fItem = pinnedFirst('formulas', ch.items)[0].sortOrder;
+  }
+  if (state.query && ch && !ch.items.some(fMatchesQuery)) {
+    const hit = formulas.find(fMatchesQuery);
+    if (hit) { state.fChapter = hit.chapter; state.fItem = hit.sortOrder; }
   }
 }
 function fDetailListItems() {
@@ -1320,7 +1334,7 @@ function renderFList() {
   const groups = state.fPhoneChapter === FAV_VIEW
     ? [{ name: FAV_VIEW, all: formulas.filter(f => isFav('formulas', f)) }]
     : fChapters
-      .filter(ch => state.fPhoneChapter === '全部' || ch.name === state.fPhoneChapter)
+      .filter(ch => state.query || state.fPhoneChapter === '全部' || ch.name === state.fPhoneChapter)
       .map(ch => ({ name: ch.name, all: ch.items }));
   for (const g of groups) {
     const vis = pinnedFirst('formulas', g.all.filter(fMatchesQuery));
@@ -1457,6 +1471,10 @@ function ensureEnSelection(board) {
   const g = groups.find(x => x.name === sel.group);
   if (g && g.items.length && !g.items.some(it => it.sortOrder === sel.item)) {
     sel.item = pinnedFirst(mm, g.items)[0].sortOrder;
+  }
+  if (state.query && g && !g.items.some(it => enMatches(board, it))) {
+    const hit = enBoards[board].find(it => enMatches(board, it));
+    if (hit) { sel.group = hit.group; sel.item = hit.sortOrder; }
   }
 }
 function enDetailList(board) {
@@ -1624,7 +1642,7 @@ function renderEnList(board) {
   const groups = sel.phoneGroup === FAV_VIEW
     ? [{ name: FAV_VIEW, items: enBoards[board].filter(it => isFav(mm, it)) }]
     : enGroups[board]
-      .filter(g => sel.phoneGroup === '全部' || g.name === sel.phoneGroup);
+      .filter(g => state.query || sel.phoneGroup === '全部' || g.name === sel.phoneGroup);
   for (const g of groups) {
     const vis = pinnedFirst(mm, g.items.filter(it => enMatches(board, it)));
     if (!vis.length) continue;
