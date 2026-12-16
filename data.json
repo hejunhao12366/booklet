@@ -1,6 +1,6 @@
 {
- "skillVersion": "1.19.0",
- "generatedAt": "2026-12-16T15:17:15",
+ "skillVersion": "1.20.0",
+ "generatedAt": "2026-12-16T18:06:14",
  "cards": [
   {
    "chapter": "第一章 极限与连续",
@@ -18,11 +18,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n为什么不用等价无穷小：分子是加减结构，把 $e^x - 1$ 直接换成 $x$，关键的二次项就被弄丢了——加减场合改泰勒。\n泰勒展开到二阶：$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$，代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} = \\frac{1}{2} + o(1) \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n为什么不用等价无穷小：分子是加减结构，把 $e^x - 1$ 直接换成 $x$，关键的二次项就被弄丢了——加减场合改泰勒。\n泰勒展开到二阶：$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$，代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} = \\frac{1}{2} + o(1) \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。"
     },
     {
      "title": "等价无穷小替换",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan 2x}{\\sin 5x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子分母都是单个乘除因子，没有加减。\n套路：等价无穷小替换（首选，最快）：$x \\to 0$ 时 $\\tan 2x \\sim 2x$、$\\sin 5x \\sim 5x$，直接换：\n$$\\frac{\\tan 2x}{\\sin 5x} = \\frac{2x + o(x)}{5x + o(x)} \\longrightarrow \\frac{2}{5}$$\n答案：$\\dfrac{2}{5}$。能这样秒换的前提是分子、分母整体都是乘除因子；若分子换成 $\\tan 2x - \\sin 5x$ 就不行了，加减场合改泰勒。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan 2x}{\\sin 5x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子分母都是单个乘除因子，没有加减。\n套路：等价无穷小替换（首选，最快）：$x \\to 0$ 时 $\\tan 2x \\sim 2x$、$\\sin 5x \\sim 5x$，直接换：\n$$\\frac{\\tan 2x}{\\sin 5x} = \\frac{2x + o(x)}{5x + o(x)} \\longrightarrow \\frac{2}{5}$$\n答案：$\\dfrac{2}{5}$。能这样秒换的前提是分子、分母整体都是乘除因子；若分子换成 $\\tan 2x - \\sin 5x$ 就不行了，加减场合改泰勒。"
     },
     {
      "title": "洛必达法则",
@@ -46,11 +46,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{3x^2 + 2x - 1}{x^2 - 5x + 4}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，多项式比多项式。\n套路：分子分母同除以最高次项 $x^2$：\n$$\\frac{3x^2 + 2x - 1}{x^2 - 5x + 4} = \\frac{3 + \\dfrac{2}{x} - \\dfrac{1}{x^2}}{1 - \\dfrac{5}{x} + \\dfrac{4}{x^2}}$$\n$x \\to \\infty$ 时带 $\\dfrac{1}{x}$ 的项全部趋向 $0$，只剩最高次项在决定结果：\n$$\\longrightarrow \\frac{3}{1} = 3$$\n答案：$3$。抓大头先看一眼也是同一结论：分子分母同为二次，只比系数 $3 : 1$。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{3x^2 + 2x - 1}{x^2 - 5x + 4}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，多项式比多项式。\n套路：分子分母同除以最高次项 $x^2$：\n$$\\frac{3x^2 + 2x - 1}{x^2 - 5x + 4} = \\frac{3 + \\dfrac{2}{x} - \\dfrac{1}{x^2}}{1 - \\dfrac{5}{x} + \\dfrac{4}{x^2}}$$\n$x \\to \\infty$ 时带 $\\dfrac{1}{x}$ 的项全部趋向 $0$，只剩最高次项在决定结果：\n$$\\longrightarrow \\frac{3}{1} = 3$$\n答案：$3$。抓大头先看一眼也是同一结论：分子分母同为二次，只比系数 $3 : 1$。"
     },
     {
      "title": "抓大头（指数型）",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{2^x + 3^x}{3^x - 2^x}$。\n判型：$\\infty/\\infty$ 型，但分子分母不是多项式，是指数相加减，没有\"最高次\"可除。\n套路：抓大头——指数比大小看底数，$3^x$ 是大头，分子分母同除以 $3^x$：\n$$\\frac{2^x + 3^x}{3^x - 2^x} = \\frac{\\left(\\dfrac{2}{3}\\right)^x + 1}{1 - \\left(\\dfrac{2}{3}\\right)^x}$$\n$\\left(\\dfrac{2}{3}\\right)^x \\to 0$，所以原式 $\\longrightarrow \\dfrac{0 + 1}{1 - 0} = 1$。\n答案：$1$。增长速度排序：指数 $>$ 幂函数 $>$ 对数，混排时先按这个顺序找大头。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{2^x + 3^x}{3^x - 2^x}$。\n判型：$\\infty/\\infty$ 型，但分子分母不是多项式，是指数相加减，没有\"最高次\"可除。\n套路：抓大头——指数比大小看底数，$3^x$ 是大头，分子分母同除以 $3^x$：\n$$\\frac{2^x + 3^x}{3^x - 2^x} = \\frac{\\left(\\dfrac{2}{3}\\right)^x + 1}{1 - \\left(\\dfrac{2}{3}\\right)^x}$$\n$\\left(\\dfrac{2}{3}\\right)^x \\to 0$，所以原式 $\\longrightarrow \\dfrac{0 + 1}{1 - 0} = 1$。\n答案：$1$。增长速度排序：指数 $>$ 幂函数 $>$ 对数，混排时先按这个顺序找大头。"
     },
     {
      "title": "洛必达法则",
@@ -74,11 +74,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见《∞ − ∞ 型》卡例题四。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见《∞ − ∞ 型》卡例题四。"
     },
     {
      "title": "等价无穷小直接换",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。"
     },
     {
      "title": "挪项原则（幂函数挪下去）",
@@ -102,15 +102,15 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。"
     },
     {
      "title": "分式通分",
-     "body": "例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。"
     },
     {
      "title": "通分 + 泰勒收尾",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。"
     },
     {
      "title": "高次根式差广义有理化（0·∞ 套 ∞−∞）",
@@ -134,11 +134,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。"
     },
     {
      "title": "底数先减 1 拆小量",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。"
     },
     {
      "title": "小量用等价无穷小求",
@@ -162,11 +162,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。"
     },
     {
      "title": "∞^0 型",
-     "body": "例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。"
     },
     {
      "title": "0^0 型（底数带尾巴先拆对数）",
@@ -190,11 +190,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{x}$。\n判型：分子是 $\\sin 3x$、分母是 $x$，长得像 $\\dfrac{\\sin \\square}{\\square}$，但分子分母里的量不同步（$3x$ 对 $x$）。\n套路：换元凑型——令 $t = 3x$，则 $x = \\dfrac{t}{3}$，$x \\to 0$ 时 $t \\to 0$：\n$$\\frac{\\sin 3x}{x} = \\frac{\\sin t}{t/3} = 3 \\cdot \\frac{\\sin t}{t} \\longrightarrow 3 \\times 1 = 3$$\n答案：$3$。自检：系数 $3$ 是从分母里「凑」出来的，凑型时系数提到外面别丢 ✓。"
     },
     {
      "title": "拆分凑型",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x}{x}$。\n判型：$\\tan x$ 不是 $\\sin$ 的标准型，但 $\\tan x = \\dfrac{\\sin x}{\\cos x}$，拆开就能凑。\n套路：先拆再凑：\n$$\\frac{\\tan x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{1}{\\cos x}$$\n$x \\to 0$ 时 $\\dfrac{\\sin x}{x} \\to 1$，$\\dfrac{1}{\\cos x} \\to 1$，所以原式 $\\longrightarrow 1 \\times 1 = 1$。\n答案：$1$。和例题一对照：例题一是「换元凑型」，这道是「拆分凑型」——凑型的手段不同，认的都是同一个标准型。"
     },
     {
      "title": "第二个重要极限的推广",
@@ -218,11 +218,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n套路：洛必达一次，分子求导得 $e^x$，分母求导得 $1$：\n$$\\frac{e^x - 1}{x} \\longrightarrow \\frac{e^x}{1} \\longrightarrow 1$$\n答案：$1$。\n自检：等价无穷小 $e^x - 1 \\sim x$，比值也是 $1$ ✓，两条路一致。"
     },
     {
      "title": "连用两次（∞/∞ 含对数）",
-     "body": "例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次，分子求导得 $2\\ln x \\cdot \\dfrac{1}{x}$，分母求导得 $1$：\n$$\\frac{(\\ln x)^2}{x} \\longrightarrow \\frac{2\\ln x}{x}$$\n仍是 $\\infty/\\infty$，再洛必达一次：\n$$\\frac{2\\ln x}{x} \\longrightarrow \\frac{2/x}{1} \\longrightarrow 0$$\n答案：$0$。\n自检：对数比任何正幂次都慢，答案 $0$ 合理 ✓。"
     },
     {
      "title": "洛必达失效、换方法",
@@ -246,11 +246,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$x \\to 0$ 时，比较 $\\alpha = x - \\sin x$ 与 $\\beta = x^3$ 的阶。\n判型：$x \\to 0$ 时 $\\alpha \\to 0$、$\\beta \\to 0$，两者都是无穷小。\n套路：用泰勒展开读阶：$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$，所以\n$$\\alpha = x - \\sin x = \\frac{x^3}{6} + o(x^3)$$\n算比值：\n$$\\frac{\\alpha}{\\beta} = \\frac{\\dfrac{x^3}{6} + o(x^3)}{x^3} = \\frac{1}{6} + o(1) \\longrightarrow \\frac{1}{6}$$\n结论：比值趋向非零常数 $\\dfrac{1}{6}$，所以 $\\alpha$ 是 $\\beta$ 的同阶无穷小，且是 $x$ 的 $3$ 阶无穷小。\n答案：$x - \\sin x$ 是 $x^3$ 的同阶无穷小（$3$ 阶）。\n自检：$\\sin x$ 展开到 $x^3$ 项才出现第一个非零项，阶数就是 $3$ ✓；若只展开到 $x$ 项会误以为 $\\alpha = 0$，错。\n"
+     "body": "例：$x \\to 0$ 时，比较 $\\alpha = x - \\sin x$ 与 $\\beta = x^3$ 的阶。\n判型：$x \\to 0$ 时 $\\alpha \\to 0$、$\\beta \\to 0$，两者都是无穷小。\n套路：用泰勒展开读阶：$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$，所以\n$$\\alpha = x - \\sin x = \\frac{x^3}{6} + o(x^3)$$\n算比值：\n$$\\frac{\\alpha}{\\beta} = \\frac{\\dfrac{x^3}{6} + o(x^3)}{x^3} = \\frac{1}{6} + o(1) \\longrightarrow \\frac{1}{6}$$\n结论：比值趋向非零常数 $\\dfrac{1}{6}$，所以 $\\alpha$ 是 $\\beta$ 的同阶无穷小，且是 $x$ 的 $3$ 阶无穷小。\n答案：$x - \\sin x$ 是 $x^3$ 的同阶无穷小（$3$ 阶）。\n自检：$\\sin x$ 展开到 $x^3$ 项才出现第一个非零项，阶数就是 $3$ ✓；若只展开到 $x$ 项会误以为 $\\alpha = 0$，错。"
     },
     {
      "title": "等价无穷小直接读阶",
-     "body": "例：$x \\to 0$ 时，判断 $1 - \\cos x$ 是 $x$ 的几阶无穷小。\n判型：$1 - \\cos x \\to 0$、$x \\to 0$，两者都是无穷小，问阶数。\n套路：这道不用现算比值——常用等价无穷小里直接有 $1 - \\cos x \\sim \\dfrac{x^2}{2}$（$x \\to 0$），即\n$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2} \\ne 0$$\n比值趋向非零常数，说明 $1 - \\cos x$ 与 $x^2$ 同阶。\n答案：$1 - \\cos x$ 是 $x$ 的 $2$ 阶无穷小。常用等价表（$\\sin x \\sim x$、$e^x - 1 \\sim x$、$\\ln(1 + x) \\sim x$、$1 - \\cos x \\sim \\dfrac{x^2}{2}$）背熟，这类题就是查表读阶。\n"
+     "body": "例：$x \\to 0$ 时，判断 $1 - \\cos x$ 是 $x$ 的几阶无穷小。\n判型：$1 - \\cos x \\to 0$、$x \\to 0$，两者都是无穷小，问阶数。\n套路：这道不用现算比值——常用等价无穷小里直接有 $1 - \\cos x \\sim \\dfrac{x^2}{2}$（$x \\to 0$），即\n$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2} \\ne 0$$\n比值趋向非零常数，说明 $1 - \\cos x$ 与 $x^2$ 同阶。\n答案：$1 - \\cos x$ 是 $x$ 的 $2$ 阶无穷小。常用等价表（$\\sin x \\sim x$、$e^x - 1 \\sim x$、$\\ln(1 + x) \\sim x$、$1 - \\cos x \\sim \\dfrac{x^2}{2}$）背熟，这类题就是查表读阶。"
     },
     {
      "title": "洛必达求 k 阶",
@@ -274,11 +274,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$。\n判型：$n$ 项求和，每项分母从 $n^2 + 1$ 变到 $n^2 + n$，通项随下标变、没法直接求和 → 夹逼准则。\n第一步，定最大最小项：分母 $n^2 + 1$ 最小，所以第一项 $\\dfrac{n}{n^2 + 1}$ 最大；分母 $n^2 + n$ 最大，所以最后一项 $\\dfrac{n}{n^2 + n}$ 最小；一共 $n$ 项。\n第二步，统一放缩：每项都换成最小项得下界、都换成最大项得上界：\n$$n \\cdot \\frac{n}{n^2 + n} \\le \\text{原和} \\le n \\cdot \\frac{n}{n^2 + 1}$$\n即 $\\dfrac{n^2}{n^2 + n} \\le \\text{原和} \\le \\dfrac{n^2}{n^2 + 1}$。\n第三步，两边取极限：$\\dfrac{n^2}{n^2 + n} = \\dfrac{1}{1 + \\dfrac{1}{n}} \\to 1$，$\\dfrac{n^2}{n^2 + 1} \\to 1$，两边都趋向 $1$。\n结论：由夹逼准则，原极限 $= 1$。\n自检：每项约 $\\dfrac{n}{n^2} = \\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓，与答案量级吻合。\n"
+     "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$。\n判型：$n$ 项求和，每项分母从 $n^2 + 1$ 变到 $n^2 + n$，通项随下标变、没法直接求和 → 夹逼准则。\n第一步，定最大最小项：分母 $n^2 + 1$ 最小，所以第一项 $\\dfrac{n}{n^2 + 1}$ 最大；分母 $n^2 + n$ 最大，所以最后一项 $\\dfrac{n}{n^2 + n}$ 最小；一共 $n$ 项。\n第二步，统一放缩：每项都换成最小项得下界、都换成最大项得上界：\n$$n \\cdot \\frac{n}{n^2 + n} \\le \\text{原和} \\le n \\cdot \\frac{n}{n^2 + 1}$$\n即 $\\dfrac{n^2}{n^2 + n} \\le \\text{原和} \\le \\dfrac{n^2}{n^2 + 1}$。\n第三步，两边取极限：$\\dfrac{n^2}{n^2 + n} = \\dfrac{1}{1 + \\dfrac{1}{n}} \\to 1$，$\\dfrac{n^2}{n^2 + 1} \\to 1$，两边都趋向 $1$。\n结论：由夹逼准则，原极限 $= 1$。\n自检：每项约 $\\dfrac{n}{n^2} = \\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓，与答案量级吻合。"
     },
     {
      "title": "根号型求和",
-     "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{1}{\\sqrt{n^2 + 1}} + \\dfrac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\dfrac{1}{\\sqrt{n^2 + n}} \\right)$。\n判型：$n$ 项求和，每项只有根号里的下标在变，没有求和公式可用 → 夹逼准则。\n第一步，数项数、定最大最小项：共 $n$ 项；根号里 $n^2 + 1$ 最小，第一项最大；$n^2 + n$ 最大，最后一项最小。\n第二步，统一放缩（每项换成最小项得下界、换成最大项得上界）：\n$$\\frac{n}{\\sqrt{n^2 + n}} \\le \\text{原和} \\le \\frac{n}{\\sqrt{n^2 + 1}}$$\n第三步，两边取极限：$\\dfrac{n}{\\sqrt{n^2 + n}} = \\dfrac{1}{\\sqrt{1 + \\dfrac{1}{n}}} \\to 1$，$\\dfrac{n}{\\sqrt{n^2 + 1}} \\to 1$，两边都趋向 $1$。\n结论：原极限 $= 1$。自检：每项约 $\\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓。和例题一同一骨架：换成根号只是把\"看分母大小\"换成\"看根号里大小\"，放缩方向别反。\n"
+     "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{1}{\\sqrt{n^2 + 1}} + \\dfrac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\dfrac{1}{\\sqrt{n^2 + n}} \\right)$。\n判型：$n$ 项求和，每项只有根号里的下标在变，没有求和公式可用 → 夹逼准则。\n第一步，数项数、定最大最小项：共 $n$ 项；根号里 $n^2 + 1$ 最小，第一项最大；$n^2 + n$ 最大，最后一项最小。\n第二步，统一放缩（每项换成最小项得下界、换成最大项得上界）：\n$$\\frac{n}{\\sqrt{n^2 + n}} \\le \\text{原和} \\le \\frac{n}{\\sqrt{n^2 + 1}}$$\n第三步，两边取极限：$\\dfrac{n}{\\sqrt{n^2 + n}} = \\dfrac{1}{\\sqrt{1 + \\dfrac{1}{n}}} \\to 1$，$\\dfrac{n}{\\sqrt{n^2 + 1}} \\to 1$，两边都趋向 $1$。\n结论：原极限 $= 1$。自检：每项约 $\\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓。和例题一同一骨架：换成根号只是把\"看分母大小\"换成\"看根号里大小\"，放缩方向别反。"
     },
     {
      "title": "n 次根型（抓最大项放缩）",
@@ -302,11 +302,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$，求 $a, b$。第一步，提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n"
+     "body": "例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$，求 $a, b$。第一步，提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓"
     },
     {
      "title": "有理化法（备选方法实战）",
-     "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n"
+     "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。"
     },
     {
      "title": "极限值不为 0 的版本",
@@ -330,11 +330,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n"
+     "body": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。"
     },
     {
      "title": "跳跃间断点",
-     "body": "例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n"
+     "body": "例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。"
     },
     {
      "title": "振荡间断点",
@@ -378,11 +378,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：设 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x < 0, \\\\ a, & x = 0, \\\\ \\dfrac{\\ln(1 + x)}{x}, & x > 0, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，算左极限：$x \\to 0^-$ 时用左段，重要极限：\n$$\\lim_{x \\to 0^-} \\frac{\\sin x}{x} = 1$$\n第三步，算右极限：$x \\to 0^+$ 时用右段，$\\ln(1 + x) \\sim x$（等价无穷小）：\n$$\\lim_{x \\to 0^+} \\frac{\\ln(1 + x)}{x} = 1$$\n第四步，列方程：连续要求左极限 = 右极限 = $f(0)$，即 $1 = 1 = a$，得 $a = 1$。\n答案：$a = 1$。\n自检：代回 $a = 1$ 后 $\\lim\\limits_{x \\to 0} f(x) = 1 = f(0)$ ✓ 三者相等，确实连续。\n"
+     "body": "例：设 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x < 0, \\\\ a, & x = 0, \\\\ \\dfrac{\\ln(1 + x)}{x}, & x > 0, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，算左极限：$x \\to 0^-$ 时用左段，重要极限：\n$$\\lim_{x \\to 0^-} \\frac{\\sin x}{x} = 1$$\n第三步，算右极限：$x \\to 0^+$ 时用右段，$\\ln(1 + x) \\sim x$（等价无穷小）：\n$$\\lim_{x \\to 0^+} \\frac{\\ln(1 + x)}{x} = 1$$\n第四步，列方程：连续要求左极限 = 右极限 = $f(0)$，即 $1 = 1 = a$，得 $a = 1$。\n答案：$a = 1$。\n自检：代回 $a = 1$ 后 $\\lim\\limits_{x \\to 0} f(x) = 1 = f(0)$ ✓ 三者相等，确实连续。"
     },
     {
      "title": "左右极限不等（无解情形）",
-     "body": "例：设 $f(x) = \\begin{cases} e^x, & x < 0, \\\\ a, & x = 0, \\\\ x + 2, & x > 0, \\end{cases}$ 问 $a$ 取何值时 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，先算左右极限：左极限 $\\lim\\limits_{x \\to 0^-} e^x = 1$；右极限 $\\lim\\limits_{x \\to 0^+} (x + 2) = 2$。\n第三步，先判后解：左极限 $1 \\ne 2 =$ 右极限，$\\lim\\limits_{x \\to 0} f(x)$ 根本不存在。\n结论：无论 $a$ 取何值，$f(x)$ 在 $x = 0$ 处都不连续，不用再列方程。这类题就是专门考\"先看左右极限等不等\"——上来就列三相等方程，解出来的 $a$ 是假的。\n"
+     "body": "例：设 $f(x) = \\begin{cases} e^x, & x < 0, \\\\ a, & x = 0, \\\\ x + 2, & x > 0, \\end{cases}$ 问 $a$ 取何值时 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，先算左右极限：左极限 $\\lim\\limits_{x \\to 0^-} e^x = 1$；右极限 $\\lim\\limits_{x \\to 0^+} (x + 2) = 2$。\n第三步，先判后解：左极限 $1 \\ne 2 =$ 右极限，$\\lim\\limits_{x \\to 0} f(x)$ 根本不存在。\n结论：无论 $a$ 取何值，$f(x)$ 在 $x = 0$ 处都不连续，不用再列方程。这类题就是专门考\"先看左右极限等不等\"——上来就列三相等方程，解出来的 $a$ 是假的。"
     },
     {
      "title": "先约分求极限再对函数值",
@@ -426,11 +426,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：证明方程 $x^3 - 3x + 1 = 0$ 在 $(0, 1)$ 内至少有一实根。\n第一步，构造函数：把方程移项成 $f(x) = 0$ 的形式，令 $f(x) = x^3 - 3x + 1$。\n第二步，验连续：$f(x)$ 是多项式，在 $[0, 1]$ 上连续（多项式在定义域内处处连续，不用再证）。\n第三步，算端点值：$f(0) = 1 > 0$，$f(1) = 1 - 3 + 1 = -1 < 0$，端点异号，$f(0) \\cdot f(1) < 0$。\n第四步，下结论：由零点定理，至少存在一点 $\\xi \\in (0, 1)$ 使 $f(\\xi) = 0$，即原方程在 $(0, 1)$ 内至少有一实根。\n自检：只证明了「至少一个」，没说「恰好一个」——零点定理不数个数 ✓。\n"
+     "body": "例：证明方程 $x^3 - 3x + 1 = 0$ 在 $(0, 1)$ 内至少有一实根。\n第一步，构造函数：把方程移项成 $f(x) = 0$ 的形式，令 $f(x) = x^3 - 3x + 1$。\n第二步，验连续：$f(x)$ 是多项式，在 $[0, 1]$ 上连续（多项式在定义域内处处连续，不用再证）。\n第三步，算端点值：$f(0) = 1 > 0$，$f(1) = 1 - 3 + 1 = -1 < 0$，端点异号，$f(0) \\cdot f(1) < 0$。\n第四步，下结论：由零点定理，至少存在一点 $\\xi \\in (0, 1)$ 使 $f(\\xi) = 0$，即原方程在 $(0, 1)$ 内至少有一实根。\n自检：只证明了「至少一个」，没说「恰好一个」——零点定理不数个数 ✓。"
     },
     {
      "title": "含指数的方程",
-     "body": "例：证明方程 $e^x = 3x$ 在 $(0, 1)$ 内至少有一实根。\n第一步，构造函数：$f(x) = e^x - 3x$（把右边移到左边，等于 $0$ 的形式）。\n第二步，验连续：$e^x$ 与 $3x$ 都是初等函数，$f(x)$ 在 $[0, 1]$ 上连续。\n第三步，算端点值：$f(0) = 1 - 0 = 1 > 0$；$f(1) = e - 3 < 0$（$e \\approx 2.718 < 3$）。\n第四步，下结论：$f(0) \\cdot f(1) < 0$，由零点定理，$(0, 1)$ 内至少有一点 $\\xi$ 使 $f(\\xi) = 0$，即 $e^\\xi = 3\\xi$。\n和例题一对照：方程里多了 $e^x$，套路一字不改——构造、验连续、算端点、异号就定。\n"
+     "body": "例：证明方程 $e^x = 3x$ 在 $(0, 1)$ 内至少有一实根。\n第一步，构造函数：$f(x) = e^x - 3x$（把右边移到左边，等于 $0$ 的形式）。\n第二步，验连续：$e^x$ 与 $3x$ 都是初等函数，$f(x)$ 在 $[0, 1]$ 上连续。\n第三步，算端点值：$f(0) = 1 - 0 = 1 > 0$；$f(1) = e - 3 < 0$（$e \\approx 2.718 < 3$）。\n第四步，下结论：$f(0) \\cdot f(1) < 0$，由零点定理，$(0, 1)$ 内至少有一点 $\\xi$ 使 $f(\\xi) = 0$，即 $e^\\xi = 3\\xi$。\n和例题一对照：方程里多了 $e^x$，套路一字不改——构造、验连续、算端点、异号就定。"
     },
     {
      "title": "一个方程、两个区间（数根的个数）",
@@ -454,11 +454,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子是加减结构，等价无穷小不能直接换——泰勒是首选。\n套路：$e^x$ 展开到二阶（分母是 $x^2$，展开到 $x^2$ 项就够）：\n$$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$$\n代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。\n自检：$e^x - 1 \\sim x$，分子 $e^x - 1 - x$ 比 $x$ 高阶——答案是常数 $\\dfrac{1}{2}$ 合理 ✓。展开到一阶会误判成 $0$，所以阶数不能省。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子是加减结构，等价无穷小不能直接换——泰勒是首选。\n套路：$e^x$ 展开到二阶（分母是 $x^2$，展开到 $x^2$ 项就够）：\n$$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$$\n代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。\n自检：$e^x - 1 \\sim x$，分子 $e^x - 1 - x$ 比 $x$ 高阶——答案是常数 $\\dfrac{1}{2}$ 合理 ✓。展开到一阶会误判成 $0$，所以阶数不能省。"
     },
     {
      "title": "展开到三阶",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin x - x}{x^3}$。\n判型：$0/0$ 型，分子是 $\\sin x - x$ 的加减结构。\n套路：分母是 $x^3$，$\\sin x$ 展开到三阶：\n$$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$$\n代入：\n$$\\frac{\\sin x - x}{x^3} = \\frac{-\\dfrac{x^3}{6} + o(x^3)}{x^3} \\longrightarrow -\\frac{1}{6}$$\n答案：$-\\dfrac{1}{6}$。\n自检：和「无穷小的比较」卡对照：$x - \\sin x = \\dfrac{x^3}{6} + o(x^3)$，符号反过来答案就是 $-\\dfrac{1}{6}$ ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin x - x}{x^3}$。\n判型：$0/0$ 型，分子是 $\\sin x - x$ 的加减结构。\n套路：分母是 $x^3$，$\\sin x$ 展开到三阶：\n$$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$$\n代入：\n$$\\frac{\\sin x - x}{x^3} = \\frac{-\\dfrac{x^3}{6} + o(x^3)}{x^3} \\longrightarrow -\\frac{1}{6}$$\n答案：$-\\dfrac{1}{6}$。\n自检：和「无穷小的比较」卡对照：$x - \\sin x = \\dfrac{x^3}{6} + o(x^3)$，符号反过来答案就是 $-\\dfrac{1}{6}$ ✓。"
     },
     {
      "title": "对数展开",
@@ -482,11 +482,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$x_1 = 1$，$x_{n+1} = \\sqrt{2 + x_n}$，求 $\\lim\\limits_{n \\to \\infty} x_n$。\n第一步，先猜极限：若收敛，$A = \\sqrt{2 + A}$，解得 $A = 2$（舍 $A = -1$，数列各项为正），候选极限是 $2$。\n第二步，证有界：归纳法，$x_1 = 1 < 2$；设 $x_n < 2$，则 $x_{n+1} = \\sqrt{2 + x_n} < \\sqrt{4} = 2$，故 $x_n < 2$ 恒成立。\n第三步，证单调递增：\n$$x_{n+1} - x_n = \\sqrt{2 + x_n} - x_n = \\frac{2 + x_n - x_n^2}{\\sqrt{2 + x_n} + x_n} = \\frac{(2 - x_n)(1 + x_n)}{\\sqrt{2 + x_n} + x_n} > 0$$\n（$x_n < 2$ 时分子为正），故 $\\{x_n\\}$ 单调递增。\n第四步，单调有界 ⟹ 极限存在，设为 $A$；递推式两边取极限：\n$$A = \\sqrt{2 + A}$$\n解得 $A = 2$ 或 $A = -1$；$x_n \\ge 1$，故 $A = 2$。\n答案：$2$。\n自检：数列从 $1$ 开始递增、被 $2$ 压住，极限 $2$ 正好是上界 ✓；$A = -1$ 与 $x_n \\ge 1$ 矛盾，舍去 ✓。\n"
+     "body": "例：$x_1 = 1$，$x_{n+1} = \\sqrt{2 + x_n}$，求 $\\lim\\limits_{n \\to \\infty} x_n$。\n第一步，先猜极限：若收敛，$A = \\sqrt{2 + A}$，解得 $A = 2$（舍 $A = -1$，数列各项为正），候选极限是 $2$。\n第二步，证有界：归纳法，$x_1 = 1 < 2$；设 $x_n < 2$，则 $x_{n+1} = \\sqrt{2 + x_n} < \\sqrt{4} = 2$，故 $x_n < 2$ 恒成立。\n第三步，证单调递增：\n$$x_{n+1} - x_n = \\sqrt{2 + x_n} - x_n = \\frac{2 + x_n - x_n^2}{\\sqrt{2 + x_n} + x_n} = \\frac{(2 - x_n)(1 + x_n)}{\\sqrt{2 + x_n} + x_n} > 0$$\n（$x_n < 2$ 时分子为正），故 $\\{x_n\\}$ 单调递增。\n第四步，单调有界 ⟹ 极限存在，设为 $A$；递推式两边取极限：\n$$A = \\sqrt{2 + A}$$\n解得 $A = 2$ 或 $A = -1$；$x_n \\ge 1$，故 $A = 2$。\n答案：$2$。\n自检：数列从 $1$ 开始递增、被 $2$ 压住，极限 $2$ 正好是上界 ✓；$A = -1$ 与 $x_n \\ge 1$ 矛盾，舍去 ✓。"
     },
     {
      "title": "递减有下界（牛顿法）",
-     "body": "例：$x_1 = 2$，$x_{n+1} = \\dfrac{1}{2}\\left(x_n + \\dfrac{2}{x_n}\\right)$，求 $\\lim\\limits_{n \\to \\infty} x_n$。\n第一步，先猜极限：若收敛，$A = \\dfrac{1}{2}\\left(A + \\dfrac{2}{A}\\right)$，解得 $A^2 = 2$，$A = \\sqrt{2}$（正数）。\n第二步，证下界：由均值不等式，\n$$x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) \\ge \\sqrt{x_n \\cdot \\frac{2}{x_n}} = \\sqrt{2}$$\n故从 $x_2$ 起 $x_n \\ge \\sqrt{2}$。\n第三步，证单调递减（$n \\ge 2$ 时）：\n$$x_{n+1} - x_n = \\frac{1}{2}\\left(\\frac{2}{x_n} - x_n\\right) = \\frac{2 - x_n^2}{2x_n} \\le 0$$\n（$x_n \\ge \\sqrt{2}$ 时分子 $\\le 0$），故从 $x_2$ 起单调递减。\n第四步，单调有界 ⟹ 极限存在，设为 $A$；递推式两边取极限得 $A = \\dfrac{1}{2}\\left(A + \\dfrac{2}{A}\\right)$，即 $A^2 = 2$，$A > 0$，故 $A = \\sqrt{2}$。\n答案：$\\sqrt{2}$。\n自检：这是求 $\\sqrt{2}$ 的牛顿迭代，答案 $\\sqrt{2}$ 与递推式里的 $2$ 呼应 ✓；注意单调递减是从 $x_2$ 起算，首项不影响结论。\n"
+     "body": "例：$x_1 = 2$，$x_{n+1} = \\dfrac{1}{2}\\left(x_n + \\dfrac{2}{x_n}\\right)$，求 $\\lim\\limits_{n \\to \\infty} x_n$。\n第一步，先猜极限：若收敛，$A = \\dfrac{1}{2}\\left(A + \\dfrac{2}{A}\\right)$，解得 $A^2 = 2$，$A = \\sqrt{2}$（正数）。\n第二步，证下界：由均值不等式，\n$$x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) \\ge \\sqrt{x_n \\cdot \\frac{2}{x_n}} = \\sqrt{2}$$\n故从 $x_2$ 起 $x_n \\ge \\sqrt{2}$。\n第三步，证单调递减（$n \\ge 2$ 时）：\n$$x_{n+1} - x_n = \\frac{1}{2}\\left(\\frac{2}{x_n} - x_n\\right) = \\frac{2 - x_n^2}{2x_n} \\le 0$$\n（$x_n \\ge \\sqrt{2}$ 时分子 $\\le 0$），故从 $x_2$ 起单调递减。\n第四步，单调有界 ⟹ 极限存在，设为 $A$；递推式两边取极限得 $A = \\dfrac{1}{2}\\left(A + \\dfrac{2}{A}\\right)$，即 $A^2 = 2$，$A > 0$，故 $A = \\sqrt{2}$。\n答案：$\\sqrt{2}$。\n自检：这是求 $\\sqrt{2}$ 的牛顿迭代，答案 $\\sqrt{2}$ 与递推式里的 $2$ 呼应 ✓；注意单调递减是从 $x_2$ 起算，首项不影响结论。"
     },
     {
      "title": "压缩映射角度",
@@ -510,11 +510,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{\\tan 2x}$。\n判型：$x \\to 0$，分子分母都是无穷小，整体是乘除结构——可以换。\n套路：$\\sin 3x \\sim 3x$，$\\tan 2x \\sim 2x$，直接替换：\n$$\\frac{\\sin 3x}{\\tan 2x} \\sim \\frac{3x}{2x} \\longrightarrow \\frac{3}{2}$$\n答案：$\\dfrac{3}{2}$。\n自检：系数 $3$ 和 $2$ 都保留下来了——等价替换只换「形状」，系数一个都不能丢 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{\\tan 2x}$。\n判型：$x \\to 0$，分子分母都是无穷小，整体是乘除结构——可以换。\n套路：$\\sin 3x \\sim 3x$，$\\tan 2x \\sim 2x$，直接替换：\n$$\\frac{\\sin 3x}{\\tan 2x} \\sim \\frac{3x}{2x} \\longrightarrow \\frac{3}{2}$$\n答案：$\\dfrac{3}{2}$。\n自检：系数 $3$ 和 $2$ 都保留下来了——等价替换只换「形状」，系数一个都不能丢 ✓。"
     },
     {
      "title": "指数与对数",
-     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^{2x} - 1}{\\ln(1 + 3x)}$。\n判型：分子 $e^{2x} - 1 \\to 0$、分母 $\\ln(1 + 3x) \\to 0$，乘除结构，可以换。\n套路：$e^{2x} - 1 \\sim 2x$（$\\square = 2x \\to 0$），$\\ln(1 + 3x) \\sim 3x$：\n$$\\frac{e^{2x} - 1}{\\ln(1 + 3x)} \\sim \\frac{2x}{3x} \\longrightarrow \\frac{2}{3}$$\n答案：$\\dfrac{2}{3}$。\n自检：$e^{\\square} - 1$ 的等价量是 $\\square$ 本身（$2x$），不是 $x$——$\\square$ 里是什么就换什么 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^{2x} - 1}{\\ln(1 + 3x)}$。\n判型：分子 $e^{2x} - 1 \\to 0$、分母 $\\ln(1 + 3x) \\to 0$，乘除结构，可以换。\n套路：$e^{2x} - 1 \\sim 2x$（$\\square = 2x \\to 0$），$\\ln(1 + 3x) \\sim 3x$：\n$$\\frac{e^{2x} - 1}{\\ln(1 + 3x)} \\sim \\frac{2x}{3x} \\longrightarrow \\frac{2}{3}$$\n答案：$\\dfrac{2}{3}$。\n自检：$e^{\\square} - 1$ 的等价量是 $\\square$ 本身（$2x$），不是 $x$——$\\square$ 里是什么就换什么 ✓。"
     },
     {
      "title": "含 $1 - \\cos x$",
@@ -538,11 +538,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $f(x)=\\dfrac{x^2+1}{x-1}$ 的渐近线。\n第一步，找无定义点查垂直：$x=1$ 处分母为 $0$、分子 $\\to 2\\ne 0$，是「非零/0」型，$\\lim_{x\\to 1}f(x)=\\infty$，故 $x=1$ 是垂直渐近线。\n第二步，查水平：$x\\to\\infty$ 时 $f(x)\\sim x\\to\\infty$，没有水平渐近线。\n第三步，查斜渐近线：$a=\\lim_{x\\to\\infty}\\dfrac{f(x)}{x}=\\lim_{x\\to\\infty}\\dfrac{x^2+1}{x(x-1)}=1$；$b=\\lim_{x\\to\\infty}\\big[f(x)-x\\big]=\\lim_{x\\to\\infty}\\dfrac{x+1}{x-1}=1$，故斜渐近线为 $y=x+1$。\n答案：垂直渐近线 $x=1$，斜渐近线 $y=x+1$，共 2 条。\n自检：$\\dfrac{x^2+1}{x-1}=x+1+\\dfrac{2}{x-1}$，$x\\to\\infty$ 时多出的 $\\dfrac{2}{x-1}\\to 0$，曲线确实贴近 $y=x+1$ ✓。\n"
+     "body": "例：求 $f(x)=\\dfrac{x^2+1}{x-1}$ 的渐近线。\n第一步，找无定义点查垂直：$x=1$ 处分母为 $0$、分子 $\\to 2\\ne 0$，是「非零/0」型，$\\lim_{x\\to 1}f(x)=\\infty$，故 $x=1$ 是垂直渐近线。\n第二步，查水平：$x\\to\\infty$ 时 $f(x)\\sim x\\to\\infty$，没有水平渐近线。\n第三步，查斜渐近线：$a=\\lim_{x\\to\\infty}\\dfrac{f(x)}{x}=\\lim_{x\\to\\infty}\\dfrac{x^2+1}{x(x-1)}=1$；$b=\\lim_{x\\to\\infty}\\big[f(x)-x\\big]=\\lim_{x\\to\\infty}\\dfrac{x+1}{x-1}=1$，故斜渐近线为 $y=x+1$。\n答案：垂直渐近线 $x=1$，斜渐近线 $y=x+1$，共 2 条。\n自检：$\\dfrac{x^2+1}{x-1}=x+1+\\dfrac{2}{x-1}$，$x\\to\\infty$ 时多出的 $\\dfrac{2}{x-1}\\to 0$，曲线确实贴近 $y=x+1$ ✓。"
     },
     {
      "title": "两侧水平渐近线不同",
-     "body": "例：求 $f(x)=\\arctan x$ 的渐近线。\n第一步，查垂直：$\\arctan x$ 处处有定义，没有垂直渐近线。\n第二步，查水平（两侧分开算）：$\\lim_{x\\to+\\infty}\\arctan x=\\dfrac{\\pi}{2}$，$\\lim_{x\\to-\\infty}\\arctan x=-\\dfrac{\\pi}{2}$。\n套路：两侧极限是两个不同的有限常数，就有两条不同的水平渐近线，各算一条。\n答案：水平渐近线 $y=\\dfrac{\\pi}{2}$ 与 $y=-\\dfrac{\\pi}{2}$，共 2 条。\n自检：$\\arctan x$ 的值域是 $\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$，两端正好贴近这两条线 ✓。\n"
+     "body": "例：求 $f(x)=\\arctan x$ 的渐近线。\n第一步，查垂直：$\\arctan x$ 处处有定义，没有垂直渐近线。\n第二步，查水平（两侧分开算）：$\\lim_{x\\to+\\infty}\\arctan x=\\dfrac{\\pi}{2}$，$\\lim_{x\\to-\\infty}\\arctan x=-\\dfrac{\\pi}{2}$。\n套路：两侧极限是两个不同的有限常数，就有两条不同的水平渐近线，各算一条。\n答案：水平渐近线 $y=\\dfrac{\\pi}{2}$ 与 $y=-\\dfrac{\\pi}{2}$，共 2 条。\n自检：$\\arctan x$ 的值域是 $\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$，两端正好贴近这两条线 ✓。"
     },
     {
      "title": "根式两侧斜渐近线不同",
@@ -566,11 +566,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\sin x}{x}+\\cos x\\right)$。\n第一步，先验存在：$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$，$\\lim\\limits_{x\\to 0}\\cos x=1$，两部分极限都存在。\n第二步，拆开相加：原式 $=1+1=2$。\n答案：$2$。\n自检：两部分都是已知极限，拆分合法 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\sin x}{x}+\\cos x\\right)$。\n第一步，先验存在：$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$，$\\lim\\limits_{x\\to 0}\\cos x=1$，两部分极限都存在。\n第二步，拆开相加：原式 $=1+1=2$。\n答案：$2$。\n自检：两部分都是已知极限，拆分合法 ✓。"
     },
     {
      "title": "已知整体与一部分求另一部分",
-     "body": "例：已知 $\\lim\\limits_{x\\to 1}\\big[f(x)+g(x)\\big]=5$，$\\lim\\limits_{x\\to 1}f(x)=2$，求 $\\lim\\limits_{x\\to 1}g(x)$。\n第一步，把 $g(x)$ 单独移出来：$g(x)=\\big[f(x)+g(x)\\big]-f(x)$。\n第二步，右边两项极限都存在（$5$ 与 $2$），拆开相减：$\\lim g(x)=5-2=3$。\n答案：$3$。\n自检：$2+3=5$，与已知整体极限一致 ✓。注意：这招能用的关键是右边两项都存在，缺一不可。\n"
+     "body": "例：已知 $\\lim\\limits_{x\\to 1}\\big[f(x)+g(x)\\big]=5$，$\\lim\\limits_{x\\to 1}f(x)=2$，求 $\\lim\\limits_{x\\to 1}g(x)$。\n第一步，把 $g(x)$ 单独移出来：$g(x)=\\big[f(x)+g(x)\\big]-f(x)$。\n第二步，右边两项极限都存在（$5$ 与 $2$），拆开相减：$\\lim g(x)=5-2=3$。\n答案：$3$。\n自检：$2+3=5$，与已知整体极限一致 ✓。注意：这招能用的关键是右边两项都存在，缺一不可。"
     },
     {
      "title": "不能拆的反例",
@@ -594,11 +594,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}{\\sqrt{x}}$。\n第一步，判类：分子是对数，分母是幂 $x^{1/2}$，对数比幂慢。\n第二步，读结论：慢的除以快的，极限为 $0$。\n答案：$0$。\n自检：套路：用洛必达验算，$\\dfrac{(\\ln x)'}{(\\sqrt{x})'}=\\dfrac{1/x}{1/(2\\sqrt{x})}=\\dfrac{2}{\\sqrt{x}}\\to 0$ ✓，两条路一致。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}{\\sqrt{x}}$。\n第一步，判类：分子是对数，分母是幂 $x^{1/2}$，对数比幂慢。\n第二步，读结论：慢的除以快的，极限为 $0$。\n答案：$0$。\n自检：套路：用洛必达验算，$\\dfrac{(\\ln x)'}{(\\sqrt{x})'}=\\dfrac{1/x}{1/(2\\sqrt{x})}=\\dfrac{2}{\\sqrt{x}}\\to 0$ ✓，两条路一致。"
     },
     {
      "title": "幂比指数",
-     "body": "例：求 $\\lim\\limits_{x\\to+\\infty}\\dfrac{x^{10}}{e^x}$。\n第一步，判类：分子是幂（次数 $10$ 很大），分母是指数，指数比任何幂都快。\n第二步，读结论：慢的除以快的，极限为 $0$。\n答案：$0$。\n自检：注意：次数再大也没用，$x^{100}$ 除以 $e^x$ 还是 $\\to 0$——类别压过次数 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to+\\infty}\\dfrac{x^{10}}{e^x}$。\n第一步，判类：分子是幂（次数 $10$ 很大），分母是指数，指数比任何幂都快。\n第二步，读结论：慢的除以快的，极限为 $0$。\n答案：$0$。\n自检：注意：次数再大也没用，$x^{100}$ 除以 $e^x$ 还是 $\\to 0$——类别压过次数 ✓。"
     },
     {
      "title": "四个量排序",
@@ -622,11 +622,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x\\to 0}\\dfrac{|x|}{x}$。\n第一步，认嫌疑点：$|x|$ 在 $0$ 两侧去法不同，分左右。\n第二步，算左极限：$x<0$ 时 $|x|=-x$，$\\dfrac{|x|}{x}=\\dfrac{-x}{x}=-1$，左极限为 $-1$。\n第三步，算右极限：$x>0$ 时 $|x|=x$，$\\dfrac{|x|}{x}=1$，右极限为 $1$。\n第四步，比较：左极限 $-1\\ne$ 右极限 $1$，双侧极限不存在。\n答案：极限不存在。\n自检：图像在 $0$ 左边恒为 $-1$、右边恒为 $1$，跳开一截，极限当然不存在 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to 0}\\dfrac{|x|}{x}$。\n第一步，认嫌疑点：$|x|$ 在 $0$ 两侧去法不同，分左右。\n第二步，算左极限：$x<0$ 时 $|x|=-x$，$\\dfrac{|x|}{x}=\\dfrac{-x}{x}=-1$，左极限为 $-1$。\n第三步，算右极限：$x>0$ 时 $|x|=x$，$\\dfrac{|x|}{x}=1$，右极限为 $1$。\n第四步，比较：左极限 $-1\\ne$ 右极限 $1$，双侧极限不存在。\n答案：极限不存在。\n自检：图像在 $0$ 左边恒为 $-1$、右边恒为 $1$，跳开一截，极限当然不存在 ✓。"
     },
     {
      "title": "分段函数左右相等",
-     "body": "例：$f(x)=\\begin{cases}x+1, & x<0,\\\\ x^2+1, & x>0\\end{cases}$，求 $\\lim\\limits_{x\\to 0}f(x)$。\n第一步，认嫌疑点：衔接点 $x=0$，分左右。\n第二步，算左极限：用左段，$\\lim\\limits_{x\\to 0^-}(x+1)=1$。\n第三步，算右极限：用右段，$\\lim\\limits_{x\\to 0^+}(x^2+1)=1$。\n第四步，比较：左右极限都等于 $1$，双侧极限存在且为 $1$。\n答案：$1$。\n自检：注意：$f(0)$ 根本没定义，但极限照样存在——极限只看两侧逼近，不看点本身 ✓。\n"
+     "body": "例：$f(x)=\\begin{cases}x+1, & x<0,\\\\ x^2+1, & x>0\\end{cases}$，求 $\\lim\\limits_{x\\to 0}f(x)$。\n第一步，认嫌疑点：衔接点 $x=0$，分左右。\n第二步，算左极限：用左段，$\\lim\\limits_{x\\to 0^-}(x+1)=1$。\n第三步，算右极限：用右段，$\\lim\\limits_{x\\to 0^+}(x^2+1)=1$。\n第四步，比较：左右极限都等于 $1$，双侧极限存在且为 $1$。\n答案：$1$。\n自检：注意：$f(0)$ 根本没定义，但极限照样存在——极限只看两侧逼近，不看点本身 ✓。"
     },
     {
      "title": "指数型左右行为不同",
@@ -650,11 +650,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $\\lim\\limits_{x\\to 0} x\\sin\\dfrac{1}{x}$。\n第一步，分清两项：$x\\to 0$ 是无穷小；$\\sin\\dfrac{1}{x}$ 虽然振荡、没有极限，但 $|\\sin\\dfrac{1}{x}|\\le 1$，有界。\n第二步，套结论：无穷小乘有界函数，极限为 $0$。\n答案：$0$。\n自检：$\\left|x\\sin\\dfrac{1}{x}\\right|\\le |x|\\to 0$，夹逼也得 $0$ ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to 0} x\\sin\\dfrac{1}{x}$。\n第一步，分清两项：$x\\to 0$ 是无穷小；$\\sin\\dfrac{1}{x}$ 虽然振荡、没有极限，但 $|\\sin\\dfrac{1}{x}|\\le 1$，有界。\n第二步，套结论：无穷小乘有界函数，极限为 $0$。\n答案：$0$。\n自检：$\\left|x\\sin\\dfrac{1}{x}\\right|\\le |x|\\to 0$，夹逼也得 $0$ ✓。"
     },
     {
      "title": "x→∞ 时的 sin x / x",
-     "body": "例：求 $\\lim\\limits_{x\\to\\infty}\\dfrac{\\sin x}{x}$。\n第一步，改写成乘积：$\\dfrac{\\sin x}{x}=\\dfrac{1}{x}\\cdot\\sin x$。\n第二步，分清两项：$x\\to\\infty$ 时 $\\dfrac{1}{x}\\to 0$；$|\\sin x|\\le 1$，有界。\n第三步，套结论：极限为 $0$。\n答案：$0$。\n自检：注意：这不是第一个重要极限——$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$ 只在 $x\\to 0$ 时成立；$x\\to\\infty$ 时走的是无穷小乘有界 ✓。\n"
+     "body": "例：求 $\\lim\\limits_{x\\to\\infty}\\dfrac{\\sin x}{x}$。\n第一步，改写成乘积：$\\dfrac{\\sin x}{x}=\\dfrac{1}{x}\\cdot\\sin x$。\n第二步，分清两项：$x\\to\\infty$ 时 $\\dfrac{1}{x}\\to 0$；$|\\sin x|\\le 1$，有界。\n第三步，套结论：极限为 $0$。\n答案：$0$。\n自检：注意：这不是第一个重要极限——$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$ 只在 $x\\to 0$ 时成立；$x\\to\\infty$ 时走的是无穷小乘有界 ✓。"
     },
     {
      "title": "arctan 有界",
@@ -678,11 +678,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：已知 $f'(2) = 3$，求 $\\lim\\limits_{h \\to 0} \\dfrac{f(2 + h) - f(2)}{h}$。\n判型：分子是 $f(2 + h) - f(2)$（函数在两点取值之差），分母是 $h$（自变量的增量）——正是导数定义 $f'(2)$ 的样子。\n套路：直接对照定义，答案就是 $f'(2)$。\n答案：$3$。自检：分母的 $h$ 和分子里的增量 $h$ 是同一个量，不用配系数 ✓。\n"
+     "body": "例：已知 $f'(2) = 3$，求 $\\lim\\limits_{h \\to 0} \\dfrac{f(2 + h) - f(2)}{h}$。\n判型：分子是 $f(2 + h) - f(2)$（函数在两点取值之差），分母是 $h$（自变量的增量）——正是导数定义 $f'(2)$ 的样子。\n套路：直接对照定义，答案就是 $f'(2)$。\n答案：$3$。自检：分母的 $h$ 和分子里的增量 $h$ 是同一个量，不用配系数 ✓。"
     },
     {
      "title": "增量带系数",
-     "body": "例：已知 $f'(1) = 4$，求 $\\lim\\limits_{h \\to 0} \\dfrac{f(1 + 2h) - f(1)}{h}$。\n判型：分子增量是 $2h$，分母是 $h$，两者不同步——不能直接读 $f'(1)$，要先配平。\n套路：把分母凑成分子增量的样子，系数提到外面：\n$$\\frac{f(1 + 2h) - f(1)}{h} = 2 \\cdot \\frac{f(1 + 2h) - f(1)}{2h}$$\n令 $t = 2h$，$h \\to 0$ 时 $t \\to 0$，括号里正是 $f'(1)$ 的定义：\n$$\\longrightarrow 2 f'(1) = 2 \\times 4 = 8$$\n答案：$8$。和例题一对照：多出来的系数 $2$ 是「配平」配出来的，答案也要乘 $2$——增量系数没配平是这道题唯一的坑。\n"
+     "body": "例：已知 $f'(1) = 4$，求 $\\lim\\limits_{h \\to 0} \\dfrac{f(1 + 2h) - f(1)}{h}$。\n判型：分子增量是 $2h$，分母是 $h$，两者不同步——不能直接读 $f'(1)$，要先配平。\n套路：把分母凑成分子增量的样子，系数提到外面：\n$$\\frac{f(1 + 2h) - f(1)}{h} = 2 \\cdot \\frac{f(1 + 2h) - f(1)}{2h}$$\n令 $t = 2h$，$h \\to 0$ 时 $t \\to 0$，括号里正是 $f'(1)$ 的定义：\n$$\\longrightarrow 2 f'(1) = 2 \\times 4 = 8$$\n答案：$8$。和例题一对照：多出来的系数 $2$ 是「配平」配出来的，答案也要乘 $2$——增量系数没配平是这道题唯一的坑。"
     },
     {
      "title": "双侧增量",
@@ -706,11 +706,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $y = \\sin(2x + 1)$ 的导数。\n拆层：外层 $y = \\sin u$，内层 $u = 2x + 1$，共两层。\n套路：外层求导 $\\cos u$、内层照抄，再乘内层导数 $u' = 2$：\n$$y' = \\cos(2x + 1) \\cdot 2 = 2\\cos(2x + 1)$$\n答案：$y' = 2\\cos(2x + 1)$。\n自检：内层导数是 $2$ 不是 $1$，漏乘就得 $\\cos(2x+1)$，错 ✓。\n"
+     "body": "例：求 $y = \\sin(2x + 1)$ 的导数。\n拆层：外层 $y = \\sin u$，内层 $u = 2x + 1$，共两层。\n套路：外层求导 $\\cos u$、内层照抄，再乘内层导数 $u' = 2$：\n$$y' = \\cos(2x + 1) \\cdot 2 = 2\\cos(2x + 1)$$\n答案：$y' = 2\\cos(2x + 1)$。\n自检：内层导数是 $2$ 不是 $1$，漏乘就得 $\\cos(2x+1)$，错 ✓。"
     },
     {
      "title": "三层复合",
-     "body": "例：求 $y = e^{\\sin x^2}$ 的导数。\n拆层：$y = e^u$、$u = \\sin v$、$v = x^2$，共三层。\n套路：逐层求导一路乘到底：\n$$y' = e^{\\sin x^2} \\cdot \\cos x^2 \\cdot 2x = 2x e^{\\sin x^2}\\cos x^2$$\n答案：$y' = 2x e^{\\sin x^2}\\cos x^2$。\n自检：三层导数 $e^u$、$\\cos v$、$2x$ 全乘上才完整，少一层就错 ✓。注意 $\\sin x^2$ 是 $\\sin(x^2)$，不是 $(\\sin x)^2$。\n"
+     "body": "例：求 $y = e^{\\sin x^2}$ 的导数。\n拆层：$y = e^u$、$u = \\sin v$、$v = x^2$，共三层。\n套路：逐层求导一路乘到底：\n$$y' = e^{\\sin x^2} \\cdot \\cos x^2 \\cdot 2x = 2x e^{\\sin x^2}\\cos x^2$$\n答案：$y' = 2x e^{\\sin x^2}\\cos x^2$。\n自检：三层导数 $e^u$、$\\cos v$、$2x$ 全乘上才完整，少一层就错 ✓。注意 $\\sin x^2$ 是 $\\sin(x^2)$，不是 $(\\sin x)^2$。"
     },
     {
      "title": "复合 + 乘积法则",
@@ -734,11 +734,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求曲线 $y = x^2$ 在点 $(1, 1)$ 处的切线方程。\n第一步，求导：$y' = 2x$。\n第二步，代点得斜率：$k = f'(1) = 2$。\n第三步，点斜式：$y - 1 = 2(x - 1)$，即 $y = 2x - 1$。\n答案：切线方程为 $y = 2x - 1$。\n自检：切点 $(1, 1)$ 在直线上：$2 \\times 1 - 1 = 1$ ✓；斜率 $2$ 与导数一致 ✓。\n"
+     "body": "例：求曲线 $y = x^2$ 在点 $(1, 1)$ 处的切线方程。\n第一步，求导：$y' = 2x$。\n第二步，代点得斜率：$k = f'(1) = 2$。\n第三步，点斜式：$y - 1 = 2(x - 1)$，即 $y = 2x - 1$。\n答案：切线方程为 $y = 2x - 1$。\n自检：切点 $(1, 1)$ 在直线上：$2 \\times 1 - 1 = 1$ ✓；斜率 $2$ 与导数一致 ✓。"
     },
     {
      "title": "法线方程",
-     "body": "例：求曲线 $y = e^x$ 在 $x = 0$ 处的法线方程。\n第一步，定切点：$f(0) = 1$，切点是 $(0, 1)$。\n第二步，求导得斜率：$y' = e^x$，切线斜率 $k = f'(0) = 1$，法线斜率 $k_{\\text{法}} = -\\dfrac{1}{k} = -1$。\n第三步，点斜式：$y - 1 = -(x - 0)$，即 $x + y - 1 = 0$。\n答案：法线方程为 $x + y - 1 = 0$。\n自检：法线过切点 $(0, 1)$ ✓；与切线 $y = x + 1$ 垂直（斜率乘积 $-1$）✓。\n"
+     "body": "例：求曲线 $y = e^x$ 在 $x = 0$ 处的法线方程。\n第一步，定切点：$f(0) = 1$，切点是 $(0, 1)$。\n第二步，求导得斜率：$y' = e^x$，切线斜率 $k = f'(0) = 1$，法线斜率 $k_{\\text{法}} = -\\dfrac{1}{k} = -1$。\n第三步，点斜式：$y - 1 = -(x - 0)$，即 $x + y - 1 = 0$。\n答案：法线方程为 $x + y - 1 = 0$。\n自检：法线过切点 $(0, 1)$ ✓；与切线 $y = x + 1$ 垂直（斜率乘积 $-1$）✓。"
     },
     {
      "title": "已知切线求参数",
@@ -762,11 +762,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$f(x) = \\begin{cases} x^2, & x < 1 \\\\ 2x - 1, & x \\ge 1 \\end{cases}$，判断 $f$ 在 $x = 1$ 处是否可导，并求 $f'(1)$。\n第一步，验连续：左极限 $\\lim\\limits_{x \\to 1^-} x^2 = 1$，右值 $f(1) = 2 \\times 1 - 1 = 1$，左极限 = 函数值，连续 ✓。\n第二步，算左导数：左段 $g(x) = x^2$，$g'(x) = 2x$，$g'(1) = 2$，故 $f'_-(1) = 2$。\n第三步，算右导数：右段 $h(x) = 2x - 1$，$h'(x) = 2$，故 $f'_+(1) = 2$。\n第四步，比较：左导数 = 右导数 = $2$，故 $f$ 在 $x = 1$ 处可导。\n答案：可导，$f'(1) = 2$。\n自检：两段在 $x = 1$ 处「接得上」（函数值相等）且「斜率接得上」（导数相等），图像在该点光滑 ✓。\n"
+     "body": "例：$f(x) = \\begin{cases} x^2, & x < 1 \\\\ 2x - 1, & x \\ge 1 \\end{cases}$，判断 $f$ 在 $x = 1$ 处是否可导，并求 $f'(1)$。\n第一步，验连续：左极限 $\\lim\\limits_{x \\to 1^-} x^2 = 1$，右值 $f(1) = 2 \\times 1 - 1 = 1$，左极限 = 函数值，连续 ✓。\n第二步，算左导数：左段 $g(x) = x^2$，$g'(x) = 2x$，$g'(1) = 2$，故 $f'_-(1) = 2$。\n第三步，算右导数：右段 $h(x) = 2x - 1$，$h'(x) = 2$，故 $f'_+(1) = 2$。\n第四步，比较：左导数 = 右导数 = $2$，故 $f$ 在 $x = 1$ 处可导。\n答案：可导，$f'(1) = 2$。\n自检：两段在 $x = 1$ 处「接得上」（函数值相等）且「斜率接得上」（导数相等），图像在该点光滑 ✓。"
     },
     {
      "title": "尖点不可导",
-     "body": "例：$f(x) = \\begin{cases} -x, & x < 0 \\\\ x, & x \\ge 0 \\end{cases}$（即 $f(x) = |x|$），判断 $f$ 在 $x = 0$ 处是否可导。\n第一步，验连续：左极限 $0$，右值 $f(0) = 0$，连续 ✓（连续不代表可导，继续算）。\n第二步，算左导数：左段导数 $-1$，故 $f'_-(0) = -1$。\n第三步，算右导数：右段导数 $1$，故 $f'_+(0) = 1$。\n第四步，比较：$-1 \\ne 1$，左导数 ≠ 右导数，故不可导。\n答案：$f$ 在 $x = 0$ 处不可导（尖点）。\n自检：图像在 $0$ 处是个「尖角」，左右两边斜率一正一负，不可能有唯一切线 ✓；只验连续就下结论可导是这道题的坑。\n"
+     "body": "例：$f(x) = \\begin{cases} -x, & x < 0 \\\\ x, & x \\ge 0 \\end{cases}$（即 $f(x) = |x|$），判断 $f$ 在 $x = 0$ 处是否可导。\n第一步，验连续：左极限 $0$，右值 $f(0) = 0$，连续 ✓（连续不代表可导，继续算）。\n第二步，算左导数：左段导数 $-1$，故 $f'_-(0) = -1$。\n第三步，算右导数：右段导数 $1$，故 $f'_+(0) = 1$。\n第四步，比较：$-1 \\ne 1$，左导数 ≠ 右导数，故不可导。\n答案：$f$ 在 $x = 0$ 处不可导（尖点）。\n自检：图像在 $0$ 处是个「尖角」，左右两边斜率一正一负，不可能有唯一切线 ✓；只验连续就下结论可导是这道题的坑。"
     },
     {
      "title": "求参数使可导",
@@ -790,11 +790,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：由方程 $x^2 + y^2 = 1$ 确定 $y$ 是 $x$ 的函数，求 $y'$。\n判型：方程里 $y$ 没解出来，是隐函数求导。\n套路：方程两边同时对 $x$ 求导——$x^2$ 求导得 $2x$，$y^2$ 是 $y$ 的复合函数，求导得 $2y \\cdot y'$：\n$$2x + 2y y' = 0$$\n解出 $y'$：\n$$y' = -\\frac{x}{y}$$\n答案：$y' = -\\dfrac{x}{y}$。\n自检：圆 $x^2 + y^2 = 1$ 上半圆 $y = \\sqrt{1 - x^2}$，显式求导 $y' = \\dfrac{-x}{\\sqrt{1-x^2}} = -\\dfrac{x}{y}$，两条路一致 ✓。\n"
+     "body": "例：由方程 $x^2 + y^2 = 1$ 确定 $y$ 是 $x$ 的函数，求 $y'$。\n判型：方程里 $y$ 没解出来，是隐函数求导。\n套路：方程两边同时对 $x$ 求导——$x^2$ 求导得 $2x$，$y^2$ 是 $y$ 的复合函数，求导得 $2y \\cdot y'$：\n$$2x + 2y y' = 0$$\n解出 $y'$：\n$$y' = -\\frac{x}{y}$$\n答案：$y' = -\\dfrac{x}{y}$。\n自检：圆 $x^2 + y^2 = 1$ 上半圆 $y = \\sqrt{1 - x^2}$，显式求导 $y' = \\dfrac{-x}{\\sqrt{1-x^2}} = -\\dfrac{x}{y}$，两条路一致 ✓。"
     },
     {
      "title": "含乘积与指数",
-     "body": "例：由方程 $e^{xy} = x + y$ 确定 $y$ 是 $x$ 的函数，求 $y'$。\n判型：方程含 $e^{xy}$（$x$ 与 $y$ 的乘积在指数里），两边求导都要用复合 + 乘积法则。\n套路：左边 $e^{xy}$ 求导：外层 $e^{\\square}$ 求导得 $e^{xy}$，再乘内层 $(xy)' = y + xy'$；右边 $x + y$ 求导得 $1 + y'$：\n$$e^{xy}(y + xy') = 1 + y'$$\n把含 $y'$ 的项放一边：$y'(xe^{xy} - 1) = 1 - ye^{xy}$，解得\n$$y' = \\frac{1 - ye^{xy}}{xe^{xy} - 1}$$\n答案：$y' = \\dfrac{1 - ye^{xy}}{xe^{xy} - 1}$。\n自检：用原方程 $e^{xy} = x + y$ 还能化简成 $y' = \\dfrac{1 - y(x + y)}{x(x + y) - 1}$——两种写法等价，代点验算时用化简版更省事 ✓。\n"
+     "body": "例：由方程 $e^{xy} = x + y$ 确定 $y$ 是 $x$ 的函数，求 $y'$。\n判型：方程含 $e^{xy}$（$x$ 与 $y$ 的乘积在指数里），两边求导都要用复合 + 乘积法则。\n套路：左边 $e^{xy}$ 求导：外层 $e^{\\square}$ 求导得 $e^{xy}$，再乘内层 $(xy)' = y + xy'$；右边 $x + y$ 求导得 $1 + y'$：\n$$e^{xy}(y + xy') = 1 + y'$$\n把含 $y'$ 的项放一边：$y'(xe^{xy} - 1) = 1 - ye^{xy}$，解得\n$$y' = \\frac{1 - ye^{xy}}{xe^{xy} - 1}$$\n答案：$y' = \\dfrac{1 - ye^{xy}}{xe^{xy} - 1}$。\n自检：用原方程 $e^{xy} = x + y$ 还能化简成 $y' = \\dfrac{1 - y(x + y)}{x(x + y) - 1}$——两种写法等价，代点验算时用化简版更省事 ✓。"
     },
     {
      "title": "求某点处的切线",
@@ -818,11 +818,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$\\begin{cases} x = t^2 \\\\ y = t^3 \\end{cases}$，求 $\\dfrac{dy}{dx}$。\n判型：参数方程，$x$、$y$ 都用 $t$ 表示。\n套路：分别对 $t$ 求导，$\\dfrac{dx}{dt} = 2t$，$\\dfrac{dy}{dt} = 3t^2$，一阶导数是两者的比：\n$$\\frac{dy}{dx} = \\frac{\\dfrac{dy}{dt}}{\\dfrac{dx}{dt}} = \\frac{3t^2}{2t} = \\frac{3t}{2}$$\n答案：$\\dfrac{dy}{dx} = \\dfrac{3t}{2}$。\n自检：消去参数 $t = \\sqrt{x}$（$t > 0$），$y = x^{3/2}$，显式求导 $y' = \\dfrac{3}{2}\\sqrt{x} = \\dfrac{3t}{2}$，两条路一致 ✓。\n"
+     "body": "例：$\\begin{cases} x = t^2 \\\\ y = t^3 \\end{cases}$，求 $\\dfrac{dy}{dx}$。\n判型：参数方程，$x$、$y$ 都用 $t$ 表示。\n套路：分别对 $t$ 求导，$\\dfrac{dx}{dt} = 2t$，$\\dfrac{dy}{dt} = 3t^2$，一阶导数是两者的比：\n$$\\frac{dy}{dx} = \\frac{\\dfrac{dy}{dt}}{\\dfrac{dx}{dt}} = \\frac{3t^2}{2t} = \\frac{3t}{2}$$\n答案：$\\dfrac{dy}{dx} = \\dfrac{3t}{2}$。\n自检：消去参数 $t = \\sqrt{x}$（$t > 0$），$y = x^{3/2}$，显式求导 $y' = \\dfrac{3}{2}\\sqrt{x} = \\dfrac{3t}{2}$，两条路一致 ✓。"
     },
     {
      "title": "求某点处的导数",
-     "body": "例：$\\begin{cases} x = a\\cos\\theta \\\\ y = b\\sin\\theta \\end{cases}$（$a > 0$，$b > 0$），求 $\\left. \\dfrac{dy}{dx} \\right|_{\\theta = \\frac{\\pi}{4}}$。\n判型：参数方程求某点导数，先求一般式再代参数值。\n套路：$\\dfrac{dx}{d\\theta} = -a\\sin\\theta$，$\\dfrac{dy}{d\\theta} = b\\cos\\theta$：\n$$\\frac{dy}{dx} = \\frac{b\\cos\\theta}{-a\\sin\\theta} = -\\frac{b}{a}\\cot\\theta$$\n代入 $\\theta = \\dfrac{\\pi}{4}$，$\\cot\\dfrac{\\pi}{4} = 1$：\n$$\\left. \\frac{dy}{dx} \\right|_{\\theta = \\frac{\\pi}{4}} = -\\frac{b}{a}$$\n答案：$-\\dfrac{b}{a}$。\n自检：椭圆在第一象限 $\\theta = \\dfrac{\\pi}{4}$ 处切线斜率为负 ✓；$a = b$ 时是圆，斜率 $-1$，与圆在 $45°$ 处的切线一致 ✓。\n"
+     "body": "例：$\\begin{cases} x = a\\cos\\theta \\\\ y = b\\sin\\theta \\end{cases}$（$a > 0$，$b > 0$），求 $\\left. \\dfrac{dy}{dx} \\right|_{\\theta = \\frac{\\pi}{4}}$。\n判型：参数方程求某点导数，先求一般式再代参数值。\n套路：$\\dfrac{dx}{d\\theta} = -a\\sin\\theta$，$\\dfrac{dy}{d\\theta} = b\\cos\\theta$：\n$$\\frac{dy}{dx} = \\frac{b\\cos\\theta}{-a\\sin\\theta} = -\\frac{b}{a}\\cot\\theta$$\n代入 $\\theta = \\dfrac{\\pi}{4}$，$\\cot\\dfrac{\\pi}{4} = 1$：\n$$\\left. \\frac{dy}{dx} \\right|_{\\theta = \\frac{\\pi}{4}} = -\\frac{b}{a}$$\n答案：$-\\dfrac{b}{a}$。\n自检：椭圆在第一象限 $\\theta = \\dfrac{\\pi}{4}$ 处切线斜率为负 ✓；$a = b$ 时是圆，斜率 $-1$，与圆在 $45°$ 处的切线一致 ✓。"
     },
     {
      "title": "二阶导数（摆线）",
@@ -846,11 +846,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：设 $y=x^2e^x$，求 $y^{(10)}$。\n判型：多项式 × 指数，乘积型，用莱布尼茨公式，$u=x^2$、$v=e^x$。\n套路：$u$ 求导三次变 $0$（$u'=2x$、$u''=2$、$u'''=0$），公式只剩 $k=0,1,2$ 三项：\n$$y^{(10)}=\\binom{10}{0}x^2e^x+\\binom{10}{1}(2x)e^x+\\binom{10}{2}\\cdot 2\\cdot e^x=e^x\\big(x^2+20x+90\\big)$$\n答案：$y^{(10)}=e^x(x^2+20x+90)$。\n自检：$\\binom{10}{2}=45$，再乘 $u''=2$ 得 $90$ ✓；$e^x$ 每一阶导数都是它自己，不用变 ✓。\n"
+     "body": "例：设 $y=x^2e^x$，求 $y^{(10)}$。\n判型：多项式 × 指数，乘积型，用莱布尼茨公式，$u=x^2$、$v=e^x$。\n套路：$u$ 求导三次变 $0$（$u'=2x$、$u''=2$、$u'''=0$），公式只剩 $k=0,1,2$ 三项：\n$$y^{(10)}=\\binom{10}{0}x^2e^x+\\binom{10}{1}(2x)e^x+\\binom{10}{2}\\cdot 2\\cdot e^x=e^x\\big(x^2+20x+90\\big)$$\n答案：$y^{(10)}=e^x(x^2+20x+90)$。\n自检：$\\binom{10}{2}=45$，再乘 $u''=2$ 得 $90$ ✓；$e^x$ 每一阶导数都是它自己，不用变 ✓。"
     },
     {
      "title": "三角函数 n 阶导数",
-     "body": "例：设 $y=\\sin 2x$，求 $y^{(n)}$。\n判型：$\\sin ax$ 型（$a=2$），直接套公式。\n套路：每求导一次，系数乘一个 $2$、相位加 $\\dfrac{\\pi}{2}$：\n$$y^{(n)}=2^n\\sin\\left(2x+\\dfrac{n\\pi}{2}\\right)$$\n答案：$y^{(n)}=2^n\\sin\\left(2x+\\dfrac{n\\pi}{2}\\right)$。\n自检：$n=1$ 时得 $2\\sin\\left(2x+\\dfrac{\\pi}{2}\\right)=2\\cos 2x$ ✓，与直接求导一致。\n"
+     "body": "例：设 $y=\\sin 2x$，求 $y^{(n)}$。\n判型：$\\sin ax$ 型（$a=2$），直接套公式。\n套路：每求导一次，系数乘一个 $2$、相位加 $\\dfrac{\\pi}{2}$：\n$$y^{(n)}=2^n\\sin\\left(2x+\\dfrac{n\\pi}{2}\\right)$$\n答案：$y^{(n)}=2^n\\sin\\left(2x+\\dfrac{n\\pi}{2}\\right)$。\n自检：$n=1$ 时得 $2\\sin\\left(2x+\\dfrac{\\pi}{2}\\right)=2\\cos 2x$ ✓，与直接求导一致。"
     },
     {
      "title": "分式拆部分分式",
@@ -874,11 +874,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：设 $y=x^x\\ (x>0)$，求 $y'$。\n判型：底数 $x$、指数 $x$ 都含 $x$，是幂指函数，不能直接套幂函数或指数函数公式。\n套路：两边取对数，指数降下来变乘积：$\\ln y=x\\ln x$。\n两边求导：左边 $\\dfrac{y'}{y}$，右边乘积法则 $(x\\ln x)'=\\ln x+1$，即 $\\dfrac{y'}{y}=\\ln x+1$。\n乘回 $y$：$y'=y(\\ln x+1)=x^x(\\ln x+1)$。\n答案：$y'=x^x(\\ln x+1)$。\n自检：$x=1$ 时 $y'=1$；$y$ 在 $x=1$ 附近递增，斜率为正 ✓。注意：若误套幂函数公式得 $x\\cdot x^{x-1}=x^x$，少了 $x^x\\ln x$ 这一项。\n"
+     "body": "例：设 $y=x^x\\ (x>0)$，求 $y'$。\n判型：底数 $x$、指数 $x$ 都含 $x$，是幂指函数，不能直接套幂函数或指数函数公式。\n套路：两边取对数，指数降下来变乘积：$\\ln y=x\\ln x$。\n两边求导：左边 $\\dfrac{y'}{y}$，右边乘积法则 $(x\\ln x)'=\\ln x+1$，即 $\\dfrac{y'}{y}=\\ln x+1$。\n乘回 $y$：$y'=y(\\ln x+1)=x^x(\\ln x+1)$。\n答案：$y'=x^x(\\ln x+1)$。\n自检：$x=1$ 时 $y'=1$；$y$ 在 $x=1$ 附近递增，斜率为正 ✓。注意：若误套幂函数公式得 $x\\cdot x^{x-1}=x^x$，少了 $x^x\\ln x$ 这一项。"
     },
     {
      "title": "底数指数都是三角函数",
-     "body": "例：设 $y=(\\sin x)^{\\cos x}$（在 $\\sin x>0$ 的区间内），求 $y'$。\n第一步，取对数：$\\ln y=\\cos x\\cdot\\ln(\\sin x)$。\n第二步，两边求导：$\\dfrac{y'}{y}=-\\sin x\\ln(\\sin x)+\\cos x\\cdot\\dfrac{\\cos x}{\\sin x}$。\n第三步，乘回 $y$：$y'=(\\sin x)^{\\cos x}\\left[\\dfrac{\\cos^2 x}{\\sin x}-\\sin x\\ln(\\sin x)\\right]$。\n答案：$y'=(\\sin x)^{\\cos x}\\left(\\dfrac{\\cos^2 x}{\\sin x}-\\sin x\\ln(\\sin x)\\right)$。\n自检：右边两项分别来自「指数 $\\cos x$ 求导」和「底数 $\\sin x$ 求导」，幂指求导永远是这两部分之和 ✓。\n"
+     "body": "例：设 $y=(\\sin x)^{\\cos x}$（在 $\\sin x>0$ 的区间内），求 $y'$。\n第一步，取对数：$\\ln y=\\cos x\\cdot\\ln(\\sin x)$。\n第二步，两边求导：$\\dfrac{y'}{y}=-\\sin x\\ln(\\sin x)+\\cos x\\cdot\\dfrac{\\cos x}{\\sin x}$。\n第三步，乘回 $y$：$y'=(\\sin x)^{\\cos x}\\left[\\dfrac{\\cos^2 x}{\\sin x}-\\sin x\\ln(\\sin x)\\right]$。\n答案：$y'=(\\sin x)^{\\cos x}\\left(\\dfrac{\\cos^2 x}{\\sin x}-\\sin x\\ln(\\sin x)\\right)$。\n自检：右边两项分别来自「指数 $\\cos x$ 求导」和「底数 $\\sin x$ 求导」，幂指求导永远是这两部分之和 ✓。"
     },
     {
      "title": "连乘连除带根号",
@@ -902,11 +902,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：设 $f(x)=x^3+x$，其反函数为 $\\varphi$，求 $\\varphi'(2)$。\n第一步，对点：问反函数在 $2$ 处的导数，先找 $x_0$ 使 $f(x_0)=2$，即 $x_0^3+x_0=2$，得 $x_0=1$。\n第二步，求原函数导数：$f'(x)=3x^2+1$，$f'(1)=4$。\n第三步，取倒数：$\\varphi'(2)=\\dfrac{1}{f'(1)}=\\dfrac{1}{4}$。\n答案：$\\dfrac{1}{4}$。\n自检：原函数在 $(1,2)$ 处斜率 $4$，镜像点 $(2,1)$ 处斜率应为 $\\dfrac{1}{4}$ ✓。注意：分母是 $f'(1)$ 不是 $f'(2)$，点要先互换。\n"
+     "body": "例：设 $f(x)=x^3+x$，其反函数为 $\\varphi$，求 $\\varphi'(2)$。\n第一步，对点：问反函数在 $2$ 处的导数，先找 $x_0$ 使 $f(x_0)=2$，即 $x_0^3+x_0=2$，得 $x_0=1$。\n第二步，求原函数导数：$f'(x)=3x^2+1$，$f'(1)=4$。\n第三步，取倒数：$\\varphi'(2)=\\dfrac{1}{f'(1)}=\\dfrac{1}{4}$。\n答案：$\\dfrac{1}{4}$。\n自检：原函数在 $(1,2)$ 处斜率 $4$，镜像点 $(2,1)$ 处斜率应为 $\\dfrac{1}{4}$ ✓。注意：分母是 $f'(1)$ 不是 $f'(2)$，点要先互换。"
     },
     {
      "title": "只给两个数的抽象型",
-     "body": "例：已知 $f(1)=2$，$f'(1)=3$，$\\varphi$ 是 $f$ 的反函数，求 $\\varphi'(2)$。\n第一步，对点：$f(1)=2$ 说明原函数过 $(1,2)$，反函数过 $(2,1)$，问的正是 $y_0=2$ 对应 $x_0=1$。\n第二步，取倒数：$\\varphi'(2)=\\dfrac{1}{f'(1)}=\\dfrac{1}{3}$。\n答案：$\\dfrac{1}{3}$。\n自检：不需要知道 $f$ 的表达式，两个数就够 ✓。\n"
+     "body": "例：已知 $f(1)=2$，$f'(1)=3$，$\\varphi$ 是 $f$ 的反函数，求 $\\varphi'(2)$。\n第一步，对点：$f(1)=2$ 说明原函数过 $(1,2)$，反函数过 $(2,1)$，问的正是 $y_0=2$ 对应 $x_0=1$。\n第二步，取倒数：$\\varphi'(2)=\\dfrac{1}{f'(1)}=\\dfrac{1}{3}$。\n答案：$\\dfrac{1}{3}$。\n自检：不需要知道 $f$ 的表达式，两个数就够 ✓。"
     },
     {
      "title": "推导 arcsin 的导数",
@@ -930,11 +930,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $y=\\sin x^2$ 的微分 $dy$。\n第一步，求导（链式法则）：$y'=\\cos x^2\\cdot 2x$。\n第二步，乘 $dx$：$dy=2x\\cos x^2\\,dx$。\n答案：$dy=2x\\cos x^2\\,dx$。\n自检：微分 = 导数 × $dx$，$dx$ 没丢 ✓。注意：只写 $2x\\cos x^2$ 那是导数，不是微分。\n"
+     "body": "例：求 $y=\\sin x^2$ 的微分 $dy$。\n第一步，求导（链式法则）：$y'=\\cos x^2\\cdot 2x$。\n第二步，乘 $dx$：$dy=2x\\cos x^2\\,dx$。\n答案：$dy=2x\\cos x^2\\,dx$。\n自检：微分 = 导数 × $dx$，$dx$ 没丢 ✓。注意：只写 $2x\\cos x^2$ 那是导数，不是微分。"
     },
     {
      "title": "根号近似",
-     "body": "例：用微分近似计算 $\\sqrt{4.02}$。\n第一步，找好算点：设 $f(x)=\\sqrt{x}$，取 $x_0=4$（$\\sqrt{4}=2$ 好算），$\\Delta x=0.02$。\n第二步，求导代点：$f'(x)=\\dfrac{1}{2\\sqrt{x}}$，$f'(4)=\\dfrac{1}{4}$。\n第三步，套近似公式：$\\sqrt{4.02}\\approx f(4)+f'(4)\\cdot 0.02=2+\\dfrac{1}{4}\\times 0.02=2.005$。\n答案：约 $2.005$。\n自检：$2.005^2=4.020025$，与 $4.02$ 只差 $0.000025$，近似很准 ✓。\n"
+     "body": "例：用微分近似计算 $\\sqrt{4.02}$。\n第一步，找好算点：设 $f(x)=\\sqrt{x}$，取 $x_0=4$（$\\sqrt{4}=2$ 好算），$\\Delta x=0.02$。\n第二步，求导代点：$f'(x)=\\dfrac{1}{2\\sqrt{x}}$，$f'(4)=\\dfrac{1}{4}$。\n第三步，套近似公式：$\\sqrt{4.02}\\approx f(4)+f'(4)\\cdot 0.02=2+\\dfrac{1}{4}\\times 0.02=2.005$。\n答案：约 $2.005$。\n自检：$2.005^2=4.020025$，与 $4.02$ 只差 $0.000025$，近似很准 ✓。"
     },
     {
      "title": "一阶微分形式不变性",
@@ -958,11 +958,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$f(x)=\\begin{cases}x+1, & x<0\\\\ x+2, & x\\ge 0\\end{cases}$，判断 $f$ 在 $x=0$ 处是否可导。\n第一步，先看连续：左极限 $\\lim\\limits_{x\\to 0^-}(x+1)=1$，函数值 $f(0)=2$，两者不等，$f$ 在 $0$ 处不连续。\n第二步，用逆否命题：不连续 $\\Rightarrow$ 不可导，不用再算左右导数。\n答案：不可导。\n自检：图像在 $0$ 处跳了一下，断开的地方不可能有切线 ✓。注意：左右两段斜率都是 $1$ 也没用，不连续这一条就判死。\n"
+     "body": "例：$f(x)=\\begin{cases}x+1, & x<0\\\\ x+2, & x\\ge 0\\end{cases}$，判断 $f$ 在 $x=0$ 处是否可导。\n第一步，先看连续：左极限 $\\lim\\limits_{x\\to 0^-}(x+1)=1$，函数值 $f(0)=2$，两者不等，$f$ 在 $0$ 处不连续。\n第二步，用逆否命题：不连续 $\\Rightarrow$ 不可导，不用再算左右导数。\n答案：不可导。\n自检：图像在 $0$ 处跳了一下，断开的地方不可能有切线 ✓。注意：左右两段斜率都是 $1$ 也没用，不连续这一条就判死。"
     },
     {
      "title": "连续但不可导（竖直切线）",
-     "body": "例：$f(x)=\\sqrt[3]{x}$，判断 $f$ 在 $x=0$ 处是否连续、是否可导。\n第一步，验连续：$\\lim\\limits_{x\\to 0}\\sqrt[3]{x}=0=f(0)$，连续 ✓。\n第二步，算导数定义：$\\dfrac{f(0+h)-f(0)}{h}=\\dfrac{\\sqrt[3]{h}}{h}=\\dfrac{1}{h^{2/3}}\\to+\\infty$，极限不是有限数。\n答案：连续，但不可导。\n自检：图像在 $0$ 处切线是竖直的，斜率无穷大——连续不保证可导，这个例子就是证据 ✓。\n"
+     "body": "例：$f(x)=\\sqrt[3]{x}$，判断 $f$ 在 $x=0$ 处是否连续、是否可导。\n第一步，验连续：$\\lim\\limits_{x\\to 0}\\sqrt[3]{x}=0=f(0)$，连续 ✓。\n第二步，算导数定义：$\\dfrac{f(0+h)-f(0)}{h}=\\dfrac{\\sqrt[3]{h}}{h}=\\dfrac{1}{h^{2/3}}\\to+\\infty$，极限不是有限数。\n答案：连续，但不可导。\n自检：图像在 $0$ 处切线是竖直的，斜率无穷大——连续不保证可导，这个例子就是证据 ✓。"
     },
     {
      "title": "判断四句话",
@@ -986,11 +986,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：$f$ 是可导的奇函数，已知 $f'(-2)=3$，求 $f'(2)$。\n第一步，判导数奇偶：奇函数的导数是偶函数。\n第二步，对点：偶函数在对称点取值相等，$f'(2)=f'(-2)=3$。\n答案：$3$。\n自检：套路：原函数奇、导数偶，对称点导数值相等不取负 ✓。\n"
+     "body": "例：$f$ 是可导的奇函数，已知 $f'(-2)=3$，求 $f'(2)$。\n第一步，判导数奇偶：奇函数的导数是偶函数。\n第二步，对点：偶函数在对称点取值相等，$f'(2)=f'(-2)=3$。\n答案：$3$。\n自检：套路：原函数奇、导数偶，对称点导数值相等不取负 ✓。"
     },
     {
      "title": "偶函数的导数",
-     "body": "例：$g$ 是可导的偶函数，已知 $g'(1)=2$，求 $g'(-1)$ 与 $g'(0)$。\n第一步，判导数奇偶：偶函数的导数是奇函数。\n第二步，对点：奇函数在对称点取值互为相反数，$g'(-1)=-g'(1)=-2$；奇函数在 $0$ 处为 $0$，$g'(0)=0$。\n答案：$g'(-1)=-2$，$g'(0)=0$。\n自检：偶函数图像关于 $y$ 轴对称，$x=1$ 处斜率 $2$，镜像点 $x=-1$ 处斜率应为 $-2$，顶点处斜率 $0$ ✓。\n"
+     "body": "例：$g$ 是可导的偶函数，已知 $g'(1)=2$，求 $g'(-1)$ 与 $g'(0)$。\n第一步，判导数奇偶：偶函数的导数是奇函数。\n第二步，对点：奇函数在对称点取值互为相反数，$g'(-1)=-g'(1)=-2$；奇函数在 $0$ 处为 $0$，$g'(0)=0$。\n答案：$g'(-1)=-2$，$g'(0)=0$。\n自检：偶函数图像关于 $y$ 轴对称，$x=1$ 处斜率 $2$，镜像点 $x=-1$ 处斜率应为 $-2$，顶点处斜率 $0$ ✓。"
     },
     {
      "title": "周期函数的导数",
@@ -1014,11 +1014,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $y=\\dfrac{x^2+1}{x-1}$ 的导数。\n第一步，分清上下：$u=x^2+1$，$u'=2x$；$v=x-1$，$v'=1$。\n第二步，套公式：\n$$y'=\\frac{2x(x-1)-(x^2+1)\\cdot 1}{(x-1)^2}$$\n第三步，化简分子：$2x^2-2x-x^2-1=x^2-2x-1$。\n答案：$y'=\\dfrac{x^2-2x-1}{(x-1)^2}$。\n自检：套路：上导下不导减上不导下导，分母平方——顺序和分母都对上 ✓。\n"
+     "body": "例：求 $y=\\dfrac{x^2+1}{x-1}$ 的导数。\n第一步，分清上下：$u=x^2+1$，$u'=2x$；$v=x-1$，$v'=1$。\n第二步，套公式：\n$$y'=\\frac{2x(x-1)-(x^2+1)\\cdot 1}{(x-1)^2}$$\n第三步，化简分子：$2x^2-2x-x^2-1=x^2-2x-1$。\n答案：$y'=\\dfrac{x^2-2x-1}{(x-1)^2}$。\n自检：套路：上导下不导减上不导下导，分母平方——顺序和分母都对上 ✓。"
     },
     {
      "title": "三角商代点求值",
-     "body": "例：求 $y=\\dfrac{\\sin x}{x}$ 在 $x=\\dfrac{\\pi}{2}$ 处的导数值。\n第一步，分清上下：$u=\\sin x$，$u'=\\cos x$；$v=x$，$v'=1$。\n第二步，套公式：$y'=\\dfrac{x\\cos x-\\sin x}{x^2}$。\n第三步，代点：$x=\\dfrac{\\pi}{2}$ 时 $\\cos\\dfrac{\\pi}{2}=0$、$\\sin\\dfrac{\\pi}{2}=1$，得 $y'\\left(\\dfrac{\\pi}{2}\\right)=\\dfrac{0-1}{\\pi^2/4}=-\\dfrac{4}{\\pi^2}$。\n答案：$-\\dfrac{4}{\\pi^2}$。\n自检：先求导函数再代点，不要先代点把函数变成常数再求导（那会错得 $0$）✓。\n"
+     "body": "例：求 $y=\\dfrac{\\sin x}{x}$ 在 $x=\\dfrac{\\pi}{2}$ 处的导数值。\n第一步，分清上下：$u=\\sin x$，$u'=\\cos x$；$v=x$，$v'=1$。\n第二步，套公式：$y'=\\dfrac{x\\cos x-\\sin x}{x^2}$。\n第三步，代点：$x=\\dfrac{\\pi}{2}$ 时 $\\cos\\dfrac{\\pi}{2}=0$、$\\sin\\dfrac{\\pi}{2}=1$，得 $y'\\left(\\dfrac{\\pi}{2}\\right)=\\dfrac{0-1}{\\pi^2/4}=-\\dfrac{4}{\\pi^2}$。\n答案：$-\\dfrac{4}{\\pi^2}$。\n自检：先求导函数再代点，不要先代点把函数变成常数再求导（那会错得 $0$）✓。"
     },
     {
      "title": "先约分再求导",
@@ -1042,11 +1042,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：讨论 $y=|x-1|$ 在 $x=1$ 处的可导性，并求 $x\\ne 1$ 时的导数。\n第一步，找零点并分段：$x<1$ 时 $y=-(x-1)=1-x$；$x>1$ 时 $y=x-1$。\n第二步，段内求导：$x<1$ 时 $y'=-1$；$x>1$ 时 $y'=1$。\n第三步，零点处验左右导数：左导数 $-1$、右导数 $1$，不相等。\n答案：$x<1$ 时 $y'=-1$，$x>1$ 时 $y'=1$；在 $x=1$ 处不可导。\n自检：图像是 V 形尖点，左右斜率 $-1$ 与 $1$，尖点处没有唯一切线 ✓。\n"
+     "body": "例：讨论 $y=|x-1|$ 在 $x=1$ 处的可导性，并求 $x\\ne 1$ 时的导数。\n第一步，找零点并分段：$x<1$ 时 $y=-(x-1)=1-x$；$x>1$ 时 $y=x-1$。\n第二步，段内求导：$x<1$ 时 $y'=-1$；$x>1$ 时 $y'=1$。\n第三步，零点处验左右导数：左导数 $-1$、右导数 $1$，不相等。\n答案：$x<1$ 时 $y'=-1$，$x>1$ 时 $y'=1$；在 $x=1$ 处不可导。\n自检：图像是 V 形尖点，左右斜率 $-1$ 与 $1$，尖点处没有唯一切线 ✓。"
     },
     {
      "title": "尖点被磨平",
-     "body": "例：判断 $y=x|x|$ 在 $x=0$ 处是否可导，若可导求 $y'(0)$。\n第一步，分段：$x\\ge 0$ 时 $y=x^2$；$x<0$ 时 $y=-x^2$。\n第二步，零点处回定义：$y'(0)=\\lim\\limits_{h\\to 0}\\dfrac{h|h|-0}{h}=\\lim\\limits_{h\\to 0}|h|=0$。\n第三步，下结论：极限存在，故可导且 $y'(0)=0$。\n答案：可导，$y'(0)=0$。\n自检：注意：含绝对值不等于零点必不可导——外面的因子 $x$ 把尖点磨平了，必须验过再下结论 ✓。\n"
+     "body": "例：判断 $y=x|x|$ 在 $x=0$ 处是否可导，若可导求 $y'(0)$。\n第一步，分段：$x\\ge 0$ 时 $y=x^2$；$x<0$ 时 $y=-x^2$。\n第二步，零点处回定义：$y'(0)=\\lim\\limits_{h\\to 0}\\dfrac{h|h|-0}{h}=\\lim\\limits_{h\\to 0}|h|=0$。\n第三步，下结论：极限存在，故可导且 $y'(0)=0$。\n答案：可导，$y'(0)=0$。\n自检：注意：含绝对值不等于零点必不可导——外面的因子 $x$ 把尖点磨平了，必须验过再下结论 ✓。"
     },
     {
      "title": "先判符号再求导",
@@ -1070,11 +1070,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $y=xe^x$ 的导数。\n第一步，分清因子：$u=x$，$u'=1$；$v=e^x$，$v'=e^x$。\n第二步，套公式：$y'=u'v+uv'=1\\cdot e^x+x\\cdot e^x$。\n第三步，化简提公因式：$y'=(1+x)e^x$。\n答案：$y'=(1+x)e^x$。\n自检：代 $x=0$ 得 $y'(0)=1$；图像在 $0$ 附近近似 $y\\approx x$，斜率 $1$ 对得上 ✓。\n"
+     "body": "例：求 $y=xe^x$ 的导数。\n第一步，分清因子：$u=x$，$u'=1$；$v=e^x$，$v'=e^x$。\n第二步，套公式：$y'=u'v+uv'=1\\cdot e^x+x\\cdot e^x$。\n第三步，化简提公因式：$y'=(1+x)e^x$。\n答案：$y'=(1+x)e^x$。\n自检：代 $x=0$ 得 $y'(0)=1$；图像在 $0$ 附近近似 $y\\approx x$，斜率 $1$ 对得上 ✓。"
     },
     {
      "title": "代点求导数值",
-     "body": "例：设 $y=x^2\\sin x$，求 $y'\\left(\\dfrac{\\pi}{2}\\right)$。\n第一步，分清因子：$u=x^2$，$u'=2x$；$v=\\sin x$，$v'=\\cos x$。\n第二步，套公式：$y'=2x\\sin x+x^2\\cos x$。\n第三步，代点：$y'\\left(\\dfrac{\\pi}{2}\\right)=2\\cdot\\dfrac{\\pi}{2}\\cdot 1+\\left(\\dfrac{\\pi}{2}\\right)^2\\cdot 0=\\pi$。\n答案：$\\pi$。\n自检：注意：先求导再代点；$\\cos\\dfrac{\\pi}{2}=0$ 让第二项消失，只剩第一项 ✓。\n"
+     "body": "例：设 $y=x^2\\sin x$，求 $y'\\left(\\dfrac{\\pi}{2}\\right)$。\n第一步，分清因子：$u=x^2$，$u'=2x$；$v=\\sin x$，$v'=\\cos x$。\n第二步，套公式：$y'=2x\\sin x+x^2\\cos x$。\n第三步，代点：$y'\\left(\\dfrac{\\pi}{2}\\right)=2\\cdot\\dfrac{\\pi}{2}\\cdot 1+\\left(\\dfrac{\\pi}{2}\\right)^2\\cdot 0=\\pi$。\n答案：$\\pi$。\n自检：注意：先求导再代点；$\\cos\\dfrac{\\pi}{2}=0$ 让第二项消失，只剩第一项 ✓。"
     },
     {
      "title": "三因子轮流求导",
@@ -1098,11 +1098,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：设 $x>1$，求 $y=\\ln\\sqrt{\\dfrac{x-1}{x+1}}$ 的导数。\n第一步，先化简：根号变系数、商变差，$y=\\dfrac{1}{2}\\big[\\ln(x-1)-\\ln(x+1)\\big]$。\n第二步，再求导：$y'=\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$。\n第三步，通分收尾：$y'=\\dfrac{1}{x^2-1}$。\n答案：$y'=\\dfrac{1}{x^2-1}$。\n自检：注意：化简前要链式套三层，化简后只剩两个基本型相减——这就是先化简省下的功夫 ✓。\n"
+     "body": "例：设 $x>1$，求 $y=\\ln\\sqrt{\\dfrac{x-1}{x+1}}$ 的导数。\n第一步，先化简：根号变系数、商变差，$y=\\dfrac{1}{2}\\big[\\ln(x-1)-\\ln(x+1)\\big]$。\n第二步，再求导：$y'=\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$。\n第三步，通分收尾：$y'=\\dfrac{1}{x^2-1}$。\n答案：$y'=\\dfrac{1}{x^2-1}$。\n自检：注意：化简前要链式套三层，化简后只剩两个基本型相减——这就是先化简省下的功夫 ✓。"
     },
     {
      "title": "三角恒等变形",
-     "body": "例：求 $y=\\sin x\\cos x$ 的导数。\n第一步，先化简：倍角公式 $y=\\dfrac{1}{2}\\sin 2x$。\n第二步，再求导：$y'=\\dfrac{1}{2}\\cdot\\cos 2x\\cdot 2=\\cos 2x$。\n答案：$y'=\\cos 2x$。\n自检：用乘积法则验算：$y'=\\cos^2 x-\\sin^2 x=\\cos 2x$，一致 ✓。\n"
+     "body": "例：求 $y=\\sin x\\cos x$ 的导数。\n第一步，先化简：倍角公式 $y=\\dfrac{1}{2}\\sin 2x$。\n第二步，再求导：$y'=\\dfrac{1}{2}\\cdot\\cos 2x\\cdot 2=\\cos 2x$。\n答案：$y'=\\cos 2x$。\n自检：用乘积法则验算：$y'=\\cos^2 x-\\sin^2 x=\\cos 2x$，一致 ✓。"
     },
     {
      "title": "分式先约分",
@@ -1126,11 +1126,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $f(x)=x^3-3x$ 的单调区间。\n第一步，写定义域：全体实数。\n第二步，求导找分界点：$f'(x)=3x^2-3=3(x-1)(x+1)$，令 $f'(x)=0$ 得 $x=-1$、$x=1$。\n第三步，逐段判符号：$x<-1$ 时 $f'>0$；$-1<x<1$ 时 $f'<0$；$x>1$ 时 $f'>0$。\n答案：递增区间 $(-\\infty,-1)$、$(1,+\\infty)$；递减区间 $(-1,1)$。\n自检：代试验点 $x=0$，$f'(0)=-3<0$，中间段递减对得上 ✓。\n"
+     "body": "例：求 $f(x)=x^3-3x$ 的单调区间。\n第一步，写定义域：全体实数。\n第二步，求导找分界点：$f'(x)=3x^2-3=3(x-1)(x+1)$，令 $f'(x)=0$ 得 $x=-1$、$x=1$。\n第三步，逐段判符号：$x<-1$ 时 $f'>0$；$-1<x<1$ 时 $f'<0$；$x>1$ 时 $f'>0$。\n答案：递增区间 $(-\\infty,-1)$、$(1,+\\infty)$；递减区间 $(-1,1)$。\n自检：代试验点 $x=0$，$f'(0)=-3<0$，中间段递减对得上 ✓。"
     },
     {
      "title": "定义域先行",
-     "body": "例：求 $f(x)=\\ln x-x$ 的单调区间。\n第一步，写定义域：$x>0$，单调区间只能在 $(0,+\\infty)$ 里找。\n第二步，求导找分界点：$f'(x)=\\dfrac{1}{x}-1=\\dfrac{1-x}{x}$，令 $f'(x)=0$ 得 $x=1$。\n第三步，逐段判符号：$0<x<1$ 时 $f'>0$；$x>1$ 时 $f'<0$。\n答案：递增区间 $(0,1)$；递减区间 $(1,+\\infty)$。\n自检：注意：$x<0$ 时函数根本没定义，不能写出负半轴上的单调区间 ✓。\n"
+     "body": "例：求 $f(x)=\\ln x-x$ 的单调区间。\n第一步，写定义域：$x>0$，单调区间只能在 $(0,+\\infty)$ 里找。\n第二步，求导找分界点：$f'(x)=\\dfrac{1}{x}-1=\\dfrac{1-x}{x}$，令 $f'(x)=0$ 得 $x=1$。\n第三步，逐段判符号：$0<x<1$ 时 $f'>0$；$x>1$ 时 $f'<0$。\n答案：递增区间 $(0,1)$；递减区间 $(1,+\\infty)$。\n自检：注意：$x<0$ 时函数根本没定义，不能写出负半轴上的单调区间 ✓。"
     },
     {
      "title": "不可导点也是分界点",
@@ -1154,11 +1154,11 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $f(x)=x^3-3x^2$ 的极值。\n第一步，求导找候选点：$f'(x)=3x^2-6x=3x(x-2)$，驻点 $x=0$、$x=2$。\n第二步，判两侧符号：$x<0$ 时 $f'>0$，$0<x<2$ 时 $f'<0$，$x>2$ 时 $f'>0$。\n第三步，定性：$x=0$ 左正右负，极大值 $f(0)=0$；$x=2$ 左负右正，极小值 $f(2)=-4$。\n答案：极大值 $0$（在 $x=0$ 处），极小值 $-4$（在 $x=2$ 处）。\n自检：套路：符号表和单调区间是同一张表——先增后减的拐点就是极大，先减后增就是极小 ✓。\n"
+     "body": "例：求 $f(x)=x^3-3x^2$ 的极值。\n第一步，求导找候选点：$f'(x)=3x^2-6x=3x(x-2)$，驻点 $x=0$、$x=2$。\n第二步，判两侧符号：$x<0$ 时 $f'>0$，$0<x<2$ 时 $f'<0$，$x>2$ 时 $f'>0$。\n第三步，定性：$x=0$ 左正右负，极大值 $f(0)=0$；$x=2$ 左负右正，极小值 $f(2)=-4$。\n答案：极大值 $0$（在 $x=0$ 处），极小值 $-4$（在 $x=2$ 处）。\n自检：套路：符号表和单调区间是同一张表——先增后减的拐点就是极大，先减后增就是极小 ✓。"
     },
     {
      "title": "二阶导数判别",
-     "body": "例：求 $f(x)=e^x-x$ 的极值。\n第一步，求导找驻点：$f'(x)=e^x-1$，令 $f'(x)=0$ 得 $x=0$。\n第二步，二阶判别：$f''(x)=e^x$，$f''(0)=1>0$，故 $x=0$ 是极小值点。\n答案：极小值 $f(0)=1$，无极大值。\n自检：注意：二阶判别省了符号表，但只对驻点有效；$f''(x_0)=0$ 时必须回到一阶符号判定 ✓。\n"
+     "body": "例：求 $f(x)=e^x-x$ 的极值。\n第一步，求导找驻点：$f'(x)=e^x-1$，令 $f'(x)=0$ 得 $x=0$。\n第二步，二阶判别：$f''(x)=e^x$，$f''(0)=1>0$，故 $x=0$ 是极小值点。\n答案：极小值 $f(0)=1$，无极大值。\n自检：注意：二阶判别省了符号表，但只对驻点有效；$f''(x_0)=0$ 时必须回到一阶符号判定 ✓。"
     },
     {
      "title": "不可导点也是极值点",
@@ -1182,15 +1182,99 @@
    "examples": [
     {
      "title": "",
-     "body": "例：求 $f(x)=x^3-3x$ 的凹凸区间与拐点。\n第一步，求二阶导数：$f'(x)=3x^2-3$，$f''(x)=6x$。\n第二步，找分界点：令 $f''(x)=0$ 得 $x=0$。\n第三步，判两侧符号：$x<0$ 时 $f''<0$，曲线凸（上凸）；$x>0$ 时 $f''>0$，曲线凹（下凸）。\n答案：凸区间 $(-\\infty,0)$，凹区间 $(0,+\\infty)$，拐点 $(0,0)$。\n自检：套路：拐点写点坐标 $(0,0)$，不是只写 $x=0$ ✓。\n"
+     "body": "例：求 $f(x)=x^3-3x$ 的凹凸区间与拐点。\n第一步，求二阶导数：$f'(x)=3x^2-3$，$f''(x)=6x$。\n第二步，找分界点：令 $f''(x)=0$ 得 $x=0$。\n第三步，判两侧符号：$x<0$ 时 $f''<0$，曲线凸（上凸）；$x>0$ 时 $f''>0$，曲线凹（下凸）。\n答案：凸区间 $(-\\infty,0)$，凹区间 $(0,+\\infty)$，拐点 $(0,0)$。\n自检：套路：拐点写点坐标 $(0,0)$，不是只写 $x=0$ ✓。"
     },
     {
      "title": "f''=0 但不是拐点",
-     "body": "例：求 $f(x)=x^4$ 的凹凸区间与拐点。\n第一步，求二阶导数：$f'(x)=4x^3$，$f''(x)=12x^2$。\n第二步，找分界点：$f''(0)=0$，$x=0$ 是候选点。\n第三步，判两侧符号：$x\\ne 0$ 时 $f''(x)=12x^2>0$，两侧同号，凹凸性不变。\n答案：曲线在 $(-\\infty,+\\infty)$ 上处处凹（下凸），无拐点。\n自检：注意：$f''(x_0)=0$ 不等于拐点——必须两侧变号才算 ✓。\n"
+     "body": "例：求 $f(x)=x^4$ 的凹凸区间与拐点。\n第一步，求二阶导数：$f'(x)=4x^3$，$f''(x)=12x^2$。\n第二步，找分界点：$f''(0)=0$，$x=0$ 是候选点。\n第三步，判两侧符号：$x\\ne 0$ 时 $f''(x)=12x^2>0$，两侧同号，凹凸性不变。\n答案：曲线在 $(-\\infty,+\\infty)$ 上处处凹（下凸），无拐点。\n自检：注意：$f''(x_0)=0$ 不等于拐点——必须两侧变号才算 ✓。"
     },
     {
      "title": "二阶导数不存在的拐点",
      "body": "例：求 $f(x)=\\sqrt[3]{x}$ 的凹凸区间与拐点。\n第一步，求二阶导数：$x\\ne 0$ 时 $f'(x)=\\dfrac{1}{3}x^{-2/3}$，$f''(x)=-\\dfrac{2}{9}x^{-5/3}$；$x=0$ 处 $f''$ 不存在。\n第二步，找分界点：$x=0$（$f''$ 不存在的点），且 $f$ 在 $0$ 处连续。\n第三步，判两侧符号：$x<0$ 时 $f''>0$，曲线凹；$x>0$ 时 $f''<0$，曲线凸，两侧变号。\n答案：凹区间 $(-\\infty,0)$，凸区间 $(0,+\\infty)$，拐点 $(0,0)$。\n自检：套路：分界点不只有 $f''=0$ 的点——$f''$ 不存在的点同样要查，漏了就丢拐点 ✓。"
+    }
+   ]
+  },
+  {
+   "chapter": "第三章 微分中值定理及导数应用",
+   "title": "罗尔定理（构造辅助函数证等式）",
+   "template": "题型总述：证明存在 $\\xi\\in(a,b)$ 使某个含 $f'(\\xi)$ 的等式成立——罗尔定理：$f$ 在 $[a,b]$ 连续、$(a,b)$ 可导、$f(a)=f(b)$，则存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)=0$（第三章·中值定理，证明题高频）。",
+   "essence": "本质：要证的等式倒过来就是某个辅助函数 $F(x)$ 的导数等于 $0$。难点不在定理本身，而在把结论「积分回去」造出 $F$，并凑出 $F(a)=F(b)$。",
+   "features": "题干特征：出现「证明存在 $\\xi\\in(a,b)$ 使……」；结论含 $f'(\\xi)$ 与 $f(\\xi)$ 的组合，如 $f'(\\xi)+f(\\xi)=0$、$\\xi f'(\\xi)+2f(\\xi)=0$；题干常给 $f(a)=f(b)=0$ 或端点函数值相等。",
+   "methods": "方法 1（✅ 首选，推荐）：由结论倒推辅助函数\n1. 把结论里的 $\\xi$ 换成 $x$，看它像谁的导数：$f'(x)+f(x)$ 是 $e^x f(x)$ 的导数除以 $e^x$；$x f'(x)+2f(x)$ 是 $x^2 f(x)$ 的导数除以 $x$；一般 $f'(x)+p(x)f(x)$ 乘积分因子 $e^{\\int p(x)\\,dx}$\n2. 设辅助函数 $F(x)$（常是「因子 × $f(x)$」），求 $F'(x)$ 验证与结论成比例\n3. 验三条件：$F$ 在 $[a,b]$ 连续、$(a,b)$ 可导、$F(a)=F(b)$（常由 $f(a)=f(b)=0$ 直接得）\n4. 罗尔定理得 $\\xi\\in(a,b)$ 使 $F'(\\xi)=0$，再除掉非零因子，化回要证的等式\n方法 2（备选）：结论就是 $f'(\\xi)=0$ 且 $f(a)=f(b)$ 现成时，不用构造，直接对 $f$ 用罗尔定理。",
+   "preconditions": "前提条件：三条件缺一不可——闭区间连续、开区间可导、端点值相等；辅助函数里的因子在 $(a,b)$ 内不能为 $0$，否则最后一步除不掉；$\\xi$ 在开区间 $(a,b)$ 内，不能写成 $[a,b]$。",
+   "example": "例：设 $f$ 在 $[0,1]$ 上连续、$(0,1)$ 内可导，$f(0)=f(1)=0$，证明存在 $\\xi\\in(0,1)$ 使 $f'(\\xi)+f(\\xi)=0$。\n第一步，由结论倒推辅助函数：$f'(x)+f(x)$ 像 $e^x f(x)$ 的导数，设 $F(x)=e^x f(x)$。\n第二步，求导验证：$F'(x)=e^x\\big(f'(x)+f(x)\\big)$，与结论只差因子 $e^x$。\n第三步，验三条件：$F$ 在 $[0,1]$ 连续、$(0,1)$ 可导，$F(0)=f(0)=0$，$F(1)=e f(1)=0$，端点值相等。\n第四步，用罗尔定理：存在 $\\xi\\in(0,1)$ 使 $F'(\\xi)=e^\\xi\\big(f'(\\xi)+f(\\xi)\\big)=0$，$e^\\xi\\ne 0$，故 $f'(\\xi)+f(\\xi)=0$。\n答案：存在 $\\xi\\in(0,1)$ 使 $f'(\\xi)+f(\\xi)=0$。\n自检：套路：结论 $f'+f$ 前面配 $e^x$——乘上 $e^x$ 后正好是乘积求导的样子 ✓。\n【例题二 · 幂因子型】\n例：设 $f$ 在 $[1,2]$ 上连续、$(1,2)$ 内可导，$f(1)=f(2)=0$，证明存在 $\\xi\\in(1,2)$ 使 $\\xi f'(\\xi)+2f(\\xi)=0$。\n第一步，由结论倒推辅助函数：$x f'(x)+2f(x)$ 像 $x^2 f(x)$ 的导数除以 $x$，设 $F(x)=x^2 f(x)$。\n第二步，求导验证：$F'(x)=2x f(x)+x^2 f'(x)=x\\big(x f'(x)+2f(x)\\big)$。\n第三步，验三条件：$F$ 在 $[1,2]$ 连续、$(1,2)$ 可导，$F(1)=f(1)=0$，$F(2)=4f(2)=0$。\n第四步，用罗尔定理：存在 $\\xi\\in(1,2)$ 使 $F'(\\xi)=\\xi\\big(\\xi f'(\\xi)+2f(\\xi)\\big)=0$，$\\xi\\ne 0$，故 $\\xi f'(\\xi)+2f(\\xi)=0$。\n答案：存在 $\\xi\\in(1,2)$ 使 $\\xi f'(\\xi)+2f(\\xi)=0$。\n自检：注意：系数 $2$ 对应幂次 $2$——$x f'+2f$ 配 $x^2 f$，一般 $x f'+n f$ 配 $x^n f$ ✓。\n【例题三 · 现成端点相等】\n例：设 $f(x)=x^2-2x$，验证罗尔定理在 $[0,2]$ 上成立，并求出 $\\xi$。\n第一步，验三条件：多项式处处连续可导，$f(0)=0$，$f(2)=4-4=0$，端点值相等。\n第二步，用罗尔定理：存在 $\\xi\\in(0,2)$ 使 $f'(\\xi)=0$。\n第三步，求导解方程：$f'(x)=2x-2$，令 $2\\xi-2=0$ 得 $\\xi=1\\in(0,2)$。\n答案：$\\xi=1$。\n自检：套路：结论就是 $f'(\\xi)=0$、端点又现成相等时不用构造辅助函数，直接套定理 ✓。",
+   "pitfalls": "只写「由罗尔定理」不验三条件（连续、可导、端点相等要逐条交代）；辅助函数造对了但忘了验 $F(a)=F(b)$；最后一步忘了除掉非零因子，直接把 $F'(\\xi)=0$ 当结论；把 $\\xi\\in(a,b)$ 写成 $\\xi\\in[a,b]$。",
+   "mnemonic": "结论倒推辅助函数，端点相等用罗尔，导数为零再化回。",
+   "source": "每日小技巧第 35 期 · 2026-12-16",
+   "sortOrder": 44,
+   "examples": [
+    {
+     "title": "",
+     "body": "例：设 $f$ 在 $[0,1]$ 上连续、$(0,1)$ 内可导，$f(0)=f(1)=0$，证明存在 $\\xi\\in(0,1)$ 使 $f'(\\xi)+f(\\xi)=0$。\n第一步，由结论倒推辅助函数：$f'(x)+f(x)$ 像 $e^x f(x)$ 的导数，设 $F(x)=e^x f(x)$。\n第二步，求导验证：$F'(x)=e^x\\big(f'(x)+f(x)\\big)$，与结论只差因子 $e^x$。\n第三步，验三条件：$F$ 在 $[0,1]$ 连续、$(0,1)$ 可导，$F(0)=f(0)=0$，$F(1)=e f(1)=0$，端点值相等。\n第四步，用罗尔定理：存在 $\\xi\\in(0,1)$ 使 $F'(\\xi)=e^\\xi\\big(f'(\\xi)+f(\\xi)\\big)=0$，$e^\\xi\\ne 0$，故 $f'(\\xi)+f(\\xi)=0$。\n答案：存在 $\\xi\\in(0,1)$ 使 $f'(\\xi)+f(\\xi)=0$。\n自检：套路：结论 $f'+f$ 前面配 $e^x$——乘上 $e^x$ 后正好是乘积求导的样子 ✓。"
+    },
+    {
+     "title": "幂因子型",
+     "body": "例：设 $f$ 在 $[1,2]$ 上连续、$(1,2)$ 内可导，$f(1)=f(2)=0$，证明存在 $\\xi\\in(1,2)$ 使 $\\xi f'(\\xi)+2f(\\xi)=0$。\n第一步，由结论倒推辅助函数：$x f'(x)+2f(x)$ 像 $x^2 f(x)$ 的导数除以 $x$，设 $F(x)=x^2 f(x)$。\n第二步，求导验证：$F'(x)=2x f(x)+x^2 f'(x)=x\\big(x f'(x)+2f(x)\\big)$。\n第三步，验三条件：$F$ 在 $[1,2]$ 连续、$(1,2)$ 可导，$F(1)=f(1)=0$，$F(2)=4f(2)=0$。\n第四步，用罗尔定理：存在 $\\xi\\in(1,2)$ 使 $F'(\\xi)=\\xi\\big(\\xi f'(\\xi)+2f(\\xi)\\big)=0$，$\\xi\\ne 0$，故 $\\xi f'(\\xi)+2f(\\xi)=0$。\n答案：存在 $\\xi\\in(1,2)$ 使 $\\xi f'(\\xi)+2f(\\xi)=0$。\n自检：注意：系数 $2$ 对应幂次 $2$——$x f'+2f$ 配 $x^2 f$，一般 $x f'+n f$ 配 $x^n f$ ✓。"
+    },
+    {
+     "title": "现成端点相等",
+     "body": "例：设 $f(x)=x^2-2x$，验证罗尔定理在 $[0,2]$ 上成立，并求出 $\\xi$。\n第一步，验三条件：多项式处处连续可导，$f(0)=0$，$f(2)=4-4=0$，端点值相等。\n第二步，用罗尔定理：存在 $\\xi\\in(0,2)$ 使 $f'(\\xi)=0$。\n第三步，求导解方程：$f'(x)=2x-2$，令 $2\\xi-2=0$ 得 $\\xi=1\\in(0,2)$。\n答案：$\\xi=1$。\n自检：套路：结论就是 $f'(\\xi)=0$、端点又现成相等时不用构造辅助函数，直接套定理 ✓。"
+    }
+   ]
+  },
+  {
+   "chapter": "第三章 微分中值定理及导数应用",
+   "title": "拉格朗日中值定理（等式与不等式）",
+   "template": "题型总述：$f$ 在 $[a,b]$ 连续、$(a,b)$ 可导，则存在 $\\xi\\in(a,b)$ 使 $f(b)-f(a)=f'(\\xi)(b-a)$；用来证等式、估函数值之差、证不等式（第三章·中值定理，证明/选择高频）。",
+   "essence": "本质：函数值之差 = 某点导数 × 自变量之差——平均变化率等于某一点的瞬时变化率。导数有界，函数值之差就被夹住，不等式由此而来。",
+   "features": "题干特征：结论出现 $f(b)-f(a)$ 与某个导数值的关系；或证 $|f(b)-f(a)|\\le M|b-a|$ 型不等式；或已知 $|f'(x)|\\le M$ 问函数值能差多少；或 $\\ln$、$\\arctan$ 两点之差的估计。",
+   "methods": "方法 1（✅ 首选，推荐）：套公式 + 估导数\n1. 验两条件：$f$ 在 $[a,b]$ 连续、$(a,b)$ 可导（初等函数在其定义域内自动满足，交代一句）\n2. 写拉格朗日公式：存在 $\\xi\\in(a,b)$ 使 $f(b)-f(a)=f'(\\xi)(b-a)$\n3. 证等式：直接读结论；证不等式：估 $|f'(\\xi)|$ 的上界 $M$（$\\xi$ 在区间内，用区间范围估），得 $|f(b)-f(a)|\\le M|b-a|$\n4. 特殊情形：$f'(x)\\equiv 0$ 则 $f$ 是常数；$f(a)=f(b)$ 时退化成罗尔定理\n方法 2（备选）：导数符号已知时，用单调性证不等式（移项构造函数、判单调、代端点），常比中值定理更直接。",
+   "preconditions": "前提条件：闭区间连续、开区间可导（端点可以不可导）；$\\xi$ 只知道在 $(a,b)$ 内、具体值未知，估导数时只能用区间范围；不等式方向由导数符号决定，取绝对值时别丢符号。",
+   "example": "例：证明当 $x>0$ 时，$\\dfrac{x}{1+x}<\\ln(1+x)<x$。\n第一步，选函数与区间：对 $f(t)=\\ln(1+t)$ 在 $[0,x]$ 上用拉格朗日中值定理，$f$ 在 $[0,x]$ 连续、$(0,x)$ 可导。\n第二步，写公式：存在 $\\xi\\in(0,x)$ 使 $\\ln(1+x)-\\ln 1=f'(\\xi)\\cdot x=\\dfrac{x}{1+\\xi}$。\n第三步，估导数：$0<\\xi<x$，故 $\\dfrac{1}{1+x}<\\dfrac{1}{1+\\xi}<1$，同乘 $x>0$ 得 $\\dfrac{x}{1+x}<\\dfrac{x}{1+\\xi}<x$。\n答案：$\\dfrac{x}{1+x}<\\ln(1+x)<x$。\n自检：套路：$\\xi$ 的具体值不知道没关系——用它所在的区间 $(0,x)$ 估 $\\dfrac{1}{1+\\xi}$ 的范围就够了 ✓。\n【例题二 · 导数有界估差】\n例：设 $f$ 在 $[0,2]$ 上可导且 $|f'(x)|\\le 3$，$f(0)=1$，求 $f(2)$ 的范围。\n第一步，验条件：$f$ 可导必连续，拉格朗日中值定理可用。\n第二步，写公式：存在 $\\xi\\in(0,2)$ 使 $f(2)-f(0)=f'(\\xi)\\cdot 2$。\n第三步，估导数：$|f(2)-1|=2|f'(\\xi)|\\le 2\\times 3=6$。\n答案：$-5\\le f(2)\\le 7$。\n自检：注意：导数界 $3$ 乘区间长度 $2$ 才是函数值差的界——漏乘长度是最常见的错 ✓。\n【例题三 · 导数恒零是常数】\n例：设 $f$ 在 $[a,b]$ 上连续、$(a,b)$ 内可导且 $f'(x)\\equiv 0$，证明 $f$ 在 $[a,b]$ 上是常数。\n第一步，任取两点：对任意 $x_1<x_2$（都在 $[a,b]$ 内），在 $[x_1,x_2]$ 上用拉格朗日中值定理。\n第二步，写公式：存在 $\\xi\\in(x_1,x_2)$ 使 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$。\n第三步，代入导数恒零：$f'(\\xi)=0$，故 $f(x_2)-f(x_1)=0$，任意两点函数值相等。\n答案：$f$ 在 $[a,b]$ 上是常数。\n自检：套路：证「两函数只差常数」也走这条——对差函数求导得 $0$，再套本例结论 ✓。",
+   "pitfalls": "忘了验连续、可导两条件；估 $|f'(\\xi)|$ 时把 $\\xi$ 当成端点代入（只能用区间范围）；导数界忘了乘区间长度；把 $\\xi$ 写成能求出的具体值（一般求不出，存在性就够）。",
+   "mnemonic": "函数值之差，等于某点导数乘自变量之差；导数有界，差就有界。",
+   "source": "每日小技巧第 36 期 · 2026-12-16",
+   "sortOrder": 45,
+   "examples": [
+    {
+     "title": "",
+     "body": "例：证明当 $x>0$ 时，$\\dfrac{x}{1+x}<\\ln(1+x)<x$。\n第一步，选函数与区间：对 $f(t)=\\ln(1+t)$ 在 $[0,x]$ 上用拉格朗日中值定理，$f$ 在 $[0,x]$ 连续、$(0,x)$ 可导。\n第二步，写公式：存在 $\\xi\\in(0,x)$ 使 $\\ln(1+x)-\\ln 1=f'(\\xi)\\cdot x=\\dfrac{x}{1+\\xi}$。\n第三步，估导数：$0<\\xi<x$，故 $\\dfrac{1}{1+x}<\\dfrac{1}{1+\\xi}<1$，同乘 $x>0$ 得 $\\dfrac{x}{1+x}<\\dfrac{x}{1+\\xi}<x$。\n答案：$\\dfrac{x}{1+x}<\\ln(1+x)<x$。\n自检：套路：$\\xi$ 的具体值不知道没关系——用它所在的区间 $(0,x)$ 估 $\\dfrac{1}{1+\\xi}$ 的范围就够了 ✓。"
+    },
+    {
+     "title": "导数有界估差",
+     "body": "例：设 $f$ 在 $[0,2]$ 上可导且 $|f'(x)|\\le 3$，$f(0)=1$，求 $f(2)$ 的范围。\n第一步，验条件：$f$ 可导必连续，拉格朗日中值定理可用。\n第二步，写公式：存在 $\\xi\\in(0,2)$ 使 $f(2)-f(0)=f'(\\xi)\\cdot 2$。\n第三步，估导数：$|f(2)-1|=2|f'(\\xi)|\\le 2\\times 3=6$。\n答案：$-5\\le f(2)\\le 7$。\n自检：注意：导数界 $3$ 乘区间长度 $2$ 才是函数值差的界——漏乘长度是最常见的错 ✓。"
+    },
+    {
+     "title": "导数恒零是常数",
+     "body": "例：设 $f$ 在 $[a,b]$ 上连续、$(a,b)$ 内可导且 $f'(x)\\equiv 0$，证明 $f$ 在 $[a,b]$ 上是常数。\n第一步，任取两点：对任意 $x_1<x_2$（都在 $[a,b]$ 内），在 $[x_1,x_2]$ 上用拉格朗日中值定理。\n第二步，写公式：存在 $\\xi\\in(x_1,x_2)$ 使 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$。\n第三步，代入导数恒零：$f'(\\xi)=0$，故 $f(x_2)-f(x_1)=0$，任意两点函数值相等。\n答案：$f$ 在 $[a,b]$ 上是常数。\n自检：套路：证「两函数只差常数」也走这条——对差函数求导得 $0$，再套本例结论 ✓。"
+    }
+   ]
+  },
+  {
+   "chapter": "第三章 微分中值定理及导数应用",
+   "title": "闭区间上最值（候选点全比较）",
+   "template": "题型总述：求连续函数 $f(x)$ 在闭区间 $[a,b]$ 上的最大值与最小值（第三章·导数应用，选择/填空/大题高频）。",
+   "essence": "本质：闭区间上连续函数必有最大值和最小值（最值定理），且最值只可能出现在三类候选点上——驻点、不可导点、区间端点。把候选点的函数值全算出来比大小即可，不用判极值类型。",
+   "features": "题干特征：问「在 $[a,b]$ 上的最大值/最小值」；函数常带不可导点（如 $\\sqrt[3]{x^2}$、$|x|$）或驻点在区间外；应用题里是「求最大利润/最小成本」且自变量有范围。",
+   "methods": "方法 1（✅ 首选，推荐）：候选点全比较\n1. 求导 $f'(x)$，找区间内的驻点（$f'(x)=0$）与不可导点，区间外的驻点直接舍去\n2. 候选名单 = 区间内驻点 + 区间内不可导点 + 两端点 $a$、$b$，一个不漏\n3. 逐个算函数值，最大者是最大值、最小者是最小值，并写清在哪个 $x$ 处取得\n方法 2（备选）：先判单调性——函数在整个区间单调时，最值就在两端点，不用算驻点。",
+   "preconditions": "前提条件：函数在闭区间上连续（不连续或开区间最值可能不存在）；端点必须参加比较，极大值不等于最大值；驻点先筛是否落在区间内。",
+   "example": "例：求 $f(x)=x^3-3x$ 在 $[0,2]$ 上的最大值与最小值。\n第一步，求导找驻点：$f'(x)=3x^2-3=0$ 得 $x=\\pm 1$，区间 $[0,2]$ 内只留 $x=1$（$x=-1$ 舍去）。\n第二步，列候选点：驻点 $x=1$ 与端点 $x=0$、$x=2$。\n第三步，算函数值比较：$f(0)=0$，$f(1)=1-3=-2$，$f(2)=8-6=2$。\n答案：最大值 $2$（在 $x=2$ 处取得），最小值 $-2$（在 $x=1$ 处取得）。\n自检：注意：最大值出现在端点 $x=2$ 而不是驻点——端点漏比就答错 ✓。\n【例题二 · 不可导点是候选】\n例：求 $f(x)=\\sqrt[3]{x^2}$ 在 $[-1,8]$ 上的最大值与最小值。\n第一步，求导找候选：$x\\ne 0$ 时 $f'(x)=\\dfrac{2}{3}x^{-1/3}$，永不为 $0$（无驻点）；$x=0$ 处导数不存在，是候选点。\n第二步，列候选点：不可导点 $x=0$ 与端点 $x=-1$、$x=8$。\n第三步，算函数值比较：$f(-1)=1$，$f(0)=0$，$f(8)=4$。\n答案：最大值 $4$（在 $x=8$ 处取得），最小值 $0$（在 $x=0$ 处取得）。\n自检：套路：没有驻点不等于没有最值——不可导点同样是候选点，这道题的最小值就在那里 ✓。\n【例题三 · 单调时只看端点】\n例：求 $f(x)=e^x+x$ 在 $[-1,1]$ 上的最大值与最小值。\n第一步，求导判单调：$f'(x)=e^x+1>0$，$f$ 在 $[-1,1]$ 上单调递增，无驻点。\n第二步，列候选点：只有端点 $x=-1$、$x=1$。\n第三步，算函数值比较：$f(-1)=\\dfrac{1}{e}-1$，$f(1)=e+1$。\n答案：最大值 $e+1$（在 $x=1$ 处取得），最小值 $\\dfrac{1}{e}-1$（在 $x=-1$ 处取得）。\n自检：套路：导数恒正先判单调，最值只在端点——不用硬找驻点 ✓。",
+   "pitfalls": "漏比端点（最大值常在端点）；把区间外的驻点也算进来比较；漏掉不可导点；把极大值当最大值答；开区间或不连续函数硬套最值定理（最值可能不存在）。",
+   "mnemonic": "候选点三类：驻点、不可导点、端点；全算函数值，比大小定最值。",
+   "source": "每日小技巧第 37 期 · 2026-12-16",
+   "sortOrder": 46,
+   "examples": [
+    {
+     "title": "",
+     "body": "例：求 $f(x)=x^3-3x$ 在 $[0,2]$ 上的最大值与最小值。\n第一步，求导找驻点：$f'(x)=3x^2-3=0$ 得 $x=\\pm 1$，区间 $[0,2]$ 内只留 $x=1$（$x=-1$ 舍去）。\n第二步，列候选点：驻点 $x=1$ 与端点 $x=0$、$x=2$。\n第三步，算函数值比较：$f(0)=0$，$f(1)=1-3=-2$，$f(2)=8-6=2$。\n答案：最大值 $2$（在 $x=2$ 处取得），最小值 $-2$（在 $x=1$ 处取得）。\n自检：注意：最大值出现在端点 $x=2$ 而不是驻点——端点漏比就答错 ✓。"
+    },
+    {
+     "title": "不可导点是候选",
+     "body": "例：求 $f(x)=\\sqrt[3]{x^2}$ 在 $[-1,8]$ 上的最大值与最小值。\n第一步，求导找候选：$x\\ne 0$ 时 $f'(x)=\\dfrac{2}{3}x^{-1/3}$，永不为 $0$（无驻点）；$x=0$ 处导数不存在，是候选点。\n第二步，列候选点：不可导点 $x=0$ 与端点 $x=-1$、$x=8$。\n第三步，算函数值比较：$f(-1)=1$，$f(0)=0$，$f(8)=4$。\n答案：最大值 $4$（在 $x=8$ 处取得），最小值 $0$（在 $x=0$ 处取得）。\n自检：套路：没有驻点不等于没有最值——不可导点同样是候选点，这道题的最小值就在那里 ✓。"
+    },
+    {
+     "title": "单调时只看端点",
+     "body": "例：求 $f(x)=e^x+x$ 在 $[-1,1]$ 上的最大值与最小值。\n第一步，求导判单调：$f'(x)=e^x+1>0$，$f$ 在 $[-1,1]$ 上单调递增，无驻点。\n第二步，列候选点：只有端点 $x=-1$、$x=1$。\n第三步，算函数值比较：$f(-1)=\\dfrac{1}{e}-1$，$f(1)=e+1$。\n答案：最大值 $e+1$（在 $x=1$ 处取得），最小值 $\\dfrac{1}{e}-1$（在 $x=-1$ 处取得）。\n自检：套路：导数恒正先判单调，最值只在端点——不用硬找驻点 ✓。"
     }
    ]
   }
