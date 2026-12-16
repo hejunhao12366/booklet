@@ -200,14 +200,18 @@
         {
           "body": "段落：It rained heavily all night. ___, the road to the village was closed in the morning.\n中文大意：整夜下大雨，因此早上通往村子的路关闭了。\n题目：空格应填 ___。\nA. However\nB. Otherwise\nC. Therefore\nD. Instead\n第一步：前句大雨是原因，后句封路是结果。\n第二步：因果关系，结果前用 Therefore。\n第三步：其余词都表示转折或替代，不合。\n答案：C\n记住：前因后果用 therefore，后果前因用 because。\n自检：能说出“因为…所以…”吗？能，选因果词。",
           "title": "例题二 · 因果关系"
+        },
+        {
+          "title": "例题三 · otherwise（否则）",
+          "body": "段落：You should book the ticket early. ___, you may not get a seat.\n中文大意：你应该早点订票，否则可能没座位。\n题目：空格应填 ___。\nA. Moreover\nB. Otherwise\nC. Therefore\nD. Instead\n第一步：前句是建议，后句是不听建议的坏结果。\n第二步：「不这样做就出事」是 otherwise 的信号。\n第三步：选 Otherwise。\n答案：B\n套路：建议/命令 + 坏结果，中间多半是 otherwise。\n自检：能换成「不然的话」吗？能，选 otherwise。"
         }
       ],
       "features": "选项常成组出现：however / therefore / moreover / otherwise；because / although / unless / so that。空格多在句首或两句之间。",
       "group": "完形填空",
       "id": "m9",
-      "methods": "1. 读空格前后两句，各用中文概括一句（首选）\n2. 判断关系：相反=转折，原因=因果，再加一点=递进，二选一=选择\n3. 读不出句意时看情绪方向：前后一褒一贬选转折，同褒同贬选递进/因果\n4. 按关系选词：转折 however/but，因果 because/therefore，递进 also/moreover\n5. 代入通读，语气顺不顺再确认一次",
-      "mnemonic": "先判关系再选词：反转折、因果 therefore、递进 moreover。",
-      "pitfalls": "1. 只看空格后半句，不看前句。2. however 和 therefore 混用。3. 把 moreover（递进）当转折。4. 一见 however 就选——先确认前后真的相反，它高频但不是万能。",
+      "methods": "1. 读空格前后两句，各用中文概括一句（首选）\n2. 先判方向：前后意思相反=转折，顺着往下说=递进/因果/并列\n3. 读不出句意时看情绪方向：前后一褒一贬选转折，同褒同贬选递进/因果\n4. 再细分：原因=因果，再加一点=递进，二选一=选择，不这样做就出事=otherwise\n5. 按关系选词：转折 however/but，因果 because/therefore，递进 also/moreover\n6. 代入通读，语气顺不顺再确认一次",
+      "mnemonic": "先判方向再选词：反转折、顺递进、前因后果 therefore、不然 otherwise。",
+      "pitfalls": "1. 只看空格后半句，不看前句。\n2. however 和 therefore 混用：相反用 however，前因后果用 therefore。\n3. 把 moreover（递进，再加一点）当转折；besides 也是递进，不是「除……之外没有」。\n4. otherwise 是「否则，不然」，后面常跟坏结果；instead 是「反而，代替」，别混。\n5. although 后面跟完整句子，despite 后面只跟名词/动名词，不能互换。\n6. 一见 however 就选——先确认前后真的相反，它高频但不是万能。",
       "preconditions": "前后句意思没读懂时先跳过，做完全篇再回来；逻辑词题占完形比例高，值得优先拿分。",
       "sortOrder": 9,
       "template": "空格前后是转折、因果、递进还是并列，决定填 however、because、also 还是 and。",
@@ -414,12 +418,12 @@
       "title": "名词性从句：主语 / 宾语 / 表语 / 同位语"
     },
     {
-      "body": "修饰名词（先行词），关系词在从句中作主语或宾语\n结构：先行词（人）+ who/that + 谓语\n例：The man who called you is my teacher. 给你打电话的人是我的老师。\n结构：先行词（物）+ which/that + 谓语\n例：The book which I bought is useful. 我买的这本书很有用。\n结构：先行词 + whose + 名词（表所属）\n例：The girl whose father is a doctor is my friend. 父亲是医生的那个女孩是我的朋友。\n关系词作宾语时可省略\n例：The book (that) I bought is useful. 我买的这本书很有用。\n介词提前：介词 + which/whom\n例：The house in which he lives is old. 他住的房子很旧。",
+      "body": "先判断：定语从句修饰前面的名词（先行词）\n判断三步：①圈先行词（人还是物）②看从句缺什么成分 ③缺主语/宾语用关系代词，成分完整用关系副词（见下一条）\n结构：先行词（人）+ who/that + 谓语\n例：The man who called you is my teacher. 给你打电话的人是我的老师。\n结构：先行词（物）+ which/that + 谓语\n例：The book which I bought is useful. 我买的这本书很有用。\n结构：先行词 + whose + 名词（表所属，whose 后必须跟名词）\n例：The girl whose father is a doctor is my friend. 父亲是医生的那个女孩是我的朋友。\n关系词作宾语时可省略（作主语不能省）\n例：The book (that) I bought is useful. 我买的这本书很有用。\n介词提前：介词 + which/whom（介词后不能用 that）\n例：The house in which he lives is old. 他住的房子很旧。\n整句指代：which 指代前面整句话（逗号后，= 前面整件事）\n例：He passed the exam, which made his mother happy. 他通过了考试，这让他妈妈很高兴。",
       "category": "规则",
-      "conditions": "判断法：先找先行词（名词），再看从句缺什么——缺主语/宾语用关系代词，成分完整用关系副词（见下一条）。",
+      "conditions": "判断法：先找先行词（名词），再看从句缺什么——缺主语/宾语用关系代词，成分完整用关系副词（见下一条）。长难句里先把定语从句括起来，主句立刻变短。",
       "group": "从句",
       "id": "g7",
-      "note": "易错：先行词被最高级、the only、the first 等修饰时，优先用 that 不用 which。",
+      "note": "易错：先行词被最高级、the only、the first、all、everything 等修饰时，优先用 that 不用 which；逗号后的非限定定语从句和介词后面，绝对不能用 that。",
       "sortOrder": 7,
       "title": "定语从句 · 关系代词"
     },
@@ -690,9 +694,9 @@
       "group": "小作文",
       "category": "模板",
       "title": "建议信",
-      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）",
-      "conditions": "英语二小作文约 100 词；给朋友/同学提学习、健康、生活建议。",
-      "note": "suggestion 是可数名词，some suggestions；advice 不可数，不能加 s。",
+      "body": "审题先行：先看给谁提建议、提哪方面的建议\n对象：给朋友/同学用普通句；给老师/机构用 I would like to suggest that...，更礼貌\n任务三点打勾：①回应对方的问题或来信 ②给出具体建议（两到三条）③结尾祝愿或表示愿意再帮忙\n模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议要具体可执行（几点做、做多久），空话不给分。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nI suggest that you (should) ___ .（我建议你……，should 可省略）\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）",
+      "conditions": "英语二小作文约 100 词；给朋友/同学提学习、健康、生活建议。题目若给了具体问题（如睡不好、压力大），第一段先点出问题再提建议。",
+      "note": "易错：suggestion 是可数名词，some suggestions；advice 不可数，不能加 s，也不能说 an advice。",
       "sortOrder": 4
     },
     {
