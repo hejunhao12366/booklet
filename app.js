@@ -191,8 +191,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    公式/英语三板块同修，收藏夹内搜索不跳出），手机列表搜索跨组
    显示全部匹配；英语每日优化 3 条（完形逻辑词先判方向+otherwise
    例题、定语从句判断三步+that 禁用情形+整句指代、建议信审题分
-   对象+任务三点打勾），条数结构不变 15/30/12 */
-const APP_VERSION = 'V4.9';
+   对象+任务三点打勾），条数结构不变 15/30/12,
+   V5.0 草稿区修折叠 + 增强（junhao 平板截图：同类题草稿折叠后
+   仍留大片空白、功能太少）：折叠行改 minmax(0,0fr) 并在折叠态
+   把 canvas 高度归零，固定高 canvas（同类题 380px/手机 45dvh）
+   不再撑住折叠行，所有草稿区同修；头部加可选笔色（白/黄/红/
+   蓝/绿小色点，选择记 localStorage，笔迹带色、旧笔迹不变色）；
+   撤销旁加恢复（redo），无可撤销/恢复时置灰，画新笔清恢复栈 */
+const APP_VERSION = 'V5.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -3102,7 +3108,7 @@ function quizProblemHTML(problem) {
    question starts blank, and the 解析 can be read against the
    scratch work. Points are normalized to the canvas box, so resize
    or folding the sidebar just rescales the ink. ---- */
-const scratchStore = new Map();
+const scratchStore = new Map(); /* key -> {strokes, redo} */
 /* V4.7: one remembered fold state for every scratch pad — junhao
    sometimes does not need it, so a folded pad stays folded across
    questions and visits until he opens it again. */
@@ -3110,6 +3116,33 @@ const SCRATCH_COLLAPSED_KEY = 'zhaozhao.scratchCollapsed.v1';
 let scratchCollapsed = false;
 try { scratchCollapsed = localStorage.getItem(SCRATCH_COLLAPSED_KEY) === '1'; }
 catch (e) { /* start expanded */ }
+/* V5.0: pen colour — preset dots that read on the dark card; the
+   choice is remembered, each stroke keeps the colour it was drawn
+   with, so switching colour never recolours existing ink. */
+const SCRATCH_COLORS = [
+  { name: '白色', value: '#e9e9ee' },
+  { name: '黄色', value: '#f5c542' },
+  { name: '红色', value: '#ff7070' },
+  { name: '蓝色', value: '#5aa9ff' },
+  { name: '绿色', value: '#3ddc97' },
+];
+const SCRATCH_COLOR_KEY = 'zhaozhao.scratchColor.v1';
+let scratchColor = SCRATCH_COLORS[0].value;
+try {
+  const saved = localStorage.getItem(SCRATCH_COLOR_KEY);
+  if (SCRATCH_COLORS.some(c => c.value === saved)) scratchColor = saved;
+} catch (e) { /* start with white */ }
+function setScratchColor(value) {
+  if (!SCRATCH_COLORS.some(c => c.value === value)) return;
+  scratchColor = value;
+  try { localStorage.setItem(SCRATCH_COLOR_KEY, value); }
+  catch (e) { /* won't persist */ }
+  document.querySelectorAll('[data-scratch-color]').forEach(dot => {
+    const on = dot.dataset.scratchColor === value;
+    dot.classList.toggle('on', on);
+    dot.setAttribute('aria-pressed', String(on));
+  });
+}
 function setScratchCollapsed(collapsed) {
   scratchCollapsed = !!collapsed;
   try {
@@ -3127,18 +3160,27 @@ function setScratchCollapsed(collapsed) {
     }
   });
 }
-function scratchStrokes(key) {
-  let s = scratchStore.get(key);
-  if (!s) {
-    s = [];
-    scratchStore.set(key, s);
+function scratchPad(key) {
+  let pad = scratchStore.get(key);
+  if (!pad) {
+    pad = { strokes: [], redo: [] };
+    scratchStore.set(key, pad);
     while (scratchStore.size > 12) {
       scratchStore.delete(scratchStore.keys().next().value);
     }
   }
-  return s;
+  return pad;
 }
 function scratchHTML(key) {
+  const pad = scratchStore.get(key);
+  const canUndo = !!(pad && pad.strokes.length);
+  const canRedo = !!(pad && pad.redo.length);
+  const dots = SCRATCH_COLORS.map(c =>
+    '<button type="button" class="scratch-color' +
+    (c.value === scratchColor ? ' on' : '') + '" data-scratch-color="' +
+    c.value + '" style="background:' + c.value + '" aria-pressed="' +
+    String(c.value === scratchColor) + '" aria-label="笔色' + c.name +
+    '" title="' + c.name + '"></button>').join('');
   return '<div class="scratch' + (scratchCollapsed ? ' collapsed' : '') + '">' +
     '<div class="scratch-head">' +
     '<button type="button" class="scratch-toggle" data-scratch-toggle ' +
@@ -3146,8 +3188,13 @@ function scratchHTML(key) {
     '<span class="scratch-title">草稿</span>' +
     '<span class="scratch-chev" aria-hidden="true">›</span></button>' +
     '<span class="scratch-tools">' +
-    '<button type="button" class="scratch-btn" data-scratch-undo>撤销</button>' +
-    '<button type="button" class="scratch-btn" data-scratch-clear>清空</button>' +
+    '<span class="scratch-colors">' + dots + '</span>' +
+    '<button type="button" class="scratch-btn" data-scratch-undo' +
+    (canUndo ? '' : ' disabled') + '>撤销</button>' +
+    '<button type="button" class="scratch-btn" data-scratch-redo' +
+    (canRedo ? '' : ' disabled') + '>恢复</button>' +
+    '<button type="button" class="scratch-btn" data-scratch-clear' +
+    (canUndo ? '' : ' disabled') + '>清空</button>' +
     '</span></div>' +
     '<div class="scratch-body">' +
     '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas>' +
@@ -3159,12 +3206,13 @@ function initScratchPads() {
 function setupScratchCanvas(cv) {
   if (cv.dataset.scratchReady) return;
   cv.dataset.scratchReady = '1';
-  const strokes = scratchStrokes(cv.dataset.scratch);
+  const pad = scratchPad(cv.dataset.scratch);
+  const strokes = pad.strokes;
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, rect = null, active = null;
-  function seg(a, b) {
+  function seg(a, b, color) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.strokeStyle = '#e9e9ee';
+    ctx.strokeStyle = color || SCRATCH_COLORS[0].value;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -3179,8 +3227,8 @@ function setupScratchCanvas(cv) {
     ctx.clearRect(0, 0, W, H);
     for (const st of strokes) {
       const pts = st.pts;
-      if (pts.length === 1) seg(pts[0], pts[0]);
-      else for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i]);
+      if (pts.length === 1) seg(pts[0], pts[0], st.color);
+      else for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i], st.color);
     }
   }
   function resize(force) {
@@ -3205,6 +3253,16 @@ function setupScratchCanvas(cv) {
       w,
     ];
   }
+  const wrapEl = cv.closest('.scratch');
+  function syncTools() {
+    if (!wrapEl) return;
+    const undo = wrapEl.querySelector('[data-scratch-undo]');
+    const redo = wrapEl.querySelector('[data-scratch-redo]');
+    const clear = wrapEl.querySelector('[data-scratch-clear]');
+    if (undo) undo.disabled = !strokes.length;
+    if (redo) redo.disabled = !pad.redo.length;
+    if (clear) clear.disabled = !strokes.length;
+  }
   cv.addEventListener('pointerdown', (e) => {
     if (active) {
       /* palm landed first and the pen takes over: drop the touch
@@ -3221,10 +3279,12 @@ function setupScratchCanvas(cv) {
     rect = cv.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
-    const stroke = { pts: [point(e)] };
+    const stroke = { pts: [point(e)], color: scratchColor };
     strokes.push(stroke);
+    pad.redo.length = 0; /* a new stroke invalidates redo */
     active = { id: e.pointerId, type: e.pointerType, stroke };
-    seg(stroke.pts[0], stroke.pts[0]);
+    seg(stroke.pts[0], stroke.pts[0], stroke.color);
+    syncTools();
   });
   cv.addEventListener('pointermove', (e) => {
     if (!active || e.pointerId !== active.id) return;
@@ -3237,7 +3297,7 @@ function setupScratchCanvas(cv) {
       const dx = (p[0] - prev[0]) * W, dy = (p[1] - prev[1]) * H;
       if (dx * dx + dy * dy < 0.8) continue;
       pts.push(p);
-      seg(prev, p);
+      seg(prev, p, active.stroke.color);
     }
   });
   const endStroke = (e) => {
@@ -3248,24 +3308,41 @@ function setupScratchCanvas(cv) {
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   /* writing must not toggle the card open/closed on the phone list */
   cv.addEventListener('click', (e) => e.stopPropagation());
-  const wrap = cv.closest('.scratch');
+  const wrap = wrapEl;
   if (wrap) {
     const head = wrap.querySelector('.scratch-head');
     if (head) head.addEventListener('click', (e) => {
-      /* whole head row toggles; undo/clear keep their own action */
-      if (e.target.closest('[data-scratch-clear],[data-scratch-undo]')) return;
+      /* whole head row toggles; colour dots and undo/redo/clear
+         keep their own action */
+      if (e.target.closest('.scratch-tools')) return;
       e.preventDefault();
       e.stopPropagation();
       setScratchCollapsed(!scratchCollapsed);
     });
-    wrap.querySelectorAll('[data-scratch-clear],[data-scratch-undo]')
+    wrap.querySelectorAll('[data-scratch-color]')
+      .forEach(dot => dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setScratchColor(dot.dataset.scratchColor);
+      }));
+    wrap.querySelectorAll('[data-scratch-clear],[data-scratch-undo],[data-scratch-redo]')
       .forEach(btn => btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (btn.hasAttribute('data-scratch-clear')) strokes.length = 0;
-        else strokes.pop();
+        if (btn.hasAttribute('data-scratch-clear')) {
+          strokes.length = 0;
+          pad.redo.length = 0;
+        } else if (btn.hasAttribute('data-scratch-undo')) {
+          const st = strokes.pop();
+          if (st) pad.redo.push(st);
+        } else {
+          const st = pad.redo.pop();
+          if (st) strokes.push(st);
+        }
         redraw();
+        syncTools();
       }));
+    syncTools();
   }
   resize();
   if (window.ResizeObserver) new window.ResizeObserver(resize).observe(cv);
