@@ -1,6 +1,427 @@
 {
-  "version": "1.0.0",
-  "generatedAt": "2026-12-13T02:05:38",
+  "generatedAt": "2026-12-18T02:30:00",
+  "grammar": [
+    {
+      "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
+      "category": "公式",
+      "conditions": "先找时间标志词，再定动词形式；真理、格言永远用一般现在时。",
+      "group": "时态与语态",
+      "id": "g1",
+      "note": "易错：主语是 he/she/it 或单数名词时，一般现在时动词要加 s，别漏。",
+      "sortOrder": 1,
+      "title": "一般时态总表：现在 / 过去 / 将来"
+    },
+    {
+      "body": "共同骨架：be 动词 + 动词-ing，be 随时态变\n此刻正在做\n结构：am/is/are + doing\n例：She is reading now. 她现在正在看书。\n过去某刻正在做，常与 when/while 连用\n结构：was/were + doing\n例：I was sleeping when he called. 他打电话时我正在睡觉。\n将来某刻正在做\n结构：will be + doing\n例：This time tomorrow we will be taking an exam. 明天这时我们正在考试。\n标志词：now / at this moment / at 8 last night / this time tomorrow",
+      "category": "公式",
+      "conditions": "强调「正在进行中」；短动作打断长动作：长动作用过去进行，短动作用一般过去。",
+      "group": "时态与语态",
+      "id": "g2",
+      "note": "易错：know / like / want 等状态动词一般不用进行时。",
+      "sortOrder": 2,
+      "title": "进行时总表：现在 / 过去 / 将来进行"
+    },
+    {
+      "body": "共同骨架：have + 过去分词，have 随时态变\n过去发生、对现在有影响，或持续到现在\n结构：have/has + done\n例：I have lived here for three years. 我在这里住了三年。\n标志词：already / yet / ever / never / since / for / so far\n过去的过去（两个过去动作中更早的）\n结构：had + done\n例：The train had left before we arrived. 我们到之前火车已开走。\n标志词：before / by the time + 过去时间\n到将来某时已完成\n结构：will have + done\n例：By 2030, we will have finished the project. 到 2030 年我们将已完成这个项目。\n标志词：by + 将来时间",
+      "category": "公式",
+      "conditions": "完成时看「到某个时间点为止」；since + 起点，for + 一段时间。",
+      "group": "时态与语态",
+      "id": "g3",
+      "note": "易错：现在完成时不能与 yesterday、last year 等明确过去时间连用。",
+      "sortOrder": 3,
+      "title": "完成时总表：现在 / 过去 / 将来完成"
+    },
+    {
+      "body": "核心公式：be + 过去分词（be 随时态和主语变，过去分词不变）\n判断三步：① 主语是被做的那个吗 ② 动词是及物动词吗 ③ 套 be + done\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n现在进行：am/is/are being + done（正在被……，长难句常考）\n例：The road is being repaired. 这条路正在修。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n动作发出者：by + 人（不重要时可省）；工具用 with，不用 by",
+      "category": "公式",
+      "conditions": "主语是动作的承受者、或不知道/不强调谁做时用被动。翻译长难句看到 be + done 先译成「被……」，句子骨架立刻清楚。",
+      "group": "时态与语态",
+      "id": "g4",
+      "note": "易错：① 不及物动词（happen / occur / belong / rise）没有被动语态，不能加 be。\n② 主动表被动——The book sells well.（这本书卖得好）不用被动。\n高频：need / want / require + doing = need to be done，如 The room needs cleaning.（房间需要打扫）",
+      "sortOrder": 4,
+      "title": "被动语态"
+    },
+    {
+      "body": "\n结构：must + 动词原形 = 一定是（肯定推测）\n结构：can't + 动词原形 = 不可能是（否定推测）\n结构：may/might/could + 动词原形 = 可能是（不确定）\n例：He must be tired. 他一定累了。\n例：That can't be true. 那不可能是真的。\n\n结构：must have + done = 过去一定做过\n结构：can't have + done = 过去不可能做过\n结构：may/might have + done = 过去可能做过\n例：She must have left already. 她一定已经走了。\n例：He can't have seen me. 他不可能看见过我。",
+      "category": "辨析",
+      "conditions": "把握程度：must（最肯定）> may/might/could（可能）> can't（最否定）。",
+      "group": "时态与语态",
+      "id": "g5",
+      "note": "易错：must 表推测时否定不用 mustn't（那是禁止），要用 can't。",
+      "sortOrder": 5,
+      "title": "情态动词表推测：must / can't / may"
+    },
+    {
+      "body": "感官动词五兄弟\n结构：look / sound / feel / taste / smell + 形容词\n例：The soup tastes delicious. 这汤尝起来很美味。\n例：That sounds like a good idea. 那听起来是个好主意。\n变化类系动词\n结构：become / get / turn / grow + 形容词（变得……）\n例：The weather is getting colder. 天气渐渐变冷了。\n例：Leaves turn yellow in autumn. 秋天树叶变黄。\n保持类系动词\n结构：keep / stay / remain + 形容词（保持……）\n例：Please keep quiet in the library. 请在图书馆保持安静。\n注意：系动词后面接形容词不接副词，这是完形送分点。",
+      "category": "公式",
+      "conditions": "完形看到 look/sound/feel 后面空格，优先选形容词；写作描写感受时套感官动词加形容词最稳。",
+      "group": "时态与语态",
+      "id": "g40",
+      "note": "易错：feel well 是感觉身体好，feel good 是感觉心情好；sound 后接名词要加 like，sounds like a plan。",
+      "sortOrder": 6,
+      "title": "系动词与感官动词"
+    },
+    {
+      "body": "一句话当名词用，放在主语、宾语、表语位置，或解释名词\n\n结构：What/That/Whether + 从句 + 谓语\n例：What he said is true. 他说的是真的。\n\n结构：主语 + 动词 + that/whether/疑问词 + 从句\n例：I think that he is right. 我认为他是对的。\n例：I don't know where he lives. 我不知道他住哪里。\n\n结构：主语 + be + that/疑问词 + 从句\n例：The problem is that we have no time. 问题是我们没时间。\n解释 fact / idea / news 等抽象名词\n结构：抽象名词 + that + 完整从句\n例：The fact that he failed surprised us. 他失败这一事实让我们吃惊。",
+      "category": "结构",
+      "conditions": "从句内用陈述语序（主语+谓语）；判断法：that 从句成分完整，what 从句缺主语或宾语；that 在宾语从句中常可省略。",
+      "group": "从句",
+      "id": "g6",
+      "note": "易错：whether 与 if 都可表「是否」，但介词后、句首主语从句中只能用 whether。",
+      "sortOrder": 7,
+      "title": "名词性从句：主语 / 宾语 / 表语 / 同位语"
+    },
+    {
+      "body": "先判断：定语从句修饰前面的名词（先行词）\n判断三步：①圈先行词（人还是物）②看从句缺什么成分 ③缺主语/宾语用关系代词，成分完整用关系副词（见下一条）\n结构：先行词（人）+ who/that + 谓语\n例：The man who called you is my teacher. 给你打电话的人是我的老师。\n结构：先行词（物）+ which/that + 谓语\n例：The book which I bought is useful. 我买的这本书很有用。\n结构：先行词 + whose + 名词（表所属，whose 后必须跟名词）\n例：The girl whose father is a doctor is my friend. 父亲是医生的那个女孩是我的朋友。\n关系词作宾语时可省略（作主语不能省）\n例：The book (that) I bought is useful. 我买的这本书很有用。\n介词提前：介词 + which/whom（介词后不能用 that）\n例：The house in which he lives is old. 他住的房子很旧。\n整句指代：which 指代前面整句话（逗号后，= 前面整件事）\n例：He passed the exam, which made his mother happy. 他通过了考试，这让他妈妈很高兴。",
+      "category": "规则",
+      "conditions": "判断法：先找先行词（名词），再看从句缺什么——缺主语/宾语用关系代词，成分完整用关系副词（见下一条）。长难句里先把定语从句括起来，主句立刻变短。",
+      "group": "从句",
+      "id": "g7",
+      "note": "易错：先行词被最高级、the only、the first、all、everything 等修饰时，优先用 that 不用 which；逗号后的非限定定语从句和介词后面，绝对不能用 that。",
+      "sortOrder": 8,
+      "title": "定语从句 · 关系代词"
+    },
+    {
+      "body": "在从句中作状语，从句成分完整\nwhen = 时间（= in/on/at which）\n例：I remember the day when we met. 我记得我们相遇的那天。\nwhere = 地点（= in/at which）\n例：This is the school where I studied. 这是我上过的学校。\nwhy = 原因（= for which，常接 reason）\n例：That is the reason why he left. 那就是他离开的原因。\n无逗号，去掉意思不完整\n例：Students who work hard will succeed. 努力的学生会成功。\n有逗号，补充说明，去掉意思仍完整，不用 that\n例：My father, who is a teacher, works hard. 我父亲是老师，他工作努力。\nwhich 指代整句话（非限定）\n例：He passed the exam, which made us happy. 他通过了考试，这让我们很高兴。",
+      "category": "辨析",
+      "conditions": "判断口诀：从句缺主/宾用关系代词，成分完整用关系副词。翻译时无逗号定语前译成「……的」，有逗号的后译补充。",
+      "group": "从句",
+      "id": "g8",
+      "note": "易错：非限定性定语从句不能用 that，逗号后也不能省略关系词。",
+      "sortOrder": 9,
+      "title": "定语从句 · 关系副词与限定 / 非限定"
+    },
+    {
+      "body": "when / while / as / before / after / until / since / as soon as\n例：I will call you when I arrive. 我一到就给你打电话。\n例：He didn't leave until she came. 她来之前他没走。\nif / unless（除非）/ as long as（只要）/ in case（万一）\n例：If it rains tomorrow, we will stay at home. 如果明天下雨，我们就待在家里。\n例：You will fail unless you work hard. 你不努力就会失败。\n主将从现：主句将来时，从句用一般现在时表将来\n结构：主句 will + 动词原形，if/when + 一般现在时",
+      "category": "结构",
+      "conditions": "时间、条件状语从句中，用一般现在时表示将来（主将从现）。",
+      "group": "从句",
+      "id": "g9",
+      "note": "易错：if 从句里不要写 will，如 If it will rain 是错的。",
+      "sortOrder": 10,
+      "title": "状语从句 · 时间与条件"
+    },
+    {
+      "body": "although/though（虽然）/ even if（即使）/ no matter + 疑问词\n例：Although he is poor, he is happy. 虽然他穷，但他快乐。\n例：No matter what happens, don't give up. 无论发生什么，不要放弃。\nbecause / since（既然）/ as\n例：He stayed at home because he was ill. 他因为生病待在家里。\nso that / in order that + can/could/may\n例：He got up early so that he could catch the bus. 他早起是为了赶上公交车。\nso + 形容词/副词 + that；such + 名词短语 + that\n例：He was so tired that he fell asleep. 他太累了，以至于睡着了。\n例：It was such a good book that I read it twice. 这本书太好了，我读了两遍。",
+      "category": "结构",
+      "conditions": "although 不与 but 连用；because 不与 so 连用（中文可同现，英文二选一）。",
+      "group": "从句",
+      "id": "g10",
+      "note": "易错：so... that 中间是形容词/副词，such... that 中间是名词短语，别混。",
+      "sortOrder": 11,
+      "title": "状语从句 · 让步 / 原因 / 目的 / 结果"
+    },
+    {
+      "body": "与事实相反的假设，动词往过去退一步\n\n判断三步：\n第一步：看主句——would have done 是假设过去，would do 是假设现在或将来\n第二步：从句动词退一步——现在退到过去式（be 用 were），过去退到 had done\n第三步：将来假设用 should / were to + 动词原形\n\n结构：If + 主语 + 过去式（be 用 were），主语 + would/could/might + 动词原形（与现在事实相反）\n例：If I were you, I would study harder. 如果我是你，我会更努力学习。\n\n结构：If + 主语 + had + done，主语 + would/could/might have + done（与过去事实相反）\n例：If you had come earlier, you would have met him. 你要是早来，就见到他了。\n\n结构：If + 主语 + should/were to + 动词原形，主语 + would + 动词原形（将来可能性小）\n例：If it should rain tomorrow, we would cancel the trip. 万一明天下雨，我们就取消旅行。\n\n省略 if 的倒装：Were I you / Had you come earlier / Should it rain\n含蓄条件：without / but for + 名词 = 要不是……，主句照样用 would (have) done\n例：Without your help, I would have failed. 要不是你帮忙，我就失败了。",
+      "category": "公式",
+      "conditions": "先判断假设的是现在、过去还是将来（看主句是 would do 还是 would have done），再套对应公式。",
+      "group": "从句",
+      "id": "g11",
+      "note": "易错：虚拟语气中 be 动词一律用 were，如 If I were rich。错综时间：从句假设过去、主句说现在，主句用 would do 不带 have，如 If you had saved money then, you would be rich now。",
+      "sortOrder": 12,
+      "title": "虚拟语气 · if 条件句"
+    },
+    {
+      "body": "建议、要求、命令类动词后的宾语从句\n结构：suggest/insist/demand/order/require + that + 主语 + (should) + 动词原形\n例：The teacher suggested that we (should) read more. 老师建议我们多读书。\n形容词：It is important/necessary that + 主语 + (should) + 动词原形\n例：It is important that you (should) be on time. 你准时很重要。\n与事实相反\n结构：wish + 过去式（现在愿望）/ had + done（过去愿望）/ would + 动词原形（将来愿望）\n例：I wish I knew the answer. 我真希望我知道答案。\n例：I wish I had studied harder. 我真希望我当初更努力。\n但愿，动词形式同 wish\n例：If only I had more time! 要是我有更多时间就好了！",
+      "category": "公式",
+      "conditions": "一建议（suggest）、二命令（order）、三要求（demand/require）、坚持（insist 表要求时）后用 should 型。",
+      "group": "从句",
+      "id": "g12",
+      "note": "易错：insist 表「坚持认为（事实）」时不用虚拟，用正常时态。",
+      "sortOrder": 13,
+      "title": "虚拟语气 · should 型与 wish"
+    },
+    {
+      "body": "举例与相同\n结构：such + 名词 + as …（像……这样的）\n结构：the same … as …（和……一样的）\n例：I like such sports as running and swimming. 我喜欢跑步、游泳这类运动。\n定语从句中的 as\n结构：as 在从句中作主语或宾语，常和 such / same / so 连用\n例：This is the same book as I read yesterday. 这和我昨天读的是同一本书。\n状语从句中的 as\n结构：as + 句子 = 当……时 / 因为 / 正如\n例：As time goes by, he grows older. 随着时间推移，他渐渐变老。\n例：As we all know, practice makes perfect. 众所周知，熟能生巧。\n表好像的 as if\n结构：as if + 句子 = 好像……（多用虚拟语气）\n例：He talks as if he knew everything. 他说话好像什么都知道。\n注意：as 后面接句子，like 后面接名词或代词，这是完形常考的分界。",
+      "category": "辨析",
+      "conditions": "阅读长句里 as 出现率极高：先看它前面有没有 such/same，有就是定语从句；没有再看意思表时间、原因还是正如。",
+      "group": "从句",
+      "id": "g36",
+      "note": "易错：such…as 是举例，such…that 是如此……以至于；as if 从句常用过去式表虚拟，不要按真实时间理解。",
+      "sortOrder": 14,
+      "title": "as 的多重用法"
+    },
+    {
+      "body": "先找谓语动词\n第一步：圈出句中带时态的动词，它就是谓语\n第二步：谓语前面找主语，后面找宾语\n结构：主语 + 谓语 + 宾语 = 句子主干\n例：The book on the desk belongs to me. 桌上的书是我的。（主干是 book belongs to me）\n括掉修饰成分\n修饰一：介词短语（in / on / with / of …）先括掉\n修饰二：定语从句（who / which / that …）先括掉\n修饰三：分词短语（doing / done …）先括掉\n例：The man standing by the door is my teacher. 站在门口的人是我的老师。（主干是 man is teacher）\n剩下的就是意思\n注意：括掉修饰后剩下的主干，就是这句话的核心意思，翻译先译主干再补修饰。\n标志词：看到逗号、介词、关系词，先想它们后面多半是修饰。",
+      "category": "结构",
+      "conditions": "阅读和翻译长难句的地基动作：先抓主谓宾主干，再逐层补修饰。句子再长，主干通常只有几个词。",
+      "group": "从句",
+      "id": "g37",
+      "note": "易错：句中第一个动词不一定是谓语，doing/done/to do 是非谓语；一个简单句只能有一个谓语，多出的动词必是修饰或从句。",
+      "sortOrder": 15,
+      "title": "句子主干识别（长难句地基）"
+    },
+    {
+      "body": "插入语先摘掉\n结构：主句，插入语，主句后半（两逗号之间先跳过）\n常见插入语：however / in fact / of course / to be honest\n例：The plan, however, was never carried out. 然而，这个计划从未实施。\n同位语是补充说明\n结构：名词 + 同位语（另一个名词解释它是谁）\n标志词：同位语常被逗号隔开，或用 that 引导同位语从句\n例：Mr. Smith, our English teacher, is very kind. 史密斯先生，我们的英语老师，非常和蔼。\n例：The fact that he failed surprised us. 他失败这一事实让我们吃惊。\n摘除法三步\n第一步：找成对逗号，中间部分先括起来\n第二步：读剩下的主干，确认意思完整\n第三步：翻译时把括掉部分补回去\n注意：同位语从句的 that 只起连接作用不作成分，和定语从句的 that 不同。",
+      "category": "结构",
+      "conditions": "阅读长句先摘插入语和同位语，句子立刻变短；翻译时再把摘掉的部分按中文习惯补回。",
+      "group": "从句",
+      "id": "g38",
+      "note": "易错：fact / news / idea 后面的 that 从句多是同位语从句（解释内容），不是定语从句；判断法是看从句成分是否完整，完整就是同位语。",
+      "sortOrder": 16,
+      "title": "插入语与同位语识别"
+    },
+    {
+      "body": "结构：to + 动词原形（否定：not to do）\n作主语（常用 it 代替）\n例：It is important to learn English. 学英语很重要。\n作宾语：want / hope / decide / plan / refuse + to do\n例：I want to go home. 我想回家。\n作目的状语：to do / in order to do\n例：He came here to see you. 他来这里是为了见你。\n作宾语补足语：ask/tell/want + 人 + to do\n例：The teacher asked us to be quiet. 老师让我们安静。\n特殊：疑问词 + to do\n例：I don't know what to do. 我不知道该做什么。\n完成式：to have done（动作已发生）\n例：He seems to have left. 他好像已经走了。",
+      "category": "公式",
+      "conditions": "to do 多表将来、目的、一次性的动作；前面常有具体指向的人或事。",
+      "group": "非谓语动词",
+      "id": "g13",
+      "note": "易错：make/let/have + 人 + 动词原形（不加 to），被动时要还原 to。",
+      "sortOrder": 17,
+      "title": "不定式 to do"
+    },
+    {
+      "body": "结构：动词-ing（否定：not doing）\n当名词用，表习惯、抽象的事\n作主语\n例：Reading is good for you. 阅读对你有好处。\n作宾语：enjoy / finish / mind / avoid / practice + doing\n例：He enjoys swimming. 他喜欢游泳。\n介词后一律用 doing\n例：Thank you for helping me. 谢谢你帮助我。\n当形容词/状语，表主动、正在进行\n例：The boy standing there is my brother. 站在那里的男孩是我弟弟。\n例：Walking in the street, I met an old friend. 走在街上时，我遇到了老朋友。\n完成式：having done（先于主句动作）\n例：Having finished the work, he went home. 完成工作后，他回家了。",
+      "category": "公式",
+      "conditions": "doing 的逻辑主语与主句主语一致，且是主动关系时用现在分词作状语。",
+      "group": "非谓语动词",
+      "id": "g14",
+      "note": "易错：look forward to / be used to 中的 to 是介词，后接 doing。",
+      "sortOrder": 18,
+      "title": "动名词与现在分词 doing"
+    },
+    {
+      "body": "结构：动词过去分词（否定：not done）\n核心含义：被动、已完成\n作定语（修饰名词）\n例：The book written by him is famous. 他写的这本书很有名。\n作状语（与主句主语是被动关系）\n例：Seen from the hill, the city looks beautiful. 从山上看，这座城市很美。\n作宾语补足语：have/get + 物 + done（让某事被做）\n例：I had my hair cut yesterday. 我昨天理了发。\n作表语表状态\n例：The door is closed. 门关着。\n情感动词：-ing 修饰物（令人……），-ed 修饰人（感到……）\n例：The news is exciting. 这消息令人兴奋。\n例：I am excited. 我很兴奋。",
+      "category": "公式",
+      "conditions": "done 与所修饰对象是被动关系，或动作已完成时用。",
+      "group": "非谓语动词",
+      "id": "g15",
+      "note": "易错：分清 interesting（物，令人感兴趣）与 interested（人，感到感兴趣）。",
+      "sortOrder": 19,
+      "title": "过去分词 done"
+    },
+    {
+      "body": "一句话记：to do 将来目的，doing 主动进行，done 被动完成\n\n主动：doing\n例：Hearing the news, he smiled. 听到消息，他笑了。\n被动：done\n例：Given more time, we could do better. 给更多时间，我们能做得更好。\n目的：to do\n例：To pass the exam, he studies hard. 为了通过考试，他努力学习。\n\nremember to do = 记得去做（还没做）\nremember doing = 记得做过（已做）\nstop to do = 停下来去做另一件事\nstop doing = 停止正在做的事\ntry to do = 努力做；try doing = 试着做\nenjoy / finish / mind / avoid / suggest\nwant / hope / decide / plan / promise",
+      "category": "辨析",
+      "conditions": "判断三问：与主语主动还是被动？表目的吗？前面动词固定搭配接哪种？顺序：先逻辑，后搭配。",
+      "group": "非谓语动词",
+      "id": "g16",
+      "note": "易错：forget / remember / regret 后接 to do 与 doing 意思相反，阅读常考。",
+      "sortOrder": 20,
+      "title": "to do / doing / done 区别总表"
+    },
+    {
+      "body": "结构：名词/代词 + 非谓语（doing/done/to do）/ 形容词 / 介词短语\n特点：自带主语，与主句主语不同，中间用逗号隔开\n主动：名词 + doing\n例：Weather permitting, we will go out. 天气允许的话，我们就出去。\n被动：名词 + done\n例：The work finished, we went home. 工作完成后，我们回家了。\n将来：名词 + to do\n例：There being no bus, we walked home. 没有公交车，我们走路回家。\n介词 with 引导：with + 名词 + doing/done\n例：He slept with the window open. 他开着窗睡觉。\n例：With time going by, he grew older. 随着时间流逝，他变老了。",
+      "category": "结构",
+      "conditions": "多见于阅读长句，相当于一个状语从句，翻译时补出「当/因为/如果」。",
+      "group": "非谓语动词",
+      "id": "g17",
+      "note": "易错：独立主格不是完整句子，没有谓语动词，不能单独成句。",
+      "sortOrder": 21,
+      "title": "独立主格结构"
+    },
+    {
+      "body": "使役动词三兄弟\n结构：make / let / have + 宾语 + 动词原形（让某人做某事）\n例：The teacher made us read aloud. 老师让我们大声朗读。\n例：Let me help you. 让我来帮你。\n感官动词接补语\n结构：see / hear / watch + 宾语 + 动词原形（全过程）或 doing（正在做）\n例：I saw him cross the street. 我看见他穿过了马路。\n例：I saw him crossing the street. 我看见他正在穿马路。\n发现类 find it 结构\n结构：find / think / make + it + 形容词 + to do（发现做某事是……的）\n例：I find it easy to learn English. 我发现学英语很容易。\n注意：make 的被动语态要把 to 加回来，was made to do。",
+      "category": "公式",
+      "conditions": "完形和翻译里 make/let/have 后面接什么形式是固定考点；find it + 形容词 + to do 是写作可直接套用的句型。",
+      "group": "非谓语动词",
+      "id": "g39",
+      "note": "易错：make sb do 主动不带 to，被动 was made to do 必须带 to；help 后面带不带 to 都可以。",
+      "sortOrder": 22,
+      "title": "宾语补足语"
+    },
+    {
+      "body": "总规则\n结构：介词 + 动词时一律用 doing（介词后不能接 to do）\n例：Thank you for helping me. 谢谢你帮助我。\n高频固定搭配\n搭配：be good at doing 擅长做 / be interested in doing 对做……感兴趣\n搭配：look forward to doing 期待做 / pay attention to doing 注意做\n搭配：be used to doing 习惯于做 / get used to doing 变得习惯于做\n例：I look forward to hearing from you. 我期待收到你的回信。\n三兄弟辨析（used to）\n结构：used to do 过去常常做（现在不做了）\n结构：be used to doing 习惯于做（to 是介词）\n结构：be used to do 被用来做（被动）\n例：He used to smoke, but now he is used to drinking tea. 他过去常抽烟，现在习惯了喝茶。\n注意：look forward to、pay attention to 里的 to 是介词，后面必须接 doing 或名词。",
+      "category": "公式",
+      "conditions": "完形看到介词后空格先想 doing；小作文结尾 look forward to hearing from you 是固定句，背整句直接用。",
+      "group": "非谓语动词",
+      "id": "g42",
+      "note": "易错：used to do 与 be used to doing 只差一个 be，意思完全不同；to 后面接 doing 的搭配要整块记。",
+      "sortOrder": 23,
+      "title": "介词 + doing 固定结构"
+    },
+    {
+      "body": "\n结构：as + 形容词/副词原级 + as（和……一样）\n结构：not as/so + 原级 + as（不如……）\n例：He is as tall as his brother. 他和他哥哥一样高。\n\n结构：形容词/副词比较级 + than\n例：This book is more useful than that one. 这本书比那本更有用。\n加强：much / far / a little + 比较级\n例：Today is much colder than yesterday. 今天比昨天冷得多。\n\n结构：the + 最高级 + in/of 范围\n例：He is the tallest in his class. 他是班里最高的。\n\n结构：the + 比较级，the + 比较级\n例：The more you read, the more you learn. 你读得越多，学得越多。\n比较级 + and + 比较级\n例：It is getting colder and colder. 天越来越冷了。",
+      "category": "公式",
+      "conditions": "比较对象要同类；than 后与前面成分对应，必要时用 that/those 代替。",
+      "group": "特殊句式",
+      "id": "g18",
+      "note": "易错：very 不能修饰比较级，要用 much；比较级前不用 more 再叠加。",
+      "sortOrder": 24,
+      "title": "比较结构：as...as / 比较级 / the more...the more"
+    },
+    {
+      "body": "助动词/情态动词提到主语前\n否定词开头：never / seldom / hardly / not only\n例：Never have I seen such a thing. 我从未见过这样的事。\nonly + 状语开头\n例：Only in this way can we succeed. 只有这样我们才能成功。\nso/neither 表「也」：So do I. 我也是。/ Neither do I. 我也不。\n谓语全在主语前\n地点/方向副词开头：here / there / out / in + 谓语 + 名词主语\n例：Here comes the bus. 公交车来了。\n介词短语开头\n例：On the wall hangs a picture. 墙上挂着一幅画。\n结构：地点状语 + be/不及物动词 + 主语",
+      "category": "结构",
+      "conditions": "倒装多为强调；主语是代词时全部倒装不成立（Here he comes）。",
+      "group": "特殊句式",
+      "id": "g19",
+      "note": "易错：only 修饰主语时不倒装，如 Only he knows the truth。",
+      "sortOrder": 25,
+      "title": "倒装句：部分倒装与全部倒装"
+    },
+    {
+      "body": "结构：It is/was + 被强调部分 + that/who + 其余部分\n可强调：主语、宾语、状语（时间/地点/原因）\n例：It was Tom that broke the window. 是汤姆打破了窗户。\n例：It was yesterday that I met him. 我是昨天遇见他的。\n例：It was in Beijing that he was born. 他是在北京出生的。\n被强调的是人时可用 who\n例：It was Tom who broke the window. 是汤姆打破了窗户。\n判断法：去掉 It is/was 和 that，剩下的能拼成完整句子 = 强调句\n疑问强调：Was it Tom that broke the window? 是汤姆打破的吗？",
+      "category": "公式",
+      "conditions": "强调句时态只看 is/was，其余动词时态不变；不能强调谓语动词。",
+      "group": "特殊句式",
+      "id": "g20",
+      "note": "易错：与定语从句、主语从句区分——去掉 It is/was...that 后能拼成完整句的是强调句；It is + 形容词 + that 是主语从句（见 it 形式主语条）。",
+      "sortOrder": 26,
+      "title": "强调句 it is / was... that"
+    },
+    {
+      "body": "真主语太长，用 it 占位\n结构：It is + 形容词 + to do / that 从句\n例：It is difficult to learn English well. 学好英语很难。\n例：It is clear that he is wrong. 很明显他错了。\n常见句型：It takes 人 + 时间 + to do（花费时间做）\n例：It takes me an hour to finish it. 我花了一小时完成它。\n宾语是 to do/从句时，用 it 占位\n结构：主语 + find/think/make + it + 形容词 + to do\n例：I find it easy to learn English. 我觉得学英语容易。\n例：We think it important that we study hard. 我们认为努力学习很重要。",
+      "category": "结构",
+      "conditions": "it 只占位置不翻译，真主语/真宾语在句尾。",
+      "group": "特殊句式",
+      "id": "g21",
+      "note": "易错：find it + 形容词 + to do 中间不能省 it，也不能把 to do 提前。",
+      "sortOrder": 27,
+      "title": "it 形式主语与形式宾语"
+    },
+    {
+      "body": "结构：There be + 名词 + 地点/时间状语（某地有某物）\nbe 随后面第一个名词单复数变（就近原则）\n例：There is a book on the desk. 桌上有一本书。\n例：There are two books and a pen on the desk. 桌上有两本书和一支笔。\n时态变化：There was / will be / has been\n例：There will be a meeting tomorrow. 明天将有一场会议。\n情态动词：There can/must/should be\n例：There must be something wrong. 一定有什么问题。\n与 have 区别：there be 表「存在」，have 表「拥有」\n例：I have a book. 我有一本书。（不能说 There is a book with me 表拥有）",
+      "category": "公式",
+      "conditions": "there be 后多接不定指名词（a/an/some/any），不接 the 特指。",
+      "group": "特殊句式",
+      "id": "g22",
+      "note": "易错：there be 不能与 have 连用，如 There has a book 是错的。",
+      "sortOrder": 28,
+      "title": "there be 句型"
+    },
+    {
+      "body": "否定 + 否定 = 肯定，语气更强或委婉\n结构：not... without / never... not / cannot... too\n例：He cannot be too careful. 他再小心也不为过。\n例：No one can succeed without hard work. 没有努力谁也不能成功。\n形式否定在主句，实际否定在从句\n结构：I don't think/believe/suppose + that 从句\n例：I don't think he is right. 我认为他不对。（= I think he is not right）\n\n结构：not all / not both / not every = 并非全部\n例：Not all students like English. 并非所有学生都喜欢英语。\nno / none / neither / never\n例：None of them came. 他们谁也没来。",
+      "category": "辨析",
+      "conditions": "think/believe/expect 后宾语从句的否定，常转移到主句动词上。",
+      "group": "特殊句式",
+      "id": "g23",
+      "note": "易错：I don't think... 的反意疑问看从句，如..., is he?（按从句主谓）。",
+      "sortOrder": 29,
+      "title": "否定：双重否定与否定转移"
+    },
+    {
+      "body": "重复成分可省，意思不变\n不定式省略：to 后省动词原形（want to）\n例：You may go if you want to. 你想走就可以走。\n状语从句省略：连词 + doing/done/形容词（主语相同且含 be）\n例：When (he was) young, he liked music. 他年轻时喜欢音乐。\n前肯后否，前否后肯\n结构：陈述句，助动词/be + 代词？\n例：You are a student, aren't you? 你是学生，对吗？\n例：He didn't come, did he? 他没来，对吗？\n回答：Yes/No 按事实，不按问法\n例：— He isn't here, is he? — No, he isn't. 他不在这里，对吗？是的，他不在。\n特殊：Let's..., shall we? / 祈使句，will you?",
+      "category": "规则",
+      "conditions": "反意疑问的助动词与前面时态一致；含 never/hardly 等否定词时后面用肯定。",
+      "group": "特殊句式",
+      "id": "g24",
+      "note": "易错：中文「是的，他不在」英文要用 No, he isn't，按事实回答。",
+      "sortOrder": 30,
+      "title": "省略与反意疑问句"
+    },
+    {
+      "body": "倍数三公式\n结构：A is twice as + 形容词原级 + as B（A 是 B 的两倍）\n结构：A is three times + 比较级 + than B（A 比 B 大三倍）\n结构：A is three times the size of B（A 的大小是 B 的三倍）\n例：This room is twice as big as that one. 这个房间是那个的两倍大。\n增减 by 与 to\n结构：increase / rise by + 增量（增加了多少）\n结构：increase / rise to + 终点（增加到多少）\n结构：decrease / fall by + 减量，to + 终点（同理）\n例：The price rose by 10 percent. 价格上涨了百分之十。\n例：The price rose to 100 yuan. 价格涨到了一百元。\n占比表达\n结构：account for + 百分比（占……比例）\n结构：make up + 百分比（构成……比例）\n例：Online shopping accounts for 40 percent of sales. 网购占销售额的百分之四十。\n注意：图表作文第一段描述数据就套这三组，数字照抄图里，不要自己算错。",
+      "category": "公式",
+      "conditions": "大作文图表描述和翻译数字句高频。先分清是倍数、增减量还是占比，再套对应公式，by 与 to 只差一个词意思完全不同。",
+      "group": "特殊句式",
+      "id": "g35",
+      "note": "易错：increase by 10% 是增加了百分之十，increase to 10% 是增加到百分之十；twice as…as 中间用形容词原级不用比较级。",
+      "sortOrder": 31,
+      "title": "倍数与增减表达（图表作文）"
+    },
+    {
+      "body": "强调谓语的 do\n结构：主语 + do / does / did + 动词原形（确实……）\n例：I do believe you. 我确实相信你。\n例：He did come yesterday. 他昨天确实来了。\n代替结构（so 与 neither）\n结构：so + 助动词 + 主语（某人也一样，肯定）\n结构：neither / nor + 助动词 + 主语（某人也不，否定）\n例：I like tea, and so does she. 我喜欢茶，她也喜欢。\n例：He cannot swim, and neither can I. 他不会游泳，我也不会。\n易混分界\n注意：so + 主语 + 助动词是确认对方所说属实，意思不同，完形爱考。\n例：— It is cold today. — So it is. ——今天真冷。——确实冷。",
+      "category": "结构",
+      "conditions": "阅读里 do 出现在动词原形前多半是强调，不要误译成做；so/neither 倒装结构完形和口语理解都高频。",
+      "group": "特殊句式",
+      "id": "g41",
+      "note": "易错：强调句的 do 后面必须用动词原形，did came 是错的；so do I 是我也一样，so I do 是确实如此。",
+      "sortOrder": 32,
+      "title": "do 强调与代替"
+    },
+    {
+      "body": "判断三步\n第一步：圈出谓语动词，向前找真正的主语\n第二步：括掉 of 短语、with 短语、定语从句等修饰，它们不决定单复数\n第三步：按下面三原则定单复数\n三原则\n语法一致：单数主语用单数谓语，复数主语用复数谓语\n意义一致：看实际意思，形式单数、意思复数就用复数\n就近一致：谓语跟离它最近的主语走\n就近一致的标志\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n例：There are two books on the desk. 桌上有两本书。\n谓语随前面主语变\nwith / as well as / together with / except 后面跟谁都不算数\n例：The teacher, with his students, is coming. 老师带着学生来了。\n例：The list of names is long. 名单很长。（主语是 list，不是 names）\n固定单数\nnews / maths / physics 形式像复数，谓语用单数\n作主语用单数：不定式、动名词、从句\neach / every / one of + 复数名词，谓语仍用单数\n例：The news is good. 这消息很好。\n集合名词看意思\nfamily / team 作整体用单数，指成员用复数\n例：My family is big. 我的家很大。\na number of 与 the number of\na number of + 复数名词 + 复数动词（许多……）\nthe number of + 复数名词 + 单数动词（……的数量）\nand 连接\nand 连接两个主语，一般用复数\n例：Tom and Jerry are friends. 汤姆和杰瑞是朋友。",
+      "category": "规则",
+      "conditions": "长主语先找核心名词：划掉介词短语、定语从句等修饰，剩下的主语决定谓语单复数。阅读里反过来用：谓语和哪个名词单复数对得上，哪个就是句子主干。",
+      "group": "词法与一致",
+      "id": "g25",
+      "note": "易错：离谓语最近的名词不一定是主语，如 The list of names is long，names 离得近但主语是 list。",
+      "sortOrder": 33,
+      "title": "主谓一致"
+    },
+    {
+      "body": "泛指一个，首次提到\n元音音素开头用 an：an hour / an apple / an honest man\n辅音音素开头用 a：a university / a useful book\n例：I saw a dog. 我看见一只狗。\n特指、双方都知道、独一无二、最高级/序数词前\n例：The dog is black. 那只狗是黑的。（上文提过）\n例：the sun / the first day / the best student\n不加冠词\n复数/不可数名词泛指、球类、三餐、学科、专有名词\n例：Books are useful. 书很有用。\n例：play football（踢足球）/ have breakfast（吃早饭）\n固定搭配：go to school（去上学）/ go to the school（去学校办事）",
+      "category": "规则",
+      "conditions": "判断顺序：特指用 the，泛指单数可数用 a/an，泛指复数/不可数不用冠词。",
+      "group": "词法与一致",
+      "id": "g26",
+      "note": "易错：看发音不看字母，a university（辅音音素开头）不用 an。",
+      "sortOrder": 34,
+      "title": "冠词 a / an / the 与零冠词"
+    },
+    {
+      "body": "阅读定位关键：代词指前面哪个名词/整件事\nit：指单数物、或上文一件事、或形式主语（不译）\n例：I bought a book. It is interesting. 我买了本书，它很有趣。\nthis：指下文要说的、或近处；that：指上文提过的、或远处\n例：This is what I want to say. 这是我想说的。\nthey/them：指复数人或物\n例：The students are here. They are reading. 学生们在这里，他们在看书。\none：代替单数可数名词（泛指同类）\n例：I need a pen. Do you have one? 我需要一支笔，你有吗？\nthat/those：代替名词表比较（特指同类）\n例：The weather in Beijing is colder than that in Shanghai. 北京天气比上海冷。\nitself：反身代词（他/它自己）",
+      "category": "辨析",
+      "conditions": "代词单复数、性别与所指对象一致；阅读题指代题往前找最近的合适名词。",
+      "group": "词法与一致",
+      "id": "g27",
+      "note": "易错：比较句中 that 代替单数不可数名词，those 代替复数名词。",
+      "sortOrder": 35,
+      "title": "代词指代：it / this / that / they"
+    },
+    {
+      "body": "阅读抓逻辑：连接词决定句子关系\nbut / however / yet / though\n例：He is poor, but he is happy. 他穷，但他快乐。\nbecause / so / therefore / as a result\n例：He was ill, so he stayed at home. 他病了，所以待在家里。\nand / also / moreover / besides / in addition\n例：Besides English, he learns maths. 除了英语，他还学数学。\nfor example / such as / like\n例：Many fruits, such as apples, are healthy. 许多水果，如苹果，很健康。\nwhile / whereas / on the other hand\n例：He likes tea, while she likes coffee. 他喜欢茶，而她喜欢咖啡。\nfirst / then / finally / in conclusion\nalthough / even though / despite + 名词/doing",
+      "category": "结构",
+      "conditions": "阅读抓逻辑只分两种：相同（递进/并列/举例，重点在重复处）与相反（转折后是重点）。however/therefore 是副词，前后用分号或句号，不能直接连两个句子作连词。",
+      "group": "词法与一致",
+      "id": "g28",
+      "note": "易错：despite 后接名词/doing，although 后接完整句子，别混用。",
+      "sortOrder": 36,
+      "title": "连接词与逻辑关系"
+    },
+    {
+      "body": "共同规则：情态动词 + 动词原形，无人称变化\ncan/could：能、可以（could 更委婉或表过去）\n例：Can you help me? 你能帮我吗？\nmay/might：可以（许可）、可能\n例：May I come in? 我可以进来吗？\nmust：必须；mustn't = 禁止；needn't = 不必\n例：You must finish it today. 你今天必须完成它。\n例：You needn't come early. 你不必早来。\nshould/ought to：应该（建议、责备 should have done 本该做却没做）\n例：You should study hard. 你应该努力学习。\n例：You should have told me. 你本该告诉我的。\nhad better + 动词原形：最好做\n例：You had better go now. 你最好现在走。\nused to + 动词原形：过去常常（现在不再）\n例：He used to smoke. 他过去抽烟。",
+      "category": "辨析",
+      "conditions": "情态动词后不加 to（ought to、had better 除外，had better 不加 to）。",
+      "group": "词法与一致",
+      "id": "g29",
+      "note": "易错：must 提问的否定回答用 needn't/don't have to，不用 mustn't。",
+      "sortOrder": 37,
+      "title": "情态动词基本用法"
+    },
+    {
+      "body": "两者都（谓语复数）\n例：Both Tom and Jerry are students. 汤姆和杰瑞都是学生。\n或者……或者……（就近原则）\n例：Either you or I am wrong. 不是你错就是我错。\n既不……也不……（就近原则）\n例：Neither he nor I know the answer. 他和我都不知道答案。\n不但……而且……（就近原则）\n例：Not only he but also I am tired. 不但他累，我也累。\n不是……而是……\n例：He is not a teacher but a student. 他不是老师，而是学生。\n和……一样（就远原则）\n例：He as well as I is a student. 他和我都是学生。",
+      "category": "公式",
+      "conditions": "并列成分词性一致：连词前后连接的词/短语/句子形式要对称。",
+      "group": "词法与一致",
+      "id": "g30",
+      "note": "易错：both...and 谓语用复数，either/neither/not only...but also 用就近原则。",
+      "sortOrder": 38,
+      "title": "并列连词搭配"
+    },
+    {
+      "body": "时间介词先分大小\n结构：in + 年 / 月 / 季节 / 上下午（in 2026, in May, in the morning）\n结构：on + 具体某天 / 星期几（on Monday, on May 1st）\n结构：at + 钟点 / 夜晚（at seven, at night, at noon）\n例：The meeting is at nine on Monday morning. 会议在周一上午九点。\n地点介词先分范围\n结构：in + 大地方（城市、国家、房间里面）\n结构：on + 表面 / 街道（on the desk, on the wall）\n结构：at + 具体地点点位（at school, at the station, at home）\n例：She is waiting at the gate. 她在门口等。\n动词固定搭配（完形高频）\n搭配：depend on 依靠 / rely on 依赖\n搭配：result in 导致（后接结果）/ result from 由……造成（后接原因）\n搭配：be proud of 以……为傲 / be good at 擅长\n搭配：pay attention to 注意 / look forward to 期待\n例：Hard work often results in success. 努力常常带来成功。\n例：Success often results from hard work. 成功常常源于努力。\n形容词固定搭配\n搭配：be interested in 对……感兴趣 / be afraid of 害怕\n搭配：be different from 与……不同 / be similar to 与……相似\n搭配：be full of 充满 / be tired of 厌倦\n注意：介词后接动词一律用 doing，见「介词 + doing 固定结构」一条。",
+      "category": "公式",
+      "conditions": "完形填空介词题先看前后词：时间地点按范围大小选 in/on/at，固定搭配靠整块记忆，看到 depend、result、proud 就想它的固定介词。",
+      "group": "词法与一致",
+      "id": "g31",
+      "note": "易错：result in 与 result from 方向正好相反；in the morning 但 at night、on Monday morning，特殊说法要单独记。",
+      "sortOrder": 39,
+      "title": "介词高频搭配：in / on / at 与固定短语"
+    },
+    {
+      "body": "做事类高频\n搭配：take into account 考虑 / take part in 参加\n搭配：make up for 弥补 / make use of 利用\n搭配：come up with 想出（办法）/ carry out 执行\n例：We must take the cost into account. 我们必须考虑成本。\n发生类高频\n搭配：take place 发生 / break out 爆发\n搭配：come true 实现 / turn out 结果是\n例：The plan turned out to be a success. 这个计划结果很成功。\n处理类高频\n搭配：deal with 处理 / cope with 应付\n搭配：get rid of 摆脱 / get along with 与……相处\n例：He gets along well with his classmates. 他和同学相处得很好。\n注意类高频\n搭配：pay attention to 注意 / keep an eye on 留意\n搭配：look into 调查 / look up 查（词典）\n注意：短语动词按整块记意思，不要逐词翻译；完形里先看宾语是什么，再选短语。",
+      "category": "公式",
+      "conditions": "完形和阅读里动词短语出现频率极高。做题法：先看空格后宾语和整句意思，再从选项短语里挑意思对得上的，不要只认单个动词。",
+      "group": "词法与一致",
+      "id": "g32",
+      "note": "易错：look up 是查词典，look into 是调查，look after 是照顾；take place 没有被动语态，不能写 be taken place。",
+      "sortOrder": 40,
+      "title": "动词短语固定搭配（完形高频）"
+    },
+    {
+      "body": "名词后缀\n结构：动词 + -tion / -sion → 名词（educate → education）\n结构：形容词 + -ness → 名词（happy → happiness）\n结构：动词 + -ment → 名词（develop → development）\n例：Education changes lives. 教育改变人生。\n形容词后缀\n结构：名词 + -ful → 形容词（有……的：useful 有用的）\n结构：名词 + -less → 形容词（无……的：useless 没用的）\n结构：动词 + -able → 形容词（能被……的：acceptable 可接受的）\n例：This tool is very useful. 这个工具很有用。\n副词与否定前缀\n结构：形容词 + -ly → 副词（quick → quickly）\n结构：un- / dis- / im- + 词 → 否定（unhappy, disagree, impossible）\n结构：re- + 动词 → 再一次（rewrite 重写，review 复习）\n例：He answered the question quickly. 他很快回答了问题。\n完形词性判断法\n第一步：看空格在句中的位置，要名词、动词、形容词还是副词\n第二步：选项词根相同比后缀，词性对的先留下\n注意：空格在动词后修饰动词用副词，在名词前修饰名词用形容词。",
+      "category": "规则",
+      "conditions": "完形词性题和阅读生词猜测都靠构词法：词根定大意，后缀定词性，前缀定方向（否定或重复）。",
+      "group": "词法与一致",
+      "id": "g33",
+      "note": "易错：friendly、lovely 以 -ly 结尾却是形容词；hard 既是形容词也是副词，hardly 意思变成几乎不。",
+      "sortOrder": 41,
+      "title": "构词法与词性转换"
+    },
+    {
+      "body": "可数与不可数\n结构：many + 可数名词复数（many books 许多书）\n结构：much + 不可数名词（much water 许多水）\n例：There is not much time left. 剩下的时间不多了。\n肯定与否定小量\n结构：a few + 可数复数（有一些，肯定）/ few（几乎没有，否定）\n结构：a little + 不可数（有一点，肯定）/ little（几乎没有，否定）\n例：I have a few friends here. 我在这里有几个朋友。\n例：Few people know the answer. 几乎没人知道答案。\n两者与全体\n结构：both 两者都 / either 两者任一 / neither 两者都不\n结构：each 每一个（强调个体）/ every 每一个（强调整体，后接单数）\n例：Neither answer is correct. 两个答案都不对。\n例：Each student has a book. 每个学生都有一本书。\n注意：each / every / either / neither 作主语时谓语用单数，和主谓一致一条连着记。",
+      "category": "辨析",
+      "conditions": "完形限定词题先判三件事：名词可数不可数、意思肯定还是否定、指两者还是全体，三步排完选项基本只剩一个。",
+      "group": "词法与一致",
+      "id": "g34",
+      "note": "易错：a few 是有一些，few 是几乎没有，只差一个 a 意思反转；neither 本身已含否定，句中不能再加 not。",
+      "sortOrder": 42,
+      "title": "限定词辨析：many / few / each / either"
+    }
+  ],
   "methods": [
     {
       "essence": "主旨 = 作者反复谈论的对象 + 作者对它的核心看法。细节都是为它服务的。",
@@ -14,8 +435,8 @@
           "title": "例题二 · 高频词定对象"
         },
         {
-          "title": "例题三 · 中心句同义改写",
-          "body": "段落：Online courses let students learn at home. Some people worry that students may feel lonely. However, many online classes now hold live discussions, and students can talk with classmates every week. In this way, online learning can be both convenient and social.\n中文大意：网课让学生在家里学；有人担心学生会孤单，但许多网课现在有直播讨论，学生每周能和同学交流——网课可以既方便又社交。\n题目：The text is mainly about ___.\nA. why students feel lonely at home\nB. online learning can be convenient and social\nC. how to hold live discussions\nD. the history of online courses\n第一步：中心句在末句 In this way 后面：convenient and social。\n第二步：B 是中心句的同义改写，词序换了、意思没变。\n第三步：A 是转折前被否定的担心；C 是细节；D 文章没谈。\n答案：B\n套路：末段 In this way / In short 后面常是中心句，选项找它的同义改写。\n自检：B 能盖住每一段吗？方便（在家学）+ 社交（直播讨论）都盖住了。"
+          "body": "段落：Online courses let students learn at home. Some people worry that students may feel lonely. However, many online classes now hold live discussions, and students can talk with classmates every week. In this way, online learning can be both convenient and social.\n中文大意：网课让学生在家里学；有人担心学生会孤单，但许多网课现在有直播讨论，学生每周能和同学交流——网课可以既方便又社交。\n题目：The text is mainly about ___.\nA. why students feel lonely at home\nB. online learning can be convenient and social\nC. how to hold live discussions\nD. the history of online courses\n第一步：中心句在末句 In this way 后面：convenient and social。\n第二步：B 是中心句的同义改写，词序换了、意思没变。\n第三步：A 是转折前被否定的担心；C 是细节；D 文章没谈。\n答案：B\n套路：末段 In this way / In short 后面常是中心句，选项找它的同义改写。\n自检：B 能盖住每一段吗？方便（在家学）+ 社交（直播讨论）都盖住了。",
+          "title": "例题三 · 中心句同义改写"
         }
       ],
       "features": "题干常见问法：The best title for the text is ___ / The text is mainly about ___ / What is the main idea of the passage? 识别信号：best title、mainly about、main idea。",
@@ -110,8 +531,8 @@
           "title": "例题二 · 反义给线索"
         },
         {
-          "title": "例题三 · 指代往前找",
-          "body": "段落：Tom bought a new bike last week. It is red and very light, so he rides it to school every day.\n中文大意：汤姆上周买了一辆新自行车。它是红色的、很轻，所以他每天骑它上学。\n题目：The word “It” in the second sentence refers to ___.（第二句的 It 指什么）\nA. the school\nB. the new bike\nC. last week\nD. Tom\n第一步：It 是单数代词，往前找最近的单数名词：a new bike。\n第二步：代回去读——「这辆车是红色的、很轻」，通顺。\n第三步：Tom 是人要用 he，school 和 last week 都不能是 red。\n答案：B\n套路：refer to 就往前找最近的名词，单复数、人还是物都要对上。\n自检：代回原句通顺吗？通顺。"
+          "body": "段落：Tom bought a new bike last week. It is red and very light, so he rides it to school every day.\n中文大意：汤姆上周买了一辆新自行车。它是红色的、很轻，所以他每天骑它上学。\n题目：The word “It” in the second sentence refers to ___.（第二句的 It 指什么）\nA. the school\nB. the new bike\nC. last week\nD. Tom\n第一步：It 是单数代词，往前找最近的单数名词：a new bike。\n第二步：代回去读——「这辆车是红色的、很轻」，通顺。\n第三步：Tom 是人要用 he，school 和 last week 都不能是 red。\n答案：B\n套路：refer to 就往前找最近的名词，单复数、人还是物都要对上。\n自检：代回原句通顺吗？通顺。",
+          "title": "例题三 · 指代往前找"
         }
       ],
       "features": "题干常见问法：The word “___” in Paragraph 2 most probably means ___ / What does “___” refer to? 识别信号：word、means、refer to，加引号的词。",
@@ -206,8 +627,8 @@
           "title": "例题二 · 因果关系"
         },
         {
-          "title": "例题三 · otherwise（否则）",
-          "body": "段落：You should book the ticket early. ___, you may not get a seat.\n中文大意：你应该早点订票，否则可能没座位。\n题目：空格应填 ___。\nA. Moreover\nB. Otherwise\nC. Therefore\nD. Instead\n第一步：前句是建议，后句是不听建议的坏结果。\n第二步：「不这样做就出事」是 otherwise 的信号。\n第三步：选 Otherwise。\n答案：B\n套路：建议/命令 + 坏结果，中间多半是 otherwise。\n自检：能换成「不然的话」吗？能，选 otherwise。"
+          "body": "段落：You should book the ticket early. ___, you may not get a seat.\n中文大意：你应该早点订票，否则可能没座位。\n题目：空格应填 ___。\nA. Moreover\nB. Otherwise\nC. Therefore\nD. Instead\n第一步：前句是建议，后句是不听建议的坏结果。\n第二步：「不这样做就出事」是 otherwise 的信号。\n第三步：选 Otherwise。\n答案：B\n套路：建议/命令 + 坏结果，中间多半是 otherwise。\n自检：能换成「不然的话」吗？能，选 otherwise。",
+          "title": "例题三 · otherwise（否则）"
         }
       ],
       "features": "选项常成组出现：however / therefore / moreover / otherwise；because / although / unless / so that。空格多在句首或两句之间。",
@@ -360,428 +781,127 @@
       "title": "长难句分析法"
     }
   ],
-  "grammar": [
-    {
-      "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
-      "category": "公式",
-      "conditions": "先找时间标志词，再定动词形式；真理、格言永远用一般现在时。",
-      "group": "时态与语态",
-      "id": "g1",
-      "note": "易错：主语是 he/she/it 或单数名词时，一般现在时动词要加 s，别漏。",
-      "sortOrder": 1,
-      "title": "一般时态总表：现在 / 过去 / 将来"
-    },
-    {
-      "body": "共同骨架：be 动词 + 动词-ing，be 随时态变\n此刻正在做\n结构：am/is/are + doing\n例：She is reading now. 她现在正在看书。\n过去某刻正在做，常与 when/while 连用\n结构：was/were + doing\n例：I was sleeping when he called. 他打电话时我正在睡觉。\n将来某刻正在做\n结构：will be + doing\n例：This time tomorrow we will be taking an exam. 明天这时我们正在考试。\n标志词：now / at this moment / at 8 last night / this time tomorrow",
-      "category": "公式",
-      "conditions": "强调「正在进行中」；短动作打断长动作：长动作用过去进行，短动作用一般过去。",
-      "group": "时态与语态",
-      "id": "g2",
-      "note": "易错：know / like / want 等状态动词一般不用进行时。",
-      "sortOrder": 2,
-      "title": "进行时总表：现在 / 过去 / 将来进行"
-    },
-    {
-      "body": "共同骨架：have + 过去分词，have 随时态变\n过去发生、对现在有影响，或持续到现在\n结构：have/has + done\n例：I have lived here for three years. 我在这里住了三年。\n标志词：already / yet / ever / never / since / for / so far\n过去的过去（两个过去动作中更早的）\n结构：had + done\n例：The train had left before we arrived. 我们到之前火车已开走。\n标志词：before / by the time + 过去时间\n到将来某时已完成\n结构：will have + done\n例：By 2030, we will have finished the project. 到 2030 年我们将已完成这个项目。\n标志词：by + 将来时间",
-      "category": "公式",
-      "conditions": "完成时看「到某个时间点为止」；since + 起点，for + 一段时间。",
-      "group": "时态与语态",
-      "id": "g3",
-      "note": "易错：现在完成时不能与 yesterday、last year 等明确过去时间连用。",
-      "sortOrder": 3,
-      "title": "完成时总表：现在 / 过去 / 将来完成"
-    },
-    {
-      "body": "核心公式：be + 过去分词（be 随时态和主语变，过去分词不变）\n判断三步：① 主语是被做的那个吗 ② 动词是及物动词吗 ③ 套 be + done\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n现在进行：am/is/are being + done（正在被……，长难句常考）\n例：The road is being repaired. 这条路正在修。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n动作发出者：by + 人（不重要时可省）；工具用 with，不用 by",
-      "category": "公式",
-      "conditions": "主语是动作的承受者、或不知道/不强调谁做时用被动。翻译长难句看到 be + done 先译成「被……」，句子骨架立刻清楚。",
-      "group": "时态与语态",
-      "id": "g4",
-      "note": "易错：① 不及物动词（happen / occur / belong / rise）没有被动语态，不能加 be。\n② 主动表被动——The book sells well.（这本书卖得好）不用被动。\n高频：need / want / require + doing = need to be done，如 The room needs cleaning.（房间需要打扫）",
-      "sortOrder": 4,
-      "title": "被动语态"
-    },
-    {
-      "body": "\n结构：must + 动词原形 = 一定是（肯定推测）\n结构：can't + 动词原形 = 不可能是（否定推测）\n结构：may/might/could + 动词原形 = 可能是（不确定）\n例：He must be tired. 他一定累了。\n例：That can't be true. 那不可能是真的。\n\n结构：must have + done = 过去一定做过\n结构：can't have + done = 过去不可能做过\n结构：may/might have + done = 过去可能做过\n例：She must have left already. 她一定已经走了。\n例：He can't have seen me. 他不可能看见过我。",
-      "category": "辨析",
-      "conditions": "把握程度：must（最肯定）> may/might/could（可能）> can't（最否定）。",
-      "group": "时态与语态",
-      "id": "g5",
-      "note": "易错：must 表推测时否定不用 mustn't（那是禁止），要用 can't。",
-      "sortOrder": 5,
-      "title": "情态动词表推测：must / can't / may"
-    },
-    {
-      "body": "一句话当名词用，放在主语、宾语、表语位置，或解释名词\n\n结构：What/That/Whether + 从句 + 谓语\n例：What he said is true. 他说的是真的。\n\n结构：主语 + 动词 + that/whether/疑问词 + 从句\n例：I think that he is right. 我认为他是对的。\n例：I don't know where he lives. 我不知道他住哪里。\n\n结构：主语 + be + that/疑问词 + 从句\n例：The problem is that we have no time. 问题是我们没时间。\n解释 fact / idea / news 等抽象名词\n结构：抽象名词 + that + 完整从句\n例：The fact that he failed surprised us. 他失败这一事实让我们吃惊。",
-      "category": "结构",
-      "conditions": "从句内用陈述语序（主语+谓语）；判断法：that 从句成分完整，what 从句缺主语或宾语；that 在宾语从句中常可省略。",
-      "group": "从句",
-      "id": "g6",
-      "note": "易错：whether 与 if 都可表「是否」，但介词后、句首主语从句中只能用 whether。",
-      "sortOrder": 6,
-      "title": "名词性从句：主语 / 宾语 / 表语 / 同位语"
-    },
-    {
-      "body": "先判断：定语从句修饰前面的名词（先行词）\n判断三步：①圈先行词（人还是物）②看从句缺什么成分 ③缺主语/宾语用关系代词，成分完整用关系副词（见下一条）\n结构：先行词（人）+ who/that + 谓语\n例：The man who called you is my teacher. 给你打电话的人是我的老师。\n结构：先行词（物）+ which/that + 谓语\n例：The book which I bought is useful. 我买的这本书很有用。\n结构：先行词 + whose + 名词（表所属，whose 后必须跟名词）\n例：The girl whose father is a doctor is my friend. 父亲是医生的那个女孩是我的朋友。\n关系词作宾语时可省略（作主语不能省）\n例：The book (that) I bought is useful. 我买的这本书很有用。\n介词提前：介词 + which/whom（介词后不能用 that）\n例：The house in which he lives is old. 他住的房子很旧。\n整句指代：which 指代前面整句话（逗号后，= 前面整件事）\n例：He passed the exam, which made his mother happy. 他通过了考试，这让他妈妈很高兴。",
-      "category": "规则",
-      "conditions": "判断法：先找先行词（名词），再看从句缺什么——缺主语/宾语用关系代词，成分完整用关系副词（见下一条）。长难句里先把定语从句括起来，主句立刻变短。",
-      "group": "从句",
-      "id": "g7",
-      "note": "易错：先行词被最高级、the only、the first、all、everything 等修饰时，优先用 that 不用 which；逗号后的非限定定语从句和介词后面，绝对不能用 that。",
-      "sortOrder": 7,
-      "title": "定语从句 · 关系代词"
-    },
-    {
-      "body": "在从句中作状语，从句成分完整\nwhen = 时间（= in/on/at which）\n例：I remember the day when we met. 我记得我们相遇的那天。\nwhere = 地点（= in/at which）\n例：This is the school where I studied. 这是我上过的学校。\nwhy = 原因（= for which，常接 reason）\n例：That is the reason why he left. 那就是他离开的原因。\n无逗号，去掉意思不完整\n例：Students who work hard will succeed. 努力的学生会成功。\n有逗号，补充说明，去掉意思仍完整，不用 that\n例：My father, who is a teacher, works hard. 我父亲是老师，他工作努力。\nwhich 指代整句话（非限定）\n例：He passed the exam, which made us happy. 他通过了考试，这让我们很高兴。",
-      "category": "辨析",
-      "conditions": "判断口诀：从句缺主/宾用关系代词，成分完整用关系副词。翻译时无逗号定语前译成「……的」，有逗号的后译补充。",
-      "group": "从句",
-      "id": "g8",
-      "note": "易错：非限定性定语从句不能用 that，逗号后也不能省略关系词。",
-      "sortOrder": 8,
-      "title": "定语从句 · 关系副词与限定 / 非限定"
-    },
-    {
-      "body": "when / while / as / before / after / until / since / as soon as\n例：I will call you when I arrive. 我一到就给你打电话。\n例：He didn't leave until she came. 她来之前他没走。\nif / unless（除非）/ as long as（只要）/ in case（万一）\n例：If it rains tomorrow, we will stay at home. 如果明天下雨，我们就待在家里。\n例：You will fail unless you work hard. 你不努力就会失败。\n主将从现：主句将来时，从句用一般现在时表将来\n结构：主句 will + 动词原形，if/when + 一般现在时",
-      "category": "结构",
-      "conditions": "时间、条件状语从句中，用一般现在时表示将来（主将从现）。",
-      "group": "从句",
-      "id": "g9",
-      "note": "易错：if 从句里不要写 will，如 If it will rain 是错的。",
-      "sortOrder": 9,
-      "title": "状语从句 · 时间与条件"
-    },
-    {
-      "body": "although/though（虽然）/ even if（即使）/ no matter + 疑问词\n例：Although he is poor, he is happy. 虽然他穷，但他快乐。\n例：No matter what happens, don't give up. 无论发生什么，不要放弃。\nbecause / since（既然）/ as\n例：He stayed at home because he was ill. 他因为生病待在家里。\nso that / in order that + can/could/may\n例：He got up early so that he could catch the bus. 他早起是为了赶上公交车。\nso + 形容词/副词 + that；such + 名词短语 + that\n例：He was so tired that he fell asleep. 他太累了，以至于睡着了。\n例：It was such a good book that I read it twice. 这本书太好了，我读了两遍。",
-      "category": "结构",
-      "conditions": "although 不与 but 连用；because 不与 so 连用（中文可同现，英文二选一）。",
-      "group": "从句",
-      "id": "g10",
-      "note": "易错：so... that 中间是形容词/副词，such... that 中间是名词短语，别混。",
-      "sortOrder": 10,
-      "title": "状语从句 · 让步 / 原因 / 目的 / 结果"
-    },
-    {
-      "body": "与事实相反的假设，动词往过去退一步\n\n判断三步：\n第一步：看主句——would have done 是假设过去，would do 是假设现在或将来\n第二步：从句动词退一步——现在退到过去式（be 用 were），过去退到 had done\n第三步：将来假设用 should / were to + 动词原形\n\n结构：If + 主语 + 过去式（be 用 were），主语 + would/could/might + 动词原形（与现在事实相反）\n例：If I were you, I would study harder. 如果我是你，我会更努力学习。\n\n结构：If + 主语 + had + done，主语 + would/could/might have + done（与过去事实相反）\n例：If you had come earlier, you would have met him. 你要是早来，就见到他了。\n\n结构：If + 主语 + should/were to + 动词原形，主语 + would + 动词原形（将来可能性小）\n例：If it should rain tomorrow, we would cancel the trip. 万一明天下雨，我们就取消旅行。\n\n省略 if 的倒装：Were I you / Had you come earlier / Should it rain\n含蓄条件：without / but for + 名词 = 要不是……，主句照样用 would (have) done\n例：Without your help, I would have failed. 要不是你帮忙，我就失败了。",
-      "category": "公式",
-      "conditions": "先判断假设的是现在、过去还是将来（看主句是 would do 还是 would have done），再套对应公式。",
-      "group": "从句",
-      "id": "g11",
-      "note": "易错：虚拟语气中 be 动词一律用 were，如 If I were rich。错综时间：从句假设过去、主句说现在，主句用 would do 不带 have，如 If you had saved money then, you would be rich now。",
-      "sortOrder": 11,
-      "title": "虚拟语气 · if 条件句"
-    },
-    {
-      "body": "建议、要求、命令类动词后的宾语从句\n结构：suggest/insist/demand/order/require + that + 主语 + (should) + 动词原形\n例：The teacher suggested that we (should) read more. 老师建议我们多读书。\n形容词：It is important/necessary that + 主语 + (should) + 动词原形\n例：It is important that you (should) be on time. 你准时很重要。\n与事实相反\n结构：wish + 过去式（现在愿望）/ had + done（过去愿望）/ would + 动词原形（将来愿望）\n例：I wish I knew the answer. 我真希望我知道答案。\n例：I wish I had studied harder. 我真希望我当初更努力。\n但愿，动词形式同 wish\n例：If only I had more time! 要是我有更多时间就好了！",
-      "category": "公式",
-      "conditions": "一建议（suggest）、二命令（order）、三要求（demand/require）、坚持（insist 表要求时）后用 should 型。",
-      "group": "从句",
-      "id": "g12",
-      "note": "易错：insist 表「坚持认为（事实）」时不用虚拟，用正常时态。",
-      "sortOrder": 12,
-      "title": "虚拟语气 · should 型与 wish"
-    },
-    {
-      "body": "结构：to + 动词原形（否定：not to do）\n作主语（常用 it 代替）\n例：It is important to learn English. 学英语很重要。\n作宾语：want / hope / decide / plan / refuse + to do\n例：I want to go home. 我想回家。\n作目的状语：to do / in order to do\n例：He came here to see you. 他来这里是为了见你。\n作宾语补足语：ask/tell/want + 人 + to do\n例：The teacher asked us to be quiet. 老师让我们安静。\n特殊：疑问词 + to do\n例：I don't know what to do. 我不知道该做什么。\n完成式：to have done（动作已发生）\n例：He seems to have left. 他好像已经走了。",
-      "category": "公式",
-      "conditions": "to do 多表将来、目的、一次性的动作；前面常有具体指向的人或事。",
-      "group": "非谓语动词",
-      "id": "g13",
-      "note": "易错：make/let/have + 人 + 动词原形（不加 to），被动时要还原 to。",
-      "sortOrder": 13,
-      "title": "不定式 to do"
-    },
-    {
-      "body": "结构：动词-ing（否定：not doing）\n当名词用，表习惯、抽象的事\n作主语\n例：Reading is good for you. 阅读对你有好处。\n作宾语：enjoy / finish / mind / avoid / practice + doing\n例：He enjoys swimming. 他喜欢游泳。\n介词后一律用 doing\n例：Thank you for helping me. 谢谢你帮助我。\n当形容词/状语，表主动、正在进行\n例：The boy standing there is my brother. 站在那里的男孩是我弟弟。\n例：Walking in the street, I met an old friend. 走在街上时，我遇到了老朋友。\n完成式：having done（先于主句动作）\n例：Having finished the work, he went home. 完成工作后，他回家了。",
-      "category": "公式",
-      "conditions": "doing 的逻辑主语与主句主语一致，且是主动关系时用现在分词作状语。",
-      "group": "非谓语动词",
-      "id": "g14",
-      "note": "易错：look forward to / be used to 中的 to 是介词，后接 doing。",
-      "sortOrder": 14,
-      "title": "动名词与现在分词 doing"
-    },
-    {
-      "body": "结构：动词过去分词（否定：not done）\n核心含义：被动、已完成\n作定语（修饰名词）\n例：The book written by him is famous. 他写的这本书很有名。\n作状语（与主句主语是被动关系）\n例：Seen from the hill, the city looks beautiful. 从山上看，这座城市很美。\n作宾语补足语：have/get + 物 + done（让某事被做）\n例：I had my hair cut yesterday. 我昨天理了发。\n作表语表状态\n例：The door is closed. 门关着。\n情感动词：-ing 修饰物（令人……），-ed 修饰人（感到……）\n例：The news is exciting. 这消息令人兴奋。\n例：I am excited. 我很兴奋。",
-      "category": "公式",
-      "conditions": "done 与所修饰对象是被动关系，或动作已完成时用。",
-      "group": "非谓语动词",
-      "id": "g15",
-      "note": "易错：分清 interesting（物，令人感兴趣）与 interested（人，感到感兴趣）。",
-      "sortOrder": 15,
-      "title": "过去分词 done"
-    },
-    {
-      "body": "一句话记：to do 将来目的，doing 主动进行，done 被动完成\n\n主动：doing\n例：Hearing the news, he smiled. 听到消息，他笑了。\n被动：done\n例：Given more time, we could do better. 给更多时间，我们能做得更好。\n目的：to do\n例：To pass the exam, he studies hard. 为了通过考试，他努力学习。\n\nremember to do = 记得去做（还没做）\nremember doing = 记得做过（已做）\nstop to do = 停下来去做另一件事\nstop doing = 停止正在做的事\ntry to do = 努力做；try doing = 试着做\nenjoy / finish / mind / avoid / suggest\nwant / hope / decide / plan / promise",
-      "category": "辨析",
-      "conditions": "判断三问：与主语主动还是被动？表目的吗？前面动词固定搭配接哪种？顺序：先逻辑，后搭配。",
-      "group": "非谓语动词",
-      "id": "g16",
-      "note": "易错：forget / remember / regret 后接 to do 与 doing 意思相反，阅读常考。",
-      "sortOrder": 16,
-      "title": "to do / doing / done 区别总表"
-    },
-    {
-      "body": "结构：名词/代词 + 非谓语（doing/done/to do）/ 形容词 / 介词短语\n特点：自带主语，与主句主语不同，中间用逗号隔开\n主动：名词 + doing\n例：Weather permitting, we will go out. 天气允许的话，我们就出去。\n被动：名词 + done\n例：The work finished, we went home. 工作完成后，我们回家了。\n将来：名词 + to do\n例：There being no bus, we walked home. 没有公交车，我们走路回家。\n介词 with 引导：with + 名词 + doing/done\n例：He slept with the window open. 他开着窗睡觉。\n例：With time going by, he grew older. 随着时间流逝，他变老了。",
-      "category": "结构",
-      "conditions": "多见于阅读长句，相当于一个状语从句，翻译时补出「当/因为/如果」。",
-      "group": "非谓语动词",
-      "id": "g17",
-      "note": "易错：独立主格不是完整句子，没有谓语动词，不能单独成句。",
-      "sortOrder": 17,
-      "title": "独立主格结构"
-    },
-    {
-      "body": "\n结构：as + 形容词/副词原级 + as（和……一样）\n结构：not as/so + 原级 + as（不如……）\n例：He is as tall as his brother. 他和他哥哥一样高。\n\n结构：形容词/副词比较级 + than\n例：This book is more useful than that one. 这本书比那本更有用。\n加强：much / far / a little + 比较级\n例：Today is much colder than yesterday. 今天比昨天冷得多。\n\n结构：the + 最高级 + in/of 范围\n例：He is the tallest in his class. 他是班里最高的。\n\n结构：the + 比较级，the + 比较级\n例：The more you read, the more you learn. 你读得越多，学得越多。\n比较级 + and + 比较级\n例：It is getting colder and colder. 天越来越冷了。",
-      "category": "公式",
-      "conditions": "比较对象要同类；than 后与前面成分对应，必要时用 that/those 代替。",
-      "group": "特殊句式",
-      "id": "g18",
-      "note": "易错：very 不能修饰比较级，要用 much；比较级前不用 more 再叠加。",
-      "sortOrder": 18,
-      "title": "比较结构：as...as / 比较级 / the more...the more"
-    },
-    {
-      "body": "助动词/情态动词提到主语前\n否定词开头：never / seldom / hardly / not only\n例：Never have I seen such a thing. 我从未见过这样的事。\nonly + 状语开头\n例：Only in this way can we succeed. 只有这样我们才能成功。\nso/neither 表「也」：So do I. 我也是。/ Neither do I. 我也不。\n谓语全在主语前\n地点/方向副词开头：here / there / out / in + 谓语 + 名词主语\n例：Here comes the bus. 公交车来了。\n介词短语开头\n例：On the wall hangs a picture. 墙上挂着一幅画。\n结构：地点状语 + be/不及物动词 + 主语",
-      "category": "结构",
-      "conditions": "倒装多为强调；主语是代词时全部倒装不成立（Here he comes）。",
-      "group": "特殊句式",
-      "id": "g19",
-      "note": "易错：only 修饰主语时不倒装，如 Only he knows the truth。",
-      "sortOrder": 19,
-      "title": "倒装句：部分倒装与全部倒装"
-    },
-    {
-      "body": "结构：It is/was + 被强调部分 + that/who + 其余部分\n可强调：主语、宾语、状语（时间/地点/原因）\n例：It was Tom that broke the window. 是汤姆打破了窗户。\n例：It was yesterday that I met him. 我是昨天遇见他的。\n例：It was in Beijing that he was born. 他是在北京出生的。\n被强调的是人时可用 who\n例：It was Tom who broke the window. 是汤姆打破了窗户。\n判断法：去掉 It is/was 和 that，剩下的能拼成完整句子 = 强调句\n疑问强调：Was it Tom that broke the window? 是汤姆打破的吗？",
-      "category": "公式",
-      "conditions": "强调句时态只看 is/was，其余动词时态不变；不能强调谓语动词。",
-      "group": "特殊句式",
-      "id": "g20",
-      "note": "易错：与定语从句、主语从句区分——去掉 It is/was...that 后能拼成完整句的是强调句；It is + 形容词 + that 是主语从句（见 it 形式主语条）。",
-      "sortOrder": 20,
-      "title": "强调句 it is / was... that"
-    },
-    {
-      "body": "真主语太长，用 it 占位\n结构：It is + 形容词 + to do / that 从句\n例：It is difficult to learn English well. 学好英语很难。\n例：It is clear that he is wrong. 很明显他错了。\n常见句型：It takes 人 + 时间 + to do（花费时间做）\n例：It takes me an hour to finish it. 我花了一小时完成它。\n宾语是 to do/从句时，用 it 占位\n结构：主语 + find/think/make + it + 形容词 + to do\n例：I find it easy to learn English. 我觉得学英语容易。\n例：We think it important that we study hard. 我们认为努力学习很重要。",
-      "category": "结构",
-      "conditions": "it 只占位置不翻译，真主语/真宾语在句尾。",
-      "group": "特殊句式",
-      "id": "g21",
-      "note": "易错：find it + 形容词 + to do 中间不能省 it，也不能把 to do 提前。",
-      "sortOrder": 21,
-      "title": "it 形式主语与形式宾语"
-    },
-    {
-      "body": "结构：There be + 名词 + 地点/时间状语（某地有某物）\nbe 随后面第一个名词单复数变（就近原则）\n例：There is a book on the desk. 桌上有一本书。\n例：There are two books and a pen on the desk. 桌上有两本书和一支笔。\n时态变化：There was / will be / has been\n例：There will be a meeting tomorrow. 明天将有一场会议。\n情态动词：There can/must/should be\n例：There must be something wrong. 一定有什么问题。\n与 have 区别：there be 表「存在」，have 表「拥有」\n例：I have a book. 我有一本书。（不能说 There is a book with me 表拥有）",
-      "category": "公式",
-      "conditions": "there be 后多接不定指名词（a/an/some/any），不接 the 特指。",
-      "group": "特殊句式",
-      "id": "g22",
-      "note": "易错：there be 不能与 have 连用，如 There has a book 是错的。",
-      "sortOrder": 22,
-      "title": "there be 句型"
-    },
-    {
-      "body": "否定 + 否定 = 肯定，语气更强或委婉\n结构：not... without / never... not / cannot... too\n例：He cannot be too careful. 他再小心也不为过。\n例：No one can succeed without hard work. 没有努力谁也不能成功。\n形式否定在主句，实际否定在从句\n结构：I don't think/believe/suppose + that 从句\n例：I don't think he is right. 我认为他不对。（= I think he is not right）\n\n结构：not all / not both / not every = 并非全部\n例：Not all students like English. 并非所有学生都喜欢英语。\nno / none / neither / never\n例：None of them came. 他们谁也没来。",
-      "category": "辨析",
-      "conditions": "think/believe/expect 后宾语从句的否定，常转移到主句动词上。",
-      "group": "特殊句式",
-      "id": "g23",
-      "note": "易错：I don't think... 的反意疑问看从句，如..., is he?（按从句主谓）。",
-      "sortOrder": 23,
-      "title": "否定：双重否定与否定转移"
-    },
-    {
-      "body": "重复成分可省，意思不变\n不定式省略：to 后省动词原形（want to）\n例：You may go if you want to. 你想走就可以走。\n状语从句省略：连词 + doing/done/形容词（主语相同且含 be）\n例：When (he was) young, he liked music. 他年轻时喜欢音乐。\n前肯后否，前否后肯\n结构：陈述句，助动词/be + 代词？\n例：You are a student, aren't you? 你是学生，对吗？\n例：He didn't come, did he? 他没来，对吗？\n回答：Yes/No 按事实，不按问法\n例：— He isn't here, is he? — No, he isn't. 他不在这里，对吗？是的，他不在。\n特殊：Let's..., shall we? / 祈使句，will you?",
-      "category": "规则",
-      "conditions": "反意疑问的助动词与前面时态一致；含 never/hardly 等否定词时后面用肯定。",
-      "group": "特殊句式",
-      "id": "g24",
-      "note": "易错：中文「是的，他不在」英文要用 No, he isn't，按事实回答。",
-      "sortOrder": 24,
-      "title": "省略与反意疑问句"
-    },
-    {
-      "body": "判断三步\n第一步：圈出谓语动词，向前找真正的主语\n第二步：括掉 of 短语、with 短语、定语从句等修饰，它们不决定单复数\n第三步：按下面三原则定单复数\n三原则\n语法一致：单数主语用单数谓语，复数主语用复数谓语\n意义一致：看实际意思，形式单数、意思复数就用复数\n就近一致：谓语跟离它最近的主语走\n就近一致的标志\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n例：There are two books on the desk. 桌上有两本书。\n谓语随前面主语变\nwith / as well as / together with / except 后面跟谁都不算数\n例：The teacher, with his students, is coming. 老师带着学生来了。\n例：The list of names is long. 名单很长。（主语是 list，不是 names）\n固定单数\nnews / maths / physics 形式像复数，谓语用单数\n作主语用单数：不定式、动名词、从句\neach / every / one of + 复数名词，谓语仍用单数\n例：The news is good. 这消息很好。\n集合名词看意思\nfamily / team 作整体用单数，指成员用复数\n例：My family is big. 我的家很大。\na number of 与 the number of\na number of + 复数名词 + 复数动词（许多……）\nthe number of + 复数名词 + 单数动词（……的数量）\nand 连接\nand 连接两个主语，一般用复数\n例：Tom and Jerry are friends. 汤姆和杰瑞是朋友。",
-      "category": "规则",
-      "conditions": "长主语先找核心名词：划掉介词短语、定语从句等修饰，剩下的主语决定谓语单复数。阅读里反过来用：谓语和哪个名词单复数对得上，哪个就是句子主干。",
-      "group": "词法与一致",
-      "id": "g25",
-      "note": "易错：离谓语最近的名词不一定是主语，如 The list of names is long，names 离得近但主语是 list。",
-      "sortOrder": 25,
-      "title": "主谓一致"
-    },
-    {
-      "body": "泛指一个，首次提到\n元音音素开头用 an：an hour / an apple / an honest man\n辅音音素开头用 a：a university / a useful book\n例：I saw a dog. 我看见一只狗。\n特指、双方都知道、独一无二、最高级/序数词前\n例：The dog is black. 那只狗是黑的。（上文提过）\n例：the sun / the first day / the best student\n不加冠词\n复数/不可数名词泛指、球类、三餐、学科、专有名词\n例：Books are useful. 书很有用。\n例：play football（踢足球）/ have breakfast（吃早饭）\n固定搭配：go to school（去上学）/ go to the school（去学校办事）",
-      "category": "规则",
-      "conditions": "判断顺序：特指用 the，泛指单数可数用 a/an，泛指复数/不可数不用冠词。",
-      "group": "词法与一致",
-      "id": "g26",
-      "note": "易错：看发音不看字母，a university（辅音音素开头）不用 an。",
-      "sortOrder": 26,
-      "title": "冠词 a / an / the 与零冠词"
-    },
-    {
-      "body": "阅读定位关键：代词指前面哪个名词/整件事\nit：指单数物、或上文一件事、或形式主语（不译）\n例：I bought a book. It is interesting. 我买了本书，它很有趣。\nthis：指下文要说的、或近处；that：指上文提过的、或远处\n例：This is what I want to say. 这是我想说的。\nthey/them：指复数人或物\n例：The students are here. They are reading. 学生们在这里，他们在看书。\none：代替单数可数名词（泛指同类）\n例：I need a pen. Do you have one? 我需要一支笔，你有吗？\nthat/those：代替名词表比较（特指同类）\n例：The weather in Beijing is colder than that in Shanghai. 北京天气比上海冷。\nitself：反身代词（他/它自己）",
-      "category": "辨析",
-      "conditions": "代词单复数、性别与所指对象一致；阅读题指代题往前找最近的合适名词。",
-      "group": "词法与一致",
-      "id": "g27",
-      "note": "易错：比较句中 that 代替单数不可数名词，those 代替复数名词。",
-      "sortOrder": 27,
-      "title": "代词指代：it / this / that / they"
-    },
-    {
-      "body": "阅读抓逻辑：连接词决定句子关系\nbut / however / yet / though\n例：He is poor, but he is happy. 他穷，但他快乐。\nbecause / so / therefore / as a result\n例：He was ill, so he stayed at home. 他病了，所以待在家里。\nand / also / moreover / besides / in addition\n例：Besides English, he learns maths. 除了英语，他还学数学。\nfor example / such as / like\n例：Many fruits, such as apples, are healthy. 许多水果，如苹果，很健康。\nwhile / whereas / on the other hand\n例：He likes tea, while she likes coffee. 他喜欢茶，而她喜欢咖啡。\nfirst / then / finally / in conclusion\nalthough / even though / despite + 名词/doing",
-      "category": "结构",
-      "conditions": "阅读抓逻辑只分两种：相同（递进/并列/举例，重点在重复处）与相反（转折后是重点）。however/therefore 是副词，前后用分号或句号，不能直接连两个句子作连词。",
-      "group": "词法与一致",
-      "id": "g28",
-      "note": "易错：despite 后接名词/doing，although 后接完整句子，别混用。",
-      "sortOrder": 28,
-      "title": "连接词与逻辑关系"
-    },
-    {
-      "body": "共同规则：情态动词 + 动词原形，无人称变化\ncan/could：能、可以（could 更委婉或表过去）\n例：Can you help me? 你能帮我吗？\nmay/might：可以（许可）、可能\n例：May I come in? 我可以进来吗？\nmust：必须；mustn't = 禁止；needn't = 不必\n例：You must finish it today. 你今天必须完成它。\n例：You needn't come early. 你不必早来。\nshould/ought to：应该（建议、责备 should have done 本该做却没做）\n例：You should study hard. 你应该努力学习。\n例：You should have told me. 你本该告诉我的。\nhad better + 动词原形：最好做\n例：You had better go now. 你最好现在走。\nused to + 动词原形：过去常常（现在不再）\n例：He used to smoke. 他过去抽烟。",
-      "category": "辨析",
-      "conditions": "情态动词后不加 to（ought to、had better 除外，had better 不加 to）。",
-      "group": "词法与一致",
-      "id": "g29",
-      "note": "易错：must 提问的否定回答用 needn't/don't have to，不用 mustn't。",
-      "sortOrder": 29,
-      "title": "情态动词基本用法"
-    },
-    {
-      "body": "两者都（谓语复数）\n例：Both Tom and Jerry are students. 汤姆和杰瑞都是学生。\n或者……或者……（就近原则）\n例：Either you or I am wrong. 不是你错就是我错。\n既不……也不……（就近原则）\n例：Neither he nor I know the answer. 他和我都不知道答案。\n不但……而且……（就近原则）\n例：Not only he but also I am tired. 不但他累，我也累。\n不是……而是……\n例：He is not a teacher but a student. 他不是老师，而是学生。\n和……一样（就远原则）\n例：He as well as I is a student. 他和我都是学生。",
-      "category": "公式",
-      "conditions": "并列成分词性一致：连词前后连接的词/短语/句子形式要对称。",
-      "group": "词法与一致",
-      "id": "g30",
-      "note": "易错：both...and 谓语用复数，either/neither/not only...but also 用就近原则。",
-      "sortOrder": 30,
-      "title": "并列连词搭配"
-    }
-  ],
+  "version": "1.0.0",
   "writing": [
     {
-      "id": "w1",
-      "group": "小作文",
-      "category": "框架",
-      "title": "书信通用框架（称呼—落款）",
       "body": "框架：\nDear ___ ,（称呼：填 Mr. Smith / Professor Li / Sir or Madam / friends）\nI am writing to ___ .（开头：填目的，如 invite you to... / apologize for... / thank you for...）\nFirst, ___ .（主体1：填第一个要点）\nSecond, ___ .（主体2：填第二个要点）\nFinally, ___ .（主体3：填第三个要点，没有可删）\nI hope ___ .（结尾：填希望，如 you can come / you will forgive me）\nPlease let me know if you need more information.（结尾客套句，可直接套）\nLooking forward to your reply.（期待回复，可直接套）\nYours sincerely,（落款：正式信件用此句；给朋友可用 Yours,）\nLi Ming（署名：题目没给名字时用 Li Ming，不要写自己真名）\n替换说明：\n目的句最重要，先想清写信干什么，只填一个动词短语即可。\n主体按题目要求分 2—3 点，每点一句，不用写长。\n功能句：\nI am writing to tell you about ___ .（告诉你……）\nThank you for your time.（感谢你的时间）\nBest wishes to you.（祝好，给朋友时可用）",
-      "conditions": "英语二小作文约 100 词（80—120 词）；几乎所有书信题都能套此框架。第一段两件事：报身份（学生/组织者，不写真名）+ 说目的。",
-      "note": "称呼后用逗号不用冒号；落款与署名各占一行，左对齐。语言第一、结构第二、内容第三：只用拿得准的词句，写错比写简单更扣分。",
-      "sortOrder": 1
-    },
-    {
-      "id": "w2",
-      "group": "小作文",
-      "category": "模板",
-      "title": "邀请信",
-      "body": "审题先分清：邀请谁（老师/长辈用 honor 句，朋友同学用普通句）+ 邀请做什么\n模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nLooking forward to seeing you then.\nYours sincerely,\nLi Ming\n任务三点逐点打勾：① 什么活动 ② 什么时间地点 ③ 做什么、有什么好处——漏一点扣一点分。\n时间地点一句写完，不要漏；活动内容至少写两件小事，凑字数又具体。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师/长辈时用）\nPlease reply before ___ .（请在……前回复，填日期；题目给了回复要求时必写）\nIf you have any questions, please call me at ___ .（有问题打我电话，填号码）",
-      "conditions": "英语二小作文约 100 词；邀请参加活动、聚会、讲座、比赛等。",
-      "note": "活动时间用将来时 will be held；不要忘记写地点。题目若要求「请对方确认能否参加」，结尾的 reply 句必须写，这是任务点不是客套。",
-      "sortOrder": 2
-    },
-    {
-      "id": "w3",
-      "group": "小作文",
-      "category": "模板",
-      "title": "道歉信",
-      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n审题先行：\n题目没说收到对方来信，就是主动写信，不要套「感谢您的来信」开头。\n任务三点缺一不可：道歉 → 原因 → 补救，写完逐点打勾。\n替换说明：\n原因只写一句，简单可信即可，不要编太长。\n结尾选一句收尾就够，不要把道歉句堆三遍。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）\nI am sorry for any inconvenience caused.（给您添麻烦了，很抱歉）\nIf that time does not suit you, please let me know.（改约时用：时间不合适请告诉我）",
-      "conditions": "英语二小作文约 100 词；迟到、爽约、弄坏东西、无法赴约等。先审题：是回信还是主动写信，开头句别套错。",
-      "note": "apologize for 后面接名词或动词 -ing，如 apologize for being late。",
-      "sortOrder": 3
-    },
-    {
-      "id": "w4",
-      "group": "小作文",
-      "category": "模板",
-      "title": "建议信",
-      "body": "审题先行：先看给谁提建议、提哪方面的建议\n对象：给朋友/同学用普通句；给老师/机构用 I would like to suggest that...，更礼貌\n任务三点打勾：①回应对方的问题或来信 ②给出具体建议（两到三条）③结尾祝愿或表示愿意再帮忙\n模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议要具体可执行（几点做、做多久），空话不给分。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nI suggest that you (should) ___ .（我建议你……，should 可省略）\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）",
-      "conditions": "英语二小作文约 100 词；给朋友/同学提学习、健康、生活建议。题目若给了具体问题（如睡不好、压力大），第一段先点出问题再提建议。",
-      "note": "易错：suggestion 是可数名词，some suggestions；advice 不可数，不能加 s，也不能说 an advice。",
-      "sortOrder": 4
-    },
-    {
-      "id": "w5",
-      "group": "小作文",
-      "category": "模板",
-      "title": "感谢信与投诉信",
-      "body": "模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信写清「谢什么 + 结果」；投诉信写清「问题 + 要求」。\n投诉语气要礼貌，用 I hope you can...，不要骂人。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）",
-      "conditions": "英语二小作文约 100 词；感谢帮助，或投诉商品、服务、噪音等问题。",
-      "note": "thank you for / complain about 后面都接名词或动词 -ing。",
-      "sortOrder": 5
-    },
-    {
-      "id": "w6",
-      "group": "小作文",
-      "category": "模板",
-      "title": "申请信与推荐信",
-      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事」；推荐信写「他是谁 + 他有什么优点」。\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
-      "conditions": "英语二小作文约 100 词；申请工作、志愿者、夏令营，或推荐同学。",
-      "note": "apply for 后接申请的对象；recommend somebody for something 结构固定。",
-      "sortOrder": 6
-    },
-    {
-      "id": "w7",
-      "group": "小作文",
-      "category": "模板",
-      "title": "通知与会议纪要",
-      "body": "模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nEveryone agreed with the plan.（大家都同意这个计划）",
-      "conditions": "英语二小作文约 100 词；活动通知、会议纪要，格式分占大头。",
-      "note": "通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided。",
-      "sortOrder": 7
-    },
-    {
-      "id": "w8",
-      "group": "大作文",
       "category": "框架",
-      "title": "图表作文整体框架（三段式）",
+      "conditions": "英语二小作文约 100 词（80—120 词）；几乎所有书信题都能套此框架。第一段两件事：报身份（学生/组织者，不写真名）+ 说目的。",
+      "group": "小作文",
+      "id": "w1",
+      "note": "称呼后用逗号不用冒号；落款与署名各占一行，左对齐。语言第一、结构第二、内容第三：只用拿得准的词句，写错比写简单更扣分。",
+      "sortOrder": 1,
+      "title": "书信通用框架（称呼—落款）"
+    },
+    {
+      "body": "审题先分清：邀请谁（老师/长辈用 honor 句，朋友同学用普通句）+ 邀请做什么\n模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nLooking forward to seeing you then.\nYours sincerely,\nLi Ming\n任务三点逐点打勾：① 什么活动 ② 什么时间地点 ③ 做什么、有什么好处——漏一点扣一点分。\n时间地点一句写完，不要漏；活动内容至少写两件小事，凑字数又具体。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师/长辈时用）\nPlease reply before ___ .（请在……前回复，填日期；题目给了回复要求时必写）\nIf you have any questions, please call me at ___ .（有问题打我电话，填号码）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；邀请参加活动、聚会、讲座、比赛等。",
+      "group": "小作文",
+      "id": "w2",
+      "note": "活动时间用将来时 will be held；不要忘记写地点。题目若要求「请对方确认能否参加」，结尾的 reply 句必须写，这是任务点不是客套。",
+      "sortOrder": 2,
+      "title": "邀请信"
+    },
+    {
+      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n审题先行：\n题目没说收到对方来信，就是主动写信，不要套「感谢您的来信」开头。\n任务三点缺一不可：道歉 → 原因 → 补救，写完逐点打勾。\n替换说明：\n原因只写一句，简单可信即可，不要编太长。\n结尾选一句收尾就够，不要把道歉句堆三遍。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）\nI am sorry for any inconvenience caused.（给您添麻烦了，很抱歉）\nIf that time does not suit you, please let me know.（改约时用：时间不合适请告诉我）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；迟到、爽约、弄坏东西、无法赴约等。先审题：是回信还是主动写信，开头句别套错。",
+      "group": "小作文",
+      "id": "w3",
+      "note": "apologize for 后面接名词或动词 -ing，如 apologize for being late。",
+      "sortOrder": 3,
+      "title": "道歉信"
+    },
+    {
+      "body": "审题先行：先看给谁提建议、提哪方面的建议\n对象：给朋友/同学用普通句；给老师/机构用 I would like to suggest that...，更礼貌\n任务三点打勾：①回应对方的问题或来信 ②给出具体建议（两到三条）③结尾祝愿或表示愿意再帮忙\n模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议要具体可执行（几点做、做多久），空话不给分。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nI suggest that you (should) ___ .（我建议你……，should 可省略）\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；给朋友/同学提学习、健康、生活建议。题目若给了具体问题（如睡不好、压力大），第一段先点出问题再提建议。",
+      "group": "小作文",
+      "id": "w4",
+      "note": "易错：suggestion 是可数名词，some suggestions；advice 不可数，不能加 s，也不能说 an advice。",
+      "sortOrder": 4,
+      "title": "建议信"
+    },
+    {
+      "body": "模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信写清「谢什么 + 结果」；投诉信写清「问题 + 要求」。\n投诉语气要礼貌，用 I hope you can...，不要骂人。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；感谢帮助，或投诉商品、服务、噪音等问题。",
+      "group": "小作文",
+      "id": "w5",
+      "note": "thank you for / complain about 后面都接名词或动词 -ing。",
+      "sortOrder": 5,
+      "title": "感谢信与投诉信"
+    },
+    {
+      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事」；推荐信写「他是谁 + 他有什么优点」。\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；申请工作、志愿者、夏令营，或推荐同学。",
+      "group": "小作文",
+      "id": "w6",
+      "note": "apply for 后接申请的对象；recommend somebody for something 结构固定。",
+      "sortOrder": 6,
+      "title": "申请信与推荐信"
+    },
+    {
+      "body": "模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nEveryone agreed with the plan.（大家都同意这个计划）",
+      "category": "模板",
+      "conditions": "英语二小作文约 100 词；活动通知、会议纪要，格式分占大头。",
+      "group": "小作文",
+      "id": "w7",
+      "note": "通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided。",
+      "sortOrder": 7,
+      "title": "通知与会议纪要"
+    },
+    {
       "body": "审题先行：\n先看图题和横纵轴/图例，弄清比的是什么、单位是什么，再套框架，别一上来就抄数字。\n第一段只挑最明显的数据写：最大值、最小值、变化最大的那组，其余不写。\n框架：\n第一段（描述图表，约 50 词）：\nThe chart shows ___ .（填图表主题）\nAs we can see, ___ .（填最明显的变化/占比）\nIn contrast, ___ .（填对比的另一组数据）\n第二段（分析原因，约 60 词）：\nThere are several reasons for this.（可直接套）\nFirst, ___ .（原因1）\nSecond, ___ .（原因2）\nFinally, ___ .（原因3，没有可删）\n第三段（预测建议，约 40 词）：\nIn the future, ___ will ___ .（填预测）\nIn my opinion, we should ___ .（填建议）\n替换说明：\n三段分工固定：看图说话 → 为什么 → 以后怎么办。每段内部也走小总分总：先一句主题句，再展开，段尾一句收住。\n每段第一句先写框架句，再填内容，不容易跑题。\n时间不够先保框架：三段齐全、每段框架句齐全，比凑字数重要。\n功能句：\nFrom the chart, we can see that ___ .（从图表可以看出……）\nIn a word, ___ .（总之……，结尾常用）",
+      "category": "框架",
       "conditions": "英语二大作文约 150 词（130—170 词）；柱状图、饼图、折线图、表格都套三段式。",
+      "group": "大作文",
+      "id": "w8",
       "note": "只写三段，不要多分段；字数不够时在第二段多加一条原因。写不完也先把第三段框架句写上，缺段比短一点扣分重。",
-      "sortOrder": 8
+      "sortOrder": 8,
+      "title": "图表作文整体框架（三段式）"
     },
     {
-      "id": "w9",
-      "group": "大作文",
-      "category": "功能句",
-      "title": "开头描述图表与数据变化",
       "body": "开头句（选一句套）：\nThe chart above shows the changes in ___ from ___ to ___ .（填主题 + 年份）\nThe table shows how many people ___ .（填行为，如 use mobile phones）\nAs is shown in the chart, ___ .（如图所示……，万能开头）\n上升：\nThe number rose from ___ to ___ .（从……升到……，填两个数字）\nIt increased by ___ % .（增长了百分之……）\n___ became more and more popular.（……越来越受欢迎）\n下降：\nThe number fell from ___ to ___ .（从……降到……）\nIt dropped by ___ % .（下降了百分之……）\n占比：\n___ accounts for ___ % of the total.（……占总数的百分之……）\nMore than half of the people ___ .（超过一半的人……）\nOnly ___ % of them ___ .（只有百分之……的人……）\n最高最低：\n___ is the highest, at ___ % .（……最高，达百分之……）\n___ is the lowest, at only ___ % .（……最低，仅百分之……）\n替换说明：\n先总后分：先写总体趋势，再挑最高、最低、对比最明显的一组数字，不要逐个罗列。数字照抄图表，不要自己算；年份和百分比最容易抄错，写完检查一遍。\n描述过去数据用过去时 rose / fell。",
+      "category": "功能句",
       "conditions": "英语二大作文约 150 词的第一段；描述折线、柱状、饼图数据。",
+      "group": "大作文",
+      "id": "w9",
       "note": "rise 的过去式是 rose，fall 的过去式是 fell，不要写 rised / falled。",
-      "sortOrder": 9
+      "sortOrder": 9,
+      "title": "开头描述图表与数据变化"
     },
     {
-      "id": "w10",
-      "group": "大作文",
-      "category": "功能句",
-      "title": "原因分析（第二段）",
       "body": "总起句（选一句套）：\nThere are several reasons for this change.（有几个原因）\nThe reasons can be listed as follows.（原因如下）\n原因句式：\nFirst, with the development of ___ , ___ .（随着……的发展，……；如 technology / the economy）\nSecond, people now pay more attention to ___ .（人们现在更重视……，如 health / education）\nThird, ___ is cheaper and more convenient than before.（……比以前更便宜方便）\nBesides, many young people like ___ .（此外，很多年轻人喜欢……）\n万能原因（想不出时套）：\nLife is getting better, so people have more money and time.（生活变好，有钱有闲）\nThe Internet makes it easy for people to ___ .（互联网让人们很容易……）\n替换说明：\n原因写 2—3 条，每条一句，先套句式再填主题词。\n实在想不出，就用四条万能原因：经济发展、科技进步、观念改变、政策支持。每条原因后可加一句结果（As a result, ...）凑字数。\n功能句：\nThis is mainly because ___ .（这主要是因为……）\nAs a result, ___ .（结果……）",
+      "category": "功能句",
       "conditions": "英语二大作文约 150 词的第二段；解释图表变化的原因。",
+      "group": "大作文",
+      "id": "w10",
       "note": "because 后面接完整句子；because of 后面只接名词，别混用。",
-      "sortOrder": 10
+      "sortOrder": 10,
+      "title": "原因分析（第二段）"
     },
     {
-      "id": "w11",
-      "group": "大作文",
-      "category": "功能句",
-      "title": "结尾预测与建议（第三段）",
       "body": "预测句（选一句套）：\nIn the future, more and more people will ___ .（将来越来越多的人会……）\nI believe this trend will continue.（我相信这个趋势会继续，万能句）\nThe number will keep rising in the coming years.（未来几年数字会继续上升）\n建议句（选一到两句套）：\nIn my opinion, we should ___ .（在我看来，我们应该……）\nIt is important for us to ___ .（对我们来说……很重要，如 protect the environment）\nThe government should take measures to ___ .（政府应该采取措施……）\nOnly in this way can we ___ .（只有这样我们才能……，稍难，慎用）\n收尾句：\nIn a word, ___ .（总之……，填一句总结）\n替换说明：\n第三段公式：预测一句 + 建议一到两句 + 总结一句。\n建议对象可以是 we / people / the government，选一个即可。\n功能句：\nWe should make good use of ___ .（我们应该好好利用……）\nEveryone should play a part in ___ .（每个人都应参与……）",
+      "category": "功能句",
       "conditions": "英语二大作文约 150 词的第三段；预测趋势并提出建议。",
+      "group": "大作文",
+      "id": "w11",
       "note": "预测用 will + 动词原形；should 后面也接动词原形，不加 to。",
-      "sortOrder": 11
+      "sortOrder": 11,
+      "title": "结尾预测与建议（第三段）"
     },
     {
-      "id": "w12",
-      "group": "大作文",
-      "category": "功能句",
-      "title": "功能句库（衔接词与万能句）",
       "body": "衔接词（放句首，后加逗号）：\nFirst / Second / Finally（第一/第二/最后，列点用）\nBesides / In addition（此外，加一条时用）\nHowever（然而，转折用）\nIn contrast（相比之下，对比数据用）\nAs a result（结果，因果用）\nIn my opinion（在我看来，表观点用）\nIn a word（总之，结尾用）\n万能句（大小作文都能套）：\nWith the development of society, ___ .（随着社会发展……）\nMore and more people begin to ___ .（越来越多的人开始……）\nIt is clear that ___ .（很明显……）\nThere is no doubt that ___ .（毫无疑问……）\nWe can learn from the chart that ___ .（从图表我们能得知……）\n替换说明：\n每段开头放一个衔接词，文章立刻显得有条理。\n万能句只填主题词，套在任何图表题都不跑题。\n注意：\n衔接词不要每句都加，一段用 2—3 个就够。\n句型组装（简单句拉长一句）：\n简单句 + which 引导的非限制性定语从句（补充说明）\n例：More people use mobile phones, which makes life more convenient.（越来越多的人用手机，这让生活更方便）\n简单句 + when/while 引导的时间状语从句\n例：Students learn faster when they sleep well.（睡得好时学生学得更快）",
+      "category": "功能句",
       "conditions": "英语二大作文约 150 词、小作文约 100 词通用；凑条理、凑字数。",
+      "group": "大作文",
+      "id": "w12",
       "note": "However / Besides 等放句首时后面要加逗号，如 However, ...。",
-      "sortOrder": 12
+      "sortOrder": 12,
+      "title": "功能句库（衔接词与万能句）"
     }
   ]
 }
