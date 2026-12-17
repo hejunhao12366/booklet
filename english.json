@@ -12,14 +12,18 @@
         {
           "body": "段落：City libraries now lend more than books. People can borrow tools, toys and even seeds for gardens. These services help families save money and share things with neighbours.\n中文大意：城市图书馆现在不只借书，还能借工具、玩具和种子，帮助家庭省钱并与邻居分享。\n题目：The text is mainly about ___.\nA. how to grow a garden\nB. new services in city libraries\nC. why books are expensive\nD. how families save money at home\n第一步：每句主语都绕着 libraries 和它借出的东西。\n第二步：gardens、save money 都只出现一次，是细节不是中心。\n第三步：只有 B 同时说清对象（图书馆）和核心变化（新服务）。\n答案：B\n注意：只出现一次的词，多半是细节陷阱。\n自检：中心对象在每句都能找到影子吗？图书馆能。",
           "title": "例题二 · 高频词定对象"
+        },
+        {
+          "title": "例题三 · 中心句同义改写",
+          "body": "段落：Online courses let students learn at home. Some people worry that students may feel lonely. However, many online classes now hold live discussions, and students can talk with classmates every week. In this way, online learning can be both convenient and social.\n中文大意：网课让学生在家里学；有人担心学生会孤单，但许多网课现在有直播讨论，学生每周能和同学交流——网课可以既方便又社交。\n题目：The text is mainly about ___.\nA. why students feel lonely at home\nB. online learning can be convenient and social\nC. how to hold live discussions\nD. the history of online courses\n第一步：中心句在末句 In this way 后面：convenient and social。\n第二步：B 是中心句的同义改写，词序换了、意思没变。\n第三步：A 是转折前被否定的担心；C 是细节；D 文章没谈。\n答案：B\n套路：末段 In this way / In short 后面常是中心句，选项找它的同义改写。\n自检：B 能盖住每一段吗？方便（在家学）+ 社交（直播讨论）都盖住了。"
         }
       ],
       "features": "题干常见问法：The best title for the text is ___ / The text is mainly about ___ / What is the main idea of the passage? 识别信号：best title、mainly about、main idea。",
       "group": "阅读理解",
       "id": "m1",
-      "methods": "1. 先串题干：5 道题干里反复出现的词，多半就是文章主题（首选）\n2. 串线：把各段首句、末句连起来读，转折处重点看\n3. 每段只记一个关键词，拼成一条线\n4. 选能覆盖全文的选项，太窄（只说一段）和太宽（文章没谈）都排除",
-      "mnemonic": "题干重复是主题，串起首尾句，太窄太宽都不要。",
-      "pitfalls": "1. 选了印象最深的细节当主旨。2. 选太宽的选项，如只谈校园睡眠却选“健康的生活”。3. 忽略 But、However 后面的真正观点。4. 细节题都做对了却选与细节矛盾的主旨——细节服从主旨，反过来也能验主旨。",
+      "methods": "1. 先串题干：5 道题干里反复出现的词，多半就是文章主题（首选）\n2. 找中心句：常在首段最后一句、But/However 转折之后、末段第一句（In short / In this way 后面），三处先看\n3. 串线：把各段首句、末句连起来读，每段只记一个关键词，拼成一条线\n4. 选能覆盖全文的选项，太窄（只说一段）和太宽（文章没谈）都排除\n5. 验证：正确选项多半是中心句的同义改写，词换了意思没变；和原文一字不差照抄的，多半是细节",
+      "mnemonic": "题干重复是主题，中心句看转折，太窄太宽都不要。",
+      "pitfalls": "1. 选了印象最深的细节当主旨。2. 选太宽的选项，如只谈校园睡眠却选“健康的生活”。3. 忽略 But、However 后面的真正观点。4. 细节题都做对了却选与细节矛盾的主旨——细节服从主旨，反过来也能验主旨。5. 选项里出现文章从没提过的新概念（如谈睡眠却出现 history），直接排除。",
       "preconditions": "适用于整篇主旨或最佳标题；段落主旨题只看该段首尾句，不要拿全文中心去套。",
       "sortOrder": 1,
       "template": "问整篇文章主要讲什么、最佳标题是什么。考的是全文中心，不是某一句话的细节。",
@@ -458,12 +462,12 @@
       "title": "状语从句 · 让步 / 原因 / 目的 / 结果"
     },
     {
-      "body": "与事实相反的假设，动词往过去退一步\n\n结构：If + 主语 + 过去式（be 用 were），主语 + would/could + 动词原形\n例：If I were you, I would study harder. 如果我是你，我会更努力学习。\n\n结构：If + 主语 + had + done，主语 + would/could have + done\n例：If you had come earlier, you would have met him. 你要是早来，就见到他了。\n\n结构：If + 主语 + should/were to + 动词原形，主语 + would + 动词原形\n例：If it should rain tomorrow, we would cancel the trip. 万一明天下雨，我们就取消旅行。\n省略 if 的倒装：Were I you / Had you come earlier / Should it rain",
+      "body": "与事实相反的假设，动词往过去退一步\n\n判断三步：\n第一步：看主句——would have done 是假设过去，would do 是假设现在或将来\n第二步：从句动词退一步——现在退到过去式（be 用 were），过去退到 had done\n第三步：将来假设用 should / were to + 动词原形\n\n结构：If + 主语 + 过去式（be 用 were），主语 + would/could/might + 动词原形（与现在事实相反）\n例：If I were you, I would study harder. 如果我是你，我会更努力学习。\n\n结构：If + 主语 + had + done，主语 + would/could/might have + done（与过去事实相反）\n例：If you had come earlier, you would have met him. 你要是早来，就见到他了。\n\n结构：If + 主语 + should/were to + 动词原形，主语 + would + 动词原形（将来可能性小）\n例：If it should rain tomorrow, we would cancel the trip. 万一明天下雨，我们就取消旅行。\n\n省略 if 的倒装：Were I you / Had you come earlier / Should it rain\n含蓄条件：without / but for + 名词 = 要不是……，主句照样用 would (have) done\n例：Without your help, I would have failed. 要不是你帮忙，我就失败了。",
       "category": "公式",
-      "conditions": "先判断假设的是现在、过去还是将来，再套对应公式。",
+      "conditions": "先判断假设的是现在、过去还是将来（看主句是 would do 还是 would have done），再套对应公式。",
       "group": "从句",
       "id": "g11",
-      "note": "易错：虚拟语气中 be 动词一律用 were，如 If I were rich。",
+      "note": "易错：虚拟语气中 be 动词一律用 were，如 If I were rich。错综时间：从句假设过去、主句说现在，主句用 would do 不带 have，如 If you had saved money then, you would be rich now。",
       "sortOrder": 11,
       "title": "虚拟语气 · if 条件句"
     },
@@ -734,9 +738,9 @@
       "group": "大作文",
       "category": "框架",
       "title": "图表作文整体框架（三段式）",
-      "body": "框架：\n第一段（描述图表，约 50 词）：\nThe chart shows ___ .（填图表主题）\nAs we can see, ___ .（填最明显的变化/占比）\nIn contrast, ___ .（填对比的另一组数据）\n第二段（分析原因，约 60 词）：\nThere are several reasons for this.（可直接套）\nFirst, ___ .（原因1）\nSecond, ___ .（原因2）\nFinally, ___ .（原因3，没有可删）\n第三段（预测建议，约 40 词）：\nIn the future, ___ will ___ .（填预测）\nIn my opinion, we should ___ .（填建议）\n替换说明：\n三段分工固定：看图说话 → 为什么 → 以后怎么办。每段内部也走小总分总：先一句主题句，再展开，段尾一句收住。\n每段第一句先写框架句，再填内容，不容易跑题。\n功能句：\nFrom the chart, we can see that ___ .（从图表可以看出……）\nIn a word, ___ .（总之……，结尾常用）",
+      "body": "审题先行：\n先看图题和横纵轴/图例，弄清比的是什么、单位是什么，再套框架，别一上来就抄数字。\n第一段只挑最明显的数据写：最大值、最小值、变化最大的那组，其余不写。\n框架：\n第一段（描述图表，约 50 词）：\nThe chart shows ___ .（填图表主题）\nAs we can see, ___ .（填最明显的变化/占比）\nIn contrast, ___ .（填对比的另一组数据）\n第二段（分析原因，约 60 词）：\nThere are several reasons for this.（可直接套）\nFirst, ___ .（原因1）\nSecond, ___ .（原因2）\nFinally, ___ .（原因3，没有可删）\n第三段（预测建议，约 40 词）：\nIn the future, ___ will ___ .（填预测）\nIn my opinion, we should ___ .（填建议）\n替换说明：\n三段分工固定：看图说话 → 为什么 → 以后怎么办。每段内部也走小总分总：先一句主题句，再展开，段尾一句收住。\n每段第一句先写框架句，再填内容，不容易跑题。\n时间不够先保框架：三段齐全、每段框架句齐全，比凑字数重要。\n功能句：\nFrom the chart, we can see that ___ .（从图表可以看出……）\nIn a word, ___ .（总之……，结尾常用）",
       "conditions": "英语二大作文约 150 词（130—170 词）；柱状图、饼图、折线图、表格都套三段式。",
-      "note": "只写三段，不要多分段；字数不够时在第二段多加一条原因。",
+      "note": "只写三段，不要多分段；字数不够时在第二段多加一条原因。写不完也先把第三段框架句写上，缺段比短一点扣分重。",
       "sortOrder": 8
     },
     {
