@@ -197,8 +197,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    把 canvas 高度归零，固定高 canvas（同类题 380px/手机 45dvh）
    不再撑住折叠行，所有草稿区同修；头部加可选笔色（白/黄/红/
    蓝/绿小色点，选择记 localStorage，笔迹带色、旧笔迹不变色）；
-   撤销旁加恢复（redo），无可撤销/恢复时置灰，画新笔清恢复栈 */
-const APP_VERSION = 'V5.0';
+   撤销旁加恢复（redo），无可撤销/恢复时置灰，画新笔清恢复栈,
+   V5.1 每日自检（2026-12-17）：真题填空判分容错补齐键盘符号——
+   手打 √2 / π/4 / ≤ / × 等与答案里的 \sqrt / \pi 归一化对齐，
+   数值比对支持 sqrt(...)（√2 与 2/√2 这类等价值也能判对），
+   并修 numericValue 里 e 的占位符未还原（2e 参与数值比对时恒失败）；
+   英语每日优化 3 条（主旨题中心句位置+同义改写验证、虚拟语气
+   判断三步+含蓄条件、图表作文先审题挑数据+保分策略），条数不变 */
+const APP_VERSION = 'V5.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -2499,6 +2505,14 @@ function timerSpanHTML(key, storedSec, running) {
 function normalizeAnswer(s) {
   let t = String(s == null ? '' : s);
   t = t.replace(/\$/g, '');
+  /* symbols a student actually types on a phone/tablet keyboard,
+     mapped to the same form the LaTeX answer normalizes to */
+  t = t.replace(/√\(([^()]*)\)/g, 'sqrt($1)')
+    .replace(/√([0-9a-zA-Z.]+)/g, 'sqrt($1)')
+    .replace(/π/g, 'pi')
+    .replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/≠/g, '!=')
+    .replace(/[×·]/g, '*').replace(/÷/g, '/')
+    .replace(/[−－]/g, '-');
   t = t.replace(/\\displaystyle|\\limits/g, '');
   t = t.replace(/\\[dt]frac/g, '\\frac');
   t = t.replace(/\\(?:left|right|big|Big|bigg|Bigg)\b/g, '');
@@ -2516,7 +2530,7 @@ function normalizeAnswer(s) {
   t = t.replace(/\\pi/g, 'pi');
   t = t.replace(/\\([a-zA-Z]+)/g, '$1');
   t = t.replace(/[{}\\]/g, '');
-  t = t.replace(/\((\d+(?:\.\d+)?)\)/g, '$1');
+  t = t.replace(/(?<!sqrt)\((\d+(?:\.\d+)?)\)/g, '$1');
   t = t.replace(/[，。；、：]/g, '');
   t = t.replace(/[一-鿿]/g, '');
   t = t.replace(/（/g, '(').replace(/）/g, ')').replace(/，/g, ',');
@@ -2525,10 +2539,11 @@ function normalizeAnswer(s) {
 }
 function numericValue(t) {
   let e = t.replace(/pi/g, '(' + Math.PI + ')');
-  if (!/^[\d.+\-*/^()e]+$/.test(e) || !/\d/.test(e)) return null;
+  if (!/^[\d.+\-*/^()e]+$/.test(e.replace(/sqrt/g, '')) || !/\d/.test(e)) return null;
   e = e.replace(/([\d)])e/g, '$1*E').replace(/e(?=[\d(])/g, 'E*')
-    .replace(/e/g, '(' + Math.E + ')');
-  e = e.replace(/([\d)])\(/g, '$1*(').replace(/\^/g, '**');
+    .replace(/e/g, '(' + Math.E + ')').replace(/E/g, '(' + Math.E + ')');
+  e = e.replace(/sqrt\(/g, 'Math.sqrt(');
+  e = e.replace(/([\d)])(Math\.sqrt|\()/g, '$1*$2').replace(/\^/g, '**');
   try {
     const v = Function('"use strict";return(' + e + ')')();
     return typeof v === 'number' && isFinite(v) ? v : null;
