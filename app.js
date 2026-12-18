@@ -208,8 +208,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    同时保证高频语法覆盖）：grammar 30→42，新增介词高频搭配/动词
    短语/构词法/限定词/倍数增减/as 多重用法/句子主干/插入语同位语/
    宾语补足语/系动词感官动词/do 强调代替/介词+doing，归入现有五组
-   组内顺延 sortOrder 连续，methods 15、writing 12 不变 */
-const APP_VERSION = 'V5.2';
+   组内顺延 sortOrder 连续，methods 15、writing 12 不变,
+   V5.3 每日自检（2026-12-18）：数据/线上/渲染走查无 bug；英语
+   每日优化 3 条高频（细节题 NOT 反选+程度偷换+例题三、非谓语
+   总表固定搭配组加标签+mean/need doing、申请/推荐信审题打勾
+   +认识时长），条数 15/42/12 不变 */
+const APP_VERSION = 'V5.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
