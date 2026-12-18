@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T02:30:00",
+  "generatedAt": "2026-12-18T10:55:00",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -192,12 +192,12 @@
       "title": "过去分词 done"
     },
     {
-      "body": "一句话记：to do 将来目的，doing 主动进行，done 被动完成\n\n主动：doing\n例：Hearing the news, he smiled. 听到消息，他笑了。\n被动：done\n例：Given more time, we could do better. 给更多时间，我们能做得更好。\n目的：to do\n例：To pass the exam, he studies hard. 为了通过考试，他努力学习。\n\nremember to do = 记得去做（还没做）\nremember doing = 记得做过（已做）\nstop to do = 停下来去做另一件事\nstop doing = 停止正在做的事\ntry to do = 努力做；try doing = 试着做\nenjoy / finish / mind / avoid / suggest\nwant / hope / decide / plan / promise",
+      "body": "一句话记：to do 将来目的，doing 主动进行，done 被动完成\n\n主动：doing\n例：Hearing the news, he smiled. 听到消息，他笑了。\n被动：done\n例：Given more time, we could do better. 给更多时间，我们能做得更好。\n目的：to do\n例：To pass the exam, he studies hard. 为了通过考试，他努力学习。\n\n意思相反组（完形阅读高频）：\nremember to do = 记得去做（还没做）\nremember doing = 记得做过（已做）\nforget to do = 忘记去做（没做成）\nforget doing = 忘记做过（做过但忘了）\nstop to do = 停下来去做另一件事\nstop doing = 停止正在做的事\ntry to do = 努力做；try doing = 试着做\nmean to do = 打算做；mean doing = 意味着\n\n固定搭配组（背整组，不推理）：\n接 doing：enjoy / finish / mind / avoid / suggest / practice\n接 to do：want / hope / decide / plan / promise / refuse\nneed doing = need to be done（物作主语，表被动）\n例：The bike needs repairing. 这辆车需要修理。",
       "category": "辨析",
       "conditions": "判断三问：与主语主动还是被动？表目的吗？前面动词固定搭配接哪种？顺序：先逻辑，后搭配。",
       "group": "非谓语动词",
       "id": "g16",
-      "note": "易错：forget / remember / regret 后接 to do 与 doing 意思相反，阅读常考。",
+      "note": "易错：forget / remember / regret 后接 to do 与 doing 意思相反，阅读常考；判断先看与主语主动还是被动，再看固定搭配。",
       "sortOrder": 20,
       "title": "to do / doing / done 区别总表"
     },
@@ -460,14 +460,18 @@
         {
           "body": "段落：Tom gave up his car last year. He now rides a bike to work because it is cheaper and keeps him fit.\n中文大意：汤姆去年放弃了汽车，现在骑车上班，因为更便宜还能保持健康。\n题目：Why does Tom ride a bike to work?\nA. His car was broken.\nB. It saves money and is good for his health.\nC. His office is near his home.\nD. He does not like driving.\n第一步：题干问 Why，定位 because 后面的原因。\n第二步：cheaper = saves money，keeps him fit = good for his health。\n第三步：其余选项原文都没说。\n答案：B\n记住：正确选项常换词不换意，原词照抄反而要警惕。\n自检：每个词都能在原文找到对应吗？B 能。",
           "title": "例题二 · 同义改写"
+        },
+        {
+          "body": "段落：Many students use the library in the evening. Some come to read, and others come to use the computers. The library closes at 10 p.m. on weekdays.\n中文大意：许多学生晚上用图书馆，有的看书，有的用电脑；工作日晚上 10 点关门。\n题目：Which of the following is NOT true?\nA. Some students read in the library in the evening.\nB. Some students use computers in the library.\nC. All students use the library in the evening.\nD. The library closes at 10 p.m. on weekdays.\n第一步：题干有 NOT，反着来，逐项回原文打勾。\n第二步：A、B、D 都能在原文找到依据，划掉。\n第三步：原文只说 Many（许多），C 说 All（全部），程度偷换。\n答案：C\n套路：NOT 题不找对的，找原文没说或说过头的。\n自检：剩下的选项在原文找不到依据吗？C 找不到。",
+          "title": "例题三 · NOT 题反选"
         }
       ],
       "features": "题干常见问法：According to the text, ... / Why did ...? / Which of the following is true? 识别信号：According to、true、reason、because。",
       "group": "阅读理解",
       "id": "m2",
-      "methods": "1. 圈题干关键词（人名、数字、专有名词优先）（首选）\n2. 回原文找原词或同义词所在句\n3. 只看那一句和前后一句，逐项比对选项\n4. 与原文意思一致（换了说法）选；偷换对象、程度、因果的排除\n5. 选项本身没错但答非所问（没回答题干问的），同样排除",
-      "mnemonic": "关键词定位，原句比对，换词不换意才是对的。",
-      "pitfalls": "1. 凭常识选，不回原文。2. 选项与原文词很像但偷换了对象或否定词。3. NOT true 题忘记反选。4. 把不同句子拼凑成一个选项（嫁接），每半句都眼熟、合起来逻辑已变。",
+      "methods": "1. 圈题干关键词（人名、数字、专有名词优先）（首选）\n2. 回原文找原词或同义词所在句，定位句连同前后一句一起看（转折 but 后常是真答案）\n3. 只看定位范围，逐项比对选项：对象、程度、因果、否定词四处最爱偷换\n4. 与原文意思一致（换了说法）选；选项出现 only / all / never / must 等绝对词先警惕，回原文核对再定\n5. 选项本身没错但答非所问（没回答题干问的），同样排除\n6. NOT / EXCEPT 题反着来：逐项打勾，能在原文找到依据的划掉，剩下找不到的就是答案",
+      "mnemonic": "关键词定位，原句比对，换词不换意才是对的；NOT 题划掉有依据的。",
+      "pitfalls": "1. 凭常识选，不回原文。2. 选项与原文词很像但偷换了对象或否定词。3. NOT true 题忘记反选。4. 把不同句子拼凑成一个选项（嫁接），每半句都眼熟、合起来逻辑已变。5. 程度偷换：原文是 some / may / often，选项变成 all / must / always。",
       "preconditions": "题干能定位到具体句时最适用；Which is NOT true 题要逐项核对，选与原文不符的一项。",
       "sortOrder": 2,
       "template": "问文中明确说过的事实，如原因、时间、做法。答案一定能在原文找到对应句。",
@@ -834,12 +838,12 @@
       "title": "感谢信与投诉信"
     },
     {
-      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事」；推荐信写「他是谁 + 他有什么优点」。\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
+      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事 + 为什么适合」，三点各一句；推荐信写「他是谁 + 认识多久 + 他有什么优点」。\n推荐信加一句认识时长更可信：I have known him for three years.（我认识他三年了）\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI am interested in ___ and I want to learn more about it.（我对……感兴趣，想多了解）\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
       "category": "模板",
-      "conditions": "英语二小作文约 100 词；申请工作、志愿者、夏令营，或推荐同学。",
+      "conditions": "英语二小作文约 100 词；申请工作、志愿者、夏令营，或推荐同学。审题先分清：申请信写自己，推荐信写别人，别把人称写反。任务逐点打勾：申请什么→为什么适合→希望回复。",
       "group": "小作文",
       "id": "w6",
-      "note": "apply for 后接申请的对象；recommend somebody for something 结构固定。",
+      "note": "易错：apply for 后接申请的对象；recommend somebody for something 结构固定；申请信人称用 I，推荐信主角用 He/She，别写串。",
       "sortOrder": 6,
       "title": "申请信与推荐信"
     },
