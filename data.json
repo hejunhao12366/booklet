@@ -1359,6 +1359,90 @@
       "source": "每日小技巧第 40 期 · 2026-12-17",
       "template": "题型总述：求曲线 $y=f(x)$ 在某点处的曲率 $K$ 与曲率半径 $R$；或参数方程 $x=x(t)$、$y=y(t)$ 给出的曲线在某点处的曲率（第三章·导数应用，填空/选择高频）。",
       "title": "曲率与曲率半径（弯曲程度公式）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：不定积分是求导的逆运算——找一个函数 $F(x)$ 使 $F'(x)=f(x)$，答案写成 $F(x)+C$。基本积分公式表就是把基本求导公式倒过来读；线性运算说的是和差可以拆开逐项积、常数可以提到积分号外。",
+      "example": "例：求 $\\int\\left(3x^2+\\dfrac{2}{x}-1\\right)dx$。\n第一步，拆项、提常数：$=3\\int x^2dx+2\\int\\dfrac{1}{x}dx-\\int 1\\,dx$。\n第二步，逐项套表：$\\int x^2dx=\\dfrac{x^3}{3}$，$\\int\\dfrac{1}{x}dx=\\ln|x|$，$\\int 1\\,dx=x$。\n第三步，合并：$=3\\cdot\\dfrac{x^3}{3}+2\\ln|x|-x+C=x^3+2\\ln|x|-x+C$。\n答案：$x^3+2\\ln|x|-x+C$。\n自检：求导验算 $(x^3+2\\ln|x|-x)'=3x^2+\\dfrac{2}{x}-1$，正是被积函数 ✓。\n【例题二 · 根式与分式先化幂】\n例：求 $\\int\\left(\\sqrt{x}+\\dfrac{1}{x^2}\\right)dx$（$x>0$）。\n第一步，化成幂：$\\sqrt{x}=x^{1/2}$，$\\dfrac{1}{x^2}=x^{-2}$。\n第二步，套幂函数公式（指数加 1 再除以新指数）：$\\int x^{1/2}dx=\\dfrac{x^{3/2}}{3/2}=\\dfrac{2}{3}x^{3/2}$；$\\int x^{-2}dx=\\dfrac{x^{-1}}{-1}=-\\dfrac{1}{x}$。\n第三步，合并：$=\\dfrac{2}{3}x^{3/2}-\\dfrac{1}{x}+C$。\n答案：$\\dfrac{2}{3}x^{3/2}-\\dfrac{1}{x}+C$。\n自检：注意：$x^{-2}$ 的指数 $-2\\ne -1$，走幂函数公式不是 $\\ln$；求导 $\\left(\\dfrac{2}{3}x^{3/2}\\right)'=x^{1/2}$、$\\left(-\\dfrac{1}{x}\\right)'=\\dfrac{1}{x^2}$ ✓。\n【例题三 · 三角与指数基本型】\n例：求 $\\int\\big(\\cos x-e^x+\\sec^2 x\\big)dx$。\n第一步，拆项：$=\\int\\cos x\\,dx-\\int e^x dx+\\int\\sec^2 x\\,dx$。\n第二步，逐项套表：$\\int\\cos x\\,dx=\\sin x$，$\\int e^x dx=e^x$，$\\int\\sec^2 x\\,dx=\\tan x$。\n第三步，合并：$=\\sin x-e^x+\\tan x+C$。\n答案：$\\sin x-e^x+\\tan x+C$。\n自检：套路：$\\sin x$ 与 $\\cos x$ 的积分符号最容易记反——$\\int\\sin x\\,dx=-\\cos x+C$ 带负号，$\\int\\cos x\\,dx=\\sin x+C$ 不带；求导验算 $(\\sin x-e^x+\\tan x)'=\\cos x-e^x+\\sec^2 x$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int\\left(3x^2+\\dfrac{2}{x}-1\\right)dx$。\n第一步，拆项、提常数：$=3\\int x^2dx+2\\int\\dfrac{1}{x}dx-\\int 1\\,dx$。\n第二步，逐项套表：$\\int x^2dx=\\dfrac{x^3}{3}$，$\\int\\dfrac{1}{x}dx=\\ln|x|$，$\\int 1\\,dx=x$。\n第三步，合并：$=3\\cdot\\dfrac{x^3}{3}+2\\ln|x|-x+C=x^3+2\\ln|x|-x+C$。\n答案：$x^3+2\\ln|x|-x+C$。\n自检：求导验算 $(x^3+2\\ln|x|-x)'=3x^2+\\dfrac{2}{x}-1$，正是被积函数 ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int\\left(\\sqrt{x}+\\dfrac{1}{x^2}\\right)dx$（$x>0$）。\n第一步，化成幂：$\\sqrt{x}=x^{1/2}$，$\\dfrac{1}{x^2}=x^{-2}$。\n第二步，套幂函数公式（指数加 1 再除以新指数）：$\\int x^{1/2}dx=\\dfrac{x^{3/2}}{3/2}=\\dfrac{2}{3}x^{3/2}$；$\\int x^{-2}dx=\\dfrac{x^{-1}}{-1}=-\\dfrac{1}{x}$。\n第三步，合并：$=\\dfrac{2}{3}x^{3/2}-\\dfrac{1}{x}+C$。\n答案：$\\dfrac{2}{3}x^{3/2}-\\dfrac{1}{x}+C$。\n自检：注意：$x^{-2}$ 的指数 $-2\\ne -1$，走幂函数公式不是 $\\ln$；求导 $\\left(\\dfrac{2}{3}x^{3/2}\\right)'=x^{1/2}$、$\\left(-\\dfrac{1}{x}\\right)'=\\dfrac{1}{x^2}$ ✓。",
+          "title": "根式与分式先化幂"
+        },
+        {
+          "body": "例：求 $\\int\\big(\\cos x-e^x+\\sec^2 x\\big)dx$。\n第一步，拆项：$=\\int\\cos x\\,dx-\\int e^x dx+\\int\\sec^2 x\\,dx$。\n第二步，逐项套表：$\\int\\cos x\\,dx=\\sin x$，$\\int e^x dx=e^x$，$\\int\\sec^2 x\\,dx=\\tan x$。\n第三步，合并：$=\\sin x-e^x+\\tan x+C$。\n答案：$\\sin x-e^x+\\tan x+C$。\n自检：套路：$\\sin x$ 与 $\\cos x$ 的积分符号最容易记反——$\\int\\sin x\\,dx=-\\cos x+C$ 带负号，$\\int\\cos x\\,dx=\\sin x+C$ 不带；求导验算 $(\\sin x-e^x+\\tan x)'=\\cos x-e^x+\\sec^2 x$ ✓。",
+          "title": "三角与指数基本型"
+        }
+      ],
+      "features": "题干特征：积分号下是几项相加减，每一项单独看都是基本型（$x^n$、$\\sqrt{x}$、$\\dfrac{1}{x^2}$、$\\sin x$、$e^x$ 等），没有复合结构、没有乘积纠缠。",
+      "methods": "方法 1（✅ 首选，推荐）：拆项 + 套基本公式表\n1. 先拆：$\\int\\big[f(x)\\pm g(x)\\big]dx=\\int f(x)dx\\pm\\int g(x)dx$，常数提到积分号外 $\\int kf(x)dx=k\\int f(x)dx$\n2. 根式、分式先化成幂：$\\sqrt{x}=x^{1/2}$、$\\dfrac{1}{x^2}=x^{-2}$，再套幂函数公式\n3. 逐项套表：$\\int x^\\alpha dx=\\dfrac{x^{\\alpha+1}}{\\alpha+1}+C\\ (\\alpha\\ne -1)$；$\\int\\dfrac{1}{x}dx=\\ln|x|+C$；$\\int e^x dx=e^x+C$；$\\int a^x dx=\\dfrac{a^x}{\\ln a}+C$；$\\int\\sin x\\,dx=-\\cos x+C$；$\\int\\cos x\\,dx=\\sin x+C$；$\\int\\sec^2 x\\,dx=\\tan x+C$；$\\int\\dfrac{1}{1+x^2}dx=\\arctan x+C$；$\\int\\dfrac{1}{\\sqrt{1-x^2}}dx=\\arcsin x+C$\n4. 各项结果相加，最后只写一个 $+C$\n方法 2（备选）：先恒等化简再拆——被积函数能约分、拆项、三角恒等变形的，先化成基本型之和（如 $\\dfrac{x^2+1}{x}=x+\\dfrac{1}{x}$），再走方法 1。",
+      "mnemonic": "先拆项、提常数，根式化幂再套表；1/x 积出 ln|x|，最后只写一个 C。",
+      "pitfalls": "$\\int\\dfrac{1}{x}dx$ 忘了绝对值写成 $\\ln x+C$；$\\int\\sin x\\,dx$ 漏负号；每一项都写一个 $+C$（最后只留一个）；把乘积拆开积分：$\\int f(x)g(x)dx\\ne\\int f(x)dx\\cdot\\int g(x)dx$。",
+      "preconditions": "幂函数公式要求 $\\alpha\\ne -1$；$\\alpha=-1$ 即 $\\dfrac{1}{x}$ 时结果是 $\\ln|x|+C$，绝对值不能丢（$x$ 可正可负）。拆项只对加减成立，乘积不能拆成积分的乘积。",
+      "sortOrder": 50,
+      "source": "每日小技巧第 41 期 · 2026-12-18",
+      "template": "题型总述：求 $\\int f(x)\\,dx$，被积函数是多项式、幂函数、$\\dfrac{1}{x}$、三角函数、指数函数等基本型的和差与常数倍组合（第四章·不定积分，选择/填空/大题第一步高频）。",
+      "title": "基本积分公式与线性运算（先拆项再套表）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：凑微分是链式法则的逆运算。求导时 $(F(\\varphi(x)))'=f(\\varphi(x))\\varphi'(x)$，所以积分时把 $\\varphi'(x)dx$ 凑成 $d\\varphi(x)$，令 $u=\\varphi(x)$，积分就变回基本型 $\\int f(u)du$。关键是认出「谁是内层、它的导数在不在场」。",
+      "example": "例：求 $\\int 2x\\cos(x^2)\\,dx$。\n第一步，认内层：复合结构 $\\cos(x^2)$，内层 $\\varphi(x)=x^2$，导数 $2x$ 恰好在场。\n第二步，凑微分：$2x\\,dx=d(x^2)$，原式 $=\\int\\cos(x^2)\\,d(x^2)$。\n第三步，令 $u=x^2$ 套表：$\\int\\cos u\\,du=\\sin u+C$，换回得 $\\sin(x^2)+C$。\n答案：$\\sin(x^2)+C$。\n自检：求导验算 $\\big(\\sin(x^2)\\big)'=\\cos(x^2)\\cdot 2x$，正是被积函数 ✓。\n【例题二 · 导数差常数倍，补系数】\n例：求 $\\int\\dfrac{x}{1+x^2}\\,dx$。\n第一步，认内层：分母 $1+x^2$，它的导数是 $2x$，分子只有 $x$，差一个常数倍 $\\dfrac{1}{2}$。\n第二步，补系数凑微分：$x\\,dx=\\dfrac{1}{2}d(1+x^2)$，原式 $=\\dfrac{1}{2}\\int\\dfrac{d(1+x^2)}{1+x^2}$。\n第三步，套 $\\int\\dfrac{du}{u}=\\ln|u|+C$：$=\\dfrac{1}{2}\\ln(1+x^2)+C$（$1+x^2>0$，绝对值可去）。\n答案：$\\dfrac{1}{2}\\ln(1+x^2)+C$。\n自检：注意：系数 $\\dfrac{1}{2}$ 最容易丢——求导验算 $\\left(\\dfrac{1}{2}\\ln(1+x^2)\\right)'=\\dfrac{1}{2}\\cdot\\dfrac{2x}{1+x^2}=\\dfrac{x}{1+x^2}$ ✓。\n【例题三 · 分子是分母导数型】\n例：求 $\\int\\dfrac{dx}{x\\ln x}$（$x>1$）。\n第一步，认结构：分母是 $x\\cdot\\ln x$，而 $(\\ln x)'=\\dfrac{1}{x}$，分子分母同乘后看：$\\dfrac{dx}{x\\ln x}=\\dfrac{1}{\\ln x}\\cdot\\dfrac{dx}{x}$。\n第二步，凑微分：$\\dfrac{dx}{x}=d(\\ln x)$，原式 $=\\int\\dfrac{d(\\ln x)}{\\ln x}$。\n第三步，令 $u=\\ln x$ 套表：$\\int\\dfrac{du}{u}=\\ln|u|+C=\\ln|\\ln x|+C$。\n答案：$\\ln|\\ln x|+C$。\n自检：套路：看到 $\\dfrac{1}{x}$ 就想到 $d(\\ln x)$，看到 $\\ln x$ 在分母就想到再积出一层 $\\ln$——求导验算 $\\big(\\ln|\\ln x|\\big)'=\\dfrac{1}{\\ln x}\\cdot\\dfrac{1}{x}$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int 2x\\cos(x^2)\\,dx$。\n第一步，认内层：复合结构 $\\cos(x^2)$，内层 $\\varphi(x)=x^2$，导数 $2x$ 恰好在场。\n第二步，凑微分：$2x\\,dx=d(x^2)$，原式 $=\\int\\cos(x^2)\\,d(x^2)$。\n第三步，令 $u=x^2$ 套表：$\\int\\cos u\\,du=\\sin u+C$，换回得 $\\sin(x^2)+C$。\n答案：$\\sin(x^2)+C$。\n自检：求导验算 $\\big(\\sin(x^2)\\big)'=\\cos(x^2)\\cdot 2x$，正是被积函数 ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{x}{1+x^2}\\,dx$。\n第一步，认内层：分母 $1+x^2$，它的导数是 $2x$，分子只有 $x$，差一个常数倍 $\\dfrac{1}{2}$。\n第二步，补系数凑微分：$x\\,dx=\\dfrac{1}{2}d(1+x^2)$，原式 $=\\dfrac{1}{2}\\int\\dfrac{d(1+x^2)}{1+x^2}$。\n第三步，套 $\\int\\dfrac{du}{u}=\\ln|u|+C$：$=\\dfrac{1}{2}\\ln(1+x^2)+C$（$1+x^2>0$，绝对值可去）。\n答案：$\\dfrac{1}{2}\\ln(1+x^2)+C$。\n自检：注意：系数 $\\dfrac{1}{2}$ 最容易丢——求导验算 $\\left(\\dfrac{1}{2}\\ln(1+x^2)\\right)'=\\dfrac{1}{2}\\cdot\\dfrac{2x}{1+x^2}=\\dfrac{x}{1+x^2}$ ✓。",
+          "title": "导数差常数倍，补系数"
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{x\\ln x}$（$x>1$）。\n第一步，认结构：分母是 $x\\cdot\\ln x$，而 $(\\ln x)'=\\dfrac{1}{x}$，分子分母同乘后看：$\\dfrac{dx}{x\\ln x}=\\dfrac{1}{\\ln x}\\cdot\\dfrac{dx}{x}$。\n第二步，凑微分：$\\dfrac{dx}{x}=d(\\ln x)$，原式 $=\\int\\dfrac{d(\\ln x)}{\\ln x}$。\n第三步，令 $u=\\ln x$ 套表：$\\int\\dfrac{du}{u}=\\ln|u|+C=\\ln|\\ln x|+C$。\n答案：$\\ln|\\ln x|+C$。\n自检：套路：看到 $\\dfrac{1}{x}$ 就想到 $d(\\ln x)$，看到 $\\ln x$ 在分母就想到再积出一层 $\\ln$——求导验算 $\\big(\\ln|\\ln x|\\big)'=\\dfrac{1}{\\ln x}\\cdot\\dfrac{1}{x}$ ✓。",
+          "title": "分子是分母导数型"
+        }
+      ],
+      "features": "题干特征：被积函数一层套一层，如 $\\cos(x^2)$、$e^{\\sin x}$、$\\dfrac{1}{1+x^2}$，旁边恰好乘着内层的导数（$2x$、$\\cos x$、$x$ 这类），或只差一个常数倍。",
+      "methods": "方法 1（✅ 首选，推荐）：凑微分三步\n1. 认内层：找复合结构 $f(\\varphi(x))$，定 $\\varphi(x)$ 是谁（如 $\\cos(x^2)$ 的内层是 $x^2$）\n2. 凑微分：把 $\\varphi'(x)dx$ 写成 $d\\varphi(x)$；导数只差常数倍时补系数，如 $x\\,dx=\\dfrac{1}{2}d(x^2)$、$dx=\\dfrac{1}{2}d(2x)$，系数提到积分号外\n3. 换元套表：令 $u=\\varphi(x)$，$\\int f(u)du=F(u)+C$，最后把 $u$ 换回 $\\varphi(x)$\n常用凑法：$\\dfrac{dx}{x}=d(\\ln x)$；$e^x dx=d(e^x)$；$\\sin x\\,dx=-d(\\cos x)$；$\\cos x\\,dx=d(\\sin x)$；$\\dfrac{dx}{1+x^2}=d(\\arctan x)$；$\\dfrac{dx}{\\sqrt{1-x^2}}=d(\\arcsin x)$。\n方法 2（备选）：分母型先看分子是不是分母的导数——$\\int\\dfrac{\\varphi'(x)}{\\varphi(x)}dx=\\ln|\\varphi(x)|+C$，这是凑微分最常见的特例，认出来直接写。",
+      "mnemonic": "认内层、凑微分：导数在场直接凑，差常数倍补系数，积完换回 x。",
+      "pitfalls": "补系数时把系数补反（$x\\,dx=\\dfrac{1}{2}d(x^2)$ 不是 $2d(x^2)$）；内层导数不在场还硬凑，往积分号里塞含 $x$ 的因子；换元后忘了把 $u$ 换回 $x$ 的表达式；$\\sin x\\,dx=-d(\\cos x)$ 的负号丢了。",
+      "preconditions": "内层的导数必须在被积函数里出现（至多差常数倍）；若导数不在场、差的是含 $x$ 的因子，凑微分走不通，要换分部积分或第二换元。补系数时只能补常数，不能往积分号里塞含 $x$ 的量。",
+      "sortOrder": 51,
+      "source": "每日小技巧第 42 期 · 2026-12-18",
+      "template": "题型总述：求 $\\int f\\big(\\varphi(x)\\big)\\varphi'(x)\\,dx$ 型积分——被积函数是复合函数 $f(\\varphi(x))$ 乘上内层函数的导数（或其常数倍）（第四章·不定积分，选择/填空/大题高频）。",
+      "title": "第一换元法（凑微分）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：分部积分是乘积求导法则的逆运算——$(uv)'=u'v+uv'$ 移项积分得 $\\int u\\,dv=uv-\\int v\\,du$。它不直接算出答案，而是把一个难积分换成另一个更容易的积分：选 $u$ 的原则是求导后变简单（$\\ln x$ 求导变 $\\dfrac{1}{x}$、多项式求导降次），选 $dv$ 的原则是它容易积出来。",
+      "example": "例：求 $\\int x e^x\\,dx$。\n第一步，选 $u$：幂函数 $x$ 排在指数函数 $e^x$ 前面，取 $u=x$，$dv=e^x dx$。\n第二步，求 $du$ 与 $v$：$du=dx$，$v=e^x$。\n第三步，套公式：$\\int x e^x dx=x e^x-\\int e^x dx=x e^x-e^x+C=(x-1)e^x+C$。\n答案：$(x-1)e^x+C$。\n自检：求导验算 $\\big((x-1)e^x\\big)'=e^x+(x-1)e^x=x e^x$ ✓。\n【例题二 · 对数函数作 u】\n例：求 $\\int x\\ln x\\,dx$（$x>0$）。\n第一步，选 $u$：对数函数排在幂函数前面，取 $u=\\ln x$，$dv=x\\,dx$。\n第二步，求 $du$ 与 $v$：$du=\\dfrac{1}{x}dx$，$v=\\dfrac{x^2}{2}$。\n第三步，套公式：$\\int x\\ln x\\,dx=\\dfrac{x^2}{2}\\ln x-\\int\\dfrac{x^2}{2}\\cdot\\dfrac{1}{x}dx=\\dfrac{x^2}{2}\\ln x-\\dfrac{1}{2}\\int x\\,dx=\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。\n答案：$\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。\n自检：套路：$\\ln x$ 自己积不出来，但求导变 $\\dfrac{1}{x}$ 后和 $v=\\dfrac{x^2}{2}$ 一乘正好约成 $\\dfrac{x}{2}$——这就是对数优先作 $u$ 的原因；求导验算 $\\left(\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}\\right)'=x\\ln x+\\dfrac{x}{2}-\\dfrac{x}{2}=x\\ln x$ ✓。\n【例题三 · 指数乘三角，循环移项】\n例：求 $\\int e^x\\sin x\\,dx$。\n第一步，设 $I=\\int e^x\\sin x\\,dx$，取 $u=\\sin x$，$dv=e^x dx$，则 $du=\\cos x\\,dx$，$v=e^x$。\n第二步，第一次分部：$I=e^x\\sin x-\\int e^x\\cos x\\,dx$。\n第三步，对 $\\int e^x\\cos x\\,dx$ 再分部（$u=\\cos x$）：$\\int e^x\\cos x\\,dx=e^x\\cos x+\\int e^x\\sin x\\,dx=e^x\\cos x+I$。\n第四步，代回移项：$I=e^x\\sin x-e^x\\cos x-I$，即 $2I=e^x(\\sin x-\\cos x)$，解得 $I=\\dfrac{e^x}{2}(\\sin x-\\cos x)+C$。\n答案：$\\dfrac{e^x}{2}(\\sin x-\\cos x)+C$。\n自检：注意：两次分部选 $u$ 的类型要一致（都选三角函数），中途换选指数函数会绕回原地、白算一圈；求导验算 $\\left(\\dfrac{e^x}{2}(\\sin x-\\cos x)\\right)'=\\dfrac{e^x}{2}(\\sin x-\\cos x)+\\dfrac{e^x}{2}(\\cos x+\\sin x)=e^x\\sin x$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int x e^x\\,dx$。\n第一步，选 $u$：幂函数 $x$ 排在指数函数 $e^x$ 前面，取 $u=x$，$dv=e^x dx$。\n第二步，求 $du$ 与 $v$：$du=dx$，$v=e^x$。\n第三步，套公式：$\\int x e^x dx=x e^x-\\int e^x dx=x e^x-e^x+C=(x-1)e^x+C$。\n答案：$(x-1)e^x+C$。\n自检：求导验算 $\\big((x-1)e^x\\big)'=e^x+(x-1)e^x=x e^x$ ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int x\\ln x\\,dx$（$x>0$）。\n第一步，选 $u$：对数函数排在幂函数前面，取 $u=\\ln x$，$dv=x\\,dx$。\n第二步，求 $du$ 与 $v$：$du=\\dfrac{1}{x}dx$，$v=\\dfrac{x^2}{2}$。\n第三步，套公式：$\\int x\\ln x\\,dx=\\dfrac{x^2}{2}\\ln x-\\int\\dfrac{x^2}{2}\\cdot\\dfrac{1}{x}dx=\\dfrac{x^2}{2}\\ln x-\\dfrac{1}{2}\\int x\\,dx=\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。\n答案：$\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。\n自检：套路：$\\ln x$ 自己积不出来，但求导变 $\\dfrac{1}{x}$ 后和 $v=\\dfrac{x^2}{2}$ 一乘正好约成 $\\dfrac{x}{2}$——这就是对数优先作 $u$ 的原因；求导验算 $\\left(\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}\\right)'=x\\ln x+\\dfrac{x}{2}-\\dfrac{x}{2}=x\\ln x$ ✓。",
+          "title": "对数函数作 u"
+        },
+        {
+          "body": "例：求 $\\int e^x\\sin x\\,dx$。\n第一步，设 $I=\\int e^x\\sin x\\,dx$，取 $u=\\sin x$，$dv=e^x dx$，则 $du=\\cos x\\,dx$，$v=e^x$。\n第二步，第一次分部：$I=e^x\\sin x-\\int e^x\\cos x\\,dx$。\n第三步，对 $\\int e^x\\cos x\\,dx$ 再分部（$u=\\cos x$）：$\\int e^x\\cos x\\,dx=e^x\\cos x+\\int e^x\\sin x\\,dx=e^x\\cos x+I$。\n第四步，代回移项：$I=e^x\\sin x-e^x\\cos x-I$，即 $2I=e^x(\\sin x-\\cos x)$，解得 $I=\\dfrac{e^x}{2}(\\sin x-\\cos x)+C$。\n答案：$\\dfrac{e^x}{2}(\\sin x-\\cos x)+C$。\n自检：注意：两次分部选 $u$ 的类型要一致（都选三角函数），中途换选指数函数会绕回原地、白算一圈；求导验算 $\\left(\\dfrac{e^x}{2}(\\sin x-\\cos x)\\right)'=\\dfrac{e^x}{2}(\\sin x-\\cos x)+\\dfrac{e^x}{2}(\\cos x+\\sin x)=e^x\\sin x$ ✓。",
+          "title": "指数乘三角，循环移项"
+        }
+      ],
+      "features": "题干特征：被积函数是两类函数的乘积——多项式乘指数/三角、对数或反三角单独或乘多项式、指数乘三角；凑微分认不出内层导数时，多半走分部积分。",
+      "methods": "方法 1（✅ 首选，推荐）：按「反对幂三指」选 u\n1. 选 $u$：按反三角函数、对数函数、幂函数、三角函数、指数函数的顺序，排在前面的取作 $u$（求导后变简单），剩下的作 $dv$\n2. 求 $du$ 与 $v$：$u$ 求导得 $du$，$dv$ 积分得 $v$（$v$ 不写 $+C$）\n3. 套公式：$\\int u\\,dv=uv-\\int v\\,du$，新积分 $\\int v\\,du$ 应比原来简单，再积出来，最后加 $C$\n方法 2（备选）：循环型移项——$\\int e^x\\sin x\\,dx$ 这类指数乘三角，分部两次后原积分在等式右边重现，把它移到左边解方程：设 $I$ 为原积分，得 $I=\\text{已知项}-I$，解出 $I=\\dfrac{1}{2}\\text{已知项}$。",
+      "mnemonic": "反对幂三指，前者作 u；uv 减去 v du，循环出现就移项。",
+      "pitfalls": "$u$ 与 $dv$ 选反，新积分比原来更难（如 $\\int x\\ln x\\,dx$ 取 $u=x$，$dv=\\ln x\\,dx$ 根本积不出）；公式中间的负号丢了：$\\int u\\,dv=uv-\\int v\\,du$；循环型两次选 $u$ 类型不一致，绕回原点；$v$ 里多写 $+C$ 导致最后常数混乱。",
+      "preconditions": "$dv$ 必须能积出来（$e^x dx$、$\\sin x\\,dx$、$x^n dx$ 都行；$\\dfrac{1}{\\ln x}dx$ 这种积不出的不能作 $dv$）。选 $u$ 选反了新积分会更难——发现越积越复杂就交换 $u$ 与 $dv$ 重来。",
+      "sortOrder": 52,
+      "source": "每日小技巧第 43 期 · 2026-12-18",
+      "template": "题型总述：求两类不同函数乘积的积分 $\\int u\\,dv=uv-\\int v\\,du$，如 $\\int x e^x dx$、$\\int x\\ln x\\,dx$、$\\int e^x\\sin x\\,dx$（第四章·不定积分，选择/填空/大题高频）。",
+      "title": "分部积分法（反对幂三指选 u）"
     }
   ],
   "formulas": [
@@ -2093,6 +2177,6 @@
       "title": "利用对称性简化二重积分"
     }
   ],
-  "generatedAt": "2026-12-18T10:55:00",
-  "skillVersion": "1.22.0"
+  "generatedAt": "2026-12-18T18:06:32",
+  "skillVersion": "1.23.0"
 }
