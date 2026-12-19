@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:55:00",
+  "generatedAt": "2026-12-19T10:47:00",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -352,12 +352,12 @@
       "title": "代词指代：it / this / that / they"
     },
     {
-      "body": "阅读抓逻辑：连接词决定句子关系\nbut / however / yet / though\n例：He is poor, but he is happy. 他穷，但他快乐。\nbecause / so / therefore / as a result\n例：He was ill, so he stayed at home. 他病了，所以待在家里。\nand / also / moreover / besides / in addition\n例：Besides English, he learns maths. 除了英语，他还学数学。\nfor example / such as / like\n例：Many fruits, such as apples, are healthy. 许多水果，如苹果，很健康。\nwhile / whereas / on the other hand\n例：He likes tea, while she likes coffee. 他喜欢茶，而她喜欢咖啡。\nfirst / then / finally / in conclusion\nalthough / even though / despite + 名词/doing",
+      "body": "转折（重点在转折后）：\nbut / however / yet / though\n例：He is poor, but he is happy. 他穷，但他快乐。\n因果：\nbecause / so / therefore / as a result\n例：He was ill, so he stayed at home. 他病了，所以待在家里。\n递进：\nand / also / moreover / besides / in addition\n例：Besides English, he learns maths. 除了英语，他还学数学。\n举例：\nfor example / such as / like\n例：Many fruits, such as apples, are healthy. 许多水果，如苹果，很健康。\n对比：\nwhile / whereas / on the other hand\n例：He likes tea, while she likes coffee. 他喜欢茶，而她喜欢咖啡。\n顺序与总结：\nfirst / then / finally / in conclusion\n让步：\nalthough / even though + 完整句子\ndespite / in spite of + 名词/doing\n例：Despite the rain, we went out. 尽管下雨，我们还是出去了。",
       "category": "结构",
       "conditions": "阅读抓逻辑只分两种：相同（递进/并列/举例，重点在重复处）与相反（转折后是重点）。however/therefore 是副词，前后用分号或句号，不能直接连两个句子作连词。",
       "group": "词法与一致",
       "id": "g28",
-      "note": "易错：despite 后接名词/doing，although 后接完整句子，别混用。",
+      "note": "易错：despite 后接名词/doing，although 后接完整句子，别混用；although 和 but 不能在同一句里同时出现。",
       "sortOrder": 36,
       "title": "连接词与逻辑关系"
     },
@@ -487,14 +487,18 @@
         {
           "body": "段落：The town built a new park near the river. Since then, many families spend their weekends there, and small shops nearby have more customers.\n中文大意：小镇在河边建了新公园，此后许多家庭在那里过周末，附近小店顾客也变多了。\n题目：We can learn from the text that the new park ___.\nA. is the largest park in the town\nB. has brought benefits to local shops\nC. was built by local families\nD. is open only at weekends\n第一步：定位 park 带来的变化：家庭来、小店顾客多。\n第二步：顾客多 = 给小店带来好处，选 B。\n第三步：A、C、D 原文都没说。\n答案：B\n注意：听起来合理但原文没说的，一律排除。\n自检：选项信息原文有影子吗？B 有。",
           "title": "例题二 · 排除无中生有"
+        },
+        {
+          "title": "例题三 · 转折后推断",
+          "body": "段落：Online courses are cheap and convenient. But many students say they miss talking with teachers and classmates face to face.\n中文大意：网课便宜又方便，但很多学生说他们怀念和老师、同学面对面交流。\n题目：It can be inferred from the text that online courses ___.\nA. are more expensive than classroom courses\nB. cannot fully replace face-to-face communication\nC. are disliked by all students\nD. will disappear soon\n第一步：but 是转折，重点在 but 后：学生怀念面对面交流。\n第二步：往前一小步：网课代替不了面对面交流，选 B。\n第三步：A 与原文 cheap 相反；C 有 all 太绝对；D 原文没提。\n答案：B\n套路：转折题先看 but 后面，推断方向跟着转折后走。\n自检：我的推断指得回 but 后那句吗？指得回。"
         }
       ],
       "features": "题干常见问法：It can be inferred from the text that ___ / We can learn from the text that ___ / The author suggests that ___. 识别信号：inferred、learn、suggest、imply。",
       "group": "阅读理解",
       "id": "m3",
-      "methods": "1. 先定位题干关键词对应的原文句（首选）\n2. 把原文句意思说成人话，再看哪个选项只多走一小步\n3. 推理多在转折处：but/however 后面的话，往相反方向推一小步\n4. 含 always、never、all、must 的绝对选项先怀疑；语气缓和（may、some、partly）更像答案\n5. 两个都像时，选与文章主旨更贴的那一个（细节服从主旨）",
+      "methods": "1. 先定位题干关键词对应的原文句（首选）\n2. 把原文句意思说成人话，再看哪个选项只多走一小步\n3. 推理多在转折处：but/however 后面才是作者真想说的，推断往转折后的方向走一小步；问作者态度/目的时，圈评价词（good/bad/important/surprising），褒贬就是态度\n4. 含 always、never、all、must 的绝对选项先怀疑；语气缓和（may、some、partly）更像答案\n5. 两个都像时，选与文章主旨更贴的那一个（细节服从主旨）",
       "mnemonic": "依据在原文，只走一小步，绝对无据全排除。",
-      "pitfalls": "1. 推得太远，加了原文没有的结论。2. 选绝对化选项。3. 把细节题的原句照抄当推断（有时太窄）。",
+      "pitfalls": "1. 推得太远，加了原文没有的结论。2. 选绝对化选项。3. 把细节题的原句照抄当推断（有时太窄）。4. 方向推反：把 but 前面被否定的话当结论。",
       "preconditions": "必须有原文依据；没有依据的“合理猜测”不算推断。基础弱时优先排除绝对化和无中生有。",
       "sortOrder": 3,
       "template": "问从文中能推出什么，答案不在原文原句里，但必须有原文依据。",
@@ -868,7 +872,7 @@
       "title": "图表作文整体框架（三段式）"
     },
     {
-      "body": "开头句（选一句套）：\nThe chart above shows the changes in ___ from ___ to ___ .（填主题 + 年份）\nThe table shows how many people ___ .（填行为，如 use mobile phones）\nAs is shown in the chart, ___ .（如图所示……，万能开头）\n上升：\nThe number rose from ___ to ___ .（从……升到……，填两个数字）\nIt increased by ___ % .（增长了百分之……）\n___ became more and more popular.（……越来越受欢迎）\n下降：\nThe number fell from ___ to ___ .（从……降到……）\nIt dropped by ___ % .（下降了百分之……）\n占比：\n___ accounts for ___ % of the total.（……占总数的百分之……）\nMore than half of the people ___ .（超过一半的人……）\nOnly ___ % of them ___ .（只有百分之……的人……）\n最高最低：\n___ is the highest, at ___ % .（……最高，达百分之……）\n___ is the lowest, at only ___ % .（……最低，仅百分之……）\n替换说明：\n先总后分：先写总体趋势，再挑最高、最低、对比最明显的一组数字，不要逐个罗列。数字照抄图表，不要自己算；年份和百分比最容易抄错，写完检查一遍。\n描述过去数据用过去时 rose / fell。",
+      "body": "开头句（选一句套）：\nThe chart above shows the changes in ___ from ___ to ___ .（填主题 + 年份）\nThe table shows how many people ___ .（填行为，如 use mobile phones）\nAs is shown in the chart, ___ .（如图所示……，万能开头）\n上升：\nThe number rose from ___ to ___ .（从……升到……，填两个数字）\nIt increased by ___ % .（增长了百分之……）\n___ became more and more popular.（……越来越受欢迎）\n下降：\nThe number fell from ___ to ___ .（从……降到……）\nIt dropped by ___ % .（下降了百分之……）\n占比：\n___ accounts for ___ % of the total.（……占总数的百分之……）\nMore than half of the people ___ .（超过一半的人……）\nOnly ___ % of them ___ .（只有百分之……的人……）\n最高最低：\n___ is the highest, at ___ % .（……最高，达百分之……）\n___ is the lowest, at only ___ % .（……最低，仅百分之……）\n对比两组：\nWhile ___ % of the people ___ , only ___ % ___ .（……的人……，而只有……%……）\nIn contrast, ___ .（相比之下，……）\n替换说明：\n先总后分：先写总体趋势，再挑最高、最低、对比最明显的一组数字，不要逐个罗列。数字照抄图表，不要自己算；年份和百分比最容易抄错，写完检查一遍。\n描述过去数据用过去时 rose / fell。饼图写占比用 accounts for，折线图写变化用 rose / fell，别混。数字前加 about / nearly（大约）更稳，不用把小数点后抄全。",
       "category": "功能句",
       "conditions": "英语二大作文约 150 词的第一段；描述折线、柱状、饼图数据。",
       "group": "大作文",
