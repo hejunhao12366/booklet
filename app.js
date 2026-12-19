@@ -212,8 +212,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    V5.3 每日自检（2026-12-18）：数据/线上/渲染走查无 bug；英语
    每日优化 3 条高频（细节题 NOT 反选+程度偷换+例题三、非谓语
    总表固定搭配组加标签+mean/need doing、申请/推荐信审题打勾
-   +认识时长），条数 15/42/12 不变 */
-const APP_VERSION = 'V5.3';
+   +认识时长），条数 15/42/12 不变,
+   V5.4 每日自检（2026-12-19）：数据/线上/渲染走查无 bug；英语
+   每日优化 3 条高频（推断题转折后方向+评价词定态度+例题三、
+   连接词正文补转折/因果/递进等分组标题+although 与 but 不
+   同现、图表开头补对比句+饼图折线图用词区分），条数不变 */
+const APP_VERSION = 'V5.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
