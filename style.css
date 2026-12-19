@@ -129,10 +129,10 @@ body.subject-english #skillPanelM{display:none !important;}
 }
 #topbar .mode-switch{margin:0 0 12px;}
 /* equal-width segments, label centred with air on both sides.
-   Phones: math three / english four across the full width is roomy.
-   The narrow tablet sidebar gets its own rule below — four 4-char
-   english labels in 228px left ~53px per segment for 52px of text,
-   which read as one squeezed strip (junhao, 2026-12-19). */
+   English labels are short （方法/语法/写作/练一练， V5.8 方案 A)
+   so four across stay roomy even in the 228px tablet sidebar
+   (~53px per segment for two/three chars); math three across.
+   Same one-row shape on phones. */
 .mode-btn{
   flex:1; min-width:0; padding:8px 4px; border-radius:9px; font-size:14px; font-weight:600;
   letter-spacing:.03em; text-align:center;
@@ -496,13 +496,9 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
      Practice: 40px head + 12px + 32px goal line + 16px puts the
      controls' top edge on the mode switch's top edge (~124px). */
   #sidebar .subj-btn,#sidebar .mode-btn{line-height:1.3;}
-  /* english four boards in the 228px sidebar: two rows of two equal
-     segments (~108px each) instead of one squeezed strip of four;
-     mirrors the 数学|英语 switch above it. Math keeps three across. */
-  body.subject-english #sidebar .mode-switch{
-    display:grid; grid-template-columns:1fr 1fr;
-  }
-  body.subject-english #sidebar .mode-btn{padding:9px 4px;}
+  /* english four short labels （方法/语法/写作/练一练， V5.8) sit in
+     one equal-width row in the 228px sidebar, same as math three;
+     the V5.7 two-by-two grid is gone. */
   #statsRow{height:40px; padding:0; margin-bottom:12px;}
   .practice-head{height:40px; margin-top:0;}
   .practice-title{line-height:1.3;}
