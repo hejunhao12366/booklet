@@ -103,16 +103,17 @@ a{color:inherit; text-decoration:none;}
 
 /* ---------- subject switch （数学 | 英语， V4.0) ---------- */
 .subject-switch{
-  display:flex; gap:3px; padding:3px; margin-bottom:10px;
-  background:var(--surface2); border:1px solid var(--border); border-radius:11px;
+  display:flex; gap:4px; padding:4px; margin-bottom:10px;
+  background:var(--surface2); border:1px solid var(--border); border-radius:12px;
 }
 #topbar .subject-switch{margin:0 0 10px;}
 .subj-btn{
-  flex:1; min-width:0; padding:6px 2px; border-radius:8px; font-size:14px; font-weight:600;
+  flex:1; min-width:0; padding:7px 2px; border-radius:9px; font-size:14px; font-weight:600;
+  letter-spacing:.03em; text-align:center;
   white-space:nowrap; color:var(--muted);
   transition:background .12s ease-out, color .12s ease-out;
 }
-.subj-btn.on{background:#3a3a42; color:#fff;}
+.subj-btn.on{background:#3a3a42; color:#fff; font-weight:700;}
 /* english mode: math-only chrome （打印 / skill） stays hidden;
    #practiceSide is shared — math and english 练一练 both use it,
    shown only under body.mode-practice (V5.6) */
@@ -123,21 +124,22 @@ body.subject-english #skillPanelM{display:none !important;}
 
 /* ---------- section mode switch （题型卡 | 公式定理） ---------- */
 .mode-switch{
-  display:flex; gap:3px; padding:3px; margin-bottom:14px;
-  background:var(--surface2); border:1px solid var(--border); border-radius:11px;
+  display:flex; gap:4px; padding:4px; margin-bottom:14px;
+  background:var(--surface2); border:1px solid var(--border); border-radius:12px;
 }
 #topbar .mode-switch{margin:0 0 12px;}
-/* three labels （题型卡 / 公式定理 / 练一练） must stay on one line even in
-   the narrow sidebar: nowrap + tighter padding and font */
+/* equal-width segments, label centred with air on both sides.
+   Phones: math three / english four across the full width is roomy.
+   The narrow tablet sidebar gets its own rule below — four 4-char
+   english labels in 228px left ~53px per segment for 52px of text,
+   which read as one squeezed strip (junhao, 2026-12-19). */
 .mode-btn{
-  flex:1; min-width:0; padding:7px 2px; border-radius:8px; font-size:14px; font-weight:600;
-  white-space:nowrap;
+  flex:1; min-width:0; padding:8px 4px; border-radius:9px; font-size:14px; font-weight:600;
+  letter-spacing:.03em; text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   color:var(--muted); transition:background .12s ease-out, color .12s ease-out;
 }
-.mode-btn.on{background:var(--accent); color:#fff;}
-/* english has four boards （解题方法/语法公式/写作套路/练一练）: slightly
-   smaller labels so all four stay on one line in the narrow sidebar */
-body.subject-english .mode-btn{font-size:13px; padding:7px 0;}
+.mode-btn.on{background:var(--accent); color:#fff; font-weight:700;}
 /* print / skill / selection controls belong to card mode only */
 body.mode-formulas .side-actions,
 body.mode-formulas .top-actions{display:none;}
@@ -494,6 +496,13 @@ body.bar-shown #main{padding-bottom:calc(90px + 84px);}
      Practice: 40px head + 12px + 32px goal line + 16px puts the
      controls' top edge on the mode switch's top edge (~124px). */
   #sidebar .subj-btn,#sidebar .mode-btn{line-height:1.3;}
+  /* english four boards in the 228px sidebar: two rows of two equal
+     segments (~108px each) instead of one squeezed strip of four;
+     mirrors the 数学|英语 switch above it. Math keeps three across. */
+  body.subject-english #sidebar .mode-switch{
+    display:grid; grid-template-columns:1fr 1fr;
+  }
+  body.subject-english #sidebar .mode-btn{padding:9px 4px;}
   #statsRow{height:40px; padding:0; margin-bottom:12px;}
   .practice-head{height:40px; margin-top:0;}
   .practice-title{line-height:1.3;}
