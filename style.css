@@ -1128,3 +1128,45 @@ body.selecting .ai-box{display:none;}
 /* english 今日推荐： the adaptive notice sits between the session
    head and the question box (V6.1) */
 .smart-head + .diff-msg{margin-top:8px;}
+
+/* ---------- V6.2 英语内容扩展：方法卡同类题 / 写作练 / 每日一句 ---------- */
+.en-ai-note{color:var(--muted); font-size:14.5px; margin-top:10px; line-height:1.7;}
+/* five AI scopes （完形/语法/阅读/翻译/写作） share one row on phones */
+.seg-many .seg-btn{padding:7px 4px; font-size:14px;}
+/* 翻译每日一句： small card under the goal line, collapsed by
+   default so it never pushes the question far down */
+.en-daily{
+  margin-top:14px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); padding:12px 16px 14px;
+}
+.en-daily-head{
+  display:flex; align-items:center; gap:10px; width:100%;
+  text-align:left; padding:0;
+}
+.en-daily-title{font-size:16px; font-weight:700;}
+.en-daily-status{margin-left:auto; color:var(--muted); font-size:13.5px; font-weight:600;}
+.en-daily-status.ok{color:#36b98a;}
+.en-daily .ch-picker-chev{transition:transform .18s ease-out;}
+.en-daily.open .ch-picker-chev{transform:rotate(180deg);}
+.en-daily-sentence{
+  margin:8px 0 0; font-size:16px; line-height:1.85; overflow-wrap:break-word;
+}
+.en-daily-body{margin-top:12px; animation:fadeUp .16s ease-out both;}
+.en-daily-text,.en-write-text{
+  margin-top:0; line-height:1.8; resize:vertical; font-family:inherit;
+}
+.en-daily-parse{margin-top:14px;}
+/* 写作练： task block, draft box, graded result blocks */
+.en-write-box .en-blocks{margin-top:4px;}
+.en-write-text{margin-top:14px; min-height:190px;}
+.en-wordcount{margin-top:8px; color:var(--text); font-size:14px; font-variant-numeric:tabular-nums;}
+.en-write-error{margin-top:14px;}
+.en-write-result{margin-top:18px;}
+.en-write-score{font-size:30px; font-weight:800; color:#36b98a; line-height:1.2;}
+.en-write-err{border-top:1px dashed var(--border); padding-top:9px; margin-top:9px;}
+.en-write-err:first-of-type{border-top:none; padding-top:0; margin-top:0;}
+@media (max-width:767px){
+  .en-daily{padding:11px 13px 12px;}
+  .en-daily-sentence{font-size:15.5px;}
+  .en-write-text{min-height:170px;}
+}
