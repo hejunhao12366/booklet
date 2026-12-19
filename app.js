@@ -228,8 +228,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    42 条高频语法 + 完形短篇 3 篇×5 空，自编）；AI 出题复用 DeepSeek
    设置（完形/语法选择/阅读小篇/翻译，基础/中档）；点选判分+解析、
    翻译自评、计时；统计与错题本独立存 zhaozhao.enPractice.v1，
-   左栏统计+错题本、手机折叠错题本，无草稿区 */
-const APP_VERSION = 'V5.6';
+   左栏统计+错题本、手机折叠错题本，无草稿区,
+   V5.7 左栏板块切换器重排（junhao 平板截图：英语四段挤成一团）：
+   左栏英语四段改两行两列等宽（每格约 108px），数学三段一行
+   加宽间距；上下切换器统一 gap/内边距/圆角，选中态加粗；
+   手机四段一行本就宽裕不变。纯样式，功能内容不动 */
+const APP_VERSION = 'V5.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
