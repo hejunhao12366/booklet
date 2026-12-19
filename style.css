@@ -1125,3 +1125,6 @@ body.selecting .ai-box{display:none;}
 .pill-toggle.on{color:#fff; background:#178a63; border-color:#178a63;}
 .diff-msg{color:#e8b34b; font-size:13.5px; padding:0 2px;}
 .ai-box .diff-msg{margin-top:8px;}
+/* english 今日推荐： the adaptive notice sits between the session
+   head and the question box (V6.1) */
+.smart-head + .diff-msg{margin-top:8px;}
