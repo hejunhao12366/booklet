@@ -236,8 +236,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    V5.8 英语切换器改方案 A（junhao 选定，V5.7 两行两列仍嫌丑）：
    标签缩短为方法/语法/写作/练一练，一行四段等宽，撤销 2×2
    grid，保留 V5.7 间距/圆角/选中加粗；板块内全称标题不变，
-   数学三段不变，手机同理一行四段短标签 */
-const APP_VERSION = 'V5.8';
+   数学三段不变，手机同理一行四段短标签，
+   V5.9 修切换后旧题残留（junhao 平板截图：英语练一练切了来源/
+   范围，下方还是上一道旧题）：切换来源/范围/难度立即换对应题
+   ——题库当场抽、AI 自动生成（无 key 只清成占位不弹设置），
+   生成代次令牌防慢响应覆盖新选择；数学练一练同类切换（范围/
+   难度/章节题型选择器）一并修，真题方式/选择器本就清题占位 */
+const APP_VERSION = 'V5.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1964,6 +1969,7 @@ const enP = {
   picked: null, revealed: false, graded: null,
   reviewId: null, justSwitched: null,
   elapsedSec: 0, timerKey: '', lastBankId: '',
+  gen: 0,                    // 出题代次：慢的 AI 响应不覆盖新选择 (V5.9)
 };
 function enPCurItem() {
   return enP.unit ? enP.unit.items[enP.idx] : null;
@@ -1982,6 +1988,7 @@ function enPStartUnit(unit) {
   timerStartNew(enP.timerKey);
 }
 function enPDrawBank() {
+  enP.gen += 1; /* invalidate any AI generation still in flight */
   if (!enData) { enP.status = 'error'; enP.error = '题库加载中，请稍等再点出题。'; render(); return; }
   let pool = enBankPool(enPracticeBank, enP.bankScope, enP.difficulty);
   if (!pool.length) {
@@ -2001,16 +2008,23 @@ function enPDrawBank() {
 }
 async function enPRunAI() {
   if (!aiCurrent().key) { openAISettings(true); return; }
+  /* snapshot the selection + generation: if the user switches again
+     while this request is in flight, its late reply must not land
+     on top of the newer choice (V5.9) */
+  const gen = ++enP.gen;
+  const scope = enP.aiScope, difficulty = enP.difficulty;
   enP.status = 'loading';
   enP.error = '';
   enP.reviewId = null;
   render();
   try {
-    const content = await aiChat(buildEnAIPrompt(enP.aiScope, enP.difficulty), 0.7);
-    const parsed = parseEnAI(content, enP.aiScope);
+    const content = await aiChat(buildEnAIPrompt(scope, difficulty), 0.7);
+    if (gen !== enP.gen) return;
+    const parsed = parseEnAI(content, scope);
     if (!parsed) throw new Error('AI 返回的内容不完整，没法用，请重试一次。');
-    enPStartUnit(enUnitFromAI(parsed, enP.aiScope, enP.difficulty));
+    enPStartUnit(enUnitFromAI(parsed, scope, difficulty));
   } catch (e) {
+    if (gen !== enP.gen) return;
     enP.status = 'error';
     enP.error = (e && e.message) || '出题失败，请重试。';
   }
@@ -2019,6 +2033,27 @@ async function enPRunAI() {
 function enPGo() {
   if (enP.source === 'ai') enPRunAI();
   else enPDrawBank();
+}
+/* V5.9 (junhao 平板截图）: switching 来源/范围/难度 used to only
+   re-render the controls, leaving the previous problem sitting under
+   the new selection. A switch now immediately shows a problem for
+   the new selection — bank draws on the spot, AI auto-generates
+   (loading state, retry on failure). No AI key yet: clear to the
+   idle placeholder instead of popping settings on a mere switch;
+   the old problem never stays up as a stand-in. Discarding an
+   ungraded problem records nothing (grading happens on pick). */
+function enPSwitchRefresh() {
+  enP.reviewId = null;
+  if (enP.source === 'bank') { enPDrawBank(); return; }
+  if (aiCurrent().key) { enPRunAI(); return; }
+  enP.gen += 1;
+  enP.status = 'idle';
+  enP.unit = null;
+  enP.error = '';
+  enP.picked = null;
+  enP.revealed = false;
+  enP.graded = null;
+  render();
 }
 function enPWrongEntry(ok) {
   if (ok) return null;
@@ -2296,24 +2331,29 @@ function onEnPracticeClick(ev) {
     if (enP.source !== src.dataset.enpSource) {
       enP.source = src.dataset.enpSource;
       enP.justSwitched = { kind: 'source', value: enP.source };
-      render();
+      enPSwitchRefresh();
     }
     return;
   }
   const scope = ev.target.closest('[data-enp-scope]');
   if (scope) {
     const v = scope.dataset.enpScope;
-    if (enP.source === 'bank') enP.bankScope = v;
-    else enP.aiScope = v;
-    enP.justSwitched = { kind: 'scope', value: v };
-    render();
+    const cur = enP.source === 'bank' ? enP.bankScope : enP.aiScope;
+    if (v !== cur) {
+      if (enP.source === 'bank') enP.bankScope = v;
+      else enP.aiScope = v;
+      enP.justSwitched = { kind: 'scope', value: v };
+      enPSwitchRefresh();
+    }
     return;
   }
   const diff = ev.target.closest('[data-enp-diff]');
   if (diff) {
-    enP.difficulty = diff.dataset.enpDiff;
-    enP.justSwitched = { kind: 'diff', value: enP.difficulty };
-    render();
+    if (diff.dataset.enpDiff !== enP.difficulty) {
+      enP.difficulty = diff.dataset.enpDiff;
+      enP.justSwitched = { kind: 'diff', value: enP.difficulty };
+      enPSwitchRefresh();
+    }
     return;
   }
   const pick = ev.target.closest('[data-enp-pick]');
@@ -3703,12 +3743,17 @@ async function aiGenerate(opts) {
 /* shared generate flow for both entry points; no key yet → settings */
 async function runQuiz(quiz, opts) {
   if (!aiCurrent().key) { openAISettings(true); return; }
+  /* generation token (V5.9): switching scope/difficulty mid-flight
+     starts a newer generation; a slow earlier reply must not land
+     on top of it */
+  const gen = quiz.gen = (quiz.gen || 0) + 1;
   quiz.status = 'loading';
   quiz.error = '';
   quiz.graded = null;
   render();
   try {
     const r = await aiGenerate(opts);
+    if (gen !== quiz.gen) return;
     quiz.problem = r.problem;
     quiz.solution = r.solution;
     quiz.tag = opts.tag || '';
@@ -3723,6 +3768,7 @@ async function runQuiz(quiz, opts) {
     quiz.status = 'problem';
     timerStartNew(quiz.timerKey);
   } catch (e) {
+    if (gen !== quiz.gen) return;
     quiz.status = 'error';
     quiz.error = (e && e.message) || '出题失败，请重试。';
   }
@@ -4649,6 +4695,28 @@ function practiceGenerateOpts() {
     difficulty: practice.difficulty,
     tag: card ? card.chapter + ' · ' + card.title : '',
   };
+}
+/* V5.9 audit twin of enPSwitchRefresh: switching 数学练一练 scope /
+   difficulty / chapter-or-card picker used to leave the previous AI
+   problem under the new selection. A switch now generates for the
+   new selection right away (loading state); no key yet clears to
+   idle instead of popping settings. 真题 scope clears the current
+   question to the 抽一道 placeholder (its way/picker switches
+   already did). Discarding an ungraded problem records nothing. */
+function practiceSwitchRefresh() {
+  if (practice.scope === 'exam') {
+    exam.cur = null;
+    loadExams();
+    render();
+    return;
+  }
+  if (aiCurrent().key) {
+    runQuiz(practice.quiz, practiceGenerateOpts());
+    return;
+  }
+  practice.quiz.gen = (practice.quiz.gen || 0) + 1;
+  practice.quiz = newQuiz();
+  render();
 }
 /* Custom dark dropdown for the practice scope pickers, in the same style
    as the collapsible chapter picker (native <select> expands to a white
@@ -5709,8 +5777,13 @@ function onPracticeClick(ev) {
       render();
       return;
     }
+    const pickerChanged = practice.scope === 'chapter'
+      ? practice.chapter !== v : practice.cardTitle !== v;
     if (practice.scope === 'chapter') practice.chapter = v;
     else if (practice.scope === 'card') practice.cardTitle = v;
+    /* V5.9: a new chapter/card pick shows its own problem at once,
+       not the previous pick's; same-value pick just closes */
+    if (pickerChanged) { practiceSwitchRefresh(); return; }
     const picker = pickerItem.closest('.practice-picker');
     picker.querySelector('.ch-picker-name').textContent = v;
     picker.querySelectorAll('.ch-picker-item').forEach(b =>
@@ -5888,25 +5961,24 @@ function onPracticeClick(ev) {
   if (scopeBtn) {
     if (scopeBtn.dataset.scope !== practice.scope) {
       practice.justSwitched = { kind: 'scope', value: scopeBtn.dataset.scope };
+      practice.scope = scopeBtn.dataset.scope;
+      practiceSwitchRefresh();
     }
-    practice.scope = scopeBtn.dataset.scope;
-    if (practice.scope === 'exam') loadExams();
-    render();
     return;
   }
   const wayBtn = ev.target.closest('[data-exam-way]');
   if (wayBtn) {
     if (wayBtn.dataset.examWay !== practice.examWay) {
       practice.justSwitched = { kind: 'way', value: wayBtn.dataset.examWay };
+      practice.examWay = wayBtn.dataset.examWay;
+      if ((practice.examWay === 'seq' || practice.examWay === 'mock') &&
+          practice.examYear === '全部年份') {
+        const years = examYears();
+        practice.examYear = years.length ? String(Math.max(...years)) : '2026';
+      }
+      exam.cur = null;
+      render();
     }
-    practice.examWay = wayBtn.dataset.examWay;
-    if ((practice.examWay === 'seq' || practice.examWay === 'mock') &&
-        practice.examYear === '全部年份') {
-      const years = examYears();
-      practice.examYear = years.length ? String(Math.max(...years)) : '2026';
-    }
-    exam.cur = null;
-    render();
     return;
   }
   const examPick = ev.target.closest('[data-exam-pick]');
@@ -5952,13 +6024,15 @@ function onPracticeClick(ev) {
   }
   const diffBtn = ev.target.closest('[data-diff]');
   if (diffBtn) {
-    if (diffBtn.dataset.diff !== practice.difficulty) {
+    const changed = diffBtn.dataset.diff !== practice.difficulty;
+    if (changed) {
       practice.justSwitched = { kind: 'diff', value: diffBtn.dataset.diff };
     }
     practice.difficulty = diffBtn.dataset.diff;
     practice.diffManual = true; /* manual pick wins until next grade */
     practice.diffMsg = '';
-    render();
+    if (changed) practiceSwitchRefresh();
+    else render();
     return;
   }
   const act = ev.target.closest('[data-ai-act]');
