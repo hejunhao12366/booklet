@@ -241,8 +241,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    范围，下方还是上一道旧题）：切换来源/范围/难度立即换对应题
    ——题库当场抽、AI 自动生成（无 key 只清成占位不弹设置），
    生成代次令牌防慢响应覆盖新选择；数学练一练同类切换（范围/
-   难度/章节题型选择器）一并修，真题方式/选择器本就清题占位 */
-const APP_VERSION = 'V5.9';
+   难度/章节题型选择器）一并修，真题方式/选择器本就清题占位,
+   V6.0 英语练一练补齐（镜像数学侧，数据仍隔离存 enPractice）：
+   分级提示三级（有 key 走 AI、无 key 题库题拆解析且抹掉正确
+   选项防漏答案）；收藏题目（星标+左栏/手机折叠收藏题，上限
+   100）；错题重练（遮答案重答、做对移出/做错更新日期、超
+   3 天标「该复习了」）；按语法点专练（42 点下拉带题库题数，
+   题库优先抽、抽完或无题时 AI 按该点出题） */
+const APP_VERSION = 'V6.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1844,7 +1850,7 @@ function parseEnAI(text, scope) {
   if (m) r = tryParse(m[0]);
   return r || null;
 }
-function buildEnAIPrompt(scope, difficulty) {
+function buildEnAIPrompt(scope, difficulty, point) {
   const level = difficulty === '中档'
     ? '难度中档：可以有一点干扰项和长一点的句子，但不要超纲。'
     : '难度基础：句子短、结构清楚，干扰项不要太绕。';
@@ -1869,9 +1875,16 @@ function buildEnAIPrompt(scope, difficulty) {
       'JSON 格式：{"stem":"英文原句","reference":"参考译文（中文）","explanation":"考点：...\\n要点：...\\n套路：..."}。' +
       '解析讲清句子主干、从句/非谓语怎么拆、关键词怎么译。',
   };
+  let user = schemas[scope] || schemas.grammar;
+  if (point && point.title) {
+    /* 按语法点专练 (V6.0): the question must test this one point */
+    user = '只考这个语法点：「' + point.title + '」' +
+      (point.group ? '（' + point.group + '）' : '') +
+      '，题干和选项都要围绕它设计，不要考别的点。' + user;
+  }
   return [
     { role: 'system', content: common },
-    { role: 'user', content: schemas[scope] || schemas.grammar },
+    { role: 'user', content: user },
   ];
 }
 function enBankPool(bank, type, difficulty) {
@@ -1938,9 +1951,177 @@ function enApplyGrade(stats, entry, ok) {
   }
   return stats;
 }
+/* ---- V6.0: 按语法点专练 / 分级提示 / 收藏 / 错题重练 (pure) ---- */
+/* bank practice[] groups keyed to the 42 grammar entries they drill;
+   a shared pool （状语从句 covers both 状语 entries, 非谓语动词 all
+   four 非谓语 entries…) counts for each point it can serve. Points
+   absent here （句子主干/插入语） have no bank questions yet and go
+   straight to AI. english.json itself is untouched. */
+const EN_GRAMMAR_BANK_GROUPS = {
+  g1: ['时态与语态'], g2: ['时态与语态'], g3: ['时态与语态'],
+  g4: ['被动语态'], g5: ['情态动词表推测'], g29: ['情态动词表推测'],
+  g40: ['系动词与感官动词'],
+  g6: ['名词性从句'], g7: ['定语从句'], g8: ['定语从句'],
+  g9: ['状语从句'], g10: ['状语从句'],
+  g11: ['虚拟语气'], g12: ['虚拟语气'], g36: ['as 的多重用法'],
+  g13: ['非谓语动词'], g14: ['非谓语动词'], g15: ['非谓语动词'],
+  g16: ['非谓语动词'], g17: ['独立主格结构'], g39: ['宾语补足语'],
+  g42: ['介词 + doing'],
+  g18: ['比较结构'], g35: ['倍数与增减表达'], g19: ['倒装句'],
+  g20: ['强调句'], g21: ['it 形式主语'], g22: ['there be 句型'],
+  g23: ['否定转移'], g24: ['省略与反意疑问句'],
+  g41: ['do 强调与代替'],
+  g25: ['主谓一致'], g26: ['冠词'], g27: ['代词指代'],
+  g28: ['连接词与逻辑关系'], g30: ['并列连词搭配'],
+  g31: ['介词高频搭配'], g32: ['动词短语固定搭配'],
+  g33: ['构词法与词性转换'], g34: ['限定词辨析'],
+};
+function enGrammarBankPool(bank, grammarId, difficulty) {
+  const groups = EN_GRAMMAR_BANK_GROUPS[grammarId] || [];
+  const all = (bank || []).filter(it =>
+    it && it.type === 'grammar' && groups.includes(it.group));
+  const fit = all.filter(it => it.difficulty === difficulty);
+  return fit.length ? fit : all;
+}
+function enGrammarBankCount(bank, grammarId) {
+  const groups = EN_GRAMMAR_BANK_GROUPS[grammarId] || [];
+  return (bank || []).filter(it =>
+    it && it.type === 'grammar' && groups.includes(it.group)).length;
+}
+function enPointShortTitle(title) {
+  return String(title || '').split(/[：:]/)[0].trim();
+}
+/* 错题重练 grade: counts into the stats like a normal try; 做对
+   removes the entry, 做错 keeps it and refreshes its date (never a
+   duplicate) — the english twin of math recordGrade's wrongId path */
+function enApplyRedoGrade(stats, wrongId, ok, today) {
+  stats.total += 1;
+  if (ok) {
+    stats.ok += 1;
+    stats.wrong = stats.wrong.filter(w => w.id !== wrongId);
+  } else {
+    const w = stats.wrong.find(x => x.id === wrongId);
+    if (w) w.date = today;
+  }
+  return stats;
+}
+/* 收藏题 identity: bank questions by id+blank, AI questions by their
+   own text — toggling the same question twice un-favorites it */
+function enFavKey(e) {
+  if (!e) return '';
+  if (e.bankId) return 'bank:' + e.bankId + ':' + (e.blank || 0);
+  return 'ai:' + (e.kind || '') + ':' + (e.blank || 0) + ':' +
+    String(e.passage || '').slice(0, 120) + '|' +
+    String(e.stem || '').slice(0, 160);
+}
+function enToggleFav(stats, entry) {
+  const k = enFavKey(entry);
+  if (!Array.isArray(stats.favorites)) stats.favorites = [];
+  if (stats.favorites.some(f => enFavKey(f) === k)) {
+    stats.favorites = stats.favorites.filter(f => enFavKey(f) !== k);
+    return false;
+  }
+  stats.favorites.push(entry);
+  while (stats.favorites.length > 100) stats.favorites.shift();
+  return true;
+}
+/* A bank 解析拆成提示 must never name the answer: the correct
+   option's text is blanked out wherever it appears （考点 lines love
+   to write the collocation itself, e.g. depend on), and any
+   「选 X / 答案是 X」 phrasing is dropped. */
+function enSanitizeHint(text, item) {
+  let t = String(text || '');
+  const opt = item && item.options && item.answer
+    ? String(item.options['ABCD'.indexOf(item.answer)] || '').trim() : '';
+  if (opt) {
+    const escRe = opt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    t = t.replace(new RegExp('(^|[^A-Za-z])' + escRe + '(?![A-Za-z])', 'gi'),
+      (m, pre) => pre + '＿＿');
+  }
+  t = t.replace(/(选|答案[是为：:]?|故选)\s*[A-D]\b/g, '＿＿');
+  return t.trim();
+}
+function enExplanationParts(explanation) {
+  const parts = {};
+  for (const line of String(explanation || '').split('\n')) {
+    const m = line.trim().match(/^(考点|为什么对|为什么错|套路|注意|要点)[:：]\s*([\s\S]*)$/);
+    if (m && !parts[m[1]]) parts[m[1]] = m[2].trim();
+  }
+  return parts;
+}
+/* Three local hints without any AI key: 思路方向 (from the kind /
+   group, no 解析 content) → 关键一步 （考点 line, sanitized) →
+   接近完整方法 （套路/注意/为什么对 line, sanitized). Translation
+   never quotes its 解析 (it carries the reference wording) — pure
+   method steps instead. */
+function enLocalHints(unit, item, idx) {
+  const kind = (unit && unit.kind) || 'grammar';
+  const group = (unit && unit.group) || '';
+  const parts = enExplanationParts(item && item.explanation);
+  const clean = (s) => enSanitizeHint(s, item);
+  let h1, h2, h3;
+  if (kind === 'translation') {
+    h1 = '先找句子主干：谁（主语）做了什么（谓语），其余都是修饰。';
+    h2 = '关键一步：把从句和非谓语结构圈出来，想清它们修饰谁、表什么关系（时间/原因/让步）。';
+    h3 = '接近完整方法：先译主干，再把修饰成分按中文语序补回去；生词先猜大意，别卡在单个词上。';
+  } else if (kind === 'cloze') {
+    h1 = '先看这个空在文中的作用：是连接前后句的逻辑词，还是和前后词构成固定搭配？读空的前后一句再选。';
+    h2 = parts['考点'] ? '关键一步：这空考的是「' + clean(parts['考点']) + '」，先按这个方向排除。'
+      : '关键一步：把四个选项分别代回空里读一遍，看哪个和前后句的意思、搭配都顺。';
+    h3 = parts['套路'] ? '接近完整方法：' + clean(parts['套路'])
+      : parts['注意'] ? '接近完整方法：' + clean(parts['注意'])
+      : '接近完整方法：先定逻辑关系（转折/因果/举例/递进），再看固定搭配，最后用排除法剩一个。';
+  } else if (kind === 'reading') {
+    h1 = '先分清题型：主旨、细节、推断还是词义？不同题型回原文找的位置不一样。';
+    h2 = parts['考点'] ? '关键一步：这题考的是「' + clean(parts['考点']) + '」，带着题干关键词回原文定位。'
+      : '关键一步：圈出题干关键词，回原文找对应的那一句，答案一般就在那句附近。';
+    h3 = parts['套路'] ? '接近完整方法：' + clean(parts['套路'])
+      : '接近完整方法：把每个选项和原文对照，原文没提的、说反的、太绝对的都先排除。';
+  } else {
+    h1 = group
+      ? '先定考点类型：这题属于「' + group + '」。看空格在句中作什么成分、前后跟什么词搭配，别急着逐个试选项。'
+      : '先看空格在句中作什么成分、前后跟什么词搭配，别急着逐个试选项。';
+    h2 = parts['考点'] ? '关键一步：这题考的是「' + clean(parts['考点']) + '」，先按这个方向排除。'
+      : '关键一步：把四个选项分别代回空格读一遍，看哪个结构完整、搭配成立。';
+    h3 = parts['套路'] ? '接近完整方法：' + clean(parts['套路'])
+      : parts['注意'] ? '接近完整方法：' + clean(parts['注意'])
+      : parts['为什么对'] ? '接近完整方法：' + clean(parts['为什么对'])
+      : '接近完整方法：先排除结构不成立的，再在剩下的里面比意思和搭配。';
+  }
+  return [h1, h2, h3];
+}
+const EN_HINT_LEVELS = [
+  '只给思路方向：点明这是什么题型/考点、第一步应该想什么，不给具体搭配和答案。',
+  '给关键一步：指出要看的结构或搭配关系，但不要把题做完。',
+  '给接近完整的方法：列出主要判断步骤（每步看什么），但不写出最终答案。',
+];
+function buildEnHintPrompt(ctx, level, prevHints) {
+  const system = '你是考研英语二老师，给学生分级提示：只启发，不代做，绝不泄露最终答案（不说选哪个字母、不直接写出正确选项或参考译文）。学生英语基础较弱，提示用中文、说得直白。';
+  let user = '题型：' + (ENP_KIND_LABEL[ctx.kind] || ctx.kind) +
+    (ctx.group ? '（' + ctx.group + '）' : '') + '\n';
+  if (ctx.passage) {
+    user += '短文：\n' + ctx.passage + '\n';
+    if (ctx.blank) user += '现在做的是第 ' + ctx.blank + ' 空。\n';
+  }
+  if (ctx.stem) user += '题目：' + ctx.stem + '\n';
+  if (ctx.options && ctx.options.length) {
+    user += '选项：' + ctx.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('  ') + '\n';
+  }
+  if (ctx.answer) user += '参考答案（仅供你把握方向，绝不能告诉学生）：' + ctx.answer + '\n';
+  if (ctx.reference) user += '参考译文（仅供你把握方向，绝不能告诉学生）：' + ctx.reference + '\n';
+  if (ctx.explanation) user += '参考解析（仅供你把握方向，不要照抄，不要泄露最终答案）：\n' + ctx.explanation + '\n';
+  if (prevHints.length) {
+    user += '已经给过的提示：\n' + prevHints.map((h, i) => '提示' + (i + 1) + '：' + h).join('\n') + '\n';
+  }
+  user += '现在给第 ' + level + ' 级提示，要求：' + EN_HINT_LEVELS[level - 1] + '\n' +
+    '只输出提示本身，一到三句话，不要重复题目，不要 markdown 代码围栏。';
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
 /* ENP-PURE-END */
 const EN_PRACTICE_KEY = 'zhaozhao.enPractice.v1';
-const enPStats = { total: 0, ok: 0, wrong: [] };
+/* favorites （收藏题， V6.0) joined the same save; pre-V6.0 saves
+   load with it defaulting empty, wrong entries keep their shape */
+const enPStats = { total: 0, ok: 0, wrong: [], favorites: [] };
 function loadEnPStats() {
   try {
     const raw = JSON.parse(localStorage.getItem(EN_PRACTICE_KEY) || 'null');
@@ -1949,6 +2130,10 @@ function loadEnPStats() {
     if (typeof raw.ok === 'number') enPStats.ok = raw.ok;
     if (Array.isArray(raw.wrong)) {
       enPStats.wrong = raw.wrong.filter(w =>
+        w && (typeof w.stem === 'string' || typeof w.passage === 'string'));
+    }
+    if (Array.isArray(raw.favorites)) {
+      enPStats.favorites = raw.favorites.filter(w =>
         w && (typeof w.stem === 'string' || typeof w.passage === 'string'));
     }
   } catch (e) { /* start clean */ }
@@ -1964,10 +2149,15 @@ const enP = {
   aiScope: 'grammar',        // grammar | cloze | reading | translation
   difficulty: '基础',
   status: 'idle',            // idle | loading | problem | error
-  error: '',
+  error: '', errorAct: '',   // errorAct 'settings' adds a 去填 key button
   unit: null, idx: 0,
   picked: null, revealed: false, graded: null,
   reviewId: null, justSwitched: null,
+  favId: null,               // 收藏题 entry open in the review view (V6.0)
+  redo: null,                // 错题重练 state (see enPStartRedo, V6.0)
+  drill: '',                 // 按语法点专练 grammar id, '' = 不限 (V6.0)
+  drillSeen: [],             // bank ids already drawn for this point
+  hints: [], hintLoading: false, hintError: '', // 分级提示 (V6.0)
   elapsedSec: 0, timerKey: '', lastBankId: '',
   gen: 0,                    // 出题代次：慢的 AI 响应不覆盖新选择 (V5.9)
 };
@@ -1981,19 +2171,26 @@ function enPStartUnit(unit) {
   enP.revealed = false;
   enP.graded = null;
   enP.reviewId = null;
+  enP.favId = null;
+  enP.redo = null;
+  enP.hints = [];
+  enP.hintLoading = false;
+  enP.hintError = '';
   enP.status = 'problem';
   enP.error = '';
+  enP.errorAct = '';
   enP.elapsedSec = 0;
   enP.timerKey = 'enp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
   timerStartNew(enP.timerKey);
 }
 function enPDrawBank() {
   enP.gen += 1; /* invalidate any AI generation still in flight */
-  if (!enData) { enP.status = 'error'; enP.error = '题库加载中，请稍等再点出题。'; render(); return; }
+  if (!enData) { enP.status = 'error'; enP.error = '题库加载中，请稍等再点出题。'; enP.errorAct = ''; render(); return; }
   let pool = enBankPool(enPracticeBank, enP.bankScope, enP.difficulty);
   if (!pool.length) {
     enP.status = 'error';
     enP.error = '题库里还没有这类题。';
+    enP.errorAct = '';
     render();
     return;
   }
@@ -2006,31 +2203,80 @@ function enPDrawBank() {
   enPStartUnit(enUnitFromBank(item));
   render();
 }
-async function enPRunAI() {
+function enPDrillPoint() {
+  return enP.drill
+    ? enBoards.grammar.find(g => g.id === enP.drill) || null : null;
+}
+/* 按语法点专练 (V6.0): bank questions for the point first (each
+   drawn once before any repeat); when the bank runs out — or has
+   none for this point — AI writes one for the point. No key and
+   no bank question left: say so plainly instead of a stale 题. */
+function enPDrawDrill() {
+  const point = enPDrillPoint();
+  if (!point) { enP.drill = ''; enPGo(); return; }
+  if (!enData) { enP.status = 'error'; enP.error = '题库加载中，请稍等再点出题。'; enP.errorAct = ''; render(); return; }
+  enP.gen += 1; /* invalidate any AI generation still in flight */
+  const pool = enGrammarBankPool(enPracticeBank, point.id, enP.difficulty);
+  let unseen = pool.filter(it => !enP.drillSeen.includes(it.id));
+  if (!unseen.length && pool.length && !aiCurrent().key) {
+    enP.drillSeen = []; /* no AI to fall back on: cycle the bank */
+    unseen = pool;
+  }
+  if (unseen.length) {
+    let draw = unseen;
+    if (draw.length > 1 && enP.lastBankId) {
+      const rest = draw.filter(it => it.id !== enP.lastBankId);
+      if (rest.length) draw = rest;
+    }
+    const item = draw[Math.floor(Math.random() * draw.length)];
+    enP.lastBankId = item.id;
+    enP.drillSeen.push(item.id);
+    const unit = enUnitFromBank(item);
+    unit.group = enPointShortTitle(point.title);
+    enPStartUnit(unit);
+    render();
+    return;
+  }
+  if (aiCurrent().key) { enPRunAI(point); return; }
+  enP.status = 'error';
+  enP.error = '「' + enPointShortTitle(point.title) +
+    '」题库里还没有题。填了 AI key 就能按这个语法点出题。';
+  enP.errorAct = 'settings';
+  enP.unit = null;
+  render();
+}
+async function enPRunAI(point) {
   if (!aiCurrent().key) { openAISettings(true); return; }
   /* snapshot the selection + generation: if the user switches again
      while this request is in flight, its late reply must not land
      on top of the newer choice (V5.9) */
   const gen = ++enP.gen;
-  const scope = enP.aiScope, difficulty = enP.difficulty;
+  const scope = point ? 'grammar' : enP.aiScope, difficulty = enP.difficulty;
   enP.status = 'loading';
   enP.error = '';
+  enP.errorAct = '';
   enP.reviewId = null;
+  enP.favId = null;
+  enP.redo = null;
   render();
   try {
-    const content = await aiChat(buildEnAIPrompt(scope, difficulty), 0.7);
+    const content = await aiChat(buildEnAIPrompt(scope, difficulty, point), 0.7);
     if (gen !== enP.gen) return;
     const parsed = parseEnAI(content, scope);
     if (!parsed) throw new Error('AI 返回的内容不完整，没法用，请重试一次。');
-    enPStartUnit(enUnitFromAI(parsed, scope, difficulty));
+    const unit = enUnitFromAI(parsed, scope, difficulty);
+    if (point) unit.group = enPointShortTitle(point.title);
+    enPStartUnit(unit);
   } catch (e) {
     if (gen !== enP.gen) return;
     enP.status = 'error';
     enP.error = (e && e.message) || '出题失败，请重试。';
+    enP.errorAct = '';
   }
   render();
 }
 function enPGo() {
+  if (enP.drill) { enPDrawDrill(); return; }
   if (enP.source === 'ai') enPRunAI();
   else enPDrawBank();
 }
@@ -2044,19 +2290,25 @@ function enPGo() {
    ungraded problem records nothing (grading happens on pick). */
 function enPSwitchRefresh() {
   enP.reviewId = null;
+  enP.favId = null;
+  enP.redo = null;
+  if (enP.drill) { enPDrawDrill(); return; }
   if (enP.source === 'bank') { enPDrawBank(); return; }
   if (aiCurrent().key) { enPRunAI(); return; }
   enP.gen += 1;
   enP.status = 'idle';
   enP.unit = null;
   enP.error = '';
+  enP.errorAct = '';
   enP.picked = null;
   enP.revealed = false;
   enP.graded = null;
   render();
 }
-function enPWrongEntry(ok) {
-  if (ok) return null;
+/* one saved-question entry (错题本 and 收藏题 share the shape);
+   blank/bankId/group joined in V6.0 for 重练高亮 and 收藏去重 —
+   older entries simply lack them and still render */
+function enPEntry() {
   const u = enP.unit, it = enPCurItem();
   return {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
@@ -2066,7 +2318,66 @@ function enPWrongEntry(ok) {
     kind: u.kind, passage: u.passage || '', stem: it.stem || '',
     options: it.options || null, answer: it.answer || '',
     reference: it.reference || '', explanation: it.explanation || '',
+    group: u.group || '', bankId: u.bankId || '',
+    blank: u.items.length > 1 ? enP.idx + 1 : 0,
     date: todayKey(),
+  };
+}
+function enPWrongEntry(ok) {
+  return ok ? null : enPEntry();
+}
+function enPIsFavCurrent() {
+  if (!enP.unit || !enPCurItem()) return false;
+  const k = enFavKey(enPEntry());
+  return enPStats.favorites.some(f => enFavKey(f) === k);
+}
+function enPToggleFavCurrent() {
+  if (!enP.unit || !enPCurItem()) return;
+  enToggleFav(enPStats, enPEntry());
+  saveEnPStats();
+  render();
+}
+/* ---- 分级提示 (V6.0): with a key the AI writes the three levels
+   （思路方向/关键一步/接近完整方法， never the answer); without
+   one, bank questions拆 their 解析 locally (sanitized) so hints
+   still work. An AI failure falls back to the local拆解析 too. */
+async function enPRequestHint(holder, ctx, isCurrent) {
+  if (holder.hintLoading || holder.hints.length >= 3) return;
+  const level = holder.hints.length + 1;
+  const local = () => enLocalHints(
+    { kind: ctx.kind, group: ctx.group },
+    { options: ctx.options, answer: ctx.answer, explanation: ctx.explanation },
+    ctx.blank)[level - 1];
+  if (!aiCurrent().key) {
+    holder.hints.push(local());
+    holder.hintError = '';
+    render();
+    return;
+  }
+  holder.hintLoading = true;
+  holder.hintError = '';
+  render();
+  try {
+    const text = (await aiChat(buildEnHintPrompt(ctx, level, holder.hints), 0.3)).trim();
+    if (!text) throw new Error('empty');
+    if (isCurrent()) holder.hints.push(text);
+  } catch (e) {
+    if (isCurrent()) {
+      if (ctx.explanation) holder.hints.push(local());
+      else holder.hintError = (e && e.message) || '提示生成失败，请重试。';
+    }
+  }
+  holder.hintLoading = false;
+  render();
+}
+function enPHintCtx() {
+  const u = enP.unit, it = enPCurItem();
+  return {
+    kind: u.kind, group: u.group || '', passage: u.passage || '',
+    stem: it.stem || '', options: it.options || null,
+    answer: it.answer || '', reference: it.reference || '',
+    explanation: it.explanation || '',
+    blank: u.items.length > 1 ? enP.idx + 1 : 0,
   };
 }
 function enPPick(letter) {
@@ -2100,6 +2411,9 @@ function enPNext() {
     enP.picked = null;
     enP.revealed = false;
     enP.graded = null;
+    enP.hints = [];
+    enP.hintLoading = false;
+    enP.hintError = '';
     enP.elapsedSec = 0;
     enP.timerKey = 'enp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
     timerStartNew(enP.timerKey);
@@ -2107,6 +2421,63 @@ function enPNext() {
     return;
   }
   enPGo();
+}
+/* ---- 错题重练 (V6.0): re-answer a wrong entry with the answer
+   hidden, same tap-to-grade flow as the board; 做对移出错题本、
+   做错保留并更新日期 (enApplyRedoGrade), stats count the try */
+function enPStartRedo(w) {
+  enP.redo = {
+    wrongId: w.id,
+    kind: w.kind || (w.options ? 'grammar' : 'translation'),
+    tag: w.tag || '', group: w.group || '',
+    passage: w.passage || '', stem: w.stem || '',
+    options: w.options || null, answer: w.answer || '',
+    reference: w.reference || '', explanation: w.explanation || '',
+    blank: w.blank || 0,
+    picked: null, revealed: false, graded: null,
+    hints: [], hintLoading: false, hintError: '',
+    elapsedSec: 0,
+    timerKey: 'enredo-' + w.id + '-' + Date.now(),
+  };
+  enP.reviewId = null;
+  enP.favId = null;
+  timerStartNew(enP.redo.timerKey);
+  render();
+}
+function enPRedoFinish(ok) {
+  const r = enP.redo;
+  r.graded = ok ? 'ok' : 'no';
+  enApplyRedoGrade(enPStats, r.wrongId, ok, todayKey());
+  saveEnPStats();
+}
+function enPRedoPick(letter) {
+  const r = enP.redo;
+  if (!r || r.revealed || r.graded) return;
+  r.picked = letter;
+  r.revealed = true;
+  r.elapsedSec = timerStop();
+  enPRedoFinish(letter === r.answer);
+  render();
+}
+function enPRedoReveal() {
+  const r = enP.redo;
+  if (!r || r.revealed) return;
+  r.revealed = true;
+  r.elapsedSec = timerStop();
+  render();
+}
+function enPRedoSelfGrade(ok) {
+  const r = enP.redo;
+  if (!r || r.graded || !r.revealed) return;
+  enPRedoFinish(ok);
+  render();
+}
+function enPRedoHintCtx(r) {
+  return {
+    kind: r.kind, group: r.group, passage: r.passage, stem: r.stem,
+    options: r.options, answer: r.answer, reference: r.reference,
+    explanation: r.explanation, blank: r.blank,
+  };
 }
 function enPPassageHTML(unit) {
   if (!unit.passage) return '';
@@ -2137,13 +2508,18 @@ function enPUnitHTML() {
   let h = '<div class="quiz-box"><div class="quiz-head">' +
     '<span class="quiz-tag">' + esc(tag) + '</span>' +
     '<span class="quiz-head-right">' +
+    '<button class="mark-btn fav' + (enPIsFavCurrent() ? ' on' : '') +
+    '" data-enp-act="fav" aria-label="收藏这道题" title="收藏这道题">' +
+    STAR_SVG + '</button>' +
     timerSpanHTML(enP.timerKey, enP.elapsedSec, !enP.revealed) +
     '</span></div>';
   h += enPPassageHTML(u);
   if (it.stem) h += '<div class="en-qstem">' + enInline(it.stem) + '</div>';
+  h += hintsHTML(enP);
   if (u.kind === 'translation') {
     if (!enP.revealed) {
       h += '<div class="quiz-actions">' +
+        hintButtonHTML(enP, 'data-enp-act="hint"') +
         '<button class="btn btn-accent" data-enp-act="reveal">看参考译文</button></div>';
     } else {
       h += '<div class="en-reference"><div class="quiz-sol-head">参考译文</div>' +
@@ -2162,7 +2538,10 @@ function enPUnitHTML() {
     return h + '</div>';
   }
   h += optionsHTML(it.options, enP.picked, enP.revealed, it.answer, 'data-enp-pick');
-  if (enP.revealed) {
+  if (!enP.revealed) {
+    const hb = hintButtonHTML(enP, 'data-enp-act="hint"');
+    if (hb) h += '<div class="quiz-actions">' + hb + '</div>';
+  } else {
     h += judgeBannerHTML(enP.graded === 'ok', false);
     h += enPExplanationHTML(it);
     h += '<div class="quiz-actions">' +
@@ -2170,11 +2549,67 @@ function enPUnitHTML() {
   }
   return h + '</div>';
 }
-function enPWrongDetailHTML(w) {
+/* 错题重练 view (V6.0): answer hidden until graded, hints allowed */
+function enPRedoHTML(r) {
+  let h = '<div class="quiz-box review-box">' +
+    '<div class="review-head">' +
+    '<button class="link-btn review-back" data-enp-redo-act="back">← 返回出题</button>' +
+    '<span class="quiz-tag">错题重练 · ' + esc(r.tag) + '</span>' +
+    '<span class="quiz-head-right">' +
+    timerSpanHTML(r.timerKey, r.elapsedSec, !r.revealed) + '</span></div>';
+  if (r.passage) {
+    h += '<div class="en-passage"><p>' + esc(r.passage).replace(/\((\d+)\)\s*___/g,
+      (m, n) => '<span class="en-blankchip' +
+        (parseInt(n, 10) === r.blank ? ' on' : '') + '">(' + n + ')</span>') +
+      '</p></div>';
+  }
+  if (r.stem) h += '<div class="en-qstem">' + enInline(r.stem) + '</div>';
+  h += hintsHTML(r);
+  if (r.kind === 'translation' || !r.options) {
+    if (!r.revealed) {
+      h += '<div class="quiz-actions">' +
+        hintButtonHTML(r, 'data-enp-redo-act="hint"') +
+        '<button class="btn btn-accent" data-enp-redo-act="reveal">看参考译文</button></div>';
+    } else {
+      if (r.reference) {
+        h += '<div class="en-reference"><div class="quiz-sol-head">参考译文</div>' +
+          '<p class="en-row"><span class="en-rowtext">' + esc(r.reference) + '</span></p></div>';
+      }
+      h += enPExplanationHTML(r);
+      if (!r.graded) {
+        h += '<div class="quiz-actions">' +
+          '<button class="btn btn-accent" data-enp-redo-act="self-ok">会了</button>' +
+          '<button class="btn btn-ghost" data-enp-redo-act="self-no">没会</button></div>';
+      } else {
+        h += '<div class="quiz-actions"><span class="quiz-graded">' +
+          (r.graded === 'ok' ? '做对了，已移出错题本 ✓' : '还不对，留在错题本里，下次再练') +
+          '</span><button class="btn btn-accent" data-enp-redo-act="back">返回</button></div>';
+      }
+    }
+    return h + '</div>';
+  }
+  h += optionsHTML(r.options, r.picked, r.revealed, r.answer, 'data-enp-redo-pick');
+  if (!r.revealed) {
+    const hb = hintButtonHTML(r, 'data-enp-redo-act="hint"');
+    if (hb) h += '<div class="quiz-actions">' + hb + '</div>';
+  } else {
+    h += judgeBannerHTML(r.graded === 'ok', false);
+    h += enPExplanationHTML(r);
+    h += '<div class="quiz-actions"><span class="quiz-graded">' +
+      (r.graded === 'ok' ? '做对了，已移出错题本 ✓' : '还不对，留在错题本里，下次再练') +
+      '</span><button class="btn btn-accent" data-enp-redo-act="back">返回</button></div>';
+  }
+  return h + '</div>';
+}
+/* shared detail body for 错题 / 收藏题： passage (the saved blank
+   highlighted), stem, options with the answer marked, 解析 */
+function enPSavedBodyHTML(w) {
   let h = '';
   if (w.passage) {
     h += '<div class="en-passage"><p>' + esc(w.passage).replace(/\((\d+)\)\s*___/g,
-      '<span class="en-blankchip">($1)</span>') + '</p></div>';
+      (m, n) => '<span class="en-blankchip' +
+        (parseInt(n, 10) === w.blank ? ' on' : '') + '">(' + n + ')</span>') +
+      '</p></div>';
   }
   if (w.stem) h += '<div class="en-qstem">' + enInline(w.stem) + '</div>';
   if (w.options && w.options.length) {
@@ -2196,9 +2631,16 @@ function enPWrongDetailHTML(w) {
     h += '<div class="quiz-solution"><div class="quiz-sol-head">解析</div>' +
       '<div class="example-body">' + enExampleBodyHTML(w.explanation) + '</div></div>';
   }
-  h += '<div class="quiz-actions">' +
-    '<button class="btn btn-ghost" data-enp-wrong-remove="' + esc(w.id) + '">懂了，移出错题本</button></div>';
   return h;
+}
+function enPWrongDetailHTML(w) {
+  return enPSavedBodyHTML(w) + '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-enp-wrong-redo="' + esc(w.id) + '">重练这道题</button>' +
+    '<button class="btn btn-ghost" data-enp-wrong-remove="' + esc(w.id) + '">懂了，移出错题本</button></div>';
+}
+function enPFavDetailHTML(f) {
+  return enPSavedBodyHTML(f) + '<div class="quiz-actions">' +
+    '<button class="btn btn-ghost" data-enp-fav-remove="' + esc(f.id) + '">取消收藏</button></div>';
 }
 function enPPreviewText(w) {
   const t = String(w.stem || w.passage || '').replace(/\s+/g, ' ').trim();
@@ -2220,14 +2662,39 @@ function buildEnPracticeSide() {
     for (const w of st.wrong.slice().reverse()) {
       h += '<button class="wrong-row' + (w.id === enP.reviewId ? ' on' : '') +
         '" data-enp-wrong-open="' + esc(w.id) + '">' +
-        '<span class="wrong-tag">' + esc(w.tag || '') + '</span>' +
+        '<span class="wrong-tag">' + esc(w.tag || '') + dueBadgeHTML(w) + '</span>' +
         '<span class="wrong-first">' + esc(enPPreviewText(w)) + '</span></button>';
+    }
+  }
+  h += '</div><div class="side-wrong"><div class="side-sec-title">收藏题（' +
+    st.favorites.length + '）</div>';
+  if (!st.favorites.length) {
+    h += '<div class="side-wrong-empty">还没有收藏题</div>';
+  } else {
+    for (const f of st.favorites.slice().reverse()) {
+      h += '<button class="wrong-row' + (f.id === enP.favId ? ' on' : '') +
+        '" data-enp-fav-open="' + esc(f.id) + '">' +
+        '<span class="wrong-tag">★ ' + esc(f.tag || '') + '</span>' +
+        '<span class="wrong-first">' + esc(enPPreviewText(f)) + '</span></button>';
     }
   }
   side.innerHTML = h + '</div>';
   side.onclick = (ev) => {
     const wb = ev.target.closest('[data-enp-wrong-open]');
-    if (wb) { enP.reviewId = wb.dataset.enpWrongOpen; render(); }
+    if (wb) {
+      enP.reviewId = wb.dataset.enpWrongOpen;
+      enP.favId = null;
+      enP.redo = null;
+      render();
+      return;
+    }
+    const fb = ev.target.closest('[data-enp-fav-open]');
+    if (fb) {
+      enP.favId = fb.dataset.enpFavOpen;
+      enP.reviewId = null;
+      enP.redo = null;
+      render();
+    }
   };
 }
 function enPPhoneWrongHTML() {
@@ -2243,12 +2710,52 @@ function enPPhoneWrongHTML() {
     for (const w of wrong.slice().reverse()) {
       h += '<div class="wrong-item">' +
         '<button class="wrong-item-head" data-enp-wrong-toggle="' + esc(w.id) + '">' +
-        '<span class="wrong-tag">' + esc(w.tag || '') + '</span>' +
+        '<span class="wrong-tag">' + esc(w.tag || '') + dueBadgeHTML(w) + '</span>' +
         '<span class="wrong-first">' + esc(enPPreviewText(w)) + '</span></button>' +
         '<div class="wrong-detail" hidden>' + enPWrongDetailHTML(w) + '</div></div>';
     }
   }
   return h + '</div></div></div>';
+}
+/* phone: collapsible 收藏题 under the 错题本 (tablet: sidebar list) */
+function enPPhoneFavHTML() {
+  const favs = enPStats.favorites;
+  let h = '<div class="wrong-book">' +
+    '<button class="wrong-book-head" data-enp-fav-head aria-expanded="false">' +
+    '<span>收藏题（' + favs.length + '）</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="wrong-book-wrap"><div class="wrong-book-list">';
+  if (!favs.length) {
+    h += '<div class="side-wrong-empty">还没有收藏题，题目区的星标可以收藏</div>';
+  } else {
+    for (const f of favs.slice().reverse()) {
+      h += '<div class="wrong-item">' +
+        '<button class="wrong-item-head" data-enp-fav-toggle="' + esc(f.id) + '">' +
+        '<span class="wrong-tag">★ ' + esc(f.tag || '') + '</span>' +
+        '<span class="wrong-first">' + esc(enPPreviewText(f)) + '</span></button>' +
+        '<div class="wrong-detail" hidden>' + enPFavDetailHTML(f) + '</div></div>';
+    }
+  }
+  return h + '</div></div></div>';
+}
+/* 按语法点专练 picker (V6.0): the math practice dropdown, grouped
+   by grammar group, each point labelled with its bank count (or
+   AI 出题 when the bank has none for it yet) */
+function enPDrillPickerHTML() {
+  const groups = [{ label: null, items: [{ v: '', l: '不限语法点（按上面范围出题）' }] }];
+  for (const g of enGroups.grammar) {
+    groups.push({
+      label: g.name,
+      items: g.items.map(it => {
+        const n = enGrammarBankCount(enPracticeBank, it.id);
+        return {
+          v: it.id,
+          l: '专练 · ' + it.title + (n ? '（题库 ' + n + ' 道）' : '（AI 出题）'),
+        };
+      }),
+    });
+  }
+  return practicePickerHTML(enP.drill, groups);
 }
 function renderEnPractice() {
   const content = $('#content');
@@ -2271,13 +2778,26 @@ function renderEnPractice() {
   const review = enP.reviewId
     ? enPStats.wrong.find(w => w.id === enP.reviewId) : null;
   if (enP.reviewId && !review) enP.reviewId = null;
-  if (review) {
+  const favReview = enP.favId
+    ? enPStats.favorites.find(f => f.id === enP.favId) : null;
+  if (enP.favId && !favReview) enP.favId = null;
+  if (enP.redo) {
+    h += enPRedoHTML(enP.redo);
+  } else if (review) {
     h += '<div class="quiz-box review-box">' +
       '<div class="review-head">' +
       '<button class="link-btn review-back" data-enp-act="back">← 返回出题</button>' +
       '<span class="quiz-tag">' + esc(review.tag || '') +
-      (review.date ? ' · ' + esc(review.date) : '') + '</span></div>' +
+      (review.date ? ' · ' + esc(review.date) : '') + '</span>' +
+      dueBadgeHTML(review) + '</div>' +
       enPWrongDetailHTML(review) + '</div>';
+  } else if (favReview) {
+    h += '<div class="quiz-box review-box">' +
+      '<div class="review-head">' +
+      '<button class="link-btn review-back" data-enp-act="back">← 返回出题</button>' +
+      '<span class="quiz-tag">★ ' + esc(favReview.tag || '') +
+      (favReview.date ? ' · ' + esc(favReview.date) : '') + '</span></div>' +
+      enPFavDetailHTML(favReview) + '</div>';
   } else {
     const scopes = enP.source === 'bank'
       ? [['grammar', '语法选择'], ['cloze', '完形填空']]
@@ -2291,6 +2811,7 @@ function renderEnPractice() {
     h += '<div class="seg">' + scopes
       .map(([v, l]) => '<button class="seg-btn' + (curScope === v ? ' on' : '') +
         justOn('scope', v) + '" data-enp-scope="' + v + '">' + l + '</button>').join('') + '</div>';
+    if (enData) h += enPDrillPickerHTML();
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (enP.difficulty === d ? ' on' : '') +
         justOn('diff', d) + '" data-enp-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
@@ -2304,7 +2825,10 @@ function renderEnPractice() {
       h += '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
     } else if (enP.status === 'error') {
       h += '<div class="quiz-box"><div class="quiz-error">' + esc(enP.error) + '</div>' +
-        '<div class="quiz-actions"><button class="btn btn-accent" data-enp-act="go">重试</button></div></div>';
+        '<div class="quiz-actions"><button class="btn btn-accent" data-enp-act="go">重试</button>' +
+        (enP.errorAct === 'settings'
+          ? '<button class="btn btn-ghost" data-enp-act="settings">去填 AI key</button>' : '') +
+        '</div></div>';
     } else if (enP.status === 'problem' && enP.unit) {
       h += enPUnitHTML();
     } else {
@@ -2318,6 +2842,7 @@ function renderEnPractice() {
     }
   }
   h += enPPhoneWrongHTML();
+  h += enPPhoneFavHTML();
   el.innerHTML = h;
   el.addEventListener('click', onEnPracticeClick);
   content.appendChild(el);
@@ -2326,10 +2851,35 @@ function renderEnPractice() {
   typeset(content);
 }
 function onEnPracticeClick(ev) {
+  /* 专练 dropdown: toggle / pick in place like the math picker;
+     picking a point draws its question at once (V5.9 rule) */
+  const pickerHead = ev.target.closest('[data-picker-head]');
+  if (pickerHead) {
+    const picker = pickerHead.closest('.practice-picker');
+    const open = picker.classList.toggle('open');
+    pickerHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const pickerItem = ev.target.closest('[data-picker-value]');
+  if (pickerItem) {
+    const v = pickerItem.dataset.pickerValue;
+    if (v === enP.drill) {
+      const picker = pickerItem.closest('.practice-picker');
+      picker.classList.remove('open');
+      picker.querySelector('[data-picker-head]')
+        .setAttribute('aria-expanded', 'false');
+      return;
+    }
+    enP.drill = v;
+    enP.drillSeen = [];
+    enPSwitchRefresh();
+    return;
+  }
   const src = ev.target.closest('[data-enp-source]');
   if (src) {
     if (enP.source !== src.dataset.enpSource) {
       enP.source = src.dataset.enpSource;
+      enP.drill = ''; /* 来源/范围 switch leaves 专练 mode */
       enP.justSwitched = { kind: 'source', value: enP.source };
       enPSwitchRefresh();
     }
@@ -2342,6 +2892,7 @@ function onEnPracticeClick(ev) {
     if (v !== cur) {
       if (enP.source === 'bank') enP.bankScope = v;
       else enP.aiScope = v;
+      enP.drill = '';
       enP.justSwitched = { kind: 'scope', value: v };
       enPSwitchRefresh();
     }
@@ -2358,16 +2909,37 @@ function onEnPracticeClick(ev) {
   }
   const pick = ev.target.closest('[data-enp-pick]');
   if (pick && !pick.disabled) { enPPick(pick.dataset.enpPick); return; }
-  const wrongHead = ev.target.closest('[data-enp-wrong-head]');
-  if (wrongHead) {
-    const book = wrongHead.closest('.wrong-book');
-    const open = book.classList.toggle('open');
-    wrongHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const redoPick = ev.target.closest('[data-enp-redo-pick]');
+  if (redoPick && !redoPick.disabled) { enPRedoPick(redoPick.dataset.enpRedoPick); return; }
+  const redoAct = ev.target.closest('[data-enp-redo-act]');
+  if (redoAct && enP.redo) {
+    const a = redoAct.dataset.enpRedoAct;
+    const r = enP.redo;
+    if (a === 'back') { enP.redo = null; render(); }
+    else if (a === 'reveal') enPRedoReveal();
+    else if (a === 'self-ok') enPRedoSelfGrade(true);
+    else if (a === 'self-no') enPRedoSelfGrade(false);
+    else if (a === 'hint') {
+      enPRequestHint(r, enPRedoHintCtx(r), () => enP.redo === r);
+    }
     return;
   }
-  const wrongToggle = ev.target.closest('[data-enp-wrong-toggle]');
-  if (wrongToggle) {
-    const item = wrongToggle.closest('.wrong-item');
+  const wrongRedo = ev.target.closest('[data-enp-wrong-redo]');
+  if (wrongRedo) {
+    const w = enPStats.wrong.find(x => x.id === wrongRedo.dataset.enpWrongRedo);
+    if (w) enPStartRedo(w);
+    return;
+  }
+  const bookHead = ev.target.closest('[data-enp-wrong-head],[data-enp-fav-head]');
+  if (bookHead) {
+    const book = bookHead.closest('.wrong-book');
+    const open = book.classList.toggle('open');
+    bookHead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  const itemToggle = ev.target.closest('[data-enp-wrong-toggle],[data-enp-fav-toggle]');
+  if (itemToggle) {
+    const item = itemToggle.closest('.wrong-item');
     const detail = item.querySelector('.wrong-detail');
     detail.hidden = !detail.hidden;
     item.classList.toggle('open', !detail.hidden);
@@ -2381,6 +2953,14 @@ function onEnPracticeClick(ev) {
     render();
     return;
   }
+  const favRemove = ev.target.closest('[data-enp-fav-remove]');
+  if (favRemove) {
+    enPStats.favorites = enPStats.favorites.filter(f => f.id !== favRemove.dataset.enpFavRemove);
+    if (enP.favId === favRemove.dataset.enpFavRemove) enP.favId = null;
+    saveEnPStats();
+    render();
+    return;
+  }
   const act = ev.target.closest('[data-enp-act]');
   if (!act) return;
   const a = act.dataset.enpAct;
@@ -2389,7 +2969,12 @@ function onEnPracticeClick(ev) {
   else if (a === 'reveal') enPRevealTranslation();
   else if (a === 'self-ok') enPSelfGrade(true);
   else if (a === 'self-no') enPSelfGrade(false);
-  else if (a === 'back') { enP.reviewId = null; render(); }
+  else if (a === 'fav') enPToggleFavCurrent();
+  else if (a === 'hint') {
+    const unit = enP.unit, idx = enP.idx;
+    enPRequestHint(enP, enPHintCtx(), () => enP.unit === unit && enP.idx === idx);
+  }
+  else if (a === 'back') { enP.reviewId = null; enP.favId = null; render(); }
   else if (a === 'settings') openAISettings(false);
 }
 
