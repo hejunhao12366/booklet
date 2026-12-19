@@ -113,12 +113,13 @@ a{color:inherit; text-decoration:none;}
   transition:background .12s ease-out, color .12s ease-out;
 }
 .subj-btn.on{background:#3a3a42; color:#fff;}
-/* english mode: math-only chrome （打印 / skill / 练一练左栏） stays hidden */
+/* english mode: math-only chrome （打印 / skill） stays hidden;
+   #practiceSide is shared — math and english 练一练 both use it,
+   shown only under body.mode-practice (V5.6) */
 body.subject-english .side-actions,
 body.subject-english .top-actions,
 body.subject-english #skillPanel,
-body.subject-english #skillPanelM,
-body.subject-english #practiceSide{display:none !important;}
+body.subject-english #skillPanelM{display:none !important;}
 
 /* ---------- section mode switch （题型卡 | 公式定理） ---------- */
 .mode-switch{
@@ -134,6 +135,9 @@ body.subject-english #practiceSide{display:none !important;}
   color:var(--muted); transition:background .12s ease-out, color .12s ease-out;
 }
 .mode-btn.on{background:var(--accent); color:#fff;}
+/* english has four boards （解题方法/语法公式/写作套路/练一练）: slightly
+   smaller labels so all four stay on one line in the narrow sidebar */
+body.subject-english .mode-btn{font-size:13px; padding:7px 0;}
 /* print / skill / selection controls belong to card mode only */
 body.mode-formulas .side-actions,
 body.mode-formulas .top-actions{display:none;}
@@ -713,6 +717,19 @@ button.exam-opt:disabled{cursor:default;}
 .judge-banner.ok{color:#36b98a; background:rgba(54,185,138,.10); border:1px solid rgba(54,185,138,.45);}
 .judge-banner.no{color:#ff8589; background:rgba(229,72,77,.10); border:1px solid rgba(229,72,77,.5);}
 .judge-banner.pending{color:#e8b34b; background:rgba(232,179,75,.08); border:1px solid rgba(232,179,75,.4);}
+/* english 练一练 (V5.6): passage + cloze blank chips; no scratch pad */
+.en-passage{font-size:16.5px; line-height:1.95; overflow-wrap:break-word;}
+.en-passage p{margin:0 0 8px;}
+.en-passage p:last-child{margin-bottom:0;}
+.en-blankchip{
+  display:inline-block; min-width:38px; text-align:center; padding:0 4px;
+  border-bottom:2px solid #55555f; color:var(--muted); font-size:13.5px;
+  font-weight:700; line-height:1.5; vertical-align:baseline;
+}
+.en-blankchip.on{border-bottom-color:var(--accent); color:#ff8589;}
+.en-qstem{font-size:17px; line-height:1.9; margin-top:14px; overflow-wrap:break-word;}
+.en-qstem:first-child{margin-top:0;}
+.en-reference{margin-top:16px; border-top:1px solid var(--border); padding-top:14px;}
 .hint-list{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
 .hint-item{
   display:flex; gap:10px; align-items:baseline; padding:10px 13px;
