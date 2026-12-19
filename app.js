@@ -232,8 +232,12 @@ const $ = (s, r) => (r || document).querySelector(s);
    V5.7 左栏板块切换器重排（junhao 平板截图：英语四段挤成一团）：
    左栏英语四段改两行两列等宽（每格约 108px），数学三段一行
    加宽间距；上下切换器统一 gap/内边距/圆角，选中态加粗；
-   手机四段一行本就宽裕不变。纯样式，功能内容不动 */
-const APP_VERSION = 'V5.7';
+   手机四段一行本就宽裕不变。纯样式，功能内容不动,
+   V5.8 英语切换器改方案 A（junhao 选定，V5.7 两行两列仍嫌丑）：
+   标签缩短为方法/语法/写作/练一练，一行四段等宽，撤销 2×2
+   grid，保留 V5.7 间距/圆角/选中加粗；板块内全称标题不变，
+   数学三段不变，手机同理一行四段短标签 */
+const APP_VERSION = 'V5.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -2478,10 +2482,13 @@ const MATH_BOARDS = [
   { mode: 'formulas', label: '公式定理' },
   { mode: 'practice', label: '练一练' },
 ];
+/* switch labels are short （方法/语法/写作/练一练， V5.8 junhao 方案 A)
+   so four segments sit roomy in one row even in the 228px sidebar;
+   board full names stay in EN_BOARD_LABEL / detail titles */
 const EN_BOARDS = [
-  { mode: 'methods', label: '解题方法' },
-  { mode: 'grammar', label: '语法公式' },
-  { mode: 'writing', label: '写作套路' },
+  { mode: 'methods', label: '方法' },
+  { mode: 'grammar', label: '语法' },
+  { mode: 'writing', label: '写作' },
   { mode: 'practice', label: '练一练' },
 ];
 function syncModeSwitch() {
