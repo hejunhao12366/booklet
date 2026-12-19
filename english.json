@@ -789,6 +789,785 @@
       "title": "长难句分析法"
     }
   ],
+  "practice": [
+    {
+      "id": "p1",
+      "type": "grammar",
+      "group": "介词高频搭配",
+      "difficulty": "基础",
+      "stem": "The success of the project depends ___ the support of the local people.",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "with"
+      ],
+      "answer": "C",
+      "explanation": "考点：介词固定搭配 depend on\n为什么对：depend on 表示「依靠、取决于」，是固定搭配。\n为什么错：depend 不能接 in / at / with。\n套路：动词+介词搭配整体记，depend on、rely on 一组背。"
+    },
+    {
+      "id": "p2",
+      "type": "grammar",
+      "group": "介词高频搭配",
+      "difficulty": "基础",
+      "stem": "His carelessness resulted ___ a serious accident on the road.",
+      "options": [
+        "from",
+        "of",
+        "in",
+        "to"
+      ],
+      "answer": "C",
+      "explanation": "考点：result in 与 result from\n为什么对：result in 表示「导致（结果）」，事故是结果。\n为什么错：result from 表示「由……引起」，后面接原因，方向反了。\n套路：in 向内收结果，from 向外找原因。"
+    },
+    {
+      "id": "p3",
+      "type": "grammar",
+      "group": "动词短语固定搭配",
+      "difficulty": "基础",
+      "stem": "When making the plan, we must take the cost ___ account.",
+      "options": [
+        "for",
+        "with",
+        "into",
+        "under"
+      ],
+      "answer": "C",
+      "explanation": "考点：固定短语 take into account\n为什么对：take sth into account 表示「把……考虑在内」。\n为什么错：其他介词都不能构成这个短语。\n套路：take into account = take into consideration，完形高频。"
+    },
+    {
+      "id": "p4",
+      "type": "grammar",
+      "group": "介词 + doing",
+      "difficulty": "基础",
+      "stem": "I am looking forward ___ you again next month.",
+      "options": [
+        "to seeing",
+        "to see",
+        "see",
+        "seeing"
+      ],
+      "answer": "A",
+      "explanation": "考点：介词 + doing 固定结构\n为什么对：look forward to 中的 to 是介词，后面接动名词 seeing。\n为什么错：to see 把 to 当不定式标志，是最常见的坑。\n套路：look forward to / be used to / pay attention to，to 后都加 doing。"
+    },
+    {
+      "id": "p5",
+      "type": "grammar",
+      "group": "主谓一致",
+      "difficulty": "基础",
+      "stem": "Each of the students ___ a dictionary in the classroom.",
+      "options": [
+        "have",
+        "are having",
+        "has",
+        "were having"
+      ],
+      "answer": "C",
+      "explanation": "考点：主谓一致 each of\n为什么对：each of + 复数名词，谓语用单数 has。\n为什么错：have / are / were 都是复数形式，被 students 带偏了。\n套路：找核心主语 each，of 后面的复数不决定谓语。"
+    },
+    {
+      "id": "p6",
+      "type": "grammar",
+      "group": "主谓一致",
+      "difficulty": "中档",
+      "stem": "Neither the teacher nor the students ___ in the lab now.",
+      "options": [
+        "is",
+        "was",
+        "be",
+        "are"
+      ],
+      "answer": "D",
+      "explanation": "考点：主谓一致就近原则\n为什么对：neither...nor 连接主语，谓语跟最近的 students 一致，用 are。\n为什么错：is / was 跟 teacher 一致，但就近原则看后一个。\n套路：neither...nor、either...or、not only...but also 都就近。"
+    },
+    {
+      "id": "p7",
+      "type": "grammar",
+      "group": "时态与语态",
+      "difficulty": "基础",
+      "stem": "He has lived in this city ___ he graduated from college.",
+      "options": [
+        "since",
+        "for",
+        "when",
+        "before"
+      ],
+      "answer": "A",
+      "explanation": "考点：现在完成时 + since\n为什么对：since + 过去时间点/从句，表示「自从……以来」，配现在完成时。\n为什么错：for 后面接一段时间，如 for ten years。\n套路：since 接点，for 接段。"
+    },
+    {
+      "id": "p8",
+      "type": "grammar",
+      "group": "时态与语态",
+      "difficulty": "中档",
+      "stem": "By the time we arrived at the station, the train ___ already.",
+      "options": [
+        "had left",
+        "left",
+        "has left",
+        "leaves"
+      ],
+      "answer": "A",
+      "explanation": "考点：过去完成时\n为什么对：火车离开发生在「我们到达」之前，过去的过去用 had left。\n为什么错：left 只是一般过去，has left 是现在完成，都对不上时间层次。\n套路：by the time + 过去时，主句常用过去完成时。"
+    },
+    {
+      "id": "p9",
+      "type": "grammar",
+      "group": "被动语态",
+      "difficulty": "基础",
+      "stem": "The old bridge needs ___ before the rainy season comes.",
+      "options": [
+        "repair",
+        "to repair",
+        "repairing",
+        "repaired"
+      ],
+      "answer": "C",
+      "explanation": "考点：need doing 表被动\n为什么对：need / want / require + doing 表示「需要被……」，桥需要被修。\n为什么错：to repair 表示桥主动去修，逻辑不通。\n套路：物作主语 + need doing = need to be done。"
+    },
+    {
+      "id": "p10",
+      "type": "grammar",
+      "group": "情态动词表推测",
+      "difficulty": "中档",
+      "stem": "The ground is wet. It ___ have rained last night.",
+      "options": [
+        "can",
+        "must",
+        "should",
+        "would"
+      ],
+      "answer": "B",
+      "explanation": "考点：情态动词表推测 must have done\n为什么对：地面湿是证据，must have rained 表示「昨晚一定下过雨」，肯定推测。\n为什么错：can 不用于肯定推测；should have done 是「本该做却没做」。\n套路：肯定推测 must，否定推测 can't，可能推测 may。"
+    },
+    {
+      "id": "p11",
+      "type": "grammar",
+      "group": "定语从句",
+      "difficulty": "中档",
+      "stem": "He passed the exam, ___ made his parents very happy.",
+      "options": [
+        "that",
+        "what",
+        "it",
+        "which"
+      ],
+      "answer": "D",
+      "explanation": "考点：which 指代整句话\n为什么对：which 引导非限定性定语从句，指代前面整件事。\n为什么错：that 不能引导非限定性定语从句；what / it 不能这样连接。\n套路：逗号后指代整句用 which，这是完形和阅读都高频的点。"
+    },
+    {
+      "id": "p12",
+      "type": "grammar",
+      "group": "定语从句",
+      "difficulty": "基础",
+      "stem": "This is the factory ___ my father worked twenty years ago.",
+      "options": [
+        "which",
+        "where",
+        "that",
+        "what"
+      ],
+      "answer": "B",
+      "explanation": "考点：关系副词 where\n为什么对：先行词 factory 是地点，从句缺地点状语，用 where。\n为什么错：which / that 在从句里要作主语或宾语，这里 worked 不缺宾语。\n套路：先看从句缺什么成分：缺状语用 where / when / why。"
+    },
+    {
+      "id": "p13",
+      "type": "grammar",
+      "group": "名词性从句",
+      "difficulty": "基础",
+      "stem": "___ he said at the meeting surprised everyone present.",
+      "options": [
+        "That",
+        "Which",
+        "What",
+        "Whether"
+      ],
+      "answer": "C",
+      "explanation": "考点：主语从句 what\n为什么对：what 在从句里作 said 的宾语，同时引导主语从句，「他说的话」。\n为什么错：that 引导主语从句时从句成分要完整，这里 said 缺宾语。\n套路：从句缺成分用 what，成分完整用 that。"
+    },
+    {
+      "id": "p14",
+      "type": "grammar",
+      "group": "状语从句",
+      "difficulty": "基础",
+      "stem": "You will fail the exam ___ you work harder from now on.",
+      "options": [
+        "if",
+        "because",
+        "so that",
+        "unless"
+      ],
+      "answer": "D",
+      "explanation": "考点：条件状语从句 unless\n为什么对：unless = if not，「除非更努力，否则不及格」，逻辑通顺。\n为什么错：if 表示「如果更努力就不及格」，逻辑反了。\n套路：unless 自带否定，后面用肯定形式。"
+    },
+    {
+      "id": "p15",
+      "type": "grammar",
+      "group": "状语从句",
+      "difficulty": "基础",
+      "stem": "___ he is very busy, he still helps his classmates with their homework.",
+      "options": [
+        "Because",
+        "Although",
+        "Unless",
+        "So that"
+      ],
+      "answer": "B",
+      "explanation": "考点：让步状语从句 although\n为什么对：忙却还帮忙是让步关系，用 although。\n为什么错：because 表原因，unless 表条件，so that 表目的，都对不上。\n注意：although 和 but 不能同时出现。"
+    },
+    {
+      "id": "p16",
+      "type": "grammar",
+      "group": "虚拟语气",
+      "difficulty": "中档",
+      "stem": "If I ___ you, I would accept the offer without hesitation.",
+      "options": [
+        "am",
+        "were",
+        "was",
+        "be"
+      ],
+      "answer": "B",
+      "explanation": "考点：虚拟语气 if 条件句\n为什么对：与现在事实相反，be 动词一律用 were。\n为什么错：am / was 是真实语气；be 是原形，不能单独作谓语。\n套路：If I were you 是固定说法，背下来。"
+    },
+    {
+      "id": "p17",
+      "type": "grammar",
+      "group": "虚拟语气",
+      "difficulty": "中档",
+      "stem": "The doctor suggested that he ___ in bed for a few days.",
+      "options": [
+        "stays",
+        "stayed",
+        "will stay",
+        "stay"
+      ],
+      "answer": "D",
+      "explanation": "考点：should 型虚拟语气\n为什么对：suggest 表示建议时，宾语从句用 (should) + 动词原形 stay。\n为什么错：stays / stayed / will stay 都不是虚拟形式。\n套路：suggest / demand / require / insist（坚持要求）后从句用 should + 原形，should 可省。"
+    },
+    {
+      "id": "p18",
+      "type": "grammar",
+      "group": "非谓语动词",
+      "difficulty": "中档",
+      "stem": "___ from the top of the hill, the city looks very beautiful.",
+      "options": [
+        "Seeing",
+        "To see",
+        "See",
+        "Seen"
+      ],
+      "answer": "D",
+      "explanation": "考点：过去分词作状语\n为什么对：城市是「被看」，与 see 是被动关系，用 Seen。\n为什么错：Seeing 表示城市主动看，逻辑主语对不上。\n套路：分词作状语先判主动被动：主动 doing，被动 done。"
+    },
+    {
+      "id": "p19",
+      "type": "grammar",
+      "group": "非谓语动词",
+      "difficulty": "基础",
+      "stem": "The teacher made the students ___ the text aloud in class.",
+      "options": [
+        "read",
+        "to read",
+        "reading",
+        "reads"
+      ],
+      "answer": "A",
+      "explanation": "考点：宾语补足语 make sb do\n为什么对：make / let / have + 宾语 + 动词原形作宾补。\n为什么错：to read 多了 to；reading / reads 形式不对。\n套路：使役动词 make、let、have 后面不加 to，变被动时才加。"
+    },
+    {
+      "id": "p20",
+      "type": "grammar",
+      "group": "非谓语动词",
+      "difficulty": "基础",
+      "stem": "The book ___ by a young writer sells well among students.",
+      "options": [
+        "written",
+        "writing",
+        "writes",
+        "to write"
+      ],
+      "answer": "A",
+      "explanation": "考点：过去分词作定语\n为什么对：书是「被写」的，written by... 作后置定语表被动。\n为什么错：writing 表示书主动写，逻辑不通。\n套路：名词 + done + by 是被动定语的标志结构。"
+    },
+    {
+      "id": "p21",
+      "type": "grammar",
+      "group": "比较结构",
+      "difficulty": "基础",
+      "stem": "The harder you work, ___ progress you will make.",
+      "options": [
+        "the greater",
+        "the great",
+        "greater",
+        "the greatest"
+      ],
+      "answer": "A",
+      "explanation": "考点：the more...the more 结构\n为什么对：the + 比较级，the + 比较级，表示「越……越……」。\n为什么错：the great 不是比较级；greater 前缺 the；最高级不对。\n套路：两边都要 the + 比较级，成对出现。"
+    },
+    {
+      "id": "p22",
+      "type": "grammar",
+      "group": "倍数与增减表达",
+      "difficulty": "中档",
+      "stem": "This room is twice ___ that one in size.",
+      "options": [
+        "as large as",
+        "larger as",
+        "as larger as",
+        "so large than"
+      ],
+      "answer": "A",
+      "explanation": "考点：倍数表达 twice as...as\n为什么对：倍数 + as + 形容词原级 + as 是固定结构。\n为什么错：as 中间只能用原级，不能用 larger。\n套路：图表作文写倍数就用 twice / three times as...as。"
+    },
+    {
+      "id": "p23",
+      "type": "grammar",
+      "group": "倒装句",
+      "difficulty": "中档",
+      "stem": "Only then ___ how serious the problem was.",
+      "options": [
+        "he realized",
+        "he did realize",
+        "realized he",
+        "did he realize"
+      ],
+      "answer": "D",
+      "explanation": "考点：部分倒装 only + 状语\n为什么对：Only + 状语放句首，主句部分倒装：did he realize。\n为什么错：he realized 没倒装；realized he 是完全倒装，不适用。\n套路：only / never / hardly 放句首，后面助动词提前。"
+    },
+    {
+      "id": "p24",
+      "type": "grammar",
+      "group": "强调句",
+      "difficulty": "基础",
+      "stem": "It was in the library ___ I met my old friend yesterday.",
+      "options": [
+        "which",
+        "where",
+        "when",
+        "that"
+      ],
+      "answer": "D",
+      "explanation": "考点：强调句 it is/was...that\n为什么对：It was + 被强调成分 + that + 其余部分，强调地点状语。\n为什么错：where / when 容易误选，但强调句固定用 that。\n套路：去掉 It was...that 句子仍完整，就是强调句。"
+    },
+    {
+      "id": "p25",
+      "type": "grammar",
+      "group": "it 形式主语",
+      "difficulty": "基础",
+      "stem": "It is important ___ students to form good study habits.",
+      "options": [
+        "of",
+        "with",
+        "to",
+        "for"
+      ],
+      "answer": "D",
+      "explanation": "考点：it 形式主语 for sb to do\n为什么对：It is + 形容词 + for sb + to do，for 引出动作执行者。\n为什么错：of 用于形容词表人品性时（kind of you），important 不属于这类。\n套路：表事情性质用 for，表人的品性用 of。"
+    },
+    {
+      "id": "p26",
+      "type": "grammar",
+      "group": "there be 句型",
+      "difficulty": "基础",
+      "stem": "There ___ a pen and two books on the desk.",
+      "options": [
+        "are",
+        "is",
+        "have",
+        "has"
+      ],
+      "answer": "B",
+      "explanation": "考点：there be 就近一致\n为什么对：there be 谓语跟最近的名词 a pen 一致，用 is。\n为什么错：are 被后面的 two books 带偏；have / has 不能用于 there be 句型。\n套路：there be 看第一个名词的单复数。"
+    },
+    {
+      "id": "p27",
+      "type": "grammar",
+      "group": "否定转移",
+      "difficulty": "中档",
+      "stem": "I don't think he ___ come to the party tonight.",
+      "options": [
+        "won't",
+        "will",
+        "would not",
+        "isn't"
+      ],
+      "answer": "B",
+      "explanation": "考点：否定转移\n为什么对：I don't think 后面从句用肯定形式，否定已经转移到主句。\n为什么错：won't / would not 造成双重否定，意思反了。\n套路：I don't think / believe / suppose + 肯定从句。"
+    },
+    {
+      "id": "p28",
+      "type": "grammar",
+      "group": "限定词辨析",
+      "difficulty": "基础",
+      "stem": "There are ___ students in the classroom; almost everyone has gone home.",
+      "options": [
+        "a few",
+        "a little",
+        "few",
+        "little"
+      ],
+      "answer": "C",
+      "explanation": "考点：few 与 a few\n为什么对：几乎都走了，剩下「几乎没有」，用 few 带否定意味。\n为什么错：a few 是「有一些」肯定意味，与后半句矛盾；little 修饰不可数名词。\n套路：有 a 是肯定（还有一点），没 a 是否定（几乎没有）。"
+    },
+    {
+      "id": "p29",
+      "type": "grammar",
+      "group": "限定词辨析",
+      "difficulty": "基础",
+      "stem": "___ student in the class has to hand in the homework today.",
+      "options": [
+        "All",
+        "Each",
+        "Both",
+        "Many"
+      ],
+      "answer": "B",
+      "explanation": "考点：each / every 限定词\n为什么对：each + 单数名词 + 单数谓语 has，结构完整。\n为什么错：All / Both / Many 后面要接复数名词。\n套路：each、every 后面永远单数名词 + 单数谓语。"
+    },
+    {
+      "id": "p30",
+      "type": "grammar",
+      "group": "冠词",
+      "difficulty": "基础",
+      "stem": "He is ___ tallest boy in our class.",
+      "options": [
+        "a",
+        "an",
+        "/",
+        "the"
+      ],
+      "answer": "D",
+      "explanation": "考点：冠词 the + 最高级\n为什么对：形容词最高级前必须加 the。\n为什么错：a / an 用于泛指；不加冠词是错的。\n套路：最高级、序数词、独一无二的事物前用 the。"
+    },
+    {
+      "id": "p31",
+      "type": "grammar",
+      "group": "代词指代",
+      "difficulty": "中档",
+      "stem": "The weather in Kunming is cooler than ___ in Wuhan in summer.",
+      "options": [
+        "that",
+        "it",
+        "one",
+        "this"
+      ],
+      "answer": "A",
+      "explanation": "考点：代词 that 替代不可数名词\n为什么对：that 替代前面提到的 the weather，避免重复。\n为什么错：it 指同一事物；one 替代可数名词单数；this 不用于比较替代。\n套路：比较句中替代不可数名词用 that，替代可数复数用 those。"
+    },
+    {
+      "id": "p32",
+      "type": "grammar",
+      "group": "连接词与逻辑关系",
+      "difficulty": "基础",
+      "stem": "He worked very hard. ___, he passed the exam with high marks.",
+      "options": [
+        "However",
+        "Therefore",
+        "Instead",
+        "Otherwise"
+      ],
+      "answer": "B",
+      "explanation": "考点：连接词逻辑关系\n为什么对：努力是原因，通过是结果，用 Therefore 表因此。\n为什么错：However 表转折，Instead 表代替，Otherwise 表否则，都对不上因果。\n套路：完形先判前后句逻辑：因果、转折、递进、举例。"
+    },
+    {
+      "id": "p33",
+      "type": "grammar",
+      "group": "并列连词搭配",
+      "difficulty": "基础",
+      "stem": "Not only the students but also the teacher ___ interested in the film.",
+      "options": [
+        "are",
+        "were",
+        "be",
+        "is"
+      ],
+      "answer": "D",
+      "explanation": "考点：not only...but also 就近一致\n为什么对：谓语跟最近的主语 the teacher 一致，用 is。\n为什么错：are / were 被 students 带偏。\n套路：not only...but also、neither...nor 都看后一个主语。"
+    },
+    {
+      "id": "p34",
+      "type": "grammar",
+      "group": "构词法与词性转换",
+      "difficulty": "基础",
+      "stem": "His ___ to study abroad surprised all his friends.",
+      "options": [
+        "decide",
+        "decisive",
+        "decision",
+        "decided"
+      ],
+      "answer": "C",
+      "explanation": "考点：构词法词性判断\n为什么对：His 后面需要名词作主语，decision 是 decide 的名词形式。\n为什么错：decide 是动词，decisive 是形容词，decided 是过去式。\n套路：完形先看空缺位置需要什么词性，再选词形。"
+    },
+    {
+      "id": "p35",
+      "type": "grammar",
+      "group": "as 的多重用法",
+      "difficulty": "中档",
+      "stem": "He is such a kind man ___ everyone likes to work with him.",
+      "options": [
+        "as",
+        "which",
+        "that",
+        "who"
+      ],
+      "answer": "C",
+      "explanation": "考点：such...that 与 such...as\n为什么对：从句成分完整（him 作宾语），是结果状语从句，用 that。\n为什么错：such...as 中 as 在从句里要作主语或宾语，这里不缺成分。\n套路：从句缺成分用 as，成分完整表结果用 that。"
+    },
+    {
+      "id": "p36",
+      "type": "grammar",
+      "group": "系动词与感官动词",
+      "difficulty": "基础",
+      "stem": "The soup tastes ___; you must have put too much salt in it.",
+      "options": [
+        "salty",
+        "salt",
+        "saltily",
+        "salted"
+      ],
+      "answer": "A",
+      "explanation": "考点：感官动词 + 形容词\n为什么对：taste 是系动词，后面接形容词 salty 作表语。\n为什么错：salt 是名词，saltily 是副词，都不能作表语。\n套路：look / sound / feel / taste / smell + 形容词，不加副词。"
+    },
+    {
+      "id": "p37",
+      "type": "grammar",
+      "group": "do 强调与代替",
+      "difficulty": "中档",
+      "stem": "— I enjoy reading English novels. — ___ do I.",
+      "options": [
+        "So",
+        "Neither",
+        "Nor",
+        "Either"
+      ],
+      "answer": "A",
+      "explanation": "考点：so do I 倒装代替\n为什么对：前句肯定，So + 助动词 + 主语表示「我也一样」。\n为什么错：Neither / Nor 用于否定句；Either 不能这样开头。\n套路：肯定用 So do I，否定用 Neither do I。"
+    },
+    {
+      "id": "p38",
+      "type": "grammar",
+      "group": "宾语补足语",
+      "difficulty": "基础",
+      "stem": "I find ___ difficult to learn English grammar well.",
+      "options": [
+        "that",
+        "it",
+        "this",
+        "what"
+      ],
+      "answer": "B",
+      "explanation": "考点：find it + adj + to do\n为什么对：it 作形式宾语，真正的宾语是后面的 to learn...。\n为什么错：that / this / what 不能作形式宾语。\n套路：find / think / make + it + 形容词 + to do 是固定结构。"
+    },
+    {
+      "id": "p39",
+      "type": "grammar",
+      "group": "独立主格结构",
+      "difficulty": "中档",
+      "stem": "Weather ___, we will go for a picnic tomorrow.",
+      "options": [
+        "permits",
+        "permitted",
+        "permitting",
+        "to permit"
+      ],
+      "answer": "C",
+      "explanation": "考点：独立主格结构\n为什么对：Weather permitting 是独立主格，相当于 If weather permits。\n为什么错：permits 是谓语动词，会造成一句话两个谓语。\n套路：名词 + doing/done 作状语，就是独立主格。"
+    },
+    {
+      "id": "p40",
+      "type": "grammar",
+      "group": "省略与反意疑问句",
+      "difficulty": "中档",
+      "stem": "He seldom comes to school late, ___?",
+      "options": [
+        "doesn't he",
+        "does he",
+        "is he",
+        "isn't he"
+      ],
+      "answer": "B",
+      "explanation": "考点：反意疑问句 + 否定词\n为什么对：seldom 含否定意味，前否后肯，用 does he。\n为什么错：doesn't he 前后都否定；is 与 comes 动词不一致。\n套路：seldom / hardly / never 等否定词出现，反意疑问用肯定。"
+    },
+    {
+      "id": "c1",
+      "type": "cloze",
+      "group": "完形填空 · 逻辑与搭配",
+      "difficulty": "基础",
+      "stem": "Many students find it hard to keep a good study habit. The main reason is that they often set goals that are too big. (1) ___, a student may plan to read a whole book in one day, and soon give up. A better way is to start small. If you read only ten pages a day, you will finish the book in a month. What matters is not how much you do at one time, (2) ___ whether you can keep doing it every day. Besides, it is helpful to study at the same time and in the same place. Your brain will get used (3) ___ the routine, and starting will become easier. Finally, do not be too hard on yourself when you miss a day. Just pick it up again the next day, and your habit will (4) ___ stronger over time. Small steps, taken daily, can lead (5) ___ great changes in the end.",
+      "questions": [
+        {
+          "options": [
+            "For example",
+            "However",
+            "Therefore",
+            "Instead"
+          ],
+          "answer": "A",
+          "explanation": "考点：完形逻辑关系词\n为什么对：后面举了「一天读完一本书」的例子，用 For example。\n为什么错：However 表转折，Therefore 表结果，Instead 表代替，都不是举例。\n套路：先看前后句关系，再选连接词。"
+        },
+        {
+          "options": [
+            "and",
+            "or",
+            "so",
+            "but"
+          ],
+          "answer": "D",
+          "explanation": "考点：not...but 结构\n为什么对：not how much..., but whether... 表示「不是……而是……」。\n为什么错：and / or / so 都不能与 not 构成这个固定结构。\n套路：not A but B 是完形固定搭配，看到 not 先想 but。"
+        },
+        {
+          "options": [
+            "with",
+            "for",
+            "at",
+            "to"
+          ],
+          "answer": "D",
+          "explanation": "考点：固定搭配 get used to\n为什么对：get used to 表示「习惯于」，to 是介词，后接名词 the routine。\n为什么错：get used with / for / at 都不是固定搭配。\n注意：used to do 是「过去常常」，和 be/get used to doing 不同。"
+        },
+        {
+          "options": [
+            "grows",
+            "growing",
+            "grow",
+            "grown"
+          ],
+          "answer": "C",
+          "explanation": "考点：情态动词 + 动词原形\n为什么对：will 后面接动词原形 grow。\n为什么错：grows / growing / grown 都不能跟在 will 后面。\n套路：will / can / must 等情态动词后永远原形。"
+        },
+        {
+          "options": [
+            "in",
+            "to",
+            "on",
+            "at"
+          ],
+          "answer": "B",
+          "explanation": "考点：固定搭配 lead to\n为什么对：lead to 表示「导致、通向」，后面接结果 great changes。\n为什么错：lead in / on / at 都不表示这个意思。\n套路：lead to、result in、contribute to 都表「导致」。"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "cloze",
+      "group": "完形填空 · 逻辑与搭配",
+      "difficulty": "中档",
+      "stem": "Online learning has become popular among college students in recent years. It allows learners to study at their own pace, (1) ___ they are at home or on the bus. However, it also brings some problems. Without a teacher watching, some students find it difficult to stay focused. They may open a video lesson but end up (2) ___ games instead. To solve this problem, experts suggest setting a clear timetable and treating online classes (3) ___ real ones. Another useful method is to study with a partner. When you know someone is waiting for you, you are less likely to give up halfway. In fact, technology itself is neither good nor bad. What really matters is (4) ___ we use it. If we use it wisely, online learning can be (5) ___ effective as classroom learning, or even better.",
+      "questions": [
+        {
+          "options": [
+            "whether",
+            "unless",
+            "although",
+            "because"
+          ],
+          "answer": "A",
+          "explanation": "考点：whether...or 结构\n为什么对：whether...or... 表示「无论……还是……」，后面正好有 or。\n为什么错：unless 表条件，although 表让步，because 表原因，都不能配 or。\n套路：看到 or，先想 whether...or。"
+        },
+        {
+          "options": [
+            "playing",
+            "play",
+            "played",
+            "to play"
+          ],
+          "answer": "A",
+          "explanation": "考点：end up doing\n为什么对：end up 后接动名词，表示「最终却在做……」。\n为什么错：end up to do 不是固定用法。\n套路：end up doing、finish doing、avoid doing 都接 doing。"
+        },
+        {
+          "options": [
+            "like",
+            "for",
+            "as",
+            "with"
+          ],
+          "answer": "C",
+          "explanation": "考点：treat...as 搭配\n为什么对：treat A as B 表示「把 A 当作 B」。\n为什么错：treat like / for / with 都不构成这个意思。\n套路：treat as、regard as、consider as 一组记。"
+        },
+        {
+          "options": [
+            "what",
+            "how",
+            "which",
+            "where"
+          ],
+          "answer": "B",
+          "explanation": "考点：名词性从句 how\n为什么对：从句缺方式状语，「我们如何使用它」，用 how。\n为什么错：what 在从句里要作主语或宾语，这里 use 已有宾语 it。\n套路：先看从句缺什么成分，再选连接词。"
+        },
+        {
+          "options": [
+            "so",
+            "more",
+            "as",
+            "most"
+          ],
+          "answer": "C",
+          "explanation": "考点：as...as 比较结构\n为什么对：as effective as 表示「和……一样有效」，中间用原级。\n为什么错：more / most 不能和后面的 as 搭配。\n套路：as + 原级 + as，否定句可用 so...as。"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "cloze",
+      "group": "完形填空 · 逻辑与搭配",
+      "difficulty": "中档",
+      "stem": "Green spaces play an important role in city life. Parks and gardens not only make a city more beautiful, but also provide places (1) ___ people can relax and exercise. Studies show that people who live near green spaces are generally healthier than (2) ___ who live far away. Trees can also clean the air and reduce noise, (3) ___ makes the whole neighbourhood more comfortable. However, building and keeping such spaces is not easy. Land in big cities is expensive, and some parks are (4) ___ used because they are poorly designed. To make full use of green spaces, city planners should listen to local people and design parks according to their real needs. Only in this way can green spaces truly (5) ___ the people who live around them.",
+      "questions": [
+        {
+          "options": [
+            "where",
+            "which",
+            "what",
+            "when"
+          ],
+          "answer": "A",
+          "explanation": "考点：定语从句关系副词 where\n为什么对：先行词 places 是地点，从句缺地点状语，用 where。\n为什么错：which / what 在从句里要作主语或宾语，这里 relax 不缺宾语。\n套路：先行词是地点且从句不缺主宾，用 where。"
+        },
+        {
+          "options": [
+            "that",
+            "ones",
+            "them",
+            "those"
+          ],
+          "answer": "D",
+          "explanation": "考点：代词 those 替代复数名词\n为什么对：those 替代前面提到的 people，避免重复。\n为什么错：that 替代不可数或单数；ones 前面通常要加限定词。\n套路：比较句中替代复数名词用 those。"
+        },
+        {
+          "options": [
+            "that",
+            "what",
+            "which",
+            "it"
+          ],
+          "answer": "C",
+          "explanation": "考点：which 指代整句话\n为什么对：which 引导非限定性定语从句，指代前面整件事。\n为什么错：that 不能引导非限定性定语从句。\n套路：逗号后指代整句，闭眼选 which。"
+        },
+        {
+          "options": [
+            "hard",
+            "hardly",
+            "nearly",
+            "mostly"
+          ],
+          "answer": "B",
+          "explanation": "考点：副词辨析 hardly / hard\n为什么对：hardly used 表示「几乎不被使用」，与后面设计差的原因吻合。\n为什么错：hard 作副词是「努力地」，nearly 是「几乎（要）」，mostly 是「主要地」。\n套路：hardly = almost not，hard = 努力，完形常考。"
+        },
+        {
+          "options": [
+            "serves",
+            "serve",
+            "serving",
+            "served"
+          ],
+          "answer": "B",
+          "explanation": "考点：情态动词 + 动词原形\n为什么对：can 后面接动词原形 serve；Only in this way 句首引起部分倒装，can 提前。\n为什么错：serves / serving / served 都不能跟在 can 后面。\n套路：Only + 状语放句首，主句倒装，情态动词后原形。"
+        }
+      ]
+    }
+  ],
   "version": "1.0.0",
   "writing": [
     {
