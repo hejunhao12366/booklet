@@ -216,8 +216,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    V5.4 每日自检（2026-12-19）：数据/线上/渲染走查无 bug；英语
    每日优化 3 条高频（推断题转折后方向+评价词定态度+例题三、
    连接词正文补转折/因果/递进等分组标题+although 与 but 不
-   同现、图表开头补对比句+饼图折线图用词区分），条数不变 */
-const APP_VERSION = 'V5.4';
+   同现、图表开头补对比句+饼图折线图用词区分），条数不变,
+   V5.5 修滚动穿透复发（junhao 平板实测：英语解题方法左滑右也滑）：
+   根因是右栏走文档滚动、左栏仅内容溢出时才是滚动容器，英语左栏
+   条目少不满屏时滑动穿透到文档带动右栏（数学章卡多溢出故不显）；
+   平板分栏改 #app 定高 100dvh、左右栏各自 overflow-y:auto +
+   overscroll-behavior:contain，六板块共用容器一并隔离，手机单列
+   与打印页文档滚动不受影响 */
+const APP_VERSION = 'V5.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
