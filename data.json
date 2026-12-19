@@ -1443,6 +1443,90 @@
       "source": "每日小技巧第 43 期 · 2026-12-18",
       "template": "题型总述：求两类不同函数乘积的积分 $\\int u\\,dv=uv-\\int v\\,du$，如 $\\int x e^x dx$、$\\int x\\ln x\\,dx$、$\\int e^x\\sin x\\,dx$（第四章·不定积分，选择/填空/大题高频）。",
       "title": "分部积分法（反对幂三指选 u）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：第一换元是「认出内层导数往里凑」，第二换元反过来——主动设 $x=\\varphi(t)$（或令根式 $=t$），用代换把带根号的被积函数变成不带根号的（有理函数或三角函数），积完再把 $t$ 换回 $x$。根号在，公式表就套不上；代换的唯一目的就是去根号。",
+      "example": "例：求 $\\int\\dfrac{dx}{1+\\sqrt{x}}$（$x>0$）。\n第一步，认型：根号里是一次式 $\\sqrt{x}$，令 $t=\\sqrt{x}$。\n第二步，反解并求 $dx$：$x=t^2$，$dx=2t\\,dt$。\n第三步，代入化有理函数：$\\int\\dfrac{2t}{1+t}dt=2\\int\\left(1-\\dfrac{1}{1+t}\\right)dt=2t-2\\ln|1+t|+C$。\n第四步，换回 $x$：$t=\\sqrt{x}$，得 $2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)+C$。\n答案：$2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)+C$。\n自检：套路：令根式本身等于 $t$，$x$ 和 $dx$ 一起换掉，根号当场消失；求导验算 $\\left(2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)\\right)'=\\dfrac{1}{\\sqrt{x}}-\\dfrac{1}{\\sqrt{x}\\big(1+\\sqrt{x}\\big)}=\\dfrac{1}{1+\\sqrt{x}}$ ✓。\n【例题二 · $\\sqrt{a^2-x^2}$ 型，令 $x=\\sin t$】\n例：求 $\\int\\sqrt{1-x^2}\\,dx$（$-1<x<1$）。\n第一步，认型：$\\sqrt{1-x^2}$ 是 $\\sqrt{a^2-x^2}$ 型（$a=1$），令 $x=\\sin t$，$t\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$。\n第二步，换根式与 $dx$：$\\sqrt{1-x^2}=\\cos t$（此区间 $\\cos t>0$），$dx=\\cos t\\,dt$。\n第三步，积三角函数：$\\int\\cos^2 t\\,dt=\\int\\dfrac{1+\\cos 2t}{2}dt=\\dfrac{t}{2}+\\dfrac{\\sin 2t}{4}+C$。\n第四步，换回 $x$：$t=\\arcsin x$，$\\sin 2t=2\\sin t\\cos t=2x\\sqrt{1-x^2}$，得 $\\dfrac{1}{2}\\arcsin x+\\dfrac{1}{2}x\\sqrt{1-x^2}+C$。\n答案：$\\dfrac{1}{2}\\arcsin x+\\dfrac{1}{2}x\\sqrt{1-x^2}+C$。\n自检：注意：$\\sin 2t$ 换回时用倍角公式拆成 $2\\sin t\\cos t$，再逐个换——$\\sin t=x$、$\\cos t=\\sqrt{1-x^2}$，画三角形读最稳；求导验算结果为 $\\sqrt{1-x^2}$ ✓。\n【例题三 · $\\sqrt{x^2+a^2}$ 型，令 $x=\\tan t$】\n例：求 $\\int\\dfrac{dx}{\\sqrt{x^2+1}}$。\n第一步，认型：$\\sqrt{x^2+1}$ 是 $\\sqrt{x^2+a^2}$ 型（$a=1$），令 $x=\\tan t$，$t\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$。\n第二步，换根式与 $dx$：$\\sqrt{x^2+1}=\\sqrt{\\tan^2 t+1}=\\sec t$（此区间 $\\sec t>0$），$dx=\\sec^2 t\\,dt$。\n第三步，约分后积：$\\int\\dfrac{\\sec^2 t}{\\sec t}dt=\\int\\sec t\\,dt=\\ln|\\sec t+\\tan t|+C$。\n第四步，换回 $x$：$\\tan t=x$，$\\sec t=\\sqrt{1+\\tan^2 t}=\\sqrt{x^2+1}$，得 $\\ln\\big(x+\\sqrt{x^2+1}\\big)+C$。\n答案：$\\ln\\big(x+\\sqrt{x^2+1}\\big)+C$。\n自检：套路：$\\int\\sec t\\,dt=\\ln|\\sec t+\\tan t|+C$ 是要背的公式，这道题的答案形式 $\\ln\\big(x+\\sqrt{x^2+1}\\big)$ 也常直接当公式用；求导验算 $\\left(\\ln\\big(x+\\sqrt{x^2+1}\\big)\\right)'=\\dfrac{1+\\dfrac{x}{\\sqrt{x^2+1}}}{x+\\sqrt{x^2+1}}=\\dfrac{1}{\\sqrt{x^2+1}}$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{1+\\sqrt{x}}$（$x>0$）。\n第一步，认型：根号里是一次式 $\\sqrt{x}$，令 $t=\\sqrt{x}$。\n第二步，反解并求 $dx$：$x=t^2$，$dx=2t\\,dt$。\n第三步，代入化有理函数：$\\int\\dfrac{2t}{1+t}dt=2\\int\\left(1-\\dfrac{1}{1+t}\\right)dt=2t-2\\ln|1+t|+C$。\n第四步，换回 $x$：$t=\\sqrt{x}$，得 $2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)+C$。\n答案：$2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)+C$。\n自检：套路：令根式本身等于 $t$，$x$ 和 $dx$ 一起换掉，根号当场消失；求导验算 $\\left(2\\sqrt{x}-2\\ln\\big(1+\\sqrt{x}\\big)\\right)'=\\dfrac{1}{\\sqrt{x}}-\\dfrac{1}{\\sqrt{x}\\big(1+\\sqrt{x}\\big)}=\\dfrac{1}{1+\\sqrt{x}}$ ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int\\sqrt{1-x^2}\\,dx$（$-1<x<1$）。\n第一步，认型：$\\sqrt{1-x^2}$ 是 $\\sqrt{a^2-x^2}$ 型（$a=1$），令 $x=\\sin t$，$t\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$。\n第二步，换根式与 $dx$：$\\sqrt{1-x^2}=\\cos t$（此区间 $\\cos t>0$），$dx=\\cos t\\,dt$。\n第三步，积三角函数：$\\int\\cos^2 t\\,dt=\\int\\dfrac{1+\\cos 2t}{2}dt=\\dfrac{t}{2}+\\dfrac{\\sin 2t}{4}+C$。\n第四步，换回 $x$：$t=\\arcsin x$，$\\sin 2t=2\\sin t\\cos t=2x\\sqrt{1-x^2}$，得 $\\dfrac{1}{2}\\arcsin x+\\dfrac{1}{2}x\\sqrt{1-x^2}+C$。\n答案：$\\dfrac{1}{2}\\arcsin x+\\dfrac{1}{2}x\\sqrt{1-x^2}+C$。\n自检：注意：$\\sin 2t$ 换回时用倍角公式拆成 $2\\sin t\\cos t$，再逐个换——$\\sin t=x$、$\\cos t=\\sqrt{1-x^2}$，画三角形读最稳；求导验算结果为 $\\sqrt{1-x^2}$ ✓。",
+          "title": "$\\sqrt{a^2-x^2}$ 型，令 $x=\\sin t$"
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{\\sqrt{x^2+1}}$。\n第一步，认型：$\\sqrt{x^2+1}$ 是 $\\sqrt{x^2+a^2}$ 型（$a=1$），令 $x=\\tan t$，$t\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$。\n第二步，换根式与 $dx$：$\\sqrt{x^2+1}=\\sqrt{\\tan^2 t+1}=\\sec t$（此区间 $\\sec t>0$），$dx=\\sec^2 t\\,dt$。\n第三步，约分后积：$\\int\\dfrac{\\sec^2 t}{\\sec t}dt=\\int\\sec t\\,dt=\\ln|\\sec t+\\tan t|+C$。\n第四步，换回 $x$：$\\tan t=x$，$\\sec t=\\sqrt{1+\\tan^2 t}=\\sqrt{x^2+1}$，得 $\\ln\\big(x+\\sqrt{x^2+1}\\big)+C$。\n答案：$\\ln\\big(x+\\sqrt{x^2+1}\\big)+C$。\n自检：套路：$\\int\\sec t\\,dt=\\ln|\\sec t+\\tan t|+C$ 是要背的公式，这道题的答案形式 $\\ln\\big(x+\\sqrt{x^2+1}\\big)$ 也常直接当公式用；求导验算 $\\left(\\ln\\big(x+\\sqrt{x^2+1}\\big)\\right)'=\\dfrac{1+\\dfrac{x}{\\sqrt{x^2+1}}}{x+\\sqrt{x^2+1}}=\\dfrac{1}{\\sqrt{x^2+1}}$ ✓。",
+          "title": "$\\sqrt{x^2+a^2}$ 型，令 $x=\\tan t$"
+        }
+      ],
+      "features": "题干特征：被积函数带根号且凑微分无从下手——$\\sqrt{ax+b}$ 单独出现（分母或分子里）、$\\sqrt{a^2-x^2}$、$\\sqrt{x^2+a^2}$、$\\sqrt{x^2-a^2}$ 这类二次根式；根号里是 $x$ 的一次式或二次式。",
+      "methods": "方法 1（✅ 首选，推荐）：按根式形状选代换\n1. 根号里是一次式 $\\sqrt{ax+b}$：直接令 $t=\\sqrt{ax+b}$，反解 $x$ 并求 $dx$，化成有理函数积分\n2. $\\sqrt{a^2-x^2}$：令 $x=a\\sin t$（$t\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]$），根式化成 $a\\cos t$，$dx=a\\cos t\\,dt$\n3. $\\sqrt{x^2+a^2}$：令 $x=a\\tan t$（$t\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)$），根式化成 $a\\sec t$，$dx=a\\sec^2 t\\,dt$\n4. $\\sqrt{x^2-a^2}$：令 $x=a\\sec t$，根式化成 $a|\\tan t|$（按 $x$ 的符号取正负）\n5. 积完必须把 $t$ 换回 $x$：画直角三角形读 $\\sin t$、$\\cos t$、$\\tan t$ 与 $x$ 的关系，最后加 $C$\n方法 2（备选）：能凑微分先凑微分——如 $\\int\\dfrac{x}{\\sqrt{1+x^2}}dx$ 内层导数 $2x$ 在场，第一换元一步到位，不必动用三角代换。先看导数在不在场，不在场再第二换元。",
+      "mnemonic": "根号去不掉就换元：一次根式令 t 等于根式，$\\sqrt{a^2-x^2}$ 用 sin、$\\sqrt{x^2+a^2}$ 用 tan，积完换回 x。",
+      "pitfalls": "只换根式不换 $dx$（$dx$ 必须同步变成含 $t$ 的式子）；积完忘了把 $t$ 换回 $x$，答案里还留着 $t$；三角代换不限定 $t$ 的范围，开方时 $\\sqrt{a^2\\cos^2 t}$ 的正负号弄错；能凑微分的题也硬上三角代换，绕远路还容易错。",
+      "preconditions": "代换必须单调可逆（三角代换要限定 $t$ 的范围，保证根式开方取正值，如 $x=a\\sin t$ 时 $\\sqrt{a^2-x^2}=a\\cos t\\ge 0$）；$dx$ 必须同步换成含 $t$ 的式子，一处都不能留 $x$；积完换回 $x$ 才能写答案。",
+      "sortOrder": 53,
+      "source": "每日小技巧第 44 期 · 2026-12-19",
+      "template": "题型总述：求含根式的积分，如 $\\int R(x,\\sqrt{ax+b})\\,dx$、$\\int\\sqrt{a^2-x^2}\\,dx$、$\\int\\dfrac{dx}{\\sqrt{x^2+a^2}}$，凑微分凑不出来时用第二换元法：令根式等于新变量（或令 $x$ 为三角函数），把根号彻底去掉再积。",
+      "title": "第二换元法（根式代换去根号）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：部分分式是把「一个难分式」拆成「几个简单分式的和」的恒等变形——拆完每一项无非 $\\dfrac{A}{x-a}$（积出对数）或 $\\dfrac{Ax+B}{x^2+px+q}$（凑微分 + 反正切）两种基本型。拆分本身是解方程求待定系数，积分反而是最后顺手一步。",
+      "example": "例：求 $\\int\\dfrac{dx}{x^2-1}$。\n第一步，分母因式分解：$x^2-1=(x-1)(x+1)$，设 $\\dfrac{1}{x^2-1}=\\dfrac{A}{x-1}+\\dfrac{B}{x+1}$。\n第二步，求系数：通分得 $1=A(x+1)+B(x-1)$；令 $x=1$ 得 $A=\\dfrac{1}{2}$，令 $x=-1$ 得 $B=-\\dfrac{1}{2}$。\n第三步，逐项积分：$\\int\\dfrac{dx}{x^2-1}=\\dfrac{1}{2}\\int\\dfrac{dx}{x-1}-\\dfrac{1}{2}\\int\\dfrac{dx}{x+1}=\\dfrac{1}{2}\\ln|x-1|-\\dfrac{1}{2}\\ln|x+1|+C$。\n答案：$\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right|+C$。\n自检：套路：代特殊值求系数最快——令 $x$ 等于某个因式的根，其他项整项消失，只剩一个系数；求导验算 $\\left(\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right|\\right)'=\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)=\\dfrac{1}{x^2-1}$ ✓。\n【例题二 · 假分式，先做多项式除法】\n例：求 $\\int\\dfrac{x^2}{x+1}dx$。\n第一步，判型：分子次数 $2\\ge$ 分母次数 $1$，是假分式，先除法化真分式。\n第二步，多项式除法：$\\dfrac{x^2}{x+1}=x-1+\\dfrac{1}{x+1}$（验算：$(x-1)(x+1)+1=x^2$ ✓）。\n第三步，逐项积分：$\\int\\left(x-1+\\dfrac{1}{x+1}\\right)dx=\\dfrac{x^2}{2}-x+\\ln|x+1|+C$。\n答案：$\\dfrac{x^2}{2}-x+\\ln|x+1|+C$。\n自检：注意：假分式直接设部分分式是拆不开的——先除法这一步不能省；求导验算 $\\left(\\dfrac{x^2}{2}-x+\\ln|x+1|\\right)'=x-1+\\dfrac{1}{x+1}=\\dfrac{x^2}{x+1}$ ✓。\n【例题三 · 含不可约二次因式，分子写 Ax+B】\n例：求 $\\int\\dfrac{dx}{x(x^2+1)}$。\n第一步，设待定形式：分母 $=x\\cdot(x^2+1)$，$x^2+1$ 不可约，设 $\\dfrac{1}{x(x^2+1)}=\\dfrac{A}{x}+\\dfrac{Bx+C}{x^2+1}$。\n第二步，求系数：通分得 $1=A(x^2+1)+(Bx+C)x=(A+B)x^2+Cx+A$；比较系数：$A=1$、$C=0$、$A+B=0$ 得 $B=-1$。\n第三步，逐项积分：$\\int\\dfrac{dx}{x}-\\int\\dfrac{x}{x^2+1}dx=\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)+C$（第二项凑微分：$x\\,dx=\\dfrac{1}{2}d(x^2+1)$）。\n答案：$\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)+C$。\n自检：套路：二次因式对应的分子必须是一次式 $Bx+C$，只写常数会少一个待定系数、方程解不出来；求导验算 $\\left(\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)\\right)'=\\dfrac{1}{x}-\\dfrac{x}{x^2+1}=\\dfrac{1}{x(x^2+1)}$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{x^2-1}$。\n第一步，分母因式分解：$x^2-1=(x-1)(x+1)$，设 $\\dfrac{1}{x^2-1}=\\dfrac{A}{x-1}+\\dfrac{B}{x+1}$。\n第二步，求系数：通分得 $1=A(x+1)+B(x-1)$；令 $x=1$ 得 $A=\\dfrac{1}{2}$，令 $x=-1$ 得 $B=-\\dfrac{1}{2}$。\n第三步，逐项积分：$\\int\\dfrac{dx}{x^2-1}=\\dfrac{1}{2}\\int\\dfrac{dx}{x-1}-\\dfrac{1}{2}\\int\\dfrac{dx}{x+1}=\\dfrac{1}{2}\\ln|x-1|-\\dfrac{1}{2}\\ln|x+1|+C$。\n答案：$\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right|+C$。\n自检：套路：代特殊值求系数最快——令 $x$ 等于某个因式的根，其他项整项消失，只剩一个系数；求导验算 $\\left(\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right|\\right)'=\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)=\\dfrac{1}{x^2-1}$ ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{x^2}{x+1}dx$。\n第一步，判型：分子次数 $2\\ge$ 分母次数 $1$，是假分式，先除法化真分式。\n第二步，多项式除法：$\\dfrac{x^2}{x+1}=x-1+\\dfrac{1}{x+1}$（验算：$(x-1)(x+1)+1=x^2$ ✓）。\n第三步，逐项积分：$\\int\\left(x-1+\\dfrac{1}{x+1}\\right)dx=\\dfrac{x^2}{2}-x+\\ln|x+1|+C$。\n答案：$\\dfrac{x^2}{2}-x+\\ln|x+1|+C$。\n自检：注意：假分式直接设部分分式是拆不开的——先除法这一步不能省；求导验算 $\\left(\\dfrac{x^2}{2}-x+\\ln|x+1|\\right)'=x-1+\\dfrac{1}{x+1}=\\dfrac{x^2}{x+1}$ ✓。",
+          "title": "假分式，先做多项式除法"
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{x(x^2+1)}$。\n第一步，设待定形式：分母 $=x\\cdot(x^2+1)$，$x^2+1$ 不可约，设 $\\dfrac{1}{x(x^2+1)}=\\dfrac{A}{x}+\\dfrac{Bx+C}{x^2+1}$。\n第二步，求系数：通分得 $1=A(x^2+1)+(Bx+C)x=(A+B)x^2+Cx+A$；比较系数：$A=1$、$C=0$、$A+B=0$ 得 $B=-1$。\n第三步，逐项积分：$\\int\\dfrac{dx}{x}-\\int\\dfrac{x}{x^2+1}dx=\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)+C$（第二项凑微分：$x\\,dx=\\dfrac{1}{2}d(x^2+1)$）。\n答案：$\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)+C$。\n自检：套路：二次因式对应的分子必须是一次式 $Bx+C$，只写常数会少一个待定系数、方程解不出来；求导验算 $\\left(\\ln|x|-\\dfrac{1}{2}\\ln(x^2+1)\\right)'=\\dfrac{1}{x}-\\dfrac{x}{x^2+1}=\\dfrac{1}{x(x^2+1)}$ ✓。",
+          "title": "含不可约二次因式，分子写 Ax+B"
+        }
+      ],
+      "features": "题干特征：被积函数是多项式除以多项式，分母能因式分解（一次因式、不可约二次因式）；分子次数可能高于分母（假分式）。没有根号、没有三角指数，就是纯分式。",
+      "methods": "方法 1（✅ 首选，推荐）：部分分式四步\n1. 化真分式：分子次数 $\\ge$ 分母次数时先做多项式除法，拆成多项式 + 真分式\n2. 分母因式分解，按因式写待定形式：一次因式 $(x-a)$ 写 $\\dfrac{A}{x-a}$；重因式 $(x-a)^k$ 从一次幂写到 $k$ 次幂逐项都有；不可约二次因式 $(x^2+px+q)$ 写 $\\dfrac{Ax+B}{x^2+px+q}$\n3. 求待定系数：通分后比较分子系数列方程，或代入特殊值（如令 $x=a$）直接读系数，两种混用最快\n4. 逐项积分：$\\int\\dfrac{A}{x-a}dx=A\\ln|x-a|+C$；二次因式项先凑 $d(x^2+px+q)$ 拆成对数部分 + 常数部分（配方后积出反正切），最后合并只写一个 $C$\n方法 2（备选）：分母是两个一次因式之积时可用裂项速算，如 $\\dfrac{1}{x(x+1)}=\\dfrac{1}{x}-\\dfrac{1}{x+1}$，本质就是部分分式的快捷版，系数一眼能读时直接裂。",
+      "mnemonic": "先化真分式，分母分解到底；一次因式配常数、二次因式配 Ax+B，拆开逐项积。",
+      "pitfalls": "假分式没化真分式就硬拆；二次因式的分子只写常数（必须写 $Ax+B$）；重因式漏写中间幂次项；$\\ln|x-a|$ 丢绝对值；系数求错——拆完随手代一个特殊值验算恒等式成不成立。",
+      "preconditions": "必须是真分式才能拆（假分式先除法）；分母因式分解要分到底（实数范围内一次因式与不可约二次因式为止）；重因式每一幂次都要写一项，漏一项系数就解不出来。",
+      "sortOrder": 54,
+      "source": "每日小技巧第 45 期 · 2026-12-19",
+      "template": "题型总述：求有理函数积分 $\\int\\dfrac{P(x)}{Q(x)}dx$（$P$、$Q$ 都是多项式），如 $\\int\\dfrac{dx}{x^2-1}$、$\\int\\dfrac{dx}{x(x^2+1)}$：把分式拆成几个简单分式之和，每一项都能套基本公式。",
+      "title": "有理函数积分（部分分式拆分）"
+    },
+    {
+      "chapter": "第四章 不定积分",
+      "essence": "本质：万能代换是「兜底招」——$t=\\tan\\dfrac{x}{2}$ 一代，任何 $\\sin x$、$\\cos x$ 的有理式都变成 $t$ 的有理函数，问题转回上一张卡的部分分式。代价是计算量大，所以它是凑微分、恒等变形都不好使时的最后手段，不是首选。",
+      "example": "例：求 $\\int\\dfrac{dx}{1+\\sin x}$。\n第一步，判型：分母 $1+\\sin x$，凑微分无内层导数可用，走万能代换，令 $t=\\tan\\dfrac{x}{2}$。\n第二步，套三公式：$\\sin x=\\dfrac{2t}{1+t^2}$，$dx=\\dfrac{2\\,dt}{1+t^2}$；分母 $1+\\sin x=\\dfrac{(1+t)^2}{1+t^2}$。\n第三步，约分后积：$\\int\\dfrac{2\\,dt}{(1+t)^2}=-\\dfrac{2}{1+t}+C$。\n第四步，换回 $x$：$-\\dfrac{2}{1+\\tan\\dfrac{x}{2}}+C$。\n答案：$-\\dfrac{2}{1+\\tan\\dfrac{x}{2}}+C$。\n自检：套路：分母里的 $1+t^2$ 和 $dx$ 里的 $1+t^2$ 正好约掉，这是万能代换的标准长相；求导验算（用 $\\left(\\tan\\dfrac{x}{2}\\right)'=\\dfrac{1}{2}\\sec^2\\dfrac{x}{2}$ 与 $1+\\sin x=\\left(\\sin\\dfrac{x}{2}+\\cos\\dfrac{x}{2}\\right)^2$）结果为 $\\dfrac{1}{1+\\sin x}$ ✓。\n【例题二 · 分母含 cos x，化成反正切型】\n例：求 $\\int\\dfrac{dx}{2+\\cos x}$。\n第一步，判型：分母 $2+\\cos x$ 凑不出微分，走万能代换，令 $t=\\tan\\dfrac{x}{2}$。\n第二步，套三公式：$\\cos x=\\dfrac{1-t^2}{1+t^2}$，$dx=\\dfrac{2\\,dt}{1+t^2}$；分母 $2+\\cos x=\\dfrac{t^2+3}{1+t^2}$。\n第三步，约分后积：$\\int\\dfrac{2\\,dt}{t^2+3}=\\dfrac{2}{\\sqrt{3}}\\arctan\\dfrac{t}{\\sqrt{3}}+C$。\n第四步，换回 $x$：$\\dfrac{2}{\\sqrt{3}}\\arctan\\left(\\dfrac{1}{\\sqrt{3}}\\tan\\dfrac{x}{2}\\right)+C$。\n答案：$\\dfrac{2}{\\sqrt{3}}\\arctan\\left(\\dfrac{1}{\\sqrt{3}}\\tan\\dfrac{x}{2}\\right)+C$。\n自检：注意：$\\int\\dfrac{dt}{t^2+a^2}=\\dfrac{1}{a}\\arctan\\dfrac{t}{a}+C$，这里 $a=\\sqrt{3}$，系数 $\\dfrac{2}{\\sqrt{3}}$ 别丢；求导验算结果为 $\\dfrac{1}{2+\\cos x}$ ✓。\n【例题三 · 先凑微分，不用万能代换】\n例：求 $\\int\\dfrac{\\sin x}{1+\\cos x}dx$。\n第一步，先看凑微分：分母 $1+\\cos x$ 的导数是 $-\\sin x$，分子恰好有 $\\sin x$——内层导数在场，不用万能代换。\n第二步，凑微分：$\\sin x\\,dx=-d(\\cos x)=-d(1+\\cos x)$，原式 $=-\\int\\dfrac{d(1+\\cos x)}{1+\\cos x}$。\n第三步，套公式：$=-\\ln|1+\\cos x|+C$。\n答案：$-\\ln|1+\\cos x|+C$。\n自检：套路：万能代换是兜底不是首选——先花五秒看分子是不是分母的导数（差个负号也算），是就凑微分一步解决，硬上万能代换要多算半页；求导验算 $\\big(-\\ln|1+\\cos x|\\big)'=\\dfrac{\\sin x}{1+\\cos x}$ ✓。",
+      "examples": [
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{1+\\sin x}$。\n第一步，判型：分母 $1+\\sin x$，凑微分无内层导数可用，走万能代换，令 $t=\\tan\\dfrac{x}{2}$。\n第二步，套三公式：$\\sin x=\\dfrac{2t}{1+t^2}$，$dx=\\dfrac{2\\,dt}{1+t^2}$；分母 $1+\\sin x=\\dfrac{(1+t)^2}{1+t^2}$。\n第三步，约分后积：$\\int\\dfrac{2\\,dt}{(1+t)^2}=-\\dfrac{2}{1+t}+C$。\n第四步，换回 $x$：$-\\dfrac{2}{1+\\tan\\dfrac{x}{2}}+C$。\n答案：$-\\dfrac{2}{1+\\tan\\dfrac{x}{2}}+C$。\n自检：套路：分母里的 $1+t^2$ 和 $dx$ 里的 $1+t^2$ 正好约掉，这是万能代换的标准长相；求导验算（用 $\\left(\\tan\\dfrac{x}{2}\\right)'=\\dfrac{1}{2}\\sec^2\\dfrac{x}{2}$ 与 $1+\\sin x=\\left(\\sin\\dfrac{x}{2}+\\cos\\dfrac{x}{2}\\right)^2$）结果为 $\\dfrac{1}{1+\\sin x}$ ✓。",
+          "title": ""
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{dx}{2+\\cos x}$。\n第一步，判型：分母 $2+\\cos x$ 凑不出微分，走万能代换，令 $t=\\tan\\dfrac{x}{2}$。\n第二步，套三公式：$\\cos x=\\dfrac{1-t^2}{1+t^2}$，$dx=\\dfrac{2\\,dt}{1+t^2}$；分母 $2+\\cos x=\\dfrac{t^2+3}{1+t^2}$。\n第三步，约分后积：$\\int\\dfrac{2\\,dt}{t^2+3}=\\dfrac{2}{\\sqrt{3}}\\arctan\\dfrac{t}{\\sqrt{3}}+C$。\n第四步，换回 $x$：$\\dfrac{2}{\\sqrt{3}}\\arctan\\left(\\dfrac{1}{\\sqrt{3}}\\tan\\dfrac{x}{2}\\right)+C$。\n答案：$\\dfrac{2}{\\sqrt{3}}\\arctan\\left(\\dfrac{1}{\\sqrt{3}}\\tan\\dfrac{x}{2}\\right)+C$。\n自检：注意：$\\int\\dfrac{dt}{t^2+a^2}=\\dfrac{1}{a}\\arctan\\dfrac{t}{a}+C$，这里 $a=\\sqrt{3}$，系数 $\\dfrac{2}{\\sqrt{3}}$ 别丢；求导验算结果为 $\\dfrac{1}{2+\\cos x}$ ✓。",
+          "title": "分母含 cos x，化成反正切型"
+        },
+        {
+          "body": "例：求 $\\int\\dfrac{\\sin x}{1+\\cos x}dx$。\n第一步，先看凑微分：分母 $1+\\cos x$ 的导数是 $-\\sin x$，分子恰好有 $\\sin x$——内层导数在场，不用万能代换。\n第二步，凑微分：$\\sin x\\,dx=-d(\\cos x)=-d(1+\\cos x)$，原式 $=-\\int\\dfrac{d(1+\\cos x)}{1+\\cos x}$。\n第三步，套公式：$=-\\ln|1+\\cos x|+C$。\n答案：$-\\ln|1+\\cos x|+C$。\n自检：套路：万能代换是兜底不是首选——先花五秒看分子是不是分母的导数（差个负号也算），是就凑微分一步解决，硬上万能代换要多算半页；求导验算 $\\big(-\\ln|1+\\cos x|\\big)'=\\dfrac{\\sin x}{1+\\cos x}$ ✓。",
+          "title": "先凑微分，不用万能代换"
+        }
+      ],
+      "features": "题干特征：被积函数只由 $\\sin x$、$\\cos x$ 经加减乘除组成（分母含 $a+b\\sin x$、$a+b\\cos x$ 最典型），且凑微分认不出内层导数、三角恒等变形也化不简。",
+      "methods": "方法 1（✅ 首选，推荐）：先化简，实在不行再万能代换\n1. 先看凑微分：分子里有没有分母的导数（如 $\\int\\dfrac{\\sin x}{1+\\cos x}dx$，$\\sin x\\,dx=-d(\\cos x)$ 一步到位）\n2. 再看恒等变形：$1+\\cos x=2\\cos^2\\dfrac{x}{2}$、$1-\\sin x$ 配完全平方等，能化简先化简\n3. 都不好使才万能代换：令 $t=\\tan\\dfrac{x}{2}$，套三公式 $\\sin x=\\dfrac{2t}{1+t^2}$、$\\cos x=\\dfrac{1-t^2}{1+t^2}$、$dx=\\dfrac{2\\,dt}{1+t^2}$\n4. 化成 $t$ 的有理函数，按部分分式积完，把 $t=\\tan\\dfrac{x}{2}$ 换回，最后加 $C$\n方法 2（备选）：分母是 $a+b\\sin x+c\\cos x$ 型且系数特殊时，可先用辅助角公式合并成 $R\\sin(x+\\varphi)$ 再处理；合并后仍不好积就回到万能代换。",
+      "mnemonic": "三角有理式先凑微分，凑不出再令 t 等于 tan(x/2)：sin、cos、dx 三公式全换，变有理函数再拆。",
+      "pitfalls": "一上来就万能代换（能凑微分的题多算半页还容易错）；三公式记错，尤其 $dx=\\dfrac{2\\,dt}{1+t^2}$ 丢系数 $2$、$\\cos x$ 分子写成 $1+t^2$；积完忘了把 $t$ 换回 $\\tan\\dfrac{x}{2}$。",
+      "preconditions": "万能代换在 $x\\ne(2k+1)\\pi$ 的区间上成立（$\\tan\\dfrac{x}{2}$ 在 $x=\\pi$ 处无定义）；三公式必须背准，尤其 $dx=\\dfrac{2\\,dt}{1+t^2}$ 的系数 $2$ 最容易丢；积完换回 $\\tan\\dfrac{x}{2}$。",
+      "sortOrder": 55,
+      "source": "每日小技巧第 46 期 · 2026-12-19",
+      "template": "题型总述：求三角函数有理式积分 $\\int R(\\sin x,\\cos x)\\,dx$，如 $\\int\\dfrac{dx}{1+\\sin x}$、$\\int\\dfrac{dx}{2+\\cos x}$：令 $t=\\tan\\dfrac{x}{2}$，把 $\\sin x$、$\\cos x$、$dx$ 全部换成 $t$ 的有理式，再按部分分式积。",
+      "title": "三角函数有理式积分（万能代换 t = tan(x/2)）"
     }
   ],
   "formulas": [
@@ -2177,6 +2261,6 @@
       "title": "利用对称性简化二重积分"
     }
   ],
-  "generatedAt": "2026-12-19T15:37:43",
-  "skillVersion": "1.23.1"
+  "generatedAt": "2026-12-19T10:07:25",
+  "skillVersion": "1.24.0"
 }
