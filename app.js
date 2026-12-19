@@ -247,8 +247,15 @@ const $ = (s, r) => (r || document).querySelector(s);
    选项防漏答案）；收藏题目（星标+左栏/手机折叠收藏题，上限
    100）；错题重练（遮答案重答、做对移出/做错更新日期、超
    3 天标「该复习了」）；按语法点专练（42 点下拉带题库题数，
-   题库优先抽、抽完或无题时 AI 按该点出题） */
-const APP_VERSION = 'V6.0';
+   题库优先抽、抽完或无题时 AI 按该点出题）,
+   V6.1 英语统计激励（镜像数学 V3.1，数据仍隔离存 enPractice）：
+   薄弱点（题型/语法点各最低 3、练满 3 题才排行）；每日目标
+   （默认 5 可改 3/5/10、连续达标、做今日推荐按剩余量与薄弱点
+   抽题、题库优先 AI 补、本地日期跨天重置）；进度图表（近 14 天
+   量柱+正确率线、题型掌握度横条，每日记录自本批起记不回填）；
+   难度自适应（默认开、连对 3 升中档连错 2 降基础、手动优先到
+   下次判分，题库/AI/专练都生效） */
+const APP_VERSION = 'V6.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1940,11 +1947,82 @@ function enUnitFromAI(parsed, scope, difficulty) {
     })),
   };
 }
-/* grade one item into the english stats; a wrong answer files the
-   prebuilt entry into the 错题本 (newest last, capped) */
-function enApplyGrade(stats, entry, ok) {
+/* ---- V6.1 统计激励：薄弱点 / 每日目标 / 进度 / 自适应 (pure) ----
+   byKind （题型）/ byPoint （语法点）/ daily （日期→练/会）/
+   goalTarget/goalDone （每日目标）/ adaptive （开关+连对连错）
+   joined the enPractice save; pre-V6.1 saves load with them
+   defaulting empty — daily recording starts with this batch and
+   is never backfilled from the old totals. */
+/* drill units carry the grammar point's short title as their group
+   while bank units carry the bank group; fold both spellings of a
+   point into one byPoint key so its record never splits in two */
+const EN_POINT_ALIAS = {
+  '一般时态总表': '时态与语态', '进行时总表': '时态与语态',
+  '完成时总表': '时态与语态', '情态动词基本用法': '情态动词表推测',
+  '定语从句 · 关系代词': '定语从句',
+  '定语从句 · 关系副词与限定 / 非限定': '定语从句',
+  '状语从句 · 时间与条件': '状语从句',
+  '状语从句 · 让步 / 原因 / 目的 / 结果': '状语从句',
+  '虚拟语气 · if 条件句': '虚拟语气',
+  '虚拟语气 · should 型与 wish': '虚拟语气',
+  '不定式 to do': '非谓语动词', '动名词与现在分词 doing': '非谓语动词',
+  '过去分词 done': '非谓语动词',
+  'to do / doing / done 区别总表': '非谓语动词',
+  '介词 + doing 固定结构': '介词 + doing',
+  '倍数与增减表达（图表作文）': '倍数与增减表达',
+  '强调句 it is / was... that': '强调句',
+  'it 形式主语与形式宾语': 'it 形式主语',
+  '否定': '否定转移', '冠词 a / an / the 与零冠词': '冠词',
+  '动词短语固定搭配（完形高频）': '动词短语固定搭配',
+};
+/* the two points with no bank questions yet: a weak record there
+   can only be drilled by AI, so the recommend plan needs the id */
+const EN_POINT_ID_BY_KEY = {
+  '句子主干识别（长难句地基）': 'g37', '插入语与同位语识别': 'g38',
+};
+function enPointKey(group) {
+  const g = String(group || '').trim();
+  return EN_POINT_ALIAS[g] || g;
+}
+/* one graded item into every counter; meta = {kind, group, today}
+   (today is the caller's local date key — Asia/Shanghai device
+   day, never UTC). Only grammar items carry a 语法点： cloze blanks
+   test mixed points and AI grammar without a drill point has no
+   honest attribution, so neither is filed under a point. */
+function enRecordStats(stats, ok, meta) {
+  if (!stats.byKind) stats.byKind = {};
+  if (!stats.byPoint) stats.byPoint = {};
+  if (!stats.daily) stats.daily = {};
+  if (!Array.isArray(stats.goalDone)) stats.goalDone = [];
+  if (![3, 5, 10].includes(stats.goalTarget)) stats.goalTarget = 5;
   stats.total += 1;
   if (ok) stats.ok += 1;
+  const m = meta || {};
+  const bump = (map, key) => {
+    if (!key) return null;
+    const s = map[key] || (map[key] = { total: 0, ok: 0 });
+    s.total += 1;
+    if (ok) s.ok += 1;
+    return s;
+  };
+  if (m.kind && ENP_KIND_LABEL[m.kind]) bump(stats.byKind, m.kind);
+  if (m.kind === 'grammar') bump(stats.byPoint, enPointKey(m.group));
+  if (m.today) {
+    const d = bump(stats.daily, m.today);
+    if (d && d.total >= stats.goalTarget &&
+        !stats.goalDone.includes(m.today)) {
+      stats.goalDone.push(m.today);
+      if (stats.goalDone.length > 400) {
+        stats.goalDone = stats.goalDone.slice(-400);
+      }
+    }
+  }
+  return stats;
+}
+/* grade one item into the english stats; a wrong answer files the
+   prebuilt entry into the 错题本 (newest last, capped) */
+function enApplyGrade(stats, entry, ok, meta) {
+  enRecordStats(stats, ok, meta);
   if (!ok && entry) {
     stats.wrong.push(entry);
     while (stats.wrong.length > 100) stats.wrong.shift();
@@ -1994,10 +2072,9 @@ function enPointShortTitle(title) {
 /* 错题重练 grade: counts into the stats like a normal try; 做对
    removes the entry, 做错 keeps it and refreshes its date (never a
    duplicate) — the english twin of math recordGrade's wrongId path */
-function enApplyRedoGrade(stats, wrongId, ok, today) {
-  stats.total += 1;
+function enApplyRedoGrade(stats, wrongId, ok, today, meta) {
+  enRecordStats(stats, ok, Object.assign({}, meta, { today }));
   if (ok) {
-    stats.ok += 1;
     stats.wrong = stats.wrong.filter(w => w.id !== wrongId);
   } else {
     const w = stats.wrong.find(x => x.id === wrongId);
@@ -2024,6 +2101,97 @@ function enToggleFav(stats, entry) {
   stats.favorites.push(entry);
   while (stats.favorites.length > 100) stats.favorites.shift();
   return true;
+}
+/* ---- 今日推荐抽题计划 (V6.1, pure): fill `n` graded items
+   weighted toward the weak 题型/语法点. 题库优先 — grammar/cloze
+   come from the bank (never repeating a seen bank id while unseen
+   ones remain); AI only fills what the bank cannot serve: 阅读/
+   翻译 (no bank questions at all) and a weak point with no bank
+   questions. Without any weak data yet （练满 3 题才算） the plan
+   stays on bank grammar/cloze. A cloze passage counts its blanks
+   and a reading piece its 3 questions, so the last unit may run
+   past n — the session total follows the actual unit. ---- */
+function enWeakness(s) {
+  return s && s.total >= 3 ? 1 - s.ok / s.total : 0;
+}
+function enRecommendPlan(stats, bank, n, difficulty, hasKey, rng, seenIds) {
+  const rand = rng || Math.random;
+  const seen = new Set(seenIds || []);
+  const pickWeighted = (cands) => {
+    let sum = 0;
+    for (const c of cands) sum += c.w;
+    let r = rand() * sum;
+    for (const c of cands) { r -= c.w; if (r < 0) return c; }
+    return cands[cands.length - 1];
+  };
+  const byKind = (stats && stats.byKind) || {};
+  const byPoint = (stats && stats.byPoint) || {};
+  const hasWeak = ['grammar', 'cloze', 'reading', 'translation']
+    .some(k => byKind[k] && byKind[k].total >= 3) ||
+    Object.values(byPoint).some(s => s.total >= 3);
+  const bankOf = (type) => (bank || []).filter(it => it && it.type === type);
+  const diffFit = (it) => it.difficulty === difficulty ? 1.5 : 0.7;
+  const specs = [];
+  let size = 0;
+  while (size < n) {
+    const kinds = [];
+    if (bankOf('grammar').length || hasKey) {
+      kinds.push({ kind: 'grammar',
+        w: hasWeak ? 1 + 3 * enWeakness(byKind.grammar) : 3 });
+    }
+    if (bankOf('cloze').length || hasKey) {
+      kinds.push({ kind: 'cloze',
+        w: hasWeak ? 1 + 3 * enWeakness(byKind.cloze) : 2 });
+    }
+    if (hasKey && hasWeak) {
+      kinds.push({ kind: 'reading', w: 1 + 3 * enWeakness(byKind.reading) });
+      kinds.push({ kind: 'translation',
+        w: 1 + 3 * enWeakness(byKind.translation) });
+    }
+    if (!kinds.length) break;
+    const kind = pickWeighted(kinds).kind;
+    let spec = null;
+    if (kind === 'reading' || kind === 'translation') {
+      spec = { kind, source: 'ai', size: kind === 'reading' ? 3 : 1 };
+    } else {
+      let pool = bankOf(kind).filter(it => !seen.has(it.id));
+      if (!pool.length && hasKey) {
+        spec = { kind, source: 'ai', size: kind === 'cloze' ? 5 : 1 };
+      } else {
+        if (!pool.length) pool = bankOf(kind); /* no AI: cycle the bank */
+        const cands = pool.map(it => ({
+          it,
+          w: diffFit(it) * (kind === 'grammar'
+            ? 1 + 3 * enWeakness(byPoint[enPointKey(it.group)]) : 1),
+        }));
+        /* a weak point the bank cannot serve joins as an AI
+           candidate, weighted like a weak bank question */
+        if (kind === 'grammar' && hasKey) {
+          for (const key of Object.keys(EN_POINT_ID_BY_KEY)) {
+            const wk = enWeakness(byPoint[key]);
+            if (wk > 0) {
+              cands.push({ aiPoint: EN_POINT_ID_BY_KEY[key],
+                w: 1.5 * (1 + 3 * wk) });
+            }
+          }
+        }
+        const got = pickWeighted(cands);
+        if (got.aiPoint) {
+          spec = { kind: 'grammar', source: 'ai', pointId: got.aiPoint, size: 1 };
+        } else {
+          seen.add(got.it.id);
+          spec = {
+            kind, source: 'bank', bankId: got.it.id,
+            size: kind === 'cloze'
+              ? Math.max(1, (got.it.questions || []).length) : 1,
+          };
+        }
+      }
+    }
+    specs.push(spec);
+    size += spec.size;
+  }
+  return specs;
 }
 /* A bank 解析拆成提示 must never name the answer: the correct
    option's text is blanked out wherever it appears （考点 lines love
@@ -2119,9 +2287,16 @@ function buildEnHintPrompt(ctx, level, prevHints) {
 }
 /* ENP-PURE-END */
 const EN_PRACTICE_KEY = 'zhaozhao.enPractice.v1';
-/* favorites （收藏题， V6.0) joined the same save; pre-V6.0 saves
-   load with it defaulting empty, wrong entries keep their shape */
-const enPStats = { total: 0, ok: 0, wrong: [], favorites: [] };
+/* favorites （收藏题， V6.0) and the V6.1 统计激励 fields (byKind
+   题型 / byPoint 语法点 / daily 每日记录 / goalTarget+goalDone
+   每日目标 / adaptive 难度自适应） joined the same save; older
+   saves load with them defaulting empty, wrong/favorite entries
+   keep their shape, and daily is never backfilled */
+const enPStats = {
+  total: 0, ok: 0, wrong: [], favorites: [],
+  byKind: {}, byPoint: {}, daily: {}, goalTarget: 5, goalDone: [],
+  adaptive: { on: true, streak: 0 },
+};
 function loadEnPStats() {
   try {
     const raw = JSON.parse(localStorage.getItem(EN_PRACTICE_KEY) || 'null');
@@ -2135,6 +2310,24 @@ function loadEnPStats() {
     if (Array.isArray(raw.favorites)) {
       enPStats.favorites = raw.favorites.filter(w =>
         w && (typeof w.stem === 'string' || typeof w.passage === 'string'));
+    }
+    enPStats.byKind = loadCountMap(raw.byKind);
+    enPStats.byPoint = loadCountMap(raw.byPoint);
+    enPStats.daily = loadCountMap(raw.daily);
+    if ([3, 5, 10].includes(raw.goalTarget)) {
+      enPStats.goalTarget = raw.goalTarget;
+    }
+    if (Array.isArray(raw.goalDone)) {
+      enPStats.goalDone = raw.goalDone
+        .filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
+    }
+    if (raw.adaptive && typeof raw.adaptive === 'object') {
+      enPStats.adaptive.on = raw.adaptive.on !== false;
+      if (typeof raw.adaptive.streak === 'number' &&
+          isFinite(raw.adaptive.streak)) {
+        enPStats.adaptive.streak =
+          Math.max(-9, Math.min(9, Math.round(raw.adaptive.streak)));
+      }
     }
   } catch (e) { /* start clean */ }
 }
@@ -2157,6 +2350,9 @@ const enP = {
   redo: null,                // 错题重练 state (see enPStartRedo, V6.0)
   drill: '',                 // 按语法点专练 grammar id, '' = 不限 (V6.0)
   drillSeen: [],             // bank ids already drawn for this point
+  diffManual: false,         // manual difficulty pick pauses 自适应 (V6.1)
+  diffMsg: '',               // last adaptive switch notice (V6.1)
+  recommend: null,           // 今日推荐 session (see enPStartRecommend, V6.1)
   hints: [], hintLoading: false, hintError: '', // 分级提示 (V6.0)
   elapsedSec: 0, timerKey: '', lastBankId: '',
   gen: 0,                    // 出题代次：慢的 AI 响应不覆盖新选择 (V5.9)
@@ -2245,13 +2441,14 @@ function enPDrawDrill() {
   enP.unit = null;
   render();
 }
-async function enPRunAI(point) {
+async function enPRunAI(point, scopeOverride) {
   if (!aiCurrent().key) { openAISettings(true); return; }
   /* snapshot the selection + generation: if the user switches again
      while this request is in flight, its late reply must not land
      on top of the newer choice (V5.9) */
   const gen = ++enP.gen;
-  const scope = point ? 'grammar' : enP.aiScope, difficulty = enP.difficulty;
+  const scope = point ? 'grammar' : (scopeOverride || enP.aiScope),
+    difficulty = enP.difficulty;
   enP.status = 'loading';
   enP.error = '';
   enP.errorAct = '';
@@ -2305,6 +2502,220 @@ function enPSwitchRefresh() {
   enP.graded = null;
   render();
 }
+/* ---- V6.1: 判分记录 / 难度自适应 / 今日推荐 ---- */
+/* what one graded item files under: 题型 + 语法点 + 本地日期 */
+function enPGradeMeta() {
+  const u = enP.unit;
+  return { kind: u ? u.kind : '', group: u ? u.group : '', today: todayKey() };
+}
+/* 难度自适应 after a normal grade （题库/AI/专练都生效；错题重练
+   不触发，照数学）: 连对 3 升中档、连错 2 降基础，手动选难度
+   优先到下一次判分。Only the next draw uses the new difficulty —
+   the graded question on screen is never redrawn. */
+function enPAdaptiveAfterGrade(ok) {
+  const ad = enPStats.adaptive;
+  const r = adaptiveStep(ad.streak, ok, enP.difficulty, ad.on,
+    enP.diffManual);
+  ad.streak = r.streak;
+  enP.difficulty = r.difficulty;
+  enP.diffManual = r.manual;
+  enP.diffMsg = r.msg;
+  saveEnPStats();
+}
+function enPAdaptiveToggleHTML(justClass) {
+  const on = enPStats.adaptive.on;
+  return '<button class="pill-toggle' + (on ? ' on' : '') +
+    (justClass ? ' ' + justClass : '') +
+    '" data-enp-adaptive-toggle aria-pressed="' + (on ? 'true' : 'false') +
+    '" title="难度自适应：连对 3 题升中档，连错 2 题降基础">自适应</button>';
+}
+function enGoalTodayCount() {
+  const d = enPStats.daily[todayKey()];
+  return d ? d.total : 0;
+}
+/* 今日推荐 session (mirror of math 智能组卷/今日推荐）: a set of
+   the remaining goal count, drawn one unit at a time so each draw
+   re-plans on the freshest weakness/difficulty; answered through
+   the normal question area so 判分/提示/收藏/错题本 all apply */
+function enPStartRecommend(n) {
+  const left = n || Math.max(1, enPStats.goalTarget - enGoalTodayCount());
+  enP.recommend = {
+    total: left, done: 0, ok: 0, seen: [], results: [],
+    phase: 'doing', curSpec: null,
+  };
+  enP.drill = '';
+  enP.reviewId = null;
+  enP.favId = null;
+  enP.redo = null;
+  enPRecommendDraw();
+}
+function enPRecommendDraw(spec) {
+  const rec = enP.recommend;
+  if (!rec || rec.phase !== 'doing') return;
+  enP.diffMsg = '';
+  if (!spec) {
+    if (rec.done >= rec.total) {
+      rec.phase = 'done';
+      rec.curSpec = null;
+      enP.unit = null;
+      enP.status = 'idle';
+      render();
+      return;
+    }
+    const plan = enRecommendPlan(enPStats, enPracticeBank,
+      rec.total - rec.done, enP.difficulty, !!aiCurrent().key,
+      Math.random, rec.seen);
+    spec = plan[0] || null;
+    if (!spec) { /* nothing drawable (bank not loaded yet) */
+      enP.status = 'error';
+      enP.error = '题库加载中，请稍等再点做今日推荐。';
+      enP.errorAct = '';
+      render();
+      return;
+    }
+  }
+  rec.curSpec = spec;
+  if (spec.source === 'bank') {
+    enP.gen += 1;
+    const item = enPracticeBank.find(it => it.id === spec.bankId);
+    if (!item) { rec.curSpec = null; enPRecommendDraw(); return; }
+    if (!rec.seen.includes(item.id)) rec.seen.push(item.id);
+    enP.lastBankId = item.id;
+    const unit = enUnitFromBank(item);
+    /* a multi-item unit may run past the remaining count: the
+       session total follows the actual unit size */
+    if (rec.done + unit.items.length > rec.total) {
+      rec.total = rec.done + unit.items.length;
+    }
+    enPStartUnit(unit);
+    render();
+    return;
+  }
+  const point = spec.pointId
+    ? enBoards.grammar.find(g => g.id === spec.pointId) || null : null;
+  enPRunAI(point, spec.kind).then(() => {
+    /* AI unit size can differ from the planned size (reading 2-5) */
+    if (enP.recommend === rec && rec.phase === 'doing' &&
+        enP.status === 'problem' && enP.unit &&
+        rec.done + enP.unit.items.length > rec.total) {
+      rec.total = rec.done + enP.unit.items.length;
+      render();
+    }
+  });
+}
+function enPRecommendGrade(ok) {
+  const rec = enP.recommend;
+  if (!rec || rec.phase !== 'doing') return;
+  rec.done += 1;
+  if (ok) rec.ok += 1;
+  rec.results.push({ kind: enP.unit ? enP.unit.kind : '', ok });
+}
+function enPRecommendHeadHTML() {
+  const rec = enP.recommend;
+  return '<div class="practice-controls smart-head">' +
+    '<div class="smart-head-row"><span class="smart-title">今日推荐</span>' +
+    '<span class="smart-pos">已做 ' + rec.done + ' / ' + rec.total +
+    ' 题 · 已对 ' + rec.ok + '</span>' +
+    '<button class="link-btn" data-enp-act="rec-exit">退出</button></div>' +
+    '<div class="smart-progress"><span style="width:' +
+    Math.round(rec.done / rec.total * 100) + '%"></span></div></div>';
+}
+function enPRecommendDoneHTML() {
+  const rec = enP.recommend;
+  const byKind = {};
+  for (const r of rec.results) {
+    const s = byKind[r.kind] || (byKind[r.kind] = { total: 0, ok: 0 });
+    s.total += 1;
+    if (r.ok) s.ok += 1;
+  }
+  const miss = Object.keys(byKind)
+    .filter(k => byKind[k].ok < byKind[k].total)
+    .sort((a, b) => (byKind[b].total - byKind[b].ok) -
+      (byKind[a].total - byKind[a].ok));
+  let h = '<div class="quiz-box smart-done">' +
+    '<div class="smart-done-score">今日推荐完成：对 ' + rec.ok +
+    ' / ' + rec.results.length + ' 题</div>';
+  h += Object.keys(byKind).map(k =>
+    rateBarHTML(ENP_KIND_LABEL[k] || k, byKind[k].ok / byKind[k].total,
+      '对 ' + byKind[k].ok + '/' + byKind[k].total, false)).join('');
+  h += '<div class="smart-done-note">' +
+    (miss.length
+      ? '还要补：' + miss.map(k => esc(ENP_KIND_LABEL[k] || k) +
+          '（错 ' + (byKind[k].total - byKind[k].ok) + '）').join('、') +
+        '，错题已进错题本'
+      : '全对，状态很好') + '</div>';
+  h += '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-enp-act="rec-again">再来一套</button>' +
+    '<button class="btn btn-ghost" data-enp-act="rec-exit">返回</button></div></div>';
+  return h;
+}
+/* 每日目标 line under the practice title (both layouts, mirror
+   of math goalLineHTML with the english counters) */
+function enGoalLineHTML() {
+  const target = enPStats.goalTarget;
+  const done = enGoalTodayCount();
+  const streak = goalStreak(enPStats.goalDone, todayKey());
+  const streakText = streak ? ' · 连续达标 ' + streak + ' 天' : '';
+  if (done >= target) {
+    return '<div class="goal-line"><span>今日目标已完成 ✓（' + done + '/' +
+      target + '）' + streakText + '</span></div>';
+  }
+  return '<div class="goal-line"><span>今日目标 <b>' + done + '/' + target +
+    '</b>' + streakText + '</span>' +
+    (enP.recommend && enP.recommend.phase === 'doing' ? ''
+      : '<button class="btn btn-outline goal-go" data-enp-act="daily">' +
+        '做今日推荐（' + (target - done) + ' 题）</button>') + '</div>';
+}
+/* ---- 分析视图 (V6.1): 薄弱点 / 近 14 天 / 题型掌握度 ----
+   Same hand-drawn bars + SVG as math; shared by the tablet
+   sidebar and the phone fold block. */
+function enWeakBlockHTML() {
+  const kindWeak = weakRows(enPStats.byKind, 3);
+  const pointWeak = weakRows(enPStats.byPoint, 3);
+  let h = '<div class="analysis-title">薄弱点</div>';
+  if (!kindWeak.length && !pointWeak.length) {
+    return h + '<div class="side-wrong-empty">多练几道就能看出薄弱点了</div>';
+  }
+  const row = (r, label) => rateBarHTML(label, r.rate,
+    Math.round(r.rate * 100) + '% · 练' + r.total, false);
+  if (kindWeak.length) {
+    h += '<div class="analysis-sub">题型</div>' +
+      kindWeak.map(r => row(r, ENP_KIND_LABEL[r.name] || r.name)).join('');
+  }
+  if (pointWeak.length) {
+    h += '<div class="analysis-sub">语法点</div>' +
+      pointWeak.map(r => row(r, r.name)).join('');
+  }
+  return h;
+}
+function enMasteryBlockHTML() {
+  let h = '<div class="analysis-title">题型掌握度</div>';
+  for (const kind of ['cloze', 'grammar', 'reading', 'translation']) {
+    const s = enPStats.byKind[kind];
+    if (!s || !s.total) {
+      h += rateBarHTML(ENP_KIND_LABEL[kind], null, '未练', true);
+    } else {
+      h += rateBarHTML(ENP_KIND_LABEL[kind], s.ok / s.total,
+        Math.round(s.ok / s.total * 100) + '% · 练' + s.total, false);
+    }
+  }
+  return h;
+}
+function enAnalysisBlocksHTML() {
+  return enWeakBlockHTML() + trendBlockHTML(enPStats.daily) +
+    enMasteryBlockHTML();
+}
+/* phone: analysis in a fold block like 错题本 (hidden on tablet,
+   where the sidebar carries it) */
+function enPPhoneAnalysisHTML() {
+  return '<div class="wrong-book">' +
+    '<button class="wrong-book-head" data-enp-analysis-head aria-expanded="false">' +
+    '<span>薄弱点 · 进度</span>' +
+    '<span class="ch-picker-chev">▾</span></button>' +
+    '<div class="wrong-book-wrap"><div class="wrong-book-list analysis-list">' +
+    enAnalysisBlocksHTML() + '</div></div></div>';
+}
+
 /* one saved-question entry (错题本 and 收藏题 share the shape);
    blank/bankId/group joined in V6.0 for 重练高亮 and 收藏去重 —
    older entries simply lack them and still render */
@@ -2388,7 +2799,9 @@ function enPPick(letter) {
   enP.elapsedSec = timerStop();
   const ok = letter === it.answer;
   enP.graded = ok ? 'ok' : 'no';
-  enApplyGrade(enPStats, enPWrongEntry(ok), ok);
+  enApplyGrade(enPStats, enPWrongEntry(ok), ok, enPGradeMeta());
+  enPRecommendGrade(ok);
+  enPAdaptiveAfterGrade(ok);
   saveEnPStats();
   render();
 }
@@ -2401,7 +2814,9 @@ function enPRevealTranslation() {
 function enPSelfGrade(ok) {
   if (enP.graded || !enP.revealed) return;
   enP.graded = ok ? 'ok' : 'no';
-  enApplyGrade(enPStats, enPWrongEntry(ok), ok);
+  enApplyGrade(enPStats, enPWrongEntry(ok), ok, enPGradeMeta());
+  enPRecommendGrade(ok);
+  enPAdaptiveAfterGrade(ok);
   saveEnPStats();
   render();
 }
@@ -2420,6 +2835,11 @@ function enPNext() {
     render();
     return;
   }
+  if (enP.recommend && enP.recommend.phase === 'doing') {
+    enPRecommendDraw();
+    return;
+  }
+  enP.diffMsg = '';
   enPGo();
 }
 /* ---- 错题重练 (V6.0): re-answer a wrong entry with the answer
@@ -2447,7 +2867,10 @@ function enPStartRedo(w) {
 function enPRedoFinish(ok) {
   const r = enP.redo;
   r.graded = ok ? 'ok' : 'no';
-  enApplyRedoGrade(enPStats, r.wrongId, ok, todayKey());
+  /* redo counts into 题型/语法点/每日/目标 like a normal try,
+     but never triggers 难度自适应 or the 今日推荐 session */
+  enApplyRedoGrade(enPStats, r.wrongId, ok, todayKey(),
+    { kind: r.kind, group: r.group });
   saveEnPStats();
 }
 function enPRedoPick(letter) {
@@ -2498,7 +2921,11 @@ function enPUnitHTML() {
   const u = enP.unit, it = enPCurItem();
   if (!u || !it) return '';
   const last = enP.idx >= u.items.length - 1;
-  const nextLabel = last ? '下一题' : (u.kind === 'cloze' ? '下一空' : '下一小题');
+  const recDone = last && enP.recommend &&
+    enP.recommend.phase === 'doing' &&
+    enP.recommend.done >= enP.recommend.total;
+  const nextLabel = recDone ? '完成'
+    : last ? '下一题' : (u.kind === 'cloze' ? '下一空' : '下一小题');
   let tag = (u.source === 'bank' ? '题库' : 'AI') + ' · ' + ENP_KIND_LABEL[u.kind] +
     (u.group ? ' · ' + u.group : '') + ' · ' + u.difficulty;
   if (u.items.length > 1) {
@@ -2653,8 +3080,9 @@ function buildEnPracticeSide() {
   const rate = st.total ? Math.round(st.ok / st.total * 100) + '%' : '—';
   let h = '<div class="side-stats"><div class="side-sec-title">统计</div>' +
     '<div class="side-stats-main">已练 ' + st.total + ' 题 · 会了 ' + st.ok + ' 题</div>' +
-    '<div class="side-stats-rate">正确率 ' + rate + '</div></div>';
-  h += '<div class="side-wrong"><div class="side-sec-title">错题本（' +
+    '<div class="side-stats-rate">正确率 ' + rate + '</div>';
+  h += enAnalysisBlocksHTML();
+  h += '</div><div class="side-wrong"><div class="side-sec-title">错题本（' +
     st.wrong.length + '）</div>';
   if (!st.wrong.length) {
     h += '<div class="side-wrong-empty">还没有错题</div>';
@@ -2775,6 +3203,7 @@ function renderEnPractice() {
     (enPStats.total
       ? '已练 ' + enPStats.total + ' 题 · 会了 ' + enPStats.ok + ' 题'
       : '还没练过，抽一道试试') + '</div>';
+  h += enGoalLineHTML();
   const review = enP.reviewId
     ? enPStats.wrong.find(w => w.id === enP.reviewId) : null;
   if (enP.reviewId && !review) enP.reviewId = null;
@@ -2798,6 +3227,26 @@ function renderEnPractice() {
       '<span class="quiz-tag">★ ' + esc(favReview.tag || '') +
       (favReview.date ? ' · ' + esc(favReview.date) : '') + '</span></div>' +
       enPFavDetailHTML(favReview) + '</div>';
+  } else if (enP.recommend) {
+    if (enP.recommend.phase === 'done') {
+      h += enPRecommendDoneHTML();
+    } else {
+      h += enPRecommendHeadHTML();
+      if (enP.diffMsg) {
+        h += '<div class="diff-msg">' + esc(enP.diffMsg) + '</div>';
+      }
+      if (enP.status === 'loading') {
+        h += '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
+      } else if (enP.status === 'error') {
+        h += '<div class="quiz-box"><div class="quiz-error">' + esc(enP.error) + '</div>' +
+          '<div class="quiz-actions"><button class="btn btn-accent" data-enp-act="rec-retry">重试</button>' +
+          (enP.errorAct === 'settings'
+            ? '<button class="btn btn-ghost" data-enp-act="settings">去填 AI key</button>' : '') +
+          '</div></div>';
+      } else if (enP.status === 'problem' && enP.unit) {
+        h += enPUnitHTML();
+      }
+    }
   } else {
     const scopes = enP.source === 'bank'
       ? [['grammar', '语法选择'], ['cloze', '完形填空']]
@@ -2815,11 +3264,16 @@ function renderEnPractice() {
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (enP.difficulty === d ? ' on' : '') +
         justOn('diff', d) + '" data-enp-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+      enPAdaptiveToggleHTML(justSwitched && justSwitched.kind === 'adaptive'
+        ? (enPStats.adaptive.on ? 'just-on' : 'just-off') : '') +
       '<button class="btn btn-accent practice-go" data-enp-act="go"' +
       (enP.status === 'loading' ? ' disabled' : '') + '>' +
       (enP.status === 'loading' ? '出题中…'
         : enP.status === 'idle' || enP.status === 'error' ? '出题' : '换一道') +
       '</button></div>';
+    if (enP.diffMsg) {
+      h += '<div class="diff-msg">' + esc(enP.diffMsg) + '</div>';
+    }
     h += '</div>';
     if (enP.status === 'loading') {
       h += '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
@@ -2841,6 +3295,7 @@ function renderEnPractice() {
         '</div></div>';
     }
   }
+  h += enPPhoneAnalysisHTML();
   h += enPPhoneWrongHTML();
   h += enPPhoneFavHTML();
   el.innerHTML = h;
@@ -2900,11 +3355,23 @@ function onEnPracticeClick(ev) {
   }
   const diff = ev.target.closest('[data-enp-diff]');
   if (diff) {
+    enP.diffManual = true; /* manual pick wins until next grade */
+    enP.diffMsg = '';
     if (diff.dataset.enpDiff !== enP.difficulty) {
       enP.difficulty = diff.dataset.enpDiff;
       enP.justSwitched = { kind: 'diff', value: enP.difficulty };
       enPSwitchRefresh();
+    } else {
+      render();
     }
+    return;
+  }
+  if (ev.target.closest('[data-enp-adaptive-toggle]')) {
+    enPStats.adaptive.on = !enPStats.adaptive.on;
+    enP.diffMsg = '';
+    enP.justSwitched = { kind: 'adaptive', value: enPStats.adaptive.on };
+    saveEnPStats();
+    render();
     return;
   }
   const pick = ev.target.closest('[data-enp-pick]');
@@ -2930,7 +3397,8 @@ function onEnPracticeClick(ev) {
     if (w) enPStartRedo(w);
     return;
   }
-  const bookHead = ev.target.closest('[data-enp-wrong-head],[data-enp-fav-head]');
+  const bookHead = ev.target.closest(
+    '[data-enp-wrong-head],[data-enp-fav-head],[data-enp-analysis-head]');
   if (bookHead) {
     const book = bookHead.closest('.wrong-book');
     const open = book.classList.toggle('open');
@@ -2964,7 +3432,25 @@ function onEnPracticeClick(ev) {
   const act = ev.target.closest('[data-enp-act]');
   if (!act) return;
   const a = act.dataset.enpAct;
-  if (a === 'go') enPGo();
+  if (a === 'daily') enPStartRecommend();
+  else if (a === 'rec-exit') {
+    enP.recommend = null;
+    enP.unit = null;
+    enP.status = 'idle';
+    enP.error = '';
+    enP.errorAct = '';
+    enP.picked = null;
+    enP.revealed = false;
+    enP.graded = null;
+    render();
+  }
+  else if (a === 'rec-again' && enP.recommend) {
+    enPStartRecommend(enP.recommend.results.length || enPStats.goalTarget);
+  }
+  else if (a === 'rec-retry' && enP.recommend) {
+    enPRecommendDraw(enP.recommend.curSpec || undefined);
+  }
+  else if (a === 'go') enPGo();
   else if (a === 'next') enPNext();
   else if (a === 'reveal') enPRevealTranslation();
   else if (a === 'self-ok') enPSelfGrade(true);
@@ -5676,8 +6162,8 @@ function weakBlockHTML() {
   }
   return h;
 }
-function trendBlockHTML() {
-  const data = trendData(14, practiceStats.daily, todayKey());
+function trendBlockHTML(daily) {
+  const data = trendData(14, daily || practiceStats.daily, todayKey());
   let h = '<div class="analysis-title">近 14 天</div>';
   if (!data.some(d => d.total)) {
     return h + '<div class="side-wrong-empty">每日记录从今天开始，练几道就有趋势了</div>';
@@ -6763,6 +7249,10 @@ function fillAISettingsForm() {
     b.classList.toggle('on',
       parseInt(b.dataset.goalTarget, 10) === practiceStats.goalTarget);
   });
+  document.querySelectorAll('#enGoalTargetSeg .seg-btn').forEach(b => {
+    b.classList.toggle('on',
+      parseInt(b.dataset.enGoalTarget, 10) === enPStats.goalTarget);
+  });
 }
 function stashAISettingsForm() {
   const s = aiSettings.providers[aiSettingsProvider];
@@ -6797,7 +7287,15 @@ function wireAISettings() {
       practiceStats.goalTarget = parseInt(b.dataset.goalTarget, 10);
       savePracticeStats();
       fillAISettingsForm();
-      if (state.mode === 'practice') render();
+      if (state.subject === 'math' && state.mode === 'practice') render();
+    });
+  });
+  document.querySelectorAll('#enGoalTargetSeg .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      enPStats.goalTarget = parseInt(b.dataset.enGoalTarget, 10);
+      saveEnPStats();
+      fillAISettingsForm();
+      if (state.subject === 'english' && state.eMode === 'practice') render();
     });
   });
   $('#aiSetClose').addEventListener('click', closeAISettings);
