@@ -254,8 +254,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    抽题、题库优先 AI 补、本地日期跨天重置）；进度图表（近 14 天
    量柱+正确率线、题型掌握度横条，每日记录自本批起记不回填）；
    难度自适应（默认开、连对 3 升中档连错 2 降基础、手动优先到
-   下次判分，题库/AI/专练都生效） */
-const APP_VERSION = 'V6.1';
+   下次判分，题库/AI/专练都生效）,
+   V6.2 英语内容扩展（第三批）：方法卡 AI 同类题（15 张按卡出
+   阅读/完形/新题型/翻译一题、每卡状态独立、计入英语统计）；
+   写作练（练一练 AI 范围加「写作」：AI 出小作文题→写作→
+   AI 按 15 分制批改，计 1 题）；翻译每日一句（内置 30 句
+   按日期轮换、离线不用 key、自评计入统计） */
+const APP_VERSION = 'V6.2';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1647,6 +1652,7 @@ function enMethodBodyHTML(c) {
   h += sectionHTML('例题', exampleHTML(c, true));
   h += sectionHTML('易错点', enPitfallsHTML(c.pitfalls), 'warn');
   h += '<div class="sec"><div class="sec-label">口诀</div><div class="mnemonic-banner">' + fmt(c.mnemonic) + '</div></div>';
+  h += enMethodAISectionHTML(c);
   return h;
 }
 function enBodyHTML(board, it) {
@@ -1705,6 +1711,7 @@ function renderEnDetail(board) {
   h += '<div class="detail-body">' + enBodyHTML(board, it) + '</div>';
   el.innerHTML = h;
   el.addEventListener('click', (ev) => {
+    if (board === 'methods' && onEnMethodAIClick(ev, it)) return;
     const mb = ev.target.closest('[data-mark]');
     if (mb) { toggleMark(mm, mb.dataset.mark, it); return; }
     const pb = ev.target.closest('[data-pager]');
@@ -1760,6 +1767,7 @@ function renderEnList(board) {
       }
       el.innerHTML = h;
       el.addEventListener('click', (ev) => {
+        if (board === 'methods' && onEnMethodAIClick(ev, it)) return;
         const mb = ev.target.closest('[data-mark]');
         if (mb) { toggleMark(mm, mb.dataset.mark, it); return; }
         const pb = ev.target.closest('[data-pager]');
@@ -1788,6 +1796,7 @@ function renderEnList(board) {
 /* ENP-PURE-START (pure helpers, stub-tested without the DOM) */
 const ENP_KIND_LABEL = {
   grammar: '语法选择', cloze: '完形填空', reading: '阅读小篇', translation: '翻译',
+  newtype: '新题型', writing: '写作',
 };
 function enNormAnswer(a, options) {
   if (typeof a === 'number' && isFinite(a)) {
@@ -2239,6 +2248,12 @@ function enLocalHints(unit, item, idx) {
     h3 = parts['套路'] ? '接近完整方法：' + clean(parts['套路'])
       : parts['注意'] ? '接近完整方法：' + clean(parts['注意'])
       : '接近完整方法：先定逻辑关系（转折/因果/举例/递进），再看固定搭配，最后用排除法剩一个。';
+  } else if (kind === 'newtype') {
+    h1 = '先看空缺处前后句在说什么：这一段的中心意思是什么，空缺处需要承上还是启下？';
+    h2 = parts['考点'] ? '关键一步：这题考的是「' + clean(parts['考点']) + '」，先按这个方向排除。'
+      : '关键一步：找代词指代、连接词和重复出现的关键词，选项要和前后句衔接得上。';
+    h3 = parts['套路'] ? '接近完整方法：' + clean(parts['套路'])
+      : '接近完整方法：逐个选项代回空里读一遍，意思断裂、指代不明、和段落中心无关的先排除。';
   } else if (kind === 'reading') {
     h1 = '先分清题型：主旨、细节、推断还是词义？不同题型回原文找的位置不一样。';
     h2 = parts['考点'] ? '关键一步：这题考的是「' + clean(parts['考点']) + '」，带着题干关键词回原文定位。'
@@ -2285,17 +2300,263 @@ function buildEnHintPrompt(ctx, level, prevHints) {
     '只输出提示本身，一到三句话，不要重复题目，不要 markdown 代码围栏。';
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
+
+/* ---- V6.2 内容扩展 (pure): 方法卡同类题 / 写作练 / 每日一句 ---- */
+/* a method card's 同类题 kind follows its group: 阅读理解 cards
+   drill a reading question, 完形 a cloze blank, 新题型 a 七选五/
+   小标题 choice, 翻译 a translation sentence — always ONE graded
+   item per generation, so a card review stays a quick check */
+function enMethodKind(card) {
+  const g = (card && card.group) || '';
+  if (g === '完形填空') return 'cloze';
+  if (g === '新题型') return 'newtype';
+  if (g === '翻译') return 'translation';
+  return 'reading';
+}
+function buildEnMethodPrompt(card, difficulty) {
+  const kind = enMethodKind(card);
+  const level = difficulty === '中档'
+    ? '难度中档：可以有一点干扰项和长一点的句子，但不要超纲。'
+    : '难度基础：句子短、结构清楚，干扰项不要太绕。';
+  const common = '你是考研英语二命题老师。学生英语基础较弱，目标是过单科线。' +
+    '词汇控制在考研英语二大纲内，句子别太长。' + level +
+    '只输出一个 JSON 对象，不要 markdown 代码块，不要任何解释文字。' +
+    '解析用中文，分行写，行首标签固定用「考点：」「为什么对：」「为什么错：」「套路：」，' +
+    '行与行之间用 \\n 分隔；为什么错要逐个说明其他选项为什么不对；' +
+    '套路一句要扣住下面这张方法卡的套路，让学生做完能对上卡片。';
+  const cardText = '方法卡：「' + card.title + '」（' + card.group + '）\n' +
+    '本质：' + String(card.essence || '').trim() + '\n' +
+    '题干特征：' + String(card.features || '').trim() + '\n' +
+    '固定套路：\n' + String(card.methods || '').trim() + '\n' +
+    '口诀：' + String(card.mnemonic || '').trim() + '\n' +
+    '请只针对这张卡的方法出一道同类题：考的必须是这个方法，不要考别的题型，不要照抄卡片例题。';
+  const schemas = {
+    reading: '出一篇阅读小篇：英文短文约 100-140 词，话题贴近校园/社会/科技，只出 1 道四选一小题，' +
+      '题型必须正是这张卡的方法（如主旨题就问主旨、词义题就划词问意思）。' +
+      'JSON 格式：{"passage":"英文短文","stem":"英文题干","options":["选项A","选项B","选项C","选项D"],"answer":"B","explanation":"考点：...\\n为什么对：...\\n为什么错：...\\n套路：..."}。' +
+      'answer 只写正确选项的字母。先自己核对答案在文中确有依据、唯一正确再输出。',
+    cloze: '出一篇完形短文：英文约 70-100 词，只挖 1 个空，空位在文中写成 (1) ___，' +
+      '这个空必须正是这张卡的方法所考的点（如逻辑关系词就挖连接词、词汇辨析就挖近义词）。四选一。' +
+      'JSON 格式：{"passage":"英文短文，含 (1) ___ 空位","stem":"","options":["选项A","选项B","选项C","选项D"],"answer":"A","explanation":"考点：...\\n为什么对：...\\n为什么错：...\\n套路：..."}。' +
+      'answer 只写字母。先自己核对答案唯一正确再输出。',
+    newtype: '出一道新题型题，按这张卡的方法二选一：卡是「新题型七选五」就写英文短文约 90 词、挖 1 个空写成 ___，' +
+      '四个选项是四个英文句子（只有一个能填回空里、与前后衔接）；卡是「新题型小标题」就写一个英文段落约 80 词，' +
+      '四个选项是四个英文小标题（只有一个概括段落中心），题干写 Which of the following is the best title for the paragraph?' +
+      'JSON 格式：{"passage":"英文短文或段落","stem":"英文题干（七选五可留空）","options":["选项A","选项B","选项C","选项D"],"answer":"C","explanation":"考点：...\\n为什么对：...\\n为什么错：...\\n套路：..."}。' +
+      'answer 只写字母。先自己核对答案唯一正确再输出。',
+    translation: '出一道英译汉翻译题：一句英文长句（15-25 词，含一个从句或非谓语结构，正好能用这张卡的拆分方法），' +
+      '给出参考译文和要点解析。' +
+      'JSON 格式：{"stem":"英文原句","reference":"参考译文（中文）","explanation":"考点：...\\n要点：主干是...，从句/非谓语...\\n套路：..."}。' +
+      '解析讲清句子主干、从句/非谓语怎么拆、关键词怎么译。',
+  };
+  return [
+    { role: 'system', content: common },
+    { role: 'user', content: cardText + '\n' + schemas[kind] },
+  ];
+}
+/* tolerant parse of a 方法卡同类题 reply; choice kinds accept a
+   questions[0] wrapper too, translation reuses parseEnAI */
+function parseEnMethodAI(text, kind) {
+  if (kind === 'translation') return parseEnAI(text, 'translation');
+  let t = String(text == null ? '' : text).trim();
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  const tryParse = (str) => {
+    let j;
+    try { j = JSON.parse(str); } catch (e) { return null; }
+    if (!j || typeof j !== 'object') return null;
+    const inner = Array.isArray(j.questions) && j.questions.length
+      ? j.questions[0] : (Array.isArray(j.blanks) && j.blanks.length
+        ? j.blanks[0] : null);
+    const q = enParseChoice(inner || j, false);
+    if (!q) return null;
+    const passage = String(j.passage || j.text || '').trim();
+    const stem = q.stem || String(j.stem || j.question || '').trim();
+    if (!passage && !stem) return null;
+    return {
+      passage, stem, options: q.options, answer: q.answer,
+      explanation: q.explanation,
+    };
+  };
+  let r = tryParse(t);
+  if (r) return r;
+  const m = t.match(/\{[\s\S]*\}/);
+  if (m) r = tryParse(m[0]);
+  return r || null;
+}
+/* ---- 写作练： AI 出小作文题 + AI 批改 (15 分制, 英语二小作文
+   满分) ---- */
+function enWordCount(text) {
+  const m = String(text || '').match(/[A-Za-z]+(?:['-][A-Za-z]+)*|\d+(?:[.,]\d+)?/g);
+  return m ? m.length : 0;
+}
+function buildEnWritingTaskPrompt(difficulty, avoidType) {
+  const level = difficulty === '中档'
+    ? '情境可以稍复杂一点，要点之间带一点转折，但要求必须写得清楚。'
+    : '情境简单、贴近校园生活，要点直白，不要绕弯。';
+  const system = '你是考研英语二命题老师。学生英语基础较弱，目标是过单科线，写作走保分路线。' +
+    '只输出一个 JSON 对象，不要 markdown 代码块，不要任何解释文字。';
+  const user = '出一道英语二小作文题：从书信（邀请/道歉/建议/感谢/投诉/申请/推荐）、通知、会议纪要里选一种' +
+    (avoidType ? '（不要再出「' + avoidType + '」，换一种）' : '') +
+    '，约 100 词（80-120 词）。' + level +
+    '题目用中文写情境和要求，学生不用猜：情境一两句说清谁写给谁、为什么写；' +
+    '要求 2-3 条，每条一个要点。署名统一用 Li Ming，不要让学生写真名。' +
+    'JSON 格式：{"type":"邀请信","title":"邀请外教参加英语角","situation":"中文情境：你是学生会成员李明，想邀请外教 Smith 教授参加下周五的英语角活动。",' +
+    '"requirements":["说明活动的时间和地点","介绍活动内容","表达希望对方参加，并请对方回复"]}。' +
+    'type 只写文体名，title 一句话，requirements 是字符串数组。';
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+function parseEnWritingTask(text) {
+  let t = String(text == null ? '' : text).trim();
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  const tryParse = (str) => {
+    let j;
+    try { j = JSON.parse(str); } catch (e) { return null; }
+    if (!j || typeof j !== 'object') return null;
+    const situation = String(j.situation || j.prompt || j.task || '').trim();
+    let reqs = Array.isArray(j.requirements) ? j.requirements
+      : Array.isArray(j.points) ? j.points : [];
+    reqs = reqs.map(r => String(r || '').trim()).filter(Boolean).slice(0, 4);
+    if (!situation && !reqs.length) return null;
+    return {
+      type: String(j.type || '小作文').trim() || '小作文',
+      title: String(j.title || '').trim(),
+      situation, requirements: reqs,
+    };
+  };
+  let r = tryParse(t);
+  if (r) return r;
+  const m = t.match(/\{[\s\S]*\}/);
+  if (m) r = tryParse(m[0]);
+  return r || null;
+}
+function buildEnWritingGradePrompt(task, text, wordCount) {
+  const system = '你是考研英语二写作老师，批改小作文。学生英语基础较弱，目标是过单科线：' +
+    '点评用中文、直白、保分导向——先肯定能拿分的地方，再抓最影响分数的错误，' +
+    '改法只给简单、拿得准的表达，不要炫高级词汇长难句。' +
+    '只输出一个 JSON 对象，不要 markdown 代码块，不要任何解释文字。';
+  const user = '题目（' + task.type + (task.title ? ' · ' + task.title : '') + '）：\n' +
+    (task.situation ? '情境：' + task.situation + '\n' : '') +
+    (task.requirements && task.requirements.length
+      ? '要求：\n' + task.requirements.map((r, i) => (i + 1) + '. ' + r).join('\n') + '\n' : '') +
+    '字数要求约 100 词（80-120 词），学生实际写了 ' + wordCount + ' 词。\n' +
+    '学生作文：\n' + text + '\n' +
+    '请批改，JSON 格式：{"score":9,"comment":"中文总评：内容是否扣题、结构、语言，三方面各一句",' +
+    '"errors":[{"original":"学生原句（照抄）","fixed":"改好的句子（简单表达）","why":"中文说明为什么错、记住什么"}],' +
+    '"suggestions":["改写建议：把哪句换成什么保分表达，中文说明+英文例句"],' +
+    '"model":"参考范文，约 100 词，简单句为主，学生能套用"}。' +
+    'score 是 0-15 分（英语二小作文满分 15 分），可以带 .5；按内容、结构、语言综合给，' +
+    '字数明显不足或跑题要扣分并在 comment 里说清。errors 最多 6 条，只挑最重要、最常犯的，' +
+    '没有明显错误就给空数组。suggestions 2-3 条。model 范文要覆盖题目全部要求，署名 Li Ming。';
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+/* tolerant parse of the grading reply: a 百分制 score (>15) is
+   folded back to the 15 分制， error/suggestion shapes vary */
+function parseEnWritingGrade(text) {
+  let t = String(text == null ? '' : text).trim();
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  const tryParse = (str) => {
+    let j;
+    try { j = JSON.parse(str); } catch (e) { return null; }
+    if (!j || typeof j !== 'object') return null;
+    let score = typeof j.score === 'number' ? j.score
+      : parseFloat(String(j.score || '').replace(/[^\d.]/g, ''));
+    if (!isFinite(score)) return null;
+    if (score > 15 && score <= 100) score = score / 100 * 15;
+    score = Math.max(0, Math.min(15, Math.round(score * 2) / 2));
+    const errors = (Array.isArray(j.errors) ? j.errors : [])
+      .map(e => {
+        if (!e || typeof e !== 'object') return null;
+        const original = String(e.original || e.wrong || e.sentence || '').trim();
+        const fixed = String(e.fixed || e.correct || e.correction || '').trim();
+        const why = String(e.why || e.reason || e.explanation || '').trim();
+        return (original || fixed) ? { original, fixed, why } : null;
+      }).filter(Boolean).slice(0, 8);
+    let suggestions = Array.isArray(j.suggestions) ? j.suggestions
+      : Array.isArray(j.advice) ? j.advice
+      : typeof j.suggestions === 'string' ? j.suggestions.split('\n') : [];
+    suggestions = suggestions.map(x => String(x || '').trim())
+      .filter(Boolean).slice(0, 5);
+    return {
+      score,
+      comment: String(j.comment || j.overall || '').trim(),
+      errors, suggestions,
+      model: String(j.model || j.modelEssay || j.sample || '').trim(),
+    };
+  };
+  let r = tryParse(t);
+  if (r) return r;
+  const m = t.match(/\{[\s\S]*\}/);
+  if (m) r = tryParse(m[0]);
+  return r || null;
+}
+/* ---- 翻译每日一句： built-in bank of 30 self-authored long
+   sentences （大纲词汇）, picked deterministically by local date
+   so the same day always shows the same sentence — offline, no
+   key needed, and the 解析 is written once and stays correct ---- */
+const EN_DAILY_BANK = [
+  { en: 'The students who take part in regular exercise tend to perform better in exams than those who spend all day sitting in front of a screen.', zh: '经常参加锻炼的学生，考试表现往往比那些整天坐在屏幕前的学生更好。', trunk: 'The students tend to perform better in exams than those（学生往往比那些人考得好）', clause: 'who take part in regular exercise 修饰 students；who spend all day sitting… 修饰 those，两个定语从句对照', words: [['take part in', '参加'], ['tend to', '往往'], ['perform', '表现']] },
+  { en: 'Although online courses make learning more convenient, they cannot completely replace the face-to-face communication that helps students stay motivated.', zh: '尽管网课让学习更方便，但它们无法完全取代面对面交流，而这种交流能帮助学生保持学习动力。', trunk: 'they cannot completely replace the face-to-face communication（它们无法完全取代面对面交流）', clause: 'Although… 让步状语从句；that helps students stay motivated 定语从句修饰 communication', words: [['convenient', '方便的'], ['replace', '取代'], ['motivated', '有动力的']] },
+  { en: 'Faced with a growing number of choices, many young people find it difficult to decide what they really want to do after graduation.', zh: '面对越来越多的选择，许多年轻人发现很难决定毕业后自己真正想做什么。', trunk: 'many young people find it difficult to decide…（许多年轻人发现很难决定……）', clause: 'Faced with… 过去分词作状语；it 是形式宾语，to decide 是真宾语；what… 宾语从句', words: [['faced with', '面对'], ['a growing number of', '越来越多的'], ['graduation', '毕业']] },
+  { en: 'It is widely believed that reading a little every day is more effective than trying to memorize a large number of words in one night.', zh: '人们普遍认为，每天读一点比试图在一夜之间记住大量单词更有效。', trunk: 'It is widely believed that…（人们普遍认为……）', clause: 'it 形式主语，that 从句是真主语；reading… 动名词作主语，与 trying… 作比较', words: [['widely', '广泛地'], ['effective', '有效的'], ['memorize', '记住']] },
+  { en: 'The new library, which was built to provide students with a quiet place to study, has attracted more visitors than expected since it opened last month.', zh: '这座为给学生提供安静学习场所而建的新图书馆，自上月开放以来吸引的访客比预期的更多。', trunk: 'The new library has attracted more visitors than expected（新图书馆吸引的访客比预期的多）', clause: 'which was built… 非限定定语从句；to provide… 表目的；since it opened 时间状语', words: [['provide sb with sth', '为某人提供某物'], ['expected', '预期的'], ['attract', '吸引']] },
+  { en: 'If you keep making the same mistakes in writing, it is necessary to find out why they happen instead of simply memorizing more model essays.', zh: '如果你在写作中总是犯同样的错误，就有必要找出错误发生的原因，而不是只背更多范文。', trunk: 'it is necessary to find out why they happen（有必要找出错误发生的原因）', clause: 'If… 条件状语；why… 宾语从句；instead of doing 而不是做某事', words: [['keep doing', '一直做'], ['necessary', '必要的'], ['model essay', '范文']] },
+  { en: 'The more carefully you read the question, the less likely you are to choose an answer that the passage never mentions.', zh: '题目读得越仔细，就越不容易选到文章根本没提到的选项。', trunk: 'The more carefully you read…, the less likely you are to choose an answer（越仔细读，越不容易选错）', clause: 'the more…，the less… 越……越……；that the passage never mentions 定语从句修饰 answer', words: [['carefully', '仔细地'], ['likely', '可能的'], ['mention', '提及']] },
+  { en: 'Many teachers point out that students often lose marks not because they know too little, but because they fail to express their ideas clearly.', zh: '许多老师指出，学生丢分常常不是因为知道得太少，而是因为没能把想法表达清楚。', trunk: 'Many teachers point out that students often lose marks（许多老师指出学生常常丢分）', clause: 'not because…，but because… 不是因为……而是因为……；fail to do 没能做成', words: [['point out', '指出'], ['lose marks', '丢分'], ['express', '表达']] },
+  { en: 'When choosing a major, students should consider not only what they are interested in, but also whether they can find a suitable job in the future.', zh: '选择专业时，学生不仅应考虑自己的兴趣，还应考虑将来能否找到合适的工作。', trunk: 'students should consider not only…，but also…（学生不仅应考虑……，还应考虑……）', clause: 'When choosing… 省略主语的时间状语；what… / whether… 两个宾语从句', words: [['major', '专业'], ['suitable', '合适的'], ['consider', '考虑']] },
+  { en: 'Only when we learn to manage our time wisely can we finish our daily tasks without feeling too much pressure.', zh: '只有学会明智地管理时间，我们才能在没有太大压力的情况下完成日常任务。', trunk: 'Only when… can we finish our daily tasks（只有……，我们才能完成日常任务）', clause: 'Only + 状语从句放句首，主句部分倒装 can we；without doing 没有做某事', words: [['manage', '管理'], ['wisely', '明智地'], ['pressure', '压力']] },
+  { en: 'The method that was recommended by the teacher has proved useful for students who have difficulty remembering new words.', zh: '老师推荐的这种方法，已被证明对记单词有困难的学生很有用。', trunk: 'The method has proved useful for students（这种方法已被证明对学生有用）', clause: 'that was recommended… 定语从句；who have difficulty… 定语从句；have difficulty doing 做某事有困难', words: [['recommend', '推荐'], ['prove', '证明是'], ['difficulty', '困难']] },
+  { en: 'As technology develops, more and more people prefer to pay by phone rather than carry cash when they go shopping.', zh: '随着技术发展，越来越多的人购物时更愿意用手机支付，而不是带现金。', trunk: 'more and more people prefer to pay by phone rather than carry cash（越来越多的人更愿意手机支付）', clause: 'As… 随着……；when they go shopping 时间状语；prefer to do rather than do 宁愿做……而不做……', words: [['develop', '发展'], ['prefer', '更喜欢'], ['cash', '现金']] },
+  { en: 'What matters most in learning a language is not how many words you know, but whether you can use them in real situations.', zh: '学语言最重要的是什么，不是你知道多少单词，而是你能否在真实情境中使用它们。', trunk: 'What matters most… is not…，but…（最重要的是……，不是……而是……）', clause: 'What… 主语从句；how many… / whether… 作表语成分对照', words: [['matter', '重要'], ['situation', '情境'], ['real', '真实的']] },
+  { en: 'He spent so much time playing games that he had little energy left for his studies at the end of the term.', zh: '他花了太多时间玩游戏，以至于学期末几乎没有精力学习了。', trunk: 'He spent so much time playing games that…（他花了太多时间玩游戏，以至于……）', clause: 'so…that… 结果状语；spend time doing 花时间做；left 作后置定语修饰 energy', words: [['spend', '花费'], ['energy', '精力'], ['term', '学期']] },
+  { en: 'The small town where he grew up has changed a lot since a high-speed railway station was built there five years ago.', zh: '他长大的那个小镇，自五年前那里建了高铁站以来，已经发生了很大变化。', trunk: 'The small town has changed a lot（小镇发生了很大变化）', clause: 'where he grew up 定语从句；since… 时间状语；was built 被动语态', words: [['grow up', '长大'], ['high-speed', '高速的'], ['railway', '铁路']] },
+  { en: 'The school has opened the gym in the evening so that students who have classes during the day can also exercise regularly.', zh: '学校晚上开放体育馆，以便白天有课的学生也能经常锻炼。', trunk: 'The school has opened the gym in the evening（学校晚上开放体育馆）', clause: 'so that… 目的状语（以便）；who have classes… 定语从句修饰 students', words: [['gym', '体育馆'], ['regularly', '经常地'], ['exercise', '锻炼']] },
+  { en: 'If I had known the importance of English earlier, I would have spent more time reading and listening every day.', zh: '如果我早点知道英语的重要性，我每天就会花更多时间阅读和听力了。', trunk: 'If I had known…，I would have spent more time…（如果当时知道，就会花更多时间）', clause: '与过去事实相反的虚拟语气：had done / would have done', words: [['importance', '重要性'], ['earlier', '更早地'], ['spend time doing', '花时间做']] },
+  { en: 'Regular review makes it easier for students to remember what they have learned in class.', zh: '经常复习能让学生更容易记住课堂上学到的内容。', trunk: 'Regular review makes it easier for students to remember…（经常复习让学生更容易记住……）', clause: 'it 形式宾语，to remember 是真宾语；what they have learned 宾语从句', words: [['regular', '经常的'], ['review', '复习'], ['easier', '更容易的']] },
+  { en: 'Since the price of the course is quite high, many students choose to learn by themselves with the help of free online materials.', zh: '由于这门课价格相当高，许多学生选择借助免费的网络资料自学。', trunk: 'many students choose to learn by themselves（许多学生选择自学）', clause: 'Since… 原因状语（因为）；with the help of 借助', words: [['price', '价格'], ['by themselves', '靠自己'], ['material', '资料']] },
+  { en: 'The book written by a young teacher offers practical advice to students preparing for the entrance examination.', zh: '这本由一位年轻教师写的书，为正在准备入学考试的学生提供了实用建议。', trunk: 'The book offers practical advice to students（这本书为学生提供实用建议）', clause: 'written by… 过去分词作定语（被写）；preparing for… 现在分词作定语（正在准备）', words: [['practical', '实用的'], ['advice', '建议'], ['entrance examination', '入学考试']] },
+  { en: 'Learning from mistakes is often more valuable than simply getting the right answer without understanding why it is correct.', zh: '从错误中学习往往比只是得到正确答案、却不理解它为什么正确更有价值。', trunk: 'Learning from mistakes is more valuable than getting the right answer（从错误中学习更有价值）', clause: '动名词作主语与比较对象；why… 宾语从句；without doing 没有做某事', words: [['valuable', '有价值的'], ['simply', '只是'], ['correct', '正确的']] },
+  { en: 'Students whose parents encourage them to read widely usually develop a stronger interest in learning.', zh: '父母鼓励他们广泛阅读的学生，通常会对学习产生更强的兴趣。', trunk: 'Students usually develop a stronger interest in learning（学生通常对学习兴趣更强）', clause: 'whose parents encourage them… 定语从句，whose 表所属；encourage sb to do 鼓励某人做', words: [['encourage', '鼓励'], ['widely', '广泛地'], ['develop', '培养/形成']] },
+  { en: 'Before making an important decision, it is wise to collect enough information and listen to different opinions.', zh: '做重要决定之前，明智的做法是收集足够的信息，并听取不同意见。', trunk: 'it is wise to collect enough information and listen to different opinions（明智的做法是收集信息、听取意见）', clause: 'Before making… 省略主语的时间状语；it 形式主语，to collect… 真主语', words: [['decision', '决定'], ['wise', '明智的'], ['opinion', '意见']] },
+  { en: 'Plastic bags should be used less often because they cause serious pollution and take a long time to break down in nature.', zh: '塑料袋应该少用，因为它们造成严重污染，而且在自然界中需要很长时间才能分解。', trunk: 'Plastic bags should be used less often（塑料袋应该少用）', clause: 'because… 原因状语；should be used 情态动词被动；take a long time to do 花很长时间做', words: [['pollution', '污染'], ['break down', '分解'], ['nature', '自然界']] },
+  { en: 'Whether a part-time job helps or harms a student\'s study depends largely on how much time it takes up.', zh: '兼职对学生的学习是帮助还是伤害，很大程度上取决于它占用多少时间。', trunk: 'Whether… depends largely on how much time it takes up（……取决于它占用多少时间）', clause: 'Whether… 主语从句；how much… 宾语从句作 on 的宾语；depend on 取决于', words: [['part-time', '兼职的'], ['largely', '很大程度上'], ['take up', '占用']] },
+  { en: 'While some students prefer studying alone in a quiet room, others learn better when they discuss problems with their classmates.', zh: '有些学生喜欢独自在安静的房间学习，而另一些学生在与同学讨论问题时学得更好。', trunk: 'some students prefer studying alone, others learn better（有些喜欢独自学，另一些讨论时学得更好）', clause: 'While… 表对比（而）；when… 时间状语', words: [['alone', '独自'], ['discuss', '讨论'], ['classmate', '同学']] },
+  { en: 'To improve his writing, he began to keep a diary in English, recording what happened to him every day.', zh: '为了提高写作，他开始用英语写日记，记录每天发生在他身上的事。', trunk: 'he began to keep a diary in English（他开始用英语写日记）', clause: 'To improve… 目的状语；recording… 现在分词作伴随状语；what… 宾语从句', words: [['improve', '提高'], ['diary', '日记'], ['record', '记录']] },
+  { en: 'The report shows that the number of people who use public transport has increased faster than that of people who drive private cars.', zh: '报告显示，使用公共交通的人数增长得比开私家车的人数更快。', trunk: 'the number of people… has increased faster than that of people…（……的人数增长更快）', clause: 'who use… / who drive… 两个定语从句；that 代替 the number 避免重复', words: [['report', '报告'], ['public transport', '公共交通'], ['increase', '增加']] },
+  { en: 'You will not make real progress in English unless you are willing to make mistakes and learn from them.', zh: '除非你愿意犯错误并从中学习，否则你的英语不会取得真正的进步。', trunk: 'You will not make real progress unless…（除非……，否则不会有真正的进步）', clause: 'unless = if not（除非）；be willing to do 愿意做某事', words: [['progress', '进步'], ['willing', '愿意的'], ['mistake', '错误']] },
+  { en: 'It was not until he failed the exam that he realized how important it was to review lessons regularly.', zh: '直到考试不及格，他才意识到经常复习功课有多重要。', trunk: 'It was not until… that he realized…（直到……，他才意识到……）', clause: 'not until 强调句型；how important… 宾语从句；it 形式主语', words: [['fail', '不及格'], ['realize', '意识到'], ['regularly', '经常地']] },
+];
+function enDailyIndex(dateKey, count) {
+  const n = count || EN_DAILY_BANK.length;
+  const p = String(dateKey || '').split('-').map(x => parseInt(x, 10));
+  if (p.length !== 3 || p.some(x => !isFinite(x))) return 0;
+  const days = Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000);
+  return ((days % n) + n) % n;
+}
+function enDailySentence(dateKey) {
+  return EN_DAILY_BANK[enDailyIndex(dateKey)];
+}
+/* 解析 text for the 错题本 entry, so a 没会 daily sentence can be
+   redone like any translation wrong entry */
+function enDailyExplainText(s) {
+  return '考点：长难句拆分\n要点：主干——' + s.trunk +
+    '\n要点：从句——' + s.clause +
+    '\n套路：先找主干（谁做了什么），再把从句和修饰成分按中文语序补回去；关键词：' +
+    s.words.map(w => w[0] + ' ' + w[1]).join('、') + '。';
+}
 /* ENP-PURE-END */
 const EN_PRACTICE_KEY = 'zhaozhao.enPractice.v1';
 /* favorites （收藏题， V6.0) and the V6.1 统计激励 fields (byKind
    题型 / byPoint 语法点 / daily 每日记录 / goalTarget+goalDone
    每日目标 / adaptive 难度自适应） joined the same save; older
    saves load with them defaulting empty, wrong/favorite entries
-   keep their shape, and daily is never backfilled */
+   keep their shape, and daily is never backfilled. V6.2 adds
+   dailyTrans （翻译每日一句： date -> {ok, text, revealed}) to
+   the same save — old saves simply have no daily sentence yet */
 const enPStats = {
   total: 0, ok: 0, wrong: [], favorites: [],
   byKind: {}, byPoint: {}, daily: {}, goalTarget: 5, goalDone: [],
   adaptive: { on: true, streak: 0 },
+  dailyTrans: {},
 };
 function loadEnPStats() {
   try {
@@ -2329,6 +2590,19 @@ function loadEnPStats() {
           Math.max(-9, Math.min(9, Math.round(raw.adaptive.streak)));
       }
     }
+    if (raw.dailyTrans && typeof raw.dailyTrans === 'object') {
+      const out = {};
+      for (const k of Object.keys(raw.dailyTrans).sort().slice(-400)) {
+        const v = raw.dailyTrans[k];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+        out[k] = {
+          ok: typeof v.ok === 'boolean' ? v.ok : null,
+          text: typeof v.text === 'string' ? v.text : '',
+          revealed: !!v.revealed,
+        };
+      }
+      enPStats.dailyTrans = out;
+    }
   } catch (e) { /* start clean */ }
 }
 function saveEnPStats() {
@@ -2354,6 +2628,15 @@ const enP = {
   diffMsg: '',               // last adaptive switch notice (V6.1)
   recommend: null,           // 今日推荐 session (see enPStartRecommend, V6.1)
   hints: [], hintLoading: false, hintError: '', // 分级提示 (V6.0)
+  /* 写作练 (V6.2): AI task -> draft -> AI grade, kept across scope
+     switches so a draft is never lost by tapping another tab */
+  write: {
+    status: 'idle',          // idle|loading|writing|grading|done|error
+    task: null, text: '', result: null,
+    error: '', errorPhase: '', warn: '',
+    counted: false, lastType: '', gen: 0,
+  },
+  dailyOpen: false,          // 翻译每日一句小卡展开 (V6.2, session only)
   elapsedSec: 0, timerKey: '', lastBankId: '',
   gen: 0,                    // 出题代次：慢的 AI 响应不覆盖新选择 (V5.9)
 };
@@ -2473,6 +2756,10 @@ async function enPRunAI(point, scopeOverride) {
   render();
 }
 function enPGo() {
+  if (enP.source === 'ai' && enP.aiScope === 'writing') {
+    enPWriteGenerate();
+    return;
+  }
   if (enP.drill) { enPDrawDrill(); return; }
   if (enP.source === 'ai') enPRunAI();
   else enPDrawBank();
@@ -2489,6 +2776,19 @@ function enPSwitchRefresh() {
   enP.reviewId = null;
   enP.favId = null;
   enP.redo = null;
+  if (enP.source === 'ai' && enP.aiScope === 'writing') {
+    /* 写作练 (V6.2): a task/draft already on screen IS the writing
+       view — switching back to it must not discard the draft; a
+       fresh entry auto-generates like other AI scopes, no key
+       clears to the placeholder instead of popping settings */
+    if (enP.write.task || enP.write.status === 'loading' ||
+        enP.write.status === 'grading') { render(); return; }
+    if (aiCurrent().key) { enPWriteGenerate(); return; }
+    enP.write.status = 'idle';
+    enP.write.error = '';
+    render();
+    return;
+  }
   if (enP.drill) { enPDrawDrill(); return; }
   if (enP.source === 'bank') { enPDrawBank(); return; }
   if (aiCurrent().key) { enPRunAI(); return; }
@@ -2512,21 +2812,25 @@ function enPGradeMeta() {
    不触发，照数学）: 连对 3 升中档、连错 2 降基础，手动选难度
    优先到下一次判分。Only the next draw uses the new difficulty —
    the graded question on screen is never redrawn. */
-function enPAdaptiveAfterGrade(ok) {
+/* holder defaults to the 练一练 board; a 方法卡同类题 state passes
+   itself so its own difficulty seg follows the same rule (V6.2) */
+function enPAdaptiveAfterGrade(ok, holder) {
+  const h = holder || enP;
   const ad = enPStats.adaptive;
-  const r = adaptiveStep(ad.streak, ok, enP.difficulty, ad.on,
-    enP.diffManual);
+  const r = adaptiveStep(ad.streak, ok, h.difficulty, ad.on,
+    h.diffManual);
   ad.streak = r.streak;
-  enP.difficulty = r.difficulty;
-  enP.diffManual = r.manual;
-  enP.diffMsg = r.msg;
+  h.difficulty = r.difficulty;
+  h.diffManual = r.manual;
+  h.diffMsg = r.msg;
   saveEnPStats();
 }
-function enPAdaptiveToggleHTML(justClass) {
+function enPAdaptiveToggleHTML(justClass, attr) {
   const on = enPStats.adaptive.on;
   return '<button class="pill-toggle' + (on ? ' on' : '') +
     (justClass ? ' ' + justClass : '') +
-    '" data-enp-adaptive-toggle aria-pressed="' + (on ? 'true' : 'false') +
+    '" ' + (attr || 'data-enp-adaptive-toggle') +
+    ' aria-pressed="' + (on ? 'true' : 'false') +
     '" title="难度自适应：连对 3 题升中档，连错 2 题降基础">自适应</button>';
 }
 function enGoalTodayCount() {
@@ -2690,7 +2994,7 @@ function enWeakBlockHTML() {
 }
 function enMasteryBlockHTML() {
   let h = '<div class="analysis-title">题型掌握度</div>';
-  for (const kind of ['cloze', 'grammar', 'reading', 'translation']) {
+  for (const kind of ['cloze', 'grammar', 'reading', 'newtype', 'translation', 'writing']) {
     const s = enPStats.byKind[kind];
     if (!s || !s.total) {
       h += rateBarHTML(ENP_KIND_LABEL[kind], null, '未练', true);
@@ -3166,6 +3470,237 @@ function enPPhoneFavHTML() {
   }
   return h + '</div></div></div>';
 }
+
+/* ---- 方法卡 AI 同类题 (V6.2): one graded item per generation,
+   kind follows the card's group （阅读/完形/新题型/翻译）, state
+   independent per card (math cardAI parity, no scratch pad —
+   english doesn't need one). Grades count into the english stats
+   (byKind/每日/目标）, wrong ones file into the 错题本， and the
+   分级提示/收藏 machinery is shared with the 练一练 board. */
+const enMethodAI = {};   // method id -> state
+function enMethodAIState(c) {
+  if (!enMethodAI[c.id]) {
+    enMethodAI[c.id] = {
+      difficulty: '基础', diffManual: false, diffMsg: '',
+      status: 'idle',        // idle|loading|problem|error
+      error: '', unit: null,
+      picked: null, revealed: false, graded: null,
+      hints: [], hintLoading: false, hintError: '',
+      elapsedSec: 0, timerKey: '', gen: 0,
+    };
+  }
+  return enMethodAI[c.id];
+}
+function enMethodEntry(c, st) {
+  const u = st.unit, it = u.items[0];
+  return {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    tag: 'AI · ' + ENP_KIND_LABEL[u.kind] + ' · ' + c.title,
+    kind: u.kind, passage: u.passage || '', stem: it.stem || '',
+    options: it.options || null, answer: it.answer || '',
+    reference: it.reference || '', explanation: it.explanation || '',
+    group: c.title, bankId: '', blank: 0,
+    date: todayKey(),
+  };
+}
+async function enMethodGenerate(c) {
+  if (!aiCurrent().key) { openAISettings(true); return; }
+  const st = enMethodAIState(c);
+  const gen = ++st.gen;
+  const kind = enMethodKind(c);
+  const difficulty = st.difficulty;
+  st.status = 'loading';
+  st.error = '';
+  render();
+  try {
+    const content = await aiChat(buildEnMethodPrompt(c, difficulty), 0.7);
+    if (gen !== st.gen) return;
+    const parsed = parseEnMethodAI(content, kind);
+    if (!parsed) throw new Error('AI 返回的内容不完整，没法用，请重试一次。');
+    st.unit = kind === 'translation'
+      ? { kind, source: 'ai', bankId: '', group: c.title, difficulty,
+          passage: '',
+          items: [{ stem: parsed.stem, reference: parsed.reference,
+                    explanation: parsed.explanation || '' }] }
+      : { kind, source: 'ai', bankId: '', group: c.title, difficulty,
+          passage: parsed.passage || '',
+          items: [{ stem: parsed.stem || '', options: parsed.options,
+                    answer: parsed.answer,
+                    explanation: parsed.explanation || '' }] };
+    st.picked = null;
+    st.revealed = false;
+    st.graded = null;
+    st.hints = [];
+    st.hintLoading = false;
+    st.hintError = '';
+    st.elapsedSec = 0;
+    st.timerKey = 'enm-' + c.id + '-' + Date.now();
+    st.status = 'problem';
+    timerStartNew(st.timerKey);
+  } catch (e) {
+    if (gen !== st.gen) return;
+    st.status = 'error';
+    st.error = (e && e.message) || '出题失败，请重试。';
+  }
+  render();
+}
+function enMethodGrade(c, st, ok) {
+  st.graded = ok ? 'ok' : 'no';
+  enApplyGrade(enPStats, ok ? null : enMethodEntry(c, st), ok,
+    { kind: st.unit.kind, group: c.title, today: todayKey() });
+  enPAdaptiveAfterGrade(ok, st);
+  saveEnPStats();
+  render();
+}
+function enMethodPassageHTML(st) {
+  const u = st.unit;
+  if (!u.passage) return '';
+  let h = esc(u.passage);
+  h = h.replace(/\((\d+)\)\s*___/g, (m, n) =>
+    '<span class="en-blankchip on">(' + n + ')</span>');
+  h = h.replace(/_{2,}/g, '<span class="en-blank">___</span>');
+  return '<div class="en-passage"><p>' + h + '</p></div>';
+}
+function enMethodUnitHTML(c, st) {
+  const u = st.unit, it = u.items[0];
+  const tag = 'AI · ' + ENP_KIND_LABEL[u.kind] + ' · ' + c.title +
+    ' · ' + u.difficulty;
+  const favOn = enPStats.favorites.some(f =>
+    enFavKey(f) === enFavKey(enMethodEntry(c, st)));
+  let h = '<div class="quiz-box"><div class="quiz-head">' +
+    '<span class="quiz-tag">' + esc(tag) + '</span>' +
+    '<span class="quiz-head-right">' +
+    '<button class="mark-btn fav' + (favOn ? ' on' : '') +
+    '" data-enm-act="fav" aria-label="收藏这道题" title="收藏这道题">' +
+    STAR_SVG + '</button>' +
+    timerSpanHTML(st.timerKey, st.elapsedSec, !st.revealed) +
+    '</span></div>';
+  h += enMethodPassageHTML(st);
+  if (it.stem) h += '<div class="en-qstem">' + enInline(it.stem) + '</div>';
+  h += hintsHTML(st);
+  if (u.kind === 'translation') {
+    if (!st.revealed) {
+      h += '<div class="quiz-actions">' +
+        hintButtonHTML(st, 'data-enm-act="hint"') +
+        '<button class="btn btn-accent" data-enm-act="reveal">看参考译文</button></div>';
+    } else {
+      h += '<div class="en-reference"><div class="quiz-sol-head">参考译文</div>' +
+        '<p class="en-row"><span class="en-rowtext">' + esc(it.reference) + '</span></p></div>';
+      h += enPExplanationHTML(it);
+      if (!st.graded) {
+        h += '<div class="quiz-actions">' +
+          '<button class="btn btn-accent" data-enm-act="self-ok">会了</button>' +
+          '<button class="btn btn-ghost" data-enm-act="self-no">没会</button></div>';
+      } else {
+        h += '<div class="quiz-actions"><span class="quiz-graded">' +
+          (st.graded === 'ok' ? '已记：会了' : '已记：没会，已进错题本') + '</span>' +
+          '<button class="btn btn-accent" data-enm-act="generate">再来一道</button></div>';
+      }
+    }
+    return h + '</div>';
+  }
+  h += optionsHTML(it.options, st.picked, st.revealed, it.answer, 'data-enm-pick');
+  if (!st.revealed) {
+    const hb = hintButtonHTML(st, 'data-enm-act="hint"');
+    if (hb) h += '<div class="quiz-actions">' + hb + '</div>';
+  } else {
+    h += judgeBannerHTML(st.graded === 'ok', false);
+    h += enPExplanationHTML(it);
+    h += '<div class="quiz-actions">' +
+      '<button class="btn btn-accent" data-enm-act="generate">再来一道</button></div>';
+  }
+  return h + '</div>';
+}
+function enMethodAISectionHTML(c) {
+  const st = enMethodAIState(c);
+  let h = '<div class="ai-box">';
+  h += '<div class="ai-box-head"><span class="ai-box-title">AI 同类题</span>' +
+    '<div class="seg seg-sm">' +
+    ['基础', '中档'].map(d => '<button class="seg-btn' +
+      (st.difficulty === d ? ' on' : '') +
+      '" data-enm-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
+    enPAdaptiveToggleHTML('', 'data-enm-adaptive-toggle') +
+    '<button class="btn btn-outline ai-gen-btn" data-enm-act="generate"' +
+    (st.status === 'loading' ? ' disabled' : '') + '>' +
+    (st.status === 'idle' ? 'AI 出一道同类题' : '再来一道') + '</button></div>';
+  if (st.diffMsg) h += '<div class="diff-msg">' + esc(st.diffMsg) + '</div>';
+  if (st.status === 'idle') {
+    h += '<div class="en-ai-note">按这张卡的方法出一道' +
+      ENP_KIND_LABEL[enMethodKind(c)] + '题，计入英语统计。</div>';
+  } else if (st.status === 'loading') {
+    h += '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
+  } else if (st.status === 'error') {
+    h += '<div class="quiz-box"><div class="quiz-error">' + esc(st.error) + '</div>' +
+      '<div class="quiz-actions"><button class="btn btn-accent" data-enm-act="generate">重试</button></div></div>';
+  } else if (st.status === 'problem' && st.unit) {
+    h += enMethodUnitHTML(c, st);
+  }
+  return h + '</div>';
+}
+/* returns true when the click belonged to the AI box (so card
+   open/close toggling and pager handling must not also fire) */
+function onEnMethodAIClick(ev, c) {
+  const diffBtn = ev.target.closest('[data-enm-diff]');
+  if (diffBtn) {
+    const st0 = enMethodAIState(c);
+    st0.difficulty = diffBtn.dataset.enmDiff;
+    st0.diffManual = true;
+    st0.diffMsg = '';
+    render();
+    return true;
+  }
+  if (ev.target.closest('[data-enm-adaptive-toggle]')) {
+    enPStats.adaptive.on = !enPStats.adaptive.on;
+    enMethodAIState(c).diffMsg = '';
+    saveEnPStats();
+    render();
+    return true;
+  }
+  const pick = ev.target.closest('[data-enm-pick]');
+  if (pick && !pick.disabled) {
+    const st = enMethodAIState(c);
+    const it = st.unit && st.unit.items[0];
+    if (it && !st.revealed && !st.graded) {
+      st.picked = pick.dataset.enmPick;
+      st.revealed = true;
+      st.elapsedSec = timerStop();
+      enMethodGrade(c, st, st.picked === it.answer);
+    }
+    return true;
+  }
+  const act = ev.target.closest('[data-enm-act]');
+  if (!act) return false;
+  const st = enMethodAIState(c);
+  const a = act.dataset.enmAct;
+  if (a === 'generate') enMethodGenerate(c);
+  else if (a === 'reveal') {
+    if (!st.revealed) {
+      st.revealed = true;
+      st.elapsedSec = timerStop();
+      render();
+    }
+  } else if (a === 'self-ok' || a === 'self-no') {
+    if (st.revealed && !st.graded) enMethodGrade(c, st, a === 'self-ok');
+  } else if (a === 'fav') {
+    if (st.unit) {
+      enToggleFav(enPStats, enMethodEntry(c, st));
+      saveEnPStats();
+      render();
+    }
+  } else if (a === 'hint') {
+    const u = st.unit, it = u && u.items[0];
+    if (it) {
+      enPRequestHint(st, {
+        kind: u.kind, group: c.title, passage: u.passage || '',
+        stem: it.stem || '', options: it.options || null,
+        answer: it.answer || '', reference: it.reference || '',
+        explanation: it.explanation || '', blank: 0,
+      }, () => enMethodAIState(c).unit === u);
+    }
+  }
+  return true;
+}
+
 /* 按语法点专练 picker (V6.0): the math practice dropdown, grouped
    by grammar group, each point labelled with its bank count (or
    AI 出题 when the bank has none for it yet) */
@@ -3185,6 +3720,281 @@ function enPDrillPickerHTML() {
   }
   return practicePickerHTML(enP.drill, groups);
 }
+
+/* ---- 写作练 (V6.2): lives in the 练一练 AI scope row （写作） so
+   stats/每日目标/AI 设置 are shared and the 写作板块 stays a
+   template lookup. AI writes a 小作文 task (~100 词， Chinese
+   situation + requirements), junhao writes in the box, AI grades
+   on the 15 分制. One graded essay counts as 1 题 (byKind 写作，
+   会了 = 9 分及以上， the 保分 pass mark); re-grading the same
+   task after edits never double-counts. ---- */
+async function enPWriteGenerate() {
+  if (!aiCurrent().key) { openAISettings(true); return; }
+  const w = enP.write;
+  if (w.status === 'loading' || w.status === 'grading') return;
+  const gen = ++w.gen;
+  w.status = 'loading';
+  w.error = '';
+  w.errorPhase = '';
+  w.warn = '';
+  render();
+  try {
+    const content = await aiChat(
+      buildEnWritingTaskPrompt(enP.difficulty, w.lastType), 0.8);
+    if (gen !== w.gen) return;
+    const task = parseEnWritingTask(content);
+    if (!task) throw new Error('AI 返回的题目不完整，没法用，请重试一次。');
+    w.task = task;
+    w.lastType = task.type;
+    w.text = '';
+    w.result = null;
+    w.counted = false;
+    w.status = 'writing';
+  } catch (e) {
+    if (gen !== w.gen) return;
+    w.status = 'error';
+    w.errorPhase = 'task';
+    w.error = (e && e.message) || '出题失败，请重试。';
+  }
+  render();
+}
+async function enPWriteGrade() {
+  const w = enP.write;
+  if (!w.task || w.status === 'grading' || w.status === 'loading') return;
+  if (!aiCurrent().key) { openAISettings(true); return; }
+  const words = enWordCount(w.text);
+  if (words < 30) {
+    w.warn = '先写够一点再批改：现在 ' + words + ' 词，至少写 30 词（目标约 100 词）。';
+    render();
+    return;
+  }
+  w.warn = '';
+  w.error = '';
+  w.errorPhase = '';
+  const gen = ++w.gen;
+  const task = w.task, text = w.text;
+  w.status = 'grading';
+  render();
+  try {
+    const content = await aiChat(
+      buildEnWritingGradePrompt(task, text, words), 0.3);
+    if (gen !== w.gen) return;
+    const result = parseEnWritingGrade(content);
+    if (!result) throw new Error('AI 返回的批改不完整，没法用，请重试一次。');
+    w.result = result;
+    w.status = 'done';
+    if (!w.counted) {
+      w.counted = true;
+      const ok = result.score >= 9;
+      enRecordStats(enPStats, ok,
+        { kind: 'writing', group: '', today: todayKey() });
+      enPAdaptiveAfterGrade(ok);
+      saveEnPStats();
+    }
+  } catch (e) {
+    if (gen !== w.gen) return;
+    w.status = w.result ? 'done' : 'writing';
+    w.errorPhase = 'grade';
+    w.error = (e && e.message) || '批改失败，请重试。';
+  }
+  render();
+}
+function enPWriteResultHTML(r) {
+  const fmtScore = (x) => (Math.round(x * 10) % 10 === 0)
+    ? String(Math.round(x)) : x.toFixed(1);
+  let h = '<div class="en-blocks en-write-result">';
+  h += '<div class="en-block"><div class="en-h">分数</div>' +
+    '<p class="en-row"><span class="en-write-score">' + fmtScore(r.score) +
+    '</span><span class="en-zh"> / 15 分（英语二小作文满分 15 分，9 分算过保分线）</span></p></div>';
+  if (r.comment) {
+    h += '<div class="en-block"><div class="en-h">总评</div>' +
+      '<p class="en-row"><span class="en-rowtext">' + esc(r.comment) +
+      '</span></p></div>';
+  }
+  h += '<div class="en-block"><div class="en-h">语法错误</div>';
+  if (!r.errors.length) {
+    h += '<p class="en-row"><span class="en-lab ans">没有明显语法错误：</span>' +
+      '<span class="en-rowtext">句子基本都站得住，保分稳了。</span></p>';
+  } else {
+    r.errors.forEach((e, i) => {
+      h += '<div class="en-write-err">' +
+        '<p class="en-row"><span class="en-lab">原句 ' + (i + 1) + '：</span>' +
+        '<span class="en-rowtext">' + esc(e.original) + '</span></p>' +
+        '<p class="en-row"><span class="en-lab ans">改法：</span>' +
+        '<span class="en-rowtext">' + esc(e.fixed) + '</span></p>' +
+        (e.why ? '<p class="en-row"><span class="en-lab ex">为什么：</span>' +
+          '<span class="en-rowtext">' + esc(e.why) + '</span></p>' : '') +
+        '</div>';
+    });
+  }
+  h += '</div>';
+  if (r.suggestions.length) {
+    h += '<div class="en-block"><div class="en-h">改写建议（保分表达）</div>' +
+      r.suggestions.map(x =>
+        '<p class="en-row"><span class="en-rowtext">' + esc(x) +
+        '</span></p>').join('') + '</div>';
+  }
+  if (r.model) {
+    h += '<div class="en-block"><div class="en-h">参考范文</div>' +
+      r.model.split('\n').map(x => x.trim()).filter(Boolean).map(x =>
+        '<p class="en-row en-pattern">' + esc(x) + '</p>').join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function enPWriteHTML() {
+  const w = enP.write;
+  if (w.status === 'loading') {
+    return '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
+  }
+  if (w.status === 'error' && w.errorPhase === 'task') {
+    return '<div class="quiz-box"><div class="quiz-error">' + esc(w.error) +
+      '</div><div class="quiz-actions">' +
+      '<button class="btn btn-accent" data-enp-act="write-retry">重试</button>' +
+      '</div></div>';
+  }
+  if (!w.task) {
+    return '<div class="quiz-box"><div class="quiz-loading">' +
+      'AI 出一道小作文题（书信/通知等，约 100 词），写完 AI 按 15 分制批改。选好点出题。' +
+      '</div></div>';
+  }
+  const t = w.task;
+  let h = '<div class="quiz-box en-write-box">';
+  h += '<div class="quiz-head"><span class="quiz-tag">写作 · ' + esc(t.type) +
+    (t.title ? ' · ' + esc(t.title) : '') + '</span></div>';
+  h += '<div class="en-blocks"><div class="en-block">' +
+    '<div class="en-h">题目</div>';
+  if (t.situation) {
+    h += '<p class="en-row"><span class="en-lab">情境：</span>' +
+      '<span class="en-rowtext">' + esc(t.situation) + '</span></p>';
+  }
+  if (t.requirements.length) {
+    h += '<p class="en-row"><span class="en-lab">要求：</span></p>' +
+      t.requirements.map((r, i) =>
+        '<p class="en-pit"><span class="en-pitnum">' + (i + 1) + '</span>' +
+        '<span class="en-rowtext">' + esc(r) + '</span></p>').join('');
+  }
+  h += '<p class="en-row"><span class="en-lab">字数：</span>' +
+    '<span class="en-rowtext">约 100 词（80-120 词），署名用 Li Ming。</span></p>';
+  h += '</div></div>';
+  if (w.error && w.errorPhase === 'grade') {
+    h += '<div class="quiz-error en-write-error">' + esc(w.error) +
+      '原文还在，点下面重试。</div>';
+  }
+  h += '<textarea class="fill-input en-write-text" data-en-write-text rows="9" ' +
+    'placeholder="Dear ...,' + '\n' + 'I am writing to ..." ' +
+    (w.status === 'grading' ? 'disabled' : '') + '>' +
+    esc(w.text) + '</textarea>';
+  h += '<div class="en-wordcount"><span data-en-write-count>已写 ' +
+    enWordCount(w.text) + ' 词</span><span class="en-zh"> · 目标约 100 词（80-120）</span></div>';
+  if (w.warn) h += '<div class="diff-msg">' + esc(w.warn) + '</div>';
+  h += '<div class="quiz-actions">' +
+    '<button class="btn btn-accent" data-enp-act="write-grade"' +
+    (w.status === 'grading' ? ' disabled' : '') + '>' +
+    (w.status === 'grading' ? '批改中…'
+      : w.result ? '修改后再批改' : '提交批改') + '</button></div>';
+  if (w.result) h += enPWriteResultHTML(w.result);
+  return h + '</div>';
+}
+/* ---- 翻译每日一句 (V6.2): built-in 30-sentence bank by local
+   date, small card at the top of 练一练. Draft/revealed/graded
+   state for the day persists in enPStats.dailyTrans; the first
+   self-grade counts into the stats （翻译/每日/目标）, a 没会 files
+   into the 错题本 for redo. No adaptive trigger (like 错题重练）. */
+function enDailyRecord() {
+  const today = todayKey();
+  if (!enPStats.dailyTrans[today]) {
+    enPStats.dailyTrans[today] = { ok: null, text: '', revealed: false };
+  }
+  return enPStats.dailyTrans[today];
+}
+function enDailyCardHTML() {
+  const today = todayKey();
+  const s = enDailySentence(today);
+  const rec = enPStats.dailyTrans[today] || { ok: null, text: '', revealed: false };
+  const status = rec.ok === true ? '今天已完成 ✓ 会了'
+    : rec.ok === false ? '今天已完成 · 没会，已进错题本'
+    : rec.revealed ? '已看参考，待自评' : '未做';
+  let h = '<div class="en-daily' + (enP.dailyOpen ? ' open' : '') + '">';
+  h += '<button class="en-daily-head" data-en-daily-head aria-expanded="' +
+    (enP.dailyOpen ? 'true' : 'false') + '">' +
+    '<span class="en-daily-title">翻译每日一句</span>' +
+    '<span class="en-daily-status' + (rec.ok === true ? ' ok' : '') + '">' +
+    status + '</span><span class="ch-picker-chev">▾</span></button>';
+  h += '<p class="en-daily-sentence">' + esc(s.en) + '</p>';
+  if (enP.dailyOpen) {
+    h += '<div class="en-daily-body">';
+    h += '<textarea class="fill-input en-daily-text" data-en-daily-text rows="3" ' +
+      'placeholder="先自己译一遍，写在这里（也可以直接看参考译文）"' +
+      (rec.ok != null ? ' readonly' : '') + '>' + esc(rec.text) + '</textarea>';
+    if (!rec.revealed) {
+      h += '<div class="quiz-actions">' +
+        '<button class="btn btn-accent" data-en-daily-act="reveal">看参考译文</button></div>';
+    } else {
+      h += '<div class="en-blocks en-daily-parse">';
+      h += '<div class="en-block"><div class="en-h">参考译文</div>' +
+        '<p class="en-row"><span class="en-rowtext">' + esc(s.zh) + '</span></p></div>';
+      h += '<div class="en-block"><div class="en-h">长难句拆分</div>' +
+        '<p class="en-row"><span class="en-lab struct">主干：</span>' +
+        '<span class="en-rowtext">' + esc(s.trunk) + '</span></p>' +
+        '<p class="en-row"><span class="en-lab">从句：</span>' +
+        '<span class="en-rowtext">' + esc(s.clause) + '</span></p>' +
+        '<p class="en-row"><span class="en-lab ex">关键词：</span>' +
+        '<span class="en-rowtext">' +
+        s.words.map(w => esc(w[0]) + ' ' + esc(w[1])).join(' · ') +
+        '</span></p></div>';
+      h += '</div>';
+      if (rec.ok == null) {
+        h += '<div class="quiz-actions">' +
+          '<button class="btn btn-accent" data-en-daily-act="self-ok">会了</button>' +
+          '<button class="btn btn-ghost" data-en-daily-act="self-no">没会</button></div>';
+      } else {
+        h += '<div class="quiz-actions"><span class="quiz-graded">' +
+          (rec.ok ? '已记：会了，明天换新句' : '已记：没会，已进错题本，明天换新句') +
+          '</span></div>';
+      }
+    }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function enDailyGrade(ok) {
+  const rec = enDailyRecord();
+  if (rec.ok != null) return;
+  rec.ok = ok;
+  rec.revealed = true;
+  enRecordStats(enPStats, ok,
+    { kind: 'translation', group: '', today: todayKey() });
+  if (!ok) {
+    const s = enDailySentence(todayKey());
+    enPStats.wrong.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      tag: '每日一句 · 翻译', kind: 'translation', passage: '',
+      stem: s.en, options: null, answer: '', reference: s.zh,
+      explanation: enDailyExplainText(s),
+      group: '', bankId: '', blank: 0, date: todayKey(),
+    });
+    while (enPStats.wrong.length > 100) enPStats.wrong.shift();
+  }
+  saveEnPStats();
+  render();
+}
+/* typing in the writing / daily boxes updates state (and the word
+   count) in place — a full render would drop focus mid-sentence */
+function onEnPracticeInput(ev) {
+  const wt = ev.target.closest('[data-en-write-text]');
+  if (wt) {
+    enP.write.text = wt.value;
+    const c = document.querySelector('[data-en-write-count]');
+    if (c) c.textContent = '已写 ' + enWordCount(wt.value) + ' 词';
+    return;
+  }
+  const dt = ev.target.closest('[data-en-daily-text]');
+  if (dt) {
+    enDailyRecord().text = dt.value;
+    saveEnPStats();
+  }
+}
+
 function renderEnPractice() {
   const content = $('#content');
   content.innerHTML = '';
@@ -3204,6 +4014,7 @@ function renderEnPractice() {
       ? '已练 ' + enPStats.total + ' 题 · 会了 ' + enPStats.ok + ' 题'
       : '还没练过，抽一道试试') + '</div>';
   h += enGoalLineHTML();
+  h += enDailyCardHTML();
   const review = enP.reviewId
     ? enPStats.wrong.find(w => w.id === enP.reviewId) : null;
   if (enP.reviewId && !review) enP.reviewId = null;
@@ -3251,31 +4062,41 @@ function renderEnPractice() {
     const scopes = enP.source === 'bank'
       ? [['grammar', '语法选择'], ['cloze', '完形填空']]
       : [['cloze', '完形填空'], ['grammar', '语法选择'],
-         ['reading', '阅读小篇'], ['translation', '翻译']];
+         ['reading', '阅读小篇'], ['translation', '翻译'],
+         ['writing', '写作']];
     const curScope = enP.source === 'bank' ? enP.bankScope : enP.aiScope;
+    const writingScope = enP.source === 'ai' && enP.aiScope === 'writing';
     h += '<div class="practice-controls">';
     h += '<div class="seg">' + [['bank', '题库'], ['ai', 'AI 出题']]
       .map(([v, l]) => '<button class="seg-btn' + (enP.source === v ? ' on' : '') +
         justOn('source', v) + '" data-enp-source="' + v + '">' + l + '</button>').join('') + '</div>';
-    h += '<div class="seg">' + scopes
+    h += '<div class="seg' + (scopes.length > 4 ? ' seg-many' : '') + '">' + scopes
       .map(([v, l]) => '<button class="seg-btn' + (curScope === v ? ' on' : '') +
         justOn('scope', v) + '" data-enp-scope="' + v + '">' + l + '</button>').join('') + '</div>';
-    if (enData) h += enPDrillPickerHTML();
+    if (enData && !writingScope) h += enPDrillPickerHTML();
     h += '<div class="practice-row"><div class="seg seg-sm">' +
       ['基础', '中档'].map(d => '<button class="seg-btn' + (enP.difficulty === d ? ' on' : '') +
         justOn('diff', d) + '" data-enp-diff="' + d + '">' + d + '</button>').join('') + '</div>' +
       enPAdaptiveToggleHTML(justSwitched && justSwitched.kind === 'adaptive'
         ? (enPStats.adaptive.on ? 'just-on' : 'just-off') : '') +
       '<button class="btn btn-accent practice-go" data-enp-act="go"' +
-      (enP.status === 'loading' ? ' disabled' : '') + '>' +
-      (enP.status === 'loading' ? '出题中…'
+      ((writingScope
+        ? (enP.write.status === 'loading' || enP.write.status === 'grading')
+        : enP.status === 'loading') ? ' disabled' : '') + '>' +
+      (writingScope
+        ? (enP.write.status === 'loading' ? '出题中…'
+          : enP.write.status === 'grading' ? '批改中…'
+          : enP.write.task ? '换一题' : '出题')
+        : enP.status === 'loading' ? '出题中…'
         : enP.status === 'idle' || enP.status === 'error' ? '出题' : '换一道') +
       '</button></div>';
     if (enP.diffMsg) {
       h += '<div class="diff-msg">' + esc(enP.diffMsg) + '</div>';
     }
     h += '</div>';
-    if (enP.status === 'loading') {
+    if (writingScope) {
+      h += enPWriteHTML();
+    } else if (enP.status === 'loading') {
       h += '<div class="quiz-box"><div class="quiz-loading">AI 出题中<span class="quiz-dots">…</span></div></div>';
     } else if (enP.status === 'error') {
       h += '<div class="quiz-box"><div class="quiz-error">' + esc(enP.error) + '</div>' +
@@ -3300,12 +4121,29 @@ function renderEnPractice() {
   h += enPPhoneFavHTML();
   el.innerHTML = h;
   el.addEventListener('click', onEnPracticeClick);
+  el.addEventListener('input', onEnPracticeInput);
   content.appendChild(el);
   buildEnPracticeSide();
   updateChrome();
   typeset(content);
 }
 function onEnPracticeClick(ev) {
+  if (ev.target.closest('[data-en-daily-head]')) {
+    enP.dailyOpen = !enP.dailyOpen;
+    render();
+    return;
+  }
+  const dailyAct = ev.target.closest('[data-en-daily-act]');
+  if (dailyAct) {
+    const a = dailyAct.dataset.enDailyAct;
+    if (a === 'reveal') {
+      enDailyRecord().revealed = true;
+      saveEnPStats();
+      render();
+    } else if (a === 'self-ok') enDailyGrade(true);
+    else if (a === 'self-no') enDailyGrade(false);
+    return;
+  }
   /* 专练 dropdown: toggle / pick in place like the math picker;
      picking a point draws its question at once (V5.9 rule) */
   const pickerHead = ev.target.closest('[data-picker-head]');
@@ -3451,6 +4289,8 @@ function onEnPracticeClick(ev) {
     enPRecommendDraw(enP.recommend.curSpec || undefined);
   }
   else if (a === 'go') enPGo();
+  else if (a === 'write-grade') enPWriteGrade();
+  else if (a === 'write-retry') enPWriteGenerate();
   else if (a === 'next') enPNext();
   else if (a === 'reveal') enPRevealTranslation();
   else if (a === 'self-ok') enPSelfGrade(true);
