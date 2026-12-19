@@ -100,6 +100,8 @@ a{color:inherit; text-decoration:none;}
 .ch-picker-item .n{margin-left:auto; color:var(--muted); font-size:13px; flex:none;}
 .ch-picker-item.on{background:#f2f2f3; color:#111; font-weight:700;}
 .ch-picker-item.on .n{color:#555;}
+/* long 专练 point names wrap inside the row, never overflow it */
+.practice-picker .ch-picker-iname{min-width:0; overflow-wrap:break-word;}
 
 /* ---------- subject switch （数学 | 英语， V4.0) ---------- */
 .subject-switch{
