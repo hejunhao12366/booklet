@@ -36,6 +36,6 @@ function apply(){
  });
  shown=30; render(); window.scrollTo(0,0);
 }
-function chip(w){document.getElementById('kw').value=w;apply();}
+function chip(w){document.getElementById('kw').value=w;apply();document.getElementById('count').scrollIntoView({behavior:'smooth'});}
 render();
 </script></body></html>
