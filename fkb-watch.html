@@ -9,9 +9,9 @@ input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius
 .meta{color:#8e8e93;font-size:13px}
 .stem{font-size:17px;line-height:1.45;margin:5px 0}
 .ans{color:#30d158;font-size:17px;line-height:1.45}.ans b{color:#ffd60a}
-#topBtn{position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;display:none;z-index:9;padding:0;text-align:center}
+#topBtn{position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;z-index:9;padding:0;text-align:center}
 </style></head><body>
-<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V11</span></div>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V12</span></div>
 <input id="kw" type="search" placeholder="输入关键词" oninput="apply()">
 <button id="kwToggle" onclick="toggleKw()" style="width:auto;padding:9px 16px;border-radius:999px;font-size:15px">关键词 ▾</button>
 <div id="kwBox">
@@ -73,6 +73,6 @@ function toggleKw(){
  b.textContent=open?'关键词 ▾':'关键词 ▸';
 }
 function chip(w){document.getElementById('kw').value=w;apply();document.getElementById('count').scrollIntoView({behavior:'smooth'});}
-window.addEventListener('scroll',function(){document.getElementById('topBtn').style.display=window.scrollY>300?'block':'none';});
+window.addEventListener('scroll',function(){});
 render();
 </script></body></html>
