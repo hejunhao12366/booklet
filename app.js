@@ -338,8 +338,21 @@ const $ = (s, r) => (r || document).querySelector(s);
    全量重放，长会话越写越卡像假死）；诊断增强：最近落笔距今
    大字、down/move/up/cancel 计数、事件间隔、压力范围、零压
    落笔次数、平板电量（网页读不到笔电量，如实标注），失效截图
-   可区分没收到 down（笔/配对/系统侧）与收到被丢（app 侧） */
-const APP_VERSION = 'V7.1';
+   可区分没收到 down（笔/配对/系统侧）与收到被丢（app 侧）,
+   V7.2 笔失效深挖（junhao 实测：重配对、电量>80% 后 WPS 写十来
+   分钟正常，回有招约两分半失效，锁定 WebView/网页路径）:
+   时间线索审计——做题计时器只改文本节点、草稿笔迹不落盘、
+   localStorage 只在工具/颜色变更时写，均与两分半无关；真问题
+   三处：①被忽略的手掌/手指 touch 落下旧版不 preventDefault
+   不捕获，手掌久压时 WebView/系统手势可接管并 cancel 掉笔
+   （WPS 原生路径无此层），现忽略的 touch 一律 preventDefault
+   +捕获+吞掉其 move/up；②每笔收尾全量重放全部笔迹，写得
+   越久每笔收尾越卡（O(n²) 累积），现墨迹增量绘制后收尾不再
+   全量重绘；③pointer capture 只靠隐式释放，现收尾显式释放。
+   另加 2s 看门狗清陈旧 active、pen enter 接触自愈、诊断流水
+   加最后事件汇总；壳子 v1.4 同步关系统自动手写识别、防父容器
+   拦截触控笔事件 */
+const APP_VERSION = 'V7.2';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6417,6 +6430,7 @@ const scratchDiagStats = {
   down: 0, move: 0, up: 0, cancel: 0, zeroPressureDown: 0,
   lastDownAt: 0, lastEventAt: 0, lastIntervalMs: 0,
   pressureMin: null, pressureMax: null, tabletBattery: null,
+  lastTypes: [], /* V7.2: last pen event types, failure summary */
 };
 function scratchDiagNote(e) {
   if (!scratchDiagOn || e.pointerType !== 'pen') return;
@@ -6426,6 +6440,10 @@ function scratchDiagNote(e) {
       Math.round(now - scratchDiagStats.lastEventAt);
   }
   scratchDiagStats.lastEventAt = now;
+  scratchDiagStats.lastTypes.push(e.type.replace('pointer', ''));
+  if (scratchDiagStats.lastTypes.length > 8) {
+    scratchDiagStats.lastTypes.shift();
+  }
   const pr = e.pressure || 0;
   if (e.type === 'pointerdown') {
     scratchDiagStats.down++;
@@ -6476,6 +6494,7 @@ function renderScratchDiag() {
       ' 平板电量=' + (st.tabletBattery == null ? '读不到'
         : Math.round(st.tabletBattery * 100) + '%') +
       '（笔电量网页读不到）\n' +
+      '最后事件=' + (st.lastTypes.join('>') || '-') + '\n' +
       scratchDiagLog.slice(-12).join('\n'));
   });
 }
@@ -6513,6 +6532,12 @@ function scratchResetAllLive() {
   }
 }
 if (typeof window !== 'undefined' && window.addEventListener) {
+  setInterval(() => {
+    for (const rec of [...scratchLiveResets]) {
+      if (!rec.cv.isConnected) { scratchLiveResets.delete(rec); continue; }
+      try { if (rec.check) rec.check(); } catch (e) { /* keep ticking */ }
+    }
+  }, 2000);
   window.addEventListener('blur', scratchResetAllLive);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) scratchResetAllLive();
@@ -6535,6 +6560,7 @@ function setupScratchCanvas(cv) {
   const view = scratchViewOf(pad);
   let W = 0, H = 0, dpr = 1, rect = null, active = null, activeAt = 0;
   let lastPenAt = -1e9; /* performance.now() of last pen sighting */
+  const ignoredTouch = new Set(); /* V7.2 palm/finger ids swallowed */
   let lastContactAt = -1e9; /* last pen move/down with pressure/buttons */
   let hintTimer = 0, lastHintAt = -1e9;
   const qtextEl = isAnno && stageEl
@@ -6792,8 +6818,17 @@ function setupScratchCanvas(cv) {
      never leave `active` stuck, because the next pen tip down
      would be discarded as a "second pointer" and the pen stays
      dead until the page reloads. */
+  function releaseCapture(id) {
+    try {
+      if (cv.hasPointerCapture && cv.hasPointerCapture(id)) {
+        cv.releasePointerCapture(id);
+      }
+    } catch (err) { /* already released */ }
+  }
   function finalizeActive() {
     if (!active) return;
+    const doneId = active.id;
+    let needRedraw = false;
     try {
       /* V7.0: thin out monster strokes so replay stays cheap in a
          long session (visual difference is nil at these counts) */
@@ -6805,7 +6840,7 @@ function setupScratchCanvas(cv) {
         const pv = active.preview;
         if (Math.hypot((pv.x1 - pv.x0) * W, (pv.y1 - pv.y0) * H) >= 3) {
           strokes.push(pv);
-        }
+        } else needRedraw = true; /* clear the discarded preview */
       } else if (active.tool === 'eraser' && !active.stroke &&
           active.removed && active.removed.length) {
         strokes.push({ kind: 'remove', items: active.removed });
@@ -6813,12 +6848,32 @@ function setupScratchCanvas(cv) {
     } finally {
       active = null; /* never let an exception wedge the pen */
     }
-    redraw();
+    releaseCapture(doneId);
+    /* V7.2: ink/erase strokes are already drawn incrementally;
+       replaying every stroke on every pen-up made each stroke end
+       costlier the longer he wrote (O(n^2) over ~2.5 minutes of
+       writing) until the pad felt frozen. Only a discarded shape
+       preview needs a repaint here. */
+    if (needRedraw) redraw();
     syncTools();
   }
   function resetPointerState() {
     finalizeActive();
+    for (const id of ignoredTouch) releaseCapture(id);
+    ignoredTouch.clear();
     if (ring) ring.hidden = true;
+  }
+  /* V7.2: an ignored palm/finger must be preventDefault-ed and
+     captured, not just returned from. Before, a resting palm's
+     touch stream stayed live in the WebView, whose gesture /
+     palm-rejection layer could take over after a while and
+     pointercancel the pen mid-writing — after which pen downs
+     stopped arriving while the palm stayed down (native WPS has
+     no such layer, matching junhao's ~2.5-minute failure). */
+  function swallowTouch(e) {
+    e.preventDefault();
+    ignoredTouch.add(e.pointerId);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
   }
   const onPointerDown = (e, fromMove) => {
     const now = performance.now();
@@ -6845,18 +6900,23 @@ function setupScratchCanvas(cv) {
       if (active) {
         if (active.type === 'pen' && now - activeAt > 4000) {
           finalizeActive();
-        } else return '已有笔迹进行中，手指忽略';
+        } else { swallowTouch(e); return '已有笔迹进行中，手指忽略'; }
       }
       /* ---- palm rejection layers ---- */
       if (isPalmTouch(e)) {
         if (scratchTools.penOnly) flashHint('只认笔已开，手指不落笔');
+        swallowTouch(e);
         return '手掌大小接触，不落笔';
       }
       if (scratchTools.penOnly) {
         flashHint('只认笔已开，手指不落笔');
+        swallowTouch(e);
         return '只认笔开，手指不落笔';
       }
-      if (now - lastPenAt < 800) return '笔在附近，手指忽略';
+      if (now - lastPenAt < 800) {
+        swallowTouch(e);
+        return '笔在附近，手指忽略';
+      }
       /* single finger, 只认笔 off: fall through and write */
     }
     if (active) {
@@ -6979,6 +7039,7 @@ function setupScratchCanvas(cv) {
     dlog(e, result || '落笔');
   });
   const onPointerMove = (e) => {
+    if (ignoredTouch.has(e.pointerId)) { e.preventDefault(); return; }
     const now = performance.now();
     if (e.pointerType === 'pen') {
       lastPenAt = now;
@@ -7075,8 +7136,14 @@ function setupScratchCanvas(cv) {
     try { onPointerMove(e); } catch (err) { resetPointerState(); }
   });
   const endPointer = (e) => {
+    if (ignoredTouch.delete(e.pointerId)) {
+      e.preventDefault();
+      releaseCapture(e.pointerId);
+      return;
+    }
     dlog(e, active && e.pointerId === active.id ? '收尾' : '无对应笔迹');
     if (active && e.pointerId === active.id) finalizeActive();
+    else releaseCapture(e.pointerId);
   };
   cv.addEventListener('pointerup', endPointer);
   cv.addEventListener('pointercancel', endPointer);
@@ -7086,10 +7153,25 @@ function setupScratchCanvas(cv) {
      V7.0: blur/hide/fullscreen go through the one global registry
      instead of per-canvas listeners that leaked on every render. */
   cv.addEventListener('lostpointercapture', (e) => {
+    if (ignoredTouch.delete(e.pointerId)) return;
     dlog(e, 'capture丢失');
     if (active && e.pointerId === active.id) finalizeActive();
   });
-  const resetRec = { cv, reset: resetPointerState };
+  const resetRec = {
+    cv, reset: resetPointerState,
+    /* V7.2 watchdog tick: a stroke open >10s with no move means
+       its up/cancel was lost; finalize so nothing stays wedged */
+    check() {
+      if (active && performance.now() - activeAt > 10000) {
+        scratchDiag('看门狗：陈旧笔迹收尾');
+        finalizeActive();
+      }
+      if (ignoredTouch.size > 8) {
+        for (const id of ignoredTouch) releaseCapture(id);
+        ignoredTouch.clear();
+      }
+    },
+  };
   scratchLiveResets.add(resetRec);
   /* trackpad pinch arrives as ctrl+wheel; plain wheel keeps
      scrolling the page, only the modified gesture zooms */
@@ -7112,8 +7194,15 @@ function setupScratchCanvas(cv) {
     if (ring) ring.hidden = true;
   });
   cv.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'pen') dlog(e, '笔进入画布');
-  });
+    if (e.pointerType !== 'pen') return;
+    dlog(e, '笔进入画布');
+    /* V7.2: pen re-entering already in contact (down lost while
+       the palm was down) heals here too, not only on move */
+    if ((e.pressure > 0 || (e.buttons & 33)) &&
+        (!active || active.id !== e.pointerId)) {
+      try { onPointerDown(e, true); } catch (err) { resetPointerState(); }
+    }
+  }, { passive: true });
   /* GPU/context loss (WebView pressure) blanks the canvas and
      swallows ink until restored — opt into restore and repaint */
   let ctxLostTimer = 0;
