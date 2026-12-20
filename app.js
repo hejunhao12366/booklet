@@ -325,8 +325,21 @@ const $ = (s, r) => (r || document).querySelector(s);
    canvas 各加一份永不移除，长会话越积越多）、重绘按线宽分批+
    超长笔迹抽稀防卡顿假死；新增诊断模式（长按「草稿」标题
    开关，角落显示最近指针事件流水：类型/pressure/buttons/落笔
-   或丢弃原因，失效时截图即可定位是笔没发事件还是 app 丢弃） */
-const APP_VERSION = 'V7.0';
+   或丢弃原因，失效时截图即可定位是笔没发事件还是 app 丢弃）,
+   V7.1 笔失效复查（junhao 新实测：重新配对后 WPS Word 里写十来
+   分钟正常、电量>80%；首发在有招、某画板也失灵过——变量三：
+   配对状态/电量/原生 vs WebView 路径）：代码侧补齐低压容忍——
+   pen down 无条件落墨（pressure=0、button 2/5 也不再当悬停吞，
+   低电量/配对异常时压力上报断续不能让笔死）、接触中 pressure
+   与 buttons 同时掉到 0 时 1.5s 内继续加点不断笔（旧版立刻收尾
+   且 move 自愈要求 pressure>0 或 buttons 位，低压段整段丢墨）、
+   getCoalescedEvents 抛错兜底；长写性能：超长笔迹书写中即抽稀、
+   荧光笔/图形预览/整笔橡皮全量重绘改 rAF 合并（旧版每个 move
+   全量重放，长会话越写越卡像假死）；诊断增强：最近落笔距今
+   大字、down/move/up/cancel 计数、事件间隔、压力范围、零压
+   落笔次数、平板电量（网页读不到笔电量，如实标注），失效截图
+   可区分没收到 down（笔/配对/系统侧）与收到被丢（app 侧） */
+const APP_VERSION = 'V7.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6395,6 +6408,39 @@ function scratchClientToNorm(clientX, clientY, rect, view) {
 let scratchDiagOn = false;
 const scratchDiagLog = [];
 let scratchDiagLastAt = 0;
+/* V7.1: counters that separate the three suspects (pairing state /
+   pen battery / WebView path) from one screenshot: if 最近落笔
+   keeps growing while he taps, no down ever reached the page
+   (pen/pairing/system side); downs arriving with discard reasons
+   or zero pressure point at the app / low-pressure reporting. */
+const scratchDiagStats = {
+  down: 0, move: 0, up: 0, cancel: 0, zeroPressureDown: 0,
+  lastDownAt: 0, lastEventAt: 0, lastIntervalMs: 0,
+  pressureMin: null, pressureMax: null, tabletBattery: null,
+};
+function scratchDiagNote(e) {
+  if (!scratchDiagOn || e.pointerType !== 'pen') return;
+  const now = performance.now();
+  if (scratchDiagStats.lastEventAt) {
+    scratchDiagStats.lastIntervalMs =
+      Math.round(now - scratchDiagStats.lastEventAt);
+  }
+  scratchDiagStats.lastEventAt = now;
+  const pr = e.pressure || 0;
+  if (e.type === 'pointerdown') {
+    scratchDiagStats.down++;
+    scratchDiagStats.lastDownAt = now;
+    if (!pr) scratchDiagStats.zeroPressureDown++;
+  } else if (e.type === 'pointermove') scratchDiagStats.move++;
+  else if (e.type === 'pointerup') scratchDiagStats.up++;
+  else if (e.type === 'pointercancel') scratchDiagStats.cancel++;
+  if (pr > 0) {
+    scratchDiagStats.pressureMin = scratchDiagStats.pressureMin == null
+      ? pr : Math.min(scratchDiagStats.pressureMin, pr);
+    scratchDiagStats.pressureMax = scratchDiagStats.pressureMax == null
+      ? pr : Math.max(scratchDiagStats.pressureMax, pr);
+  }
+}
 function scratchDiag(msg) {
   if (!scratchDiagOn) return;
   scratchDiagLastAt = performance.now();
@@ -6412,10 +6458,25 @@ function renderScratchDiag() {
     const age = scratchDiagLastAt
       ? Math.round((performance.now() - scratchDiagLastAt) / 100) / 10
       : '-';
-    el.textContent = '诊断开（长按草稿关）工具=' + scratchTools.tool +
+    const st = scratchDiagStats;
+    const downAge = st.lastDownAt
+      ? Math.round((performance.now() - st.lastDownAt) / 100) / 10 : '-';
+    const escHtml = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    el.innerHTML =
+      '<div style="font-size:19px;font-weight:700">最近落笔 ' +
+      downAge + 's 前</div>' +
+      escHtml('诊断开（长按草稿关）工具=' + scratchTools.tool +
       ' 只认笔=' + (scratchTools.penOnly ? '开' : '关') +
       ' 最近事件 ' + age + 's 前\n' +
-      scratchDiagLog.slice(-14).join('\n');
+      'down/move/up/cancel=' + st.down + '/' + st.move + '/' +
+      st.up + '/' + st.cancel + ' 间隔=' + st.lastIntervalMs + 'ms' +
+      ' 零压落笔=' + st.zeroPressureDown + '\n' +
+      '压力范围=' + (st.pressureMin == null ? '-'
+        : st.pressureMin.toFixed(2) + '~' + st.pressureMax.toFixed(2)) +
+      ' 平板电量=' + (st.tabletBattery == null ? '读不到'
+        : Math.round(st.tabletBattery * 100) + '%') +
+      '（笔电量网页读不到）\n' +
+      scratchDiagLog.slice(-12).join('\n'));
   });
 }
 let scratchDiagTimer = 0;
@@ -6423,6 +6484,16 @@ function setScratchDiag(on) {
   scratchDiagOn = !!on;
   clearInterval(scratchDiagTimer);
   if (scratchDiagOn) {
+    /* tablet battery only — the pen's own charge is not exposed
+       to web pages; labelled as such in the overlay */
+    if (navigator.getBattery) {
+      navigator.getBattery().then(b => {
+        scratchDiagStats.tabletBattery = b.level;
+        b.addEventListener('levelchange', () => {
+          scratchDiagStats.tabletBattery = b.level;
+        });
+      }).catch(() => {});
+    }
     scratchDiag('诊断开启');
     /* keep the "last event age" honest while he taps a dead pen */
     scratchDiagTimer = setInterval(renderScratchDiag, 1000);
@@ -6464,11 +6535,13 @@ function setupScratchCanvas(cv) {
   const view = scratchViewOf(pad);
   let W = 0, H = 0, dpr = 1, rect = null, active = null, activeAt = 0;
   let lastPenAt = -1e9; /* performance.now() of last pen sighting */
+  let lastContactAt = -1e9; /* last pen move/down with pressure/buttons */
   let hintTimer = 0, lastHintAt = -1e9;
   const qtextEl = isAnno && stageEl
     ? stageEl.querySelector('.scratch-qtext') : null;
   /* V7.0 diagnostic line for one pointer event + its outcome */
   function dlog(e, result) {
+    scratchDiagNote(e);
     if (!scratchDiagOn) return;
     scratchDiag((isAnno ? '批注 ' : '') + e.type.replace('pointer', '') +
       ' ' + e.pointerType + ' id' + e.pointerId +
@@ -6510,6 +6583,16 @@ function setupScratchCanvas(cv) {
     inkTransform();
     for (const st of strokes) scratchDrawOp(ctx, st, W, H);
     if (active && active.preview) scratchDrawOp(ctx, active.preview, W, H);
+  }
+  /* V7.1: full-replay redraws (marker alpha, shape preview,
+     whole-stroke erase) coalesced to one per frame — replaying
+     every stroke on every pointermove made long sessions feel
+     frozen, which reads like the pen died */
+  let redrawQueued = false;
+  function scheduleRedraw() {
+    if (redrawQueued) return;
+    redrawQueued = true;
+    requestAnimationFrame(() => { redrawQueued = false; redraw(); });
   }
   /* V6.8: push the view into the drawing layer, the background
      pattern and (annotation) the question text — never into a
@@ -6615,7 +6698,9 @@ function setupScratchCanvas(cv) {
     if (tool === 'marker') return scratchTools.size * 4;
     if (tool === 'pencil') return Math.max(1, scratchTools.size * 0.8);
     if (e.pointerType === 'pen' && e.pressure > 0) {
-      return scratchTools.size * (0.5 + e.pressure);
+      /* quantize to 0.25px: pressure jitter otherwise splits the
+         batched redraw into a stroke() call per point (V7.1) */
+      return Math.round(scratchTools.size * (0.5 + e.pressure) * 4) / 4;
     }
     return scratchTools.size;
   }
@@ -6658,7 +6743,7 @@ function setupScratchCanvas(cv) {
         changed = true;
       }
     }
-    if (changed) { redraw(); syncTools(); }
+    if (changed) { scheduleRedraw(); syncTools(); }
   }
   function snapLine(x0, y0, x1, y1) {
     /* snap near-horizontal/vertical/diagonal lines (in px space) */
@@ -6737,7 +6822,7 @@ function setupScratchCanvas(cv) {
   }
   const onPointerDown = (e, fromMove) => {
     const now = performance.now();
-    if (e.pointerType === 'pen') lastPenAt = now;
+    if (e.pointerType === 'pen') { lastPenAt = now; lastContactAt = now; }
     /* pen barrel/eraser button pressed while hovering (no tip
        contact) must not open a stroke — its matching up may never
        reach the canvas, and the stuck `active` then swallows every
@@ -6745,8 +6830,14 @@ function setupScratchCanvas(cv) {
        barrel/eraser buttons (2/5): the old `button > 0` also
        swallowed a genuine tip down on pens/WebViews that report
        button=1 or pressure=0 at first light contact. */
-    if (!fromMove && e.pointerType === 'pen' && !e.pressure &&
-        (e.button === 2 || e.button === 5)) return '悬停侧键/笔尾，不建笔迹';
+    /* V7.1: pen down ALWAYS inks, pressure=0 and button 2/5
+       included. V7.0 still swallowed a pressure=0 button 2/5 down
+       as a hover press; with a low pen battery or a half-broken
+       pairing the pressure channel reports intermittently, so a
+       real tip down can arrive exactly like that and the pen
+       looked dead. A genuine hover button press now leaves one
+       dot/erase-dot and finalizes on up — harmless next to a
+       dead pen. */
     if (e.pointerType === 'touch') {
       /* any finger/palm landing while a stroke is open is ignored
          outright — it never cancels, steals or blocks the stroke
@@ -6876,9 +6967,7 @@ function setupScratchCanvas(cv) {
        pen can never stay dead inside the app. V7.0: unconditional
        for tip downs (only a pure barrel/eraser hover press, which
        legitimately opens nothing, is exempt). */
-    const hoverButton = e.pointerType === 'pen' && !e.pressure &&
-      (e.button === 2 || e.button === 5);
-    if (e.pointerType === 'pen' && !hoverButton &&
+    if (e.pointerType === 'pen' &&
         (!active || active.id !== e.pointerId)) {
       scratchDiag('看门狗触发：落笔未建笔迹（' + result + '），重置重试');
       resetPointerState();
@@ -6891,20 +6980,32 @@ function setupScratchCanvas(cv) {
   });
   const onPointerMove = (e) => {
     const now = performance.now();
-    if (e.pointerType === 'pen') lastPenAt = now;
+    if (e.pointerType === 'pen') {
+      lastPenAt = now;
+      scratchDiagNote(e);
+      if (e.pressure > 0 || e.buttons) lastContactAt = now;
+    }
     /* pen contact moving with no open stroke (its down was lost or
        swallowed): open the stroke here instead of staying dead.
        V7.0 also heals on pressure alone — some WebViews report
        buttons=0 during pen contact, which used to block healing. */
-    if (e.pointerType === 'pen' && (e.pressure > 0 || (e.buttons & 33)) &&
+    if (e.pointerType === 'pen' && (e.pressure > 0 || (e.buttons & 33) ||
+        (e.width || 0) > 1 || (e.height || 0) > 1) &&
         (!active || active.id !== e.pointerId)) {
       const r = onPointerDown(e, true);
       dlog(e, '接触move自愈补建 → ' + r);
     }
-    /* pen hovering (no buttons, no pressure) while a pen stroke is
-       still open: the lift was lost — finalize it now */
+    /* V7.1: pressure AND buttons both dropping to 0 mid-stroke
+       used to finalize the stroke here, and the move self-heal
+       above needed pressure>0 or a buttons bit — so a low-battery
+       / half-broken-pairing pressure dropout lost the whole rest
+       of the stroke and looked like a dead pen. Now a zeroed
+       move within 1.5s of last real contact keeps adding points
+       (base width); only a long zeroed stretch means the lift
+       was truly lost, and then we finalize. */
     if (e.pointerType === 'pen' && active && active.type === 'pen' &&
-        e.pointerId === active.id && !e.buttons && !e.pressure) {
+        e.pointerId === active.id && !e.buttons && !e.pressure &&
+        now - lastContactAt > 1500) {
       finalizeActive();
       moveRing(e);
       return;
@@ -6925,7 +7026,10 @@ function setupScratchCanvas(cv) {
     }
     /* some WebViews return an empty coalesced list — writing with
        it would add zero points per move (dots only, looks dead) */
-    let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    let evs = [e];
+    try {
+      if (e.getCoalescedEvents) evs = e.getCoalescedEvents();
+    } catch (err) { evs = [e]; }
     if (!evs || !evs.length) evs = [e];
     if (active.tool === 'eraser' && !active.stroke) {
       for (const ev of evs) eraseStrokeAt(ev);
@@ -6937,7 +7041,7 @@ function setupScratchCanvas(cv) {
       }
       active.preview.x1 = x1;
       active.preview.y1 = y1;
-      redraw();
+      scheduleRedraw();
     } else if (active.stroke) {
       const pts = active.stroke.pts;
       const from = pts.length - 1;
@@ -6948,8 +7052,15 @@ function setupScratchCanvas(cv) {
         if (dx * dx + dy * dy < 0.8) continue;
         pts.push([nx, ny, pointWidth(ev, active.tool)]);
       }
+      /* V7.1: thin a monster stroke while it is still being
+         drawn, not only at finalize — replay cost stays bounded
+         through a 10-minute writing session */
+      if (pts.length > 8000) {
+        active.stroke.pts = pts.filter((_, i) =>
+          i % 2 === 0 || i === pts.length - 1);
+      }
       if (active.tool === 'marker') {
-        redraw(); /* single-path alpha, no joint darkening */
+        scheduleRedraw(); /* single-path alpha, no joint darkening */
       } else {
         inkTransform();
         scratchDrawOp(ctx,
