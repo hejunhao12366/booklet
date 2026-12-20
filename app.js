@@ -278,8 +278,15 @@ const $ = (s, r) => (r || document).querySelector(s);
    max(env(safe-area-inset-top),28px)，工具栏不再与系统状态栏
    重叠；数学/英语练一练不再自动出题——进入与切换来源/范围/
    难度只清到写明当前选择的占位态（题库切换照常即显、免费），
-   点「开始出题」才调用 AI，已有正在做的题回来仍显示原题 */
-const APP_VERSION = 'V6.4';
+   点「开始出题」才调用 AI，已有正在做的题回来仍显示原题,
+   V6.5 草稿区缩放（junhao 选方案 C：双指手势 + 工具栏按钮都要）:
+   双指捏合缩放 50%–400%（中点为中心）+ 双指拖动平移，只认笔开时
+   手指只管缩放不落笔，关时单指写字、第二指落下取消手指笔迹转
+   手势；工具栏放大/缩小/百分比复位。视图变换套在 stage 上，背景
+   纹、题干批注与笔迹一起缩放平移，笔粗细存画布坐标随缩放，导出
+   仍按原始画布大小；缩放状态按面独立存 pad（草稿/批注各一份、
+   新题 100%、回旧题保留该题视图），折叠/全屏进出不丢 */
+const APP_VERSION = 'V6.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -5869,6 +5876,8 @@ const SCRATCH_ICONS = {
   penOnly: '<path d="m17 3 4 4L9.5 18.5a2.1 2.1 0 0 1-3-3Z"/><path d="m14.5 5.5 4 4"/>',
   fullscreen: '<path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/>',
   compress: '<path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4"/>',
+  zoomIn: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/>',
+  zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/>',
 };
 function scratchIcon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
@@ -6069,6 +6078,17 @@ function scratchHTML(key, problemHTML) {
     '<button type="button" class="scratch-tool" data-scratch-export' +
     (hasInk ? '' : ' disabled') + ' aria-label="导出图片" title="导出图片">' +
     scratchIcon('export') + '</button>' +
+    '<span class="scratch-sep"></span>' +
+    '<button type="button" class="scratch-tool" data-scratch-zoom-out' +
+    ' aria-label="缩小画布" title="缩小画布">' +
+    scratchIcon('zoomOut') + '</button>' +
+    '<button type="button" class="scratch-tool scratch-zoom-pct"' +
+    ' data-scratch-zoom-reset aria-label="缩放比例，点按复位"' +
+    ' title="缩放比例（点按复位 100%）">' +
+    Math.round(((pad && pad.view && pad.view.s) || 1) * 100) + '%</button>' +
+    '<button type="button" class="scratch-tool" data-scratch-zoom-in' +
+    ' aria-label="放大画布" title="放大画布">' +
+    scratchIcon('zoomIn') + '</button>' +
     '<button type="button" class="scratch-tool" data-scratch-fullscreen ' +
     'aria-label="全屏书写" title="全屏书写（题目在上方，可批注）">' +
     scratchIcon('fullscreen') + '</button>' +
@@ -6244,6 +6264,57 @@ function scratchStrokeHit(st, px, py, r, W, H) {
   }
   return false; /* erase/remove/clear ops are not erasable ink */
 }
+/* ---- V6.5 canvas zoom/pan view ----
+   view = {s, ux, uy}: scale 0.5–4 plus translation as a fraction
+   of the layout size (tx = ux*W, ty = uy*H), stored on the pad so
+   each surface （草稿 / 题目批注） and each question keeps its own
+   view, a new question starts at 100%, and fold/fullscreen resizes
+   rescale the translation instead of losing it. The transform is
+   applied to the stage element, so the ruled/grid background, the
+   question text and the ink all zoom together; pointer mapping
+   goes through the transformed bounding rect, which is exactly
+   the inverse transform. Stroke widths are canvas units and scale
+   with the view (drawing-app convention); export replays at the
+   original layout size, untouched by zoom. */
+const SCRATCH_ZOOM_MIN = 0.5;
+const SCRATCH_ZOOM_MAX = 4;
+function scratchViewOf(pad) {
+  if (!pad.view || !(pad.view.s > 0)) pad.view = { s: 1, ux: 0, uy: 0 };
+  return pad.view;
+}
+function clampScratchView(view) {
+  view.s = Math.max(SCRATCH_ZOOM_MIN, Math.min(SCRATCH_ZOOM_MAX, view.s));
+  /* keep the canvas covering the viewport when zoomed in, and
+     inside it (centred margins) when zoomed out — never lost */
+  const lo = Math.min(0, 1 - view.s), hi = Math.max(0, 1 - view.s);
+  view.ux = Math.max(lo, Math.min(hi, view.ux));
+  view.uy = Math.max(lo, Math.min(hi, view.uy));
+  return view;
+}
+/* zoom by factor keeping the canvas point at (normX, normY)
+   under the same screen spot (pinch midpoint / button centre) */
+function zoomScratchViewAt(view, factor, normX, normY) {
+  const s0 = view.s;
+  const s1 = Math.max(SCRATCH_ZOOM_MIN,
+    Math.min(SCRATCH_ZOOM_MAX, s0 * factor));
+  view.ux += normX * (s0 - s1);
+  view.uy += normY * (s0 - s1);
+  view.s = s1;
+  return clampScratchView(view);
+}
+function panScratchView(view, dxNorm, dyNorm) {
+  view.ux += dxNorm;
+  view.uy += dyNorm;
+  return clampScratchView(view);
+}
+/* client point -> normalized canvas point via the (transformed)
+   bounding rect: the exact inverse of the view transform */
+function scratchClientToNorm(clientX, clientY, rect) {
+  return [
+    rect.width ? (clientX - rect.left) / rect.width : 0,
+    rect.height ? (clientY - rect.top) / rect.height : 0,
+  ];
+}
 function setupScratchCanvas(cv) {
   if (cv.dataset.scratchReady) return;
   cv.dataset.scratchReady = '1';
@@ -6257,26 +6328,94 @@ function setupScratchCanvas(cv) {
   const stageEl = cv.parentElement;
   const ring = stageEl ? stageEl.querySelector('.scratch-ring') : null;
   const hint = stageEl ? stageEl.querySelector('.scratch-hint') : null;
+  const view = scratchViewOf(pad);
   let W = 0, H = 0, dpr = 1, rect = null, active = null;
   let lastPenAt = -1e9; /* performance.now() of last pen sighting */
   let hintTimer = 0, lastHintAt = -1e9;
+  /* backing resolution grows with zoom so ink stays crisp under
+     the CSS transform, capped to bound memory at 400% */
+  function backingScale() {
+    return Math.min(dpr * Math.max(1, view.s), 4);
+  }
+  function inkTransform() {
+    const bs = backingScale();
+    ctx.setTransform(bs, 0, 0, bs, 0, 0);
+  }
+  function ensureBacking() {
+    if (!W || !H) return;
+    const bs = backingScale();
+    const bw = Math.round(W * bs), bh = Math.round(H * bs);
+    if (cv.width !== bw || cv.height !== bh) {
+      cv.width = bw;
+      cv.height = bh;
+    }
+  }
   function redraw() {
     if (!W || !H) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    inkTransform();
     ctx.clearRect(0, 0, W, H);
     for (const st of strokes) scratchDrawOp(ctx, st, W, H);
     if (active && active.preview) scratchDrawOp(ctx, active.preview, W, H);
   }
+  /* push the view into the stage transform; during a pinch this is
+     transform-only (GPU, follows the fingers), the backing store
+     is re-rendered at the new resolution when the gesture ends */
+  function applyView(reback) {
+    clampScratchView(view);
+    if (stageEl && W && H) {
+      stageEl.style.transform = 'translate(' + (view.ux * W) + 'px,' +
+        (view.uy * H) + 'px) scale(' + view.s + ')';
+      stageEl.style.setProperty('--scratch-zoom', String(view.s));
+    }
+    if (isAnno && stageEl && stageEl.parentElement) {
+      /* zoomed annotation pans by gesture; the question box stops
+         scrolling so the two never fight */
+      stageEl.parentElement.classList.toggle('zoomed',
+        view.s !== 1 || view.ux !== 0 || view.uy !== 0);
+    }
+    document.querySelectorAll('.scratch').forEach(w =>
+      syncScratchButtons(w));
+    if (reback) { ensureBacking(); redraw(); }
+  }
+  function markActiveSurface() {
+    if (wrapEl) {
+      wrapEl._scratchActive = surfaceName;
+      syncScratchButtons(wrapEl);
+    }
+  }
+  /* toolbar zoom buttons act on the last-touched surface, around
+     the centre of what is currently visible */
+  function zoomBy(factor) {
+    if (!W || !H) resize(true);
+    if (!W || !H) return;
+    markActiveSurface();
+    const box = stageEl && stageEl.parentElement;
+    const cr = box ? box.getBoundingClientRect() : cv.getBoundingClientRect();
+    const [nx, ny] = scratchClientToNorm(
+      cr.left + cr.width / 2, cr.top + cr.height / 2,
+      cv.getBoundingClientRect());
+    zoomScratchViewAt(view, factor,
+      Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
+    applyView(true);
+  }
+  function resetZoom() {
+    markActiveSurface();
+    view.s = 1;
+    view.ux = 0;
+    view.uy = 0;
+    applyView(true);
+  }
   function resize(force) {
-    const r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    if (!force && Math.abs(r.width - W) < 0.5 &&
-        Math.abs(r.height - H) < 0.5) return;
-    W = r.width;
-    H = r.height;
+    /* layout size, not the bounding rect: the rect is scaled by
+       the view transform and would feed zoom back into W/H */
+    const ow = cv.offsetWidth, oh = cv.offsetHeight;
+    if (!ow || !oh) return;
+    if (!force && Math.abs(ow - W) < 0.5 && Math.abs(oh - H) < 0.5) return;
+    W = ow;
+    H = oh;
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
+    ensureBacking();
+    applyView(false);
     redraw();
   }
   cv._scratchResize = resize;
@@ -6292,9 +6431,10 @@ function setupScratchCanvas(cv) {
     hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
   }
   function normPoint(e) {
+    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect);
     return [
-      Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
-      Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+      Math.max(0, Math.min(1, nx)),
+      Math.max(0, Math.min(1, ny)),
     ];
   }
   /* width for one captured point, by tool; pen pressure modulates
@@ -6319,14 +6459,19 @@ function setupScratchCanvas(cv) {
     const r = cv.getBoundingClientRect();
     const d = scratchTools.eraserSize;
     ring.hidden = false;
+    /* ring lives inside the transformed stage: local coords and
+       local diameter, the transform scales both to screen size */
     ring.style.width = d + 'px';
     ring.style.height = d + 'px';
-    ring.style.left = (e.clientX - r.left) + 'px';
-    ring.style.top = (e.clientY - r.top) + 'px';
+    ring.style.left = ((e.clientX - r.left) / view.s) + 'px';
+    ring.style.top = ((e.clientY - r.top) / view.s) + 'px';
   }
   /* whole-stroke erase: remove hits live, record one remove op */
   function eraseStrokeAt(e) {
-    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    /* hit-test in canvas-local px: inverse-map the pointer through
+       the view transform, eraser radius is canvas units too */
+    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect);
+    const px = nx * W, py = ny * H;
     const r = scratchTools.eraserSize / 2;
     let changed = false;
     for (let i = strokes.length - 1; i >= 0; i--) {
@@ -6355,28 +6500,92 @@ function setupScratchCanvas(cv) {
     return e.pointerType === 'touch' &&
       ((e.width || 0) > 50 || (e.height || 0) > 50);
   }
+  /* ---- V6.5 two-finger zoom/pan gesture ----
+     touches tracks finger contacts (palm-sized ones never count);
+     pinch is the live gesture baseline; consumed holds fingers
+     that took part in a gesture so the leftover finger cannot
+     start inking when its partner lifts. With 只认笔 on, fingers
+     only zoom/pan; with it off, one finger writes and the second
+     finger cancels that stroke and starts the gesture (drawing-
+     app convention). The pen always wins: landing mid-gesture
+     ends the gesture and writes. */
+  const touches = new Map();
+  const consumed = new Set();
+  let pinch = null; /* {dist, midX, midY} */
+  let hintDelay = 0;
+  function cancelActiveStroke() {
+    if (!active) return;
+    if (active.stroke) {
+      const i = strokes.indexOf(active.stroke);
+      if (i >= 0) strokes.splice(i, 1);
+    }
+    if (active.removed && active.removed.length) {
+      const items = active.removed.slice()
+        .sort((a, b) => a.index - b.index);
+      for (const it of items) {
+        strokes.splice(Math.min(it.index, strokes.length), 0, it.stroke);
+      }
+    }
+    active = null;
+    redraw();
+    syncTools();
+  }
+  function pinchBaseline() {
+    const pts = [...touches.values()];
+    return {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+      midX: (pts[0].x + pts[1].x) / 2,
+      midY: (pts[0].y + pts[1].y) / 2,
+    };
+  }
   cv.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'pen') lastPenAt = performance.now();
+    if (e.pointerType === 'touch') {
+      /* a finger while the pen is down is a palm: never tracked */
+      if (active && active.type === 'pen') return;
+      if (isPalmTouch(e)) {
+        if (scratchTools.penOnly) flashHint('只认笔已开，手指不落笔');
+        return; /* palm-sized contact never inks or gestures */
+      }
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      if (touches.size === 2) {
+        clearTimeout(hintDelay);
+        consumed.clear();
+        if (active) cancelActiveStroke(); /* second finger: gesture */
+        pinch = pinchBaseline();
+        markActiveSurface();
+        e.preventDefault();
+        return;
+      }
+      if (touches.size > 2) { consumed.add(e.pointerId); return; }
+      /* single finger: fall through to the ink logic below */
+    }
+    if (e.pointerType === 'pen' && pinch) {
+      /* pen lands mid-gesture: gesture ends, fingers are consumed */
+      pinch = null;
+      touches.forEach((_, id) => consumed.add(id));
+      touches.clear();
+      applyView(true);
+    }
     if (active) {
       /* palm landed first and the pen takes over: drop the touch
-         stroke; any other second pointer (palm while the pen is
-         down, second finger) is ignored */
+         stroke; any other second pointer is ignored */
       if (e.pointerType === 'pen' && active.type !== 'pen') {
-        const i = strokes.indexOf(active.stroke);
-        if (i >= 0) strokes.splice(i, 1);
-        active = null;
-        redraw();
-        syncTools();
+        cancelActiveStroke();
       } else return;
     }
     /* ---- palm rejection layers ---- */
     if (e.pointerType === 'touch') {
       if (scratchTools.penOnly) {
-        flashHint('只认笔已开，手指不落笔');
+        /* delay the hint briefly: a second finger turns this into
+           a zoom gesture, which needs no "手指不落笔" nagging */
+        clearTimeout(hintDelay);
+        hintDelay = setTimeout(
+          () => flashHint('只认笔已开，手指不落笔'), 300);
         return;
       }
       if (performance.now() - lastPenAt < 800) return; /* pen nearby */
-      if (isPalmTouch(e)) return; /* palm-sized contact */
     }
     e.preventDefault();
     rect = cv.getBoundingClientRect();
@@ -6384,10 +6593,7 @@ function setupScratchCanvas(cv) {
     if (!W || !H) resize(true);
     /* toolbar undo/clear/export follow the last-touched surface
        （草稿 vs 题目批注 each keep their own undo stack) */
-    if (wrapEl) {
-      wrapEl._scratchActive = surfaceName;
-      syncScratchButtons(wrapEl);
-    }
+    markActiveSurface();
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     /* pen eraser end / barrel button, when the browser reports it:
        buttons bit 32 = eraser tip, bit 2 = barrel (right button) —
@@ -6406,6 +6612,7 @@ function setupScratchCanvas(cv) {
       const stroke = { kind: 'erase', pts: [[nx, ny, pointWidth(e, 'eraser')]] };
       strokes.push(stroke);
       active = { id: e.pointerId, type: e.pointerType, tool, stroke };
+      inkTransform();
       scratchDrawOp(ctx, stroke, W, H);
     } else if (tool === 'eraser') {
       const order = new Map(strokes.map((st, i) => [st, i]));
@@ -6424,6 +6631,7 @@ function setupScratchCanvas(cv) {
       };
       strokes.push(stroke);
       active = { id: e.pointerId, type: e.pointerType, tool, stroke };
+      inkTransform();
       scratchDrawOp(ctx, stroke, W, H);
     }
     moveRing(e);
@@ -6431,6 +6639,26 @@ function setupScratchCanvas(cv) {
   });
   cv.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'pen') lastPenAt = performance.now();
+    if (e.pointerType === 'touch' && touches.has(e.pointerId)) {
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && touches.size >= 2) {
+        e.preventDefault();
+        if (!W || !H) resize(true);
+        const now = pinchBaseline();
+        if (pinch.dist > 0 && now.dist > 0 && W && H) {
+          /* zoom around the moving midpoint, then pan with it */
+          const [nx, ny] = scratchClientToNorm(
+            now.midX, now.midY, cv.getBoundingClientRect());
+          zoomScratchViewAt(view, now.dist / pinch.dist,
+            Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
+          panScratchView(view,
+            (now.midX - pinch.midX) / W, (now.midY - pinch.midY) / H);
+          applyView(false); /* transform-only: follows the fingers */
+        }
+        pinch = now;
+        return;
+      }
+    }
     if (!active || e.pointerId !== active.id) {
       moveRing(e); /* eraser ring follows pen/mouse hover */
       return;
@@ -6440,20 +6668,7 @@ function setupScratchCanvas(cv) {
        cancel it and take the ink back */
     if (active.type === 'touch' &&
         ((e.width || 0) > 64 || (e.height || 0) > 64)) {
-      if (active.stroke) {
-        const i = strokes.indexOf(active.stroke);
-        if (i >= 0) strokes.splice(i, 1);
-      }
-      if (active.removed && active.removed.length) {
-        const items = active.removed.slice()
-          .sort((a, b) => a.index - b.index);
-        for (const it of items) {
-          strokes.splice(Math.min(it.index, strokes.length), 0, it.stroke);
-        }
-      }
-      active = null;
-      redraw();
-      syncTools();
+      cancelActiveStroke();
       return;
     }
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
@@ -6481,6 +6696,7 @@ function setupScratchCanvas(cv) {
       if (active.tool === 'marker') {
         redraw(); /* single-path alpha, no joint darkening */
       } else {
+        inkTransform();
         scratchDrawOp(ctx,
           { ...active.stroke, pts: pts.slice(from) }, W, H);
       }
@@ -6505,8 +6721,45 @@ function setupScratchCanvas(cv) {
     }
     syncTools();
   };
-  cv.addEventListener('pointerup', endStroke);
-  cv.addEventListener('pointercancel', endStroke);
+  const endPointer = (e) => {
+    endStroke(e);
+    if (e.pointerType !== 'touch') return;
+    const wasPinch = !!pinch;
+    const wasTracked = touches.has(e.pointerId);
+    const wasConsumed = consumed.has(e.pointerId);
+    touches.delete(e.pointerId);
+    consumed.delete(e.pointerId);
+    if (pinch && touches.size < 2) {
+      /* gesture over: re-render ink crisp at the new zoom; the
+         leftover finger is consumed so it cannot start inking */
+      pinch = null;
+      touches.forEach((_, id) => consumed.add(id));
+      applyView(true);
+    } else if (!wasPinch && wasTracked && !wasConsumed &&
+        scratchTools.penOnly && !touches.size) {
+      clearTimeout(hintDelay);
+      flashHint('只认笔已开，手指不落笔'); /* a lone tap/drag */
+    }
+  };
+  cv.addEventListener('pointerup', endPointer);
+  cv.addEventListener('pointercancel', endPointer);
+  /* trackpad pinch arrives as ctrl+wheel; plain wheel keeps
+     scrolling the page, only the modified gesture zooms */
+  let wheelReback = 0;
+  cv.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    if (!W || !H) resize(true);
+    if (!W || !H) return;
+    markActiveSurface();
+    const [nx, ny] = scratchClientToNorm(
+      e.clientX, e.clientY, cv.getBoundingClientRect());
+    zoomScratchViewAt(view, Math.exp(-e.deltaY * 0.002),
+      Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
+    applyView(false);
+    clearTimeout(wheelReback);
+    wheelReback = setTimeout(() => applyView(true), 160);
+  }, { passive: false });
   cv.addEventListener('pointerleave', () => { if (ring) ring.hidden = true; });
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   /* writing must not toggle the card open/closed on the phone list */
@@ -6560,7 +6813,7 @@ function setupScratchCanvas(cv) {
   if (wrapEl) {
     wrapEl._scratchSurfaces = wrapEl._scratchSurfaces || {};
     wrapEl._scratchSurfaces[surfaceName] =
-      { pad, redraw, exportPNG, flashHint, cv };
+      { pad, redraw, exportPNG, flashHint, cv, view, zoomBy, resetZoom };
     if (!wrapEl._scratchActive) wrapEl._scratchActive = 'main';
   }
   if (wrapEl && !wrapEl.dataset.scratchToolsReady) {
@@ -6628,6 +6881,18 @@ function setupScratchCanvas(cv) {
       const sf = surf();
       if (sf) sf.exportPNG();
     });
+    on('[data-scratch-zoom-in]', () => {
+      const sf = surf();
+      if (sf) sf.zoomBy(1.25);
+    });
+    on('[data-scratch-zoom-out]', () => {
+      const sf = surf();
+      if (sf) sf.zoomBy(0.8);
+    });
+    on('[data-scratch-zoom-reset]', () => {
+      const sf = surf();
+      if (sf) sf.resetZoom();
+    });
     on('[data-scratch-fullscreen]', () => toggleScratchFs(wrapEl));
     const slider = wrapEl.querySelector('[data-scratch-size]');
     if (slider) {
@@ -6675,6 +6940,12 @@ function syncScratchButtons(wrap) {
   set('[data-scratch-redo]', !surf.pad.redo.length);
   set('[data-scratch-clear]', !scratchHasInk(surf.pad));
   set('[data-scratch-export]', !scratchHasInk(surf.pad));
+  /* zoom readout follows the active surface's own view */
+  const view = scratchViewOf(surf.pad);
+  const pct = wrap.querySelector('[data-scratch-zoom-reset]');
+  if (pct) pct.textContent = Math.round(view.s * 100) + '%';
+  set('[data-scratch-zoom-in]', view.s >= SCRATCH_ZOOM_MAX);
+  set('[data-scratch-zoom-out]', view.s <= SCRATCH_ZOOM_MIN);
 }
 /* ---- fullscreen writing (V6.3 junhao 追加）: the whole pad node
    moves into a fixed overlay — toolbar on top, the question stem
