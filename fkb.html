@@ -101,6 +101,7 @@ function toggleKw(){
   b.textContent=open?'关键词 ▾':'关键词 ▸';
 }
 function chip(w){
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.textContent.startsWith(w+' ')));
   document.getElementById('kw').value=w;
   apply();
   const y=document.querySelector('main').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight;
