@@ -259,8 +259,16 @@ const $ = (s, r) => (r || document).querySelector(s);
    阅读/完形/新题型/翻译一题、每卡状态独立、计入英语统计）；
    写作练（练一练 AI 范围加「写作」：AI 出小作文题→写作→
    AI 按 15 分制批改，计 1 题）；翻译每日一句（内置 30 句
-   按日期轮换、离线不用 key、自评计入统计） */
-const APP_VERSION = 'V6.2';
+   按日期轮换、离线不用 key、自评计入统计）,
+   V6.3 草稿区按正常绘图软件全面升级（junhao 触控笔到货，工具栏
+   方案 A 顶部一行）：橡皮整笔/像素双模式（像素擦除记 op 可撤销、
+   整笔擦除/清空也可撤销）、钢笔/铅笔/荧光笔+粗细滑杆、10 色+
+   自定义取色、直线/矩形/椭圆（直线吸附水平垂直对角）、背景
+   空白/横线/方格、导出 PNG（深底+当前背景纹）；防误触三层——
+   只认笔开关默认开（手指手掌不落笔、可关记住）、关时笔附近/
+   大面积手掌/第二指仍忽略、手掌滚动中途取消笔迹；笔尾/侧键
+   若浏览器上报 buttons 位则临时像素橡皮。工具状态全记住 */
+const APP_VERSION = 'V6.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -5726,15 +5734,35 @@ function quizProblemHTML(problem) {
   }
   return paras.map(line => '<p class="ex-block">' + fmt(line) + '</p>').join('');
 }
-/* ---- 手写草稿区 (V4.5, junhao 方案 C): the practice question card
-   stretches to fill the pane and the space under the problem is a
-   scratch canvas instead of an empty void. Strokes live in a small
-   per-question store keyed by the question's timerKey (unique per
-   draw / generate / redo), so the board's full re-renders (hint /
-   reveal / grade) redraw the ink instead of wiping it, a new
-   question starts blank, and the 解析 can be read against the
-   scratch work. Points are normalized to the canvas box, so resize
-   or folding the sidebar just rescales the ink. ---- */
+/* ---- 手写草稿区 (V4.5 方案 C; V4.7 放大 + 可折叠; V5.0 笔色 +
+   撤销/恢复; V6.3 按正常绘图软件全面升级，junhao 触控笔到货后
+   要求补齐基本功能 + 防误触加强，工具栏选定方案 A 顶部一行):
+   the practice question card stretches to fill the pane and the
+   space under the problem is a scratch canvas instead of an empty
+   void. Strokes live in a small per-question store keyed by the
+   question's timerKey, so full re-renders redraw the ink instead
+   of wiping it, a new question starts blank, and the 解析 can be
+   read against the scratch work. Points are normalized to the
+   canvas box, so resize or folding the sidebar just rescales.
+
+   V6.3 data model — pad.strokes is an op stack replayed in order:
+     {kind:'ink', tool, color, alpha, pts:[[x,y,w],...]}  freehand
+       (legacy {pts,color} strokes replay as pen ink)
+     {kind:'shape', shape:'line'|'rect'|'ellipse', color, alpha,
+       width, x0,y0,x1,y1}                               图形
+     {kind:'erase', pts:[[x,y,w],...]}  pixel eraser, replayed
+       with destination-out so undo/redo just pops/pushes the op
+     {kind:'remove', items:[{index, stroke}]}  whole-stroke erase:
+       items are already spliced out of the stack; undo reinserts
+       them at their recorded indices (LIFO, so indices are exact)
+     {kind:'clear', items:[...]}  清空 as one undoable op
+   Palm rejection is three layers (junhao: 笔基本接管，但手掌偶尔
+   碰到留痕): (1) 只认笔开关默认开 — touch never inks, only pen
+   and mouse write; (2) with it off, touch is still ignored while
+   the pen is near/recently used, oversized (palm-like) contacts
+   never ink, a second finger never inks, and a palm-first touch
+   stroke is dropped the moment the pen lands; (3) a touch stroke
+   whose contact suddenly balloons mid-stroke is cancelled. */
 const scratchStore = new Map(); /* key -> {strokes, redo} */
 /* V4.7: one remembered fold state for every scratch pad — junhao
    sometimes does not need it, so a folded pad stays folded across
@@ -5743,32 +5771,170 @@ const SCRATCH_COLLAPSED_KEY = 'zhaozhao.scratchCollapsed.v1';
 let scratchCollapsed = false;
 try { scratchCollapsed = localStorage.getItem(SCRATCH_COLLAPSED_KEY) === '1'; }
 catch (e) { /* start expanded */ }
-/* V5.0: pen colour — preset dots that read on the dark card; the
-   choice is remembered, each stroke keeps the colour it was drawn
-   with, so switching colour never recolours existing ink. */
+/* pen colours that read on the dark card; the choice is remembered,
+   each stroke keeps the colour it was drawn with. V6.3 widens the
+   row to ten presets plus a custom colour picker (any #rrggbb is
+   accepted into the same remembered key, old values still valid). */
 const SCRATCH_COLORS = [
   { name: '白色', value: '#e9e9ee' },
   { name: '黄色', value: '#f5c542' },
   { name: '红色', value: '#ff7070' },
+  { name: '橙色', value: '#ff9f43' },
+  { name: '粉色', value: '#ff7eb6' },
   { name: '蓝色', value: '#5aa9ff' },
+  { name: '青色', value: '#4dd0e1' },
   { name: '绿色', value: '#3ddc97' },
+  { name: '紫色', value: '#b388ff' },
+  { name: '灰色', value: '#9a9aa5' },
 ];
 const SCRATCH_COLOR_KEY = 'zhaozhao.scratchColor.v1';
 let scratchColor = SCRATCH_COLORS[0].value;
 try {
   const saved = localStorage.getItem(SCRATCH_COLOR_KEY);
-  if (SCRATCH_COLORS.some(c => c.value === saved)) scratchColor = saved;
+  if (saved && /^#[0-9a-f]{6}$/i.test(saved)) scratchColor = saved;
 } catch (e) { /* start with white */ }
+/* V6.3 tool state, remembered across questions and visits. penOnly
+   defaults ON (junhao writes with the stylus; a palm then cannot
+   ink at all) and can be switched off for finger writing. */
+const SCRATCH_TOOLS_KEY = 'zhaozhao.scratchTools.v1';
+const scratchTools = {
+  tool: 'pen',        /* pen|pencil|marker|eraser|line|rect|ellipse */
+  eraserMode: 'stroke', /* stroke 整笔 | pixel 像素 */
+  size: 2.5,          /* pen base width px, pressure modulates */
+  eraserSize: 26,     /* eraser diameter px */
+  bg: 'blank',        /* blank|lines|grid */
+  penOnly: true,
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(SCRATCH_TOOLS_KEY) || 'null');
+  if (saved && typeof saved === 'object') {
+    if (['pen', 'pencil', 'marker', 'eraser', 'line', 'rect', 'ellipse']
+      .includes(saved.tool)) scratchTools.tool = saved.tool;
+    if (saved.eraserMode === 'pixel' || saved.eraserMode === 'stroke') {
+      scratchTools.eraserMode = saved.eraserMode;
+    }
+    if (+saved.size >= 1 && +saved.size <= 12) scratchTools.size = +saved.size;
+    if (+saved.eraserSize >= 8 && +saved.eraserSize <= 80) {
+      scratchTools.eraserSize = +saved.eraserSize;
+    }
+    if (['blank', 'lines', 'grid'].includes(saved.bg)) scratchTools.bg = saved.bg;
+    if (typeof saved.penOnly === 'boolean') scratchTools.penOnly = saved.penOnly;
+  }
+} catch (e) { /* defaults */ }
+function saveScratchTools() {
+  try { localStorage.setItem(SCRATCH_TOOLS_KEY, JSON.stringify(scratchTools)); }
+  catch (e) { /* won't persist */ }
+}
+/* inline SVG tool icons (stroke style, currentColor) */
+const SCRATCH_ICONS = {
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  pencil: '<path d="m14.5 5.5 4 4L8 20H4v-4Z"/><path d="m12.5 7.5 4 4"/>',
+  marker: '<path d="m9 11-4.5 4.5a2.1 2.1 0 0 0 3 3L12 14"/><path d="m13 5 6 6-4 4-6-6Z"/><path d="M5 21h14"/>',
+  eraser: '<path d="m7 21-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
+  line: '<path d="M5 19 19 5"/>',
+  rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
+  ellipse: '<ellipse cx="12" cy="12" rx="9" ry="6.5"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+  clear: '<path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="m6.5 7 1 13h9l1-13"/>',
+  export: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',
+  bgBlank: '<rect x="4" y="5" width="16" height="14" rx="2"/>',
+  bgLines: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16"/>',
+  bgGrid: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9.3 5v14M14.7 5v14M4 10h16M4 14.5h16"/>',
+  penOnly: '<path d="m17 3 4 4L9.5 18.5a2.1 2.1 0 0 1-3-3Z"/><path d="m14.5 5.5 4 4"/>',
+};
+function scratchIcon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true">' + SCRATCH_ICONS[name] + '</svg>';
+}
+const SCRATCH_TOOL_DEFS = [
+  { tool: 'pen', label: '钢笔' },
+  { tool: 'pencil', label: '铅笔' },
+  { tool: 'marker', label: '荧光笔' },
+  { tool: 'eraser', label: '橡皮擦' },
+  { tool: 'line', label: '直线' },
+  { tool: 'rect', label: '矩形' },
+  { tool: 'ellipse', label: '椭圆' },
+];
 function setScratchColor(value) {
-  if (!SCRATCH_COLORS.some(c => c.value === value)) return;
+  if (!/^#[0-9a-f]{6}$/i.test(value || '')) return;
   scratchColor = value;
   try { localStorage.setItem(SCRATCH_COLOR_KEY, value); }
   catch (e) { /* won't persist */ }
-  document.querySelectorAll('[data-scratch-color]').forEach(dot => {
-    const on = dot.dataset.scratchColor === value;
-    dot.classList.toggle('on', on);
-    dot.setAttribute('aria-pressed', String(on));
+  /* picking a colour while erasing means "back to drawing" */
+  if (scratchTools.tool === 'eraser') setScratchTool('pen');
+  syncScratchToolbars();
+}
+/* reflect the shared tool state into every pad toolbar on screen */
+function syncScratchToolbars() {
+  document.querySelectorAll('.scratch').forEach(wrap => {
+    wrap.querySelectorAll('[data-scratch-tool]').forEach(btn => {
+      const on = btn.dataset.scratchTool === scratchTools.tool;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    const mode = wrap.querySelector('[data-scratch-eraser-mode]');
+    if (mode) {
+      mode.hidden = scratchTools.tool !== 'eraser';
+      mode.textContent = scratchTools.eraserMode === 'stroke' ? '整笔' : '像素';
+      mode.title = scratchTools.eraserMode === 'stroke'
+        ? '橡皮模式：整笔擦除（点按切换像素）'
+        : '橡皮模式：像素擦除（点按切换整笔）';
+    }
+    const slider = wrap.querySelector('[data-scratch-size]');
+    if (slider) {
+      const erasing = scratchTools.tool === 'eraser';
+      slider.min = erasing ? '8' : '1';
+      slider.max = erasing ? '80' : '12';
+      slider.step = erasing ? '2' : '0.5';
+      slider.value = String(erasing ? scratchTools.eraserSize : scratchTools.size);
+      slider.title = erasing ? '橡皮大小' : '笔粗细';
+    }
+    wrap.querySelectorAll('[data-scratch-color]').forEach(dot => {
+      const on = dot.dataset.scratchColor === scratchColor;
+      dot.classList.toggle('on', on);
+      dot.setAttribute('aria-pressed', String(on));
+    });
+    const custom = wrap.querySelector('[data-scratch-custom-color]');
+    if (custom) {
+      const isCustom = !SCRATCH_COLORS.some(c => c.value === scratchColor);
+      custom.classList.toggle('on', isCustom);
+      custom.style.background = isCustom
+        ? scratchColor
+        : 'conic-gradient(#ff7070,#f5c542,#3ddc97,#5aa9ff,#b388ff,#ff7070)';
+      const input = custom.querySelector('input[type="color"]');
+      if (input && isCustom) input.value = scratchColor;
+    }
+    const bg = wrap.querySelector('[data-scratch-bg]');
+    if (bg) {
+      bg.innerHTML = scratchIcon(
+        scratchTools.bg === 'lines' ? 'bgLines'
+          : scratchTools.bg === 'grid' ? 'bgGrid' : 'bgBlank');
+      bg.title = '背景：' + (scratchTools.bg === 'lines' ? '横线'
+        : scratchTools.bg === 'grid' ? '方格' : '空白') + '（点按切换）';
+      bg.setAttribute('aria-label', bg.title);
+    }
+    const stage = wrap.querySelector('.scratch-stage');
+    if (stage) {
+      stage.classList.toggle('bg-lines', scratchTools.bg === 'lines');
+      stage.classList.toggle('bg-grid', scratchTools.bg === 'grid');
+    }
+    const penOnly = wrap.querySelector('[data-scratch-pen-only]');
+    if (penOnly) {
+      penOnly.classList.toggle('on', scratchTools.penOnly);
+      penOnly.setAttribute('aria-pressed', String(scratchTools.penOnly));
+      penOnly.title = scratchTools.penOnly
+        ? '只认笔已开：手指/手掌不落笔（点按关闭，手指可写）'
+        : '只认笔已关：手指可写（点按开启防误触）';
+    }
   });
+}
+function setScratchTool(tool) {
+  if (!SCRATCH_TOOL_DEFS.some(d => d.tool === tool)) return;
+  scratchTools.tool = tool;
+  saveScratchTools();
+  syncScratchToolbars();
 }
 function setScratchCollapsed(collapsed) {
   scratchCollapsed = !!collapsed;
@@ -5798,16 +5964,28 @@ function scratchPad(key) {
   }
   return pad;
 }
+function scratchHasInk(pad) {
+  return !!(pad && pad.strokes.some(s =>
+    !s.kind || s.kind === 'ink' || s.kind === 'shape'));
+}
 function scratchHTML(key) {
   const pad = scratchStore.get(key);
   const canUndo = !!(pad && pad.strokes.length);
   const canRedo = !!(pad && pad.redo.length);
+  const hasInk = scratchHasInk(pad);
+  const toolBtns = SCRATCH_TOOL_DEFS.map(d =>
+    '<button type="button" class="scratch-tool' +
+    (d.tool === scratchTools.tool ? ' on' : '') +
+    '" data-scratch-tool="' + d.tool + '" aria-pressed="' +
+    String(d.tool === scratchTools.tool) + '" aria-label="' + d.label +
+    '" title="' + d.label + '">' + scratchIcon(d.tool) + '</button>').join('');
   const dots = SCRATCH_COLORS.map(c =>
     '<button type="button" class="scratch-color' +
     (c.value === scratchColor ? ' on' : '') + '" data-scratch-color="' +
     c.value + '" style="background:' + c.value + '" aria-pressed="' +
     String(c.value === scratchColor) + '" aria-label="笔色' + c.name +
     '" title="' + c.name + '"></button>').join('');
+  const erasing = scratchTools.tool === 'eraser';
   return '<div class="scratch' + (scratchCollapsed ? ' collapsed' : '') + '">' +
     '<div class="scratch-head">' +
     '<button type="button" class="scratch-toggle" data-scratch-toggle ' +
@@ -5815,20 +5993,204 @@ function scratchHTML(key) {
     '<span class="scratch-title">草稿</span>' +
     '<span class="scratch-chev" aria-hidden="true">›</span></button>' +
     '<span class="scratch-tools">' +
-    '<span class="scratch-colors">' + dots + '</span>' +
-    '<button type="button" class="scratch-btn" data-scratch-undo' +
-    (canUndo ? '' : ' disabled') + '>撤销</button>' +
-    '<button type="button" class="scratch-btn" data-scratch-redo' +
-    (canRedo ? '' : ' disabled') + '>恢复</button>' +
-    '<button type="button" class="scratch-btn" data-scratch-clear' +
-    (canUndo ? '' : ' disabled') + '>清空</button>' +
+    toolBtns +
+    '<button type="button" class="scratch-chip" data-scratch-eraser-mode' +
+    (erasing ? '' : ' hidden') + '>' +
+    (scratchTools.eraserMode === 'stroke' ? '整笔' : '像素') + '</button>' +
+    '<span class="scratch-sep"></span>' +
+    '<input type="range" class="scratch-size" data-scratch-size min="' +
+    (erasing ? '8' : '1') + '" max="' + (erasing ? '80' : '12') +
+    '" step="' + (erasing ? '2' : '0.5') + '" value="' +
+    (erasing ? scratchTools.eraserSize : scratchTools.size) +
+    '" aria-label="笔粗细" title="' + (erasing ? '橡皮大小' : '笔粗细') + '">' +
+    '<span class="scratch-sep"></span>' +
+    '<span class="scratch-colors">' + dots +
+    '<label class="scratch-color scratch-custom" data-scratch-custom-color ' +
+    'title="自定义颜色" aria-label="自定义颜色">' +
+    '<input type="color" value="' +
+    (/^#[0-9a-f]{6}$/i.test(scratchColor) ? scratchColor : '#e9e9ee') +
+    '" aria-label="自定义颜色"></label></span>' +
+    '<span class="scratch-sep"></span>' +
+    '<button type="button" class="scratch-tool" data-scratch-bg ' +
+    'aria-label="切换背景" title="切换背景">' +
+    scratchIcon(scratchTools.bg === 'lines' ? 'bgLines'
+      : scratchTools.bg === 'grid' ? 'bgGrid' : 'bgBlank') + '</button>' +
+    '<button type="button" class="scratch-tool scratch-pen-only' +
+    (scratchTools.penOnly ? ' on' : '') + '" data-scratch-pen-only ' +
+    'aria-pressed="' + String(scratchTools.penOnly) + '" ' +
+    'aria-label="只认笔防误触" title="只认笔防误触">' +
+    scratchIcon('penOnly') + '<span>只认笔</span></button>' +
+    '<span class="scratch-sep"></span>' +
+    '<button type="button" class="scratch-tool" data-scratch-undo' +
+    (canUndo ? '' : ' disabled') + ' aria-label="撤销" title="撤销">' +
+    scratchIcon('undo') + '</button>' +
+    '<button type="button" class="scratch-tool" data-scratch-redo' +
+    (canRedo ? '' : ' disabled') + ' aria-label="恢复" title="恢复">' +
+    scratchIcon('redo') + '</button>' +
+    '<button type="button" class="scratch-tool" data-scratch-clear' +
+    (hasInk ? '' : ' disabled') + ' aria-label="清空" title="清空">' +
+    scratchIcon('clear') + '</button>' +
+    '<button type="button" class="scratch-tool" data-scratch-export' +
+    (hasInk ? '' : ' disabled') + ' aria-label="导出图片" title="导出图片">' +
+    scratchIcon('export') + '</button>' +
     '</span></div>' +
-    '<div class="scratch-body">' +
+    '<div class="scratch-body"><div class="scratch-stage' +
+    (scratchTools.bg === 'lines' ? ' bg-lines'
+      : scratchTools.bg === 'grid' ? ' bg-grid' : '') + '">' +
     '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas>' +
-    '</div></div>';
+    '<div class="scratch-ring" hidden></div>' +
+    '<div class="scratch-hint" aria-live="polite"></div>' +
+    '</div></div></div>';
 }
 function initScratchPads() {
   document.querySelectorAll('canvas[data-scratch]').forEach(setupScratchCanvas);
+}
+/* ---- op stack undo/redo (shared by every pad surface) ---- */
+function scratchUndo(pad) {
+  const op = pad.strokes.pop();
+  if (!op) return;
+  if (op.kind === 'remove') {
+    /* reinsert ascending: the stack is exactly the post-erase state
+       (undo is LIFO), so recorded indices restore the old order */
+    const items = op.items.slice().sort((a, b) => a.index - b.index);
+    for (const it of items) {
+      pad.strokes.splice(Math.min(it.index, pad.strokes.length), 0, it.stroke);
+    }
+  } else if (op.kind === 'clear') {
+    pad.strokes.length = 0;
+    for (const st of op.items) pad.strokes.push(st);
+  }
+  pad.redo.push(op);
+}
+function scratchRedo(pad) {
+  const op = pad.redo.pop();
+  if (!op) return;
+  if (op.kind === 'remove') {
+    for (const it of op.items) {
+      const i = pad.strokes.indexOf(it.stroke);
+      if (i >= 0) pad.strokes.splice(i, 1);
+    }
+  } else if (op.kind === 'clear') {
+    pad.strokes.length = 0;
+  }
+  pad.strokes.push(op);
+}
+/* draw one op onto ctx sized W×H (CSS px, transform pre-scaled) */
+function scratchDrawOp(ctx, st, W, H) {
+  if (!st.kind || st.kind === 'ink') {
+    const pts = st.pts;
+    if (!pts.length) return;
+    ctx.save();
+    ctx.globalAlpha = st.alpha == null ? 1 : st.alpha;
+    ctx.strokeStyle = st.color || SCRATCH_COLORS[0].value;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (st.tool === 'pencil' || st.tool === 'marker') {
+      /* uniform width: one path, so alpha never double-darkens
+         at segment joints (荧光笔叠加不遮字靠这个) */
+      ctx.lineWidth = pts[0][2];
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0] * W, pts[0][1] * H);
+      if (pts.length === 1) ctx.lineTo(pts[0][0] * W + 0.01, pts[0][1] * H);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * W, pts[i][1] * H);
+      ctx.stroke();
+    } else {
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[Math.max(0, i - 1)], b = pts[i];
+        ctx.lineWidth = b[2];
+        ctx.beginPath();
+        ctx.moveTo(a[0] * W, a[1] * H);
+        ctx.lineTo(b[0] * W + (a === b ? 0.01 : 0), b[1] * H);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  } else if (st.kind === 'erase') {
+    const pts = st.pts;
+    if (!pts.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.strokeStyle = '#000';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[i];
+      ctx.lineWidth = b[2];
+      ctx.beginPath();
+      ctx.moveTo(a[0] * W, a[1] * H);
+      ctx.lineTo(b[0] * W + (a === b ? 0.01 : 0), b[1] * H);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (st.kind === 'shape') {
+    ctx.save();
+    ctx.globalAlpha = st.alpha == null ? 1 : st.alpha;
+    ctx.strokeStyle = st.color || SCRATCH_COLORS[0].value;
+    ctx.lineWidth = st.width || 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const x0 = st.x0 * W, y0 = st.y0 * H, x1 = st.x1 * W, y1 = st.y1 * H;
+    ctx.beginPath();
+    if (st.shape === 'line') {
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+    } else if (st.shape === 'rect') {
+      ctx.rect(Math.min(x0, x1), Math.min(y0, y1),
+        Math.abs(x1 - x0), Math.abs(y1 - y0));
+    } else {
+      ctx.ellipse((x0 + x1) / 2, (y0 + y1) / 2,
+        Math.abs(x1 - x0) / 2, Math.abs(y1 - y0) / 2, 0, 0, Math.PI * 2);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  /* remove / clear ops draw nothing — their effect is already
+     reflected in which strokes remain on the stack */
+}
+/* distance from px point (px,py) to segment, all in CSS px */
+function scratchSegDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const cx = ax + t * dx, cy = ay + t * dy;
+  return Math.hypot(px - cx, py - cy);
+}
+/* does the eraser disc (px,py,r) touch this stroke? */
+function scratchStrokeHit(st, px, py, r, W, H) {
+  if (!st.kind || st.kind === 'ink') {
+    const pts = st.pts;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[i];
+      if (scratchSegDist(px, py, a[0] * W, a[1] * H, b[0] * W, b[1] * H) <=
+          r + b[2] / 2) return true;
+    }
+    return false;
+  }
+  if (st.kind === 'shape') {
+    const x0 = st.x0 * W, y0 = st.y0 * H, x1 = st.x1 * W, y1 = st.y1 * H;
+    const tol = r + (st.width || 2.5) / 2;
+    if (st.shape === 'line') {
+      return scratchSegDist(px, py, x0, y0, x1, y1) <= tol;
+    }
+    if (st.shape === 'rect') {
+      const lx = Math.min(x0, x1), rx = Math.max(x0, x1);
+      const ty = Math.min(y0, y1), by = Math.max(y0, y1);
+      return scratchSegDist(px, py, lx, ty, rx, ty) <= tol ||
+        scratchSegDist(px, py, rx, ty, rx, by) <= tol ||
+        scratchSegDist(px, py, rx, by, lx, by) <= tol ||
+        scratchSegDist(px, py, lx, by, lx, ty) <= tol;
+    }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const rx = Math.abs(x1 - x0) / 2, ry = Math.abs(y1 - y0) / 2;
+    for (let i = 0; i < 36; i++) {
+      const t = i / 36 * Math.PI * 2;
+      if (Math.hypot(px - (cx + rx * Math.cos(t)),
+          py - (cy + ry * Math.sin(t))) <= tol) return true;
+    }
+    return false;
+  }
+  return false; /* erase/remove/clear ops are not erasable ink */
 }
 function setupScratchCanvas(cv) {
   if (cv.dataset.scratchReady) return;
@@ -5836,27 +6198,19 @@ function setupScratchCanvas(cv) {
   const pad = scratchPad(cv.dataset.scratch);
   const strokes = pad.strokes;
   const ctx = cv.getContext('2d');
+  const wrapEl = cv.closest('.scratch');
+  const stage = wrapEl ? wrapEl.querySelector('.scratch-stage') : null;
+  const ring = wrapEl ? wrapEl.querySelector('.scratch-ring') : null;
+  const hint = wrapEl ? wrapEl.querySelector('.scratch-hint') : null;
   let W = 0, H = 0, dpr = 1, rect = null, active = null;
-  function seg(a, b, color) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.strokeStyle = color || SCRATCH_COLORS[0].value;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.lineWidth = b[2];
-    ctx.moveTo(a[0] * W, a[1] * H);
-    ctx.lineTo(b[0] * W, b[1] * H);
-    ctx.stroke();
-  }
+  let lastPenAt = -1e9; /* performance.now() of last pen sighting */
+  let hintTimer = 0, lastHintAt = -1e9;
   function redraw() {
     if (!W || !H) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    for (const st of strokes) {
-      const pts = st.pts;
-      if (pts.length === 1) seg(pts[0], pts[0], st.color);
-      else for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i], st.color);
-    }
+    for (const st of strokes) scratchDrawOp(ctx, st, W, H);
+    if (active && active.preview) scratchDrawOp(ctx, active.preview, W, H);
   }
   function resize(force) {
     const r = cv.getBoundingClientRect();
@@ -5871,106 +6225,358 @@ function setupScratchCanvas(cv) {
     redraw();
   }
   cv._scratchResize = resize;
-  function point(e) {
-    const w = e.pointerType === 'pen' && e.pressure > 0
-      ? 1.3 + e.pressure * 2.2 : 2.3;
+  function syncTools() {
+    if (!wrapEl) return;
+    const set = (sel, dis) => {
+      const el = wrapEl.querySelector(sel);
+      if (el) el.disabled = dis;
+    };
+    set('[data-scratch-undo]', !strokes.length);
+    set('[data-scratch-redo]', !pad.redo.length);
+    set('[data-scratch-clear]', !scratchHasInk(pad));
+    set('[data-scratch-export]', !scratchHasInk(pad));
+  }
+  function flashHint(text) {
+    if (!hint) return;
+    const now = performance.now();
+    if (now - lastHintAt < 2500) return; /* don't nag every palm touch */
+    lastHintAt = now;
+    hint.textContent = text;
+    hint.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
+  }
+  function normPoint(e) {
     return [
       Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
       Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
-      w,
     ];
   }
-  const wrapEl = cv.closest('.scratch');
-  function syncTools() {
-    if (!wrapEl) return;
-    const undo = wrapEl.querySelector('[data-scratch-undo]');
-    const redo = wrapEl.querySelector('[data-scratch-redo]');
-    const clear = wrapEl.querySelector('[data-scratch-clear]');
-    if (undo) undo.disabled = !strokes.length;
-    if (redo) redo.disabled = !pad.redo.length;
-    if (clear) clear.disabled = !strokes.length;
+  /* width for one captured point, by tool; pen pressure modulates
+     the base size, pencil/marker/eraser stay uniform */
+  function pointWidth(e, tool) {
+    if (tool === 'eraser') return scratchTools.eraserSize;
+    if (tool === 'marker') return scratchTools.size * 4;
+    if (tool === 'pencil') return Math.max(1, scratchTools.size * 0.8);
+    if (e.pointerType === 'pen' && e.pressure > 0) {
+      return scratchTools.size * (0.5 + e.pressure);
+    }
+    return scratchTools.size;
+  }
+  function inkAlpha(tool) {
+    return tool === 'marker' ? 0.35 : tool === 'pencil' ? 0.6 : 1;
+  }
+  function moveRing(e) {
+    if (!ring) return;
+    const show = scratchTools.tool === 'eraser' ||
+      (active && active.tool === 'eraser');
+    if (!show) { ring.hidden = true; return; }
+    const r = cv.getBoundingClientRect();
+    const d = scratchTools.eraserSize;
+    ring.hidden = false;
+    ring.style.width = d + 'px';
+    ring.style.height = d + 'px';
+    ring.style.left = (e.clientX - r.left) + 'px';
+    ring.style.top = (e.clientY - r.top) + 'px';
+  }
+  /* whole-stroke erase: remove hits live, record one remove op */
+  function eraseStrokeAt(e) {
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    const r = scratchTools.eraserSize / 2;
+    let changed = false;
+    for (let i = strokes.length - 1; i >= 0; i--) {
+      const st = strokes[i];
+      if (scratchStrokeHit(st, px, py, r, W, H)) {
+        strokes.splice(i, 1);
+        active.removed.push({ index: active.order.get(st), stroke: st });
+        changed = true;
+      }
+    }
+    if (changed) { redraw(); syncTools(); }
+  }
+  function snapLine(x0, y0, x1, y1) {
+    /* snap near-horizontal/vertical/diagonal lines (in px space) */
+    const dx = (x1 - x0) * W, dy = (y1 - y0) * H;
+    const ang = Math.atan2(dy, dx);
+    const step = Math.PI / 4;
+    const snapped = Math.round(ang / step) * step;
+    if (Math.abs(ang - snapped) > 4 * Math.PI / 180) return [x1, y1];
+    const len = Math.hypot(dx, dy);
+    return [x0 + Math.cos(snapped) * len / W, y0 + Math.sin(snapped) * len / H];
+  }
+  function isPalmTouch(e) {
+    /* contact geometry: a palm reports a much larger patch than a
+       fingertip (browsers that report 0/1 simply never trip this) */
+    return e.pointerType === 'touch' &&
+      ((e.width || 0) > 50 || (e.height || 0) > 50);
   }
   cv.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'pen') lastPenAt = performance.now();
     if (active) {
       /* palm landed first and the pen takes over: drop the touch
          stroke; any other second pointer (palm while the pen is
-         down, second finger) is ignored — basic palm rejection */
+         down, second finger) is ignored */
       if (e.pointerType === 'pen' && active.type !== 'pen') {
         const i = strokes.indexOf(active.stroke);
         if (i >= 0) strokes.splice(i, 1);
         active = null;
         redraw();
+        syncTools();
       } else return;
+    }
+    /* ---- palm rejection layers ---- */
+    if (e.pointerType === 'touch') {
+      if (scratchTools.penOnly) {
+        flashHint('只认笔已开，手指不落笔');
+        return;
+      }
+      if (performance.now() - lastPenAt < 800) return; /* pen nearby */
+      if (isPalmTouch(e)) return; /* palm-sized contact */
     }
     e.preventDefault();
     rect = cv.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    if (!W || !H) resize(true);
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
-    const stroke = { pts: [point(e)], color: scratchColor };
-    strokes.push(stroke);
-    pad.redo.length = 0; /* a new stroke invalidates redo */
-    active = { id: e.pointerId, type: e.pointerType, stroke };
-    seg(stroke.pts[0], stroke.pts[0], stroke.color);
+    /* pen eraser end / barrel button, when the browser reports it:
+       buttons bit 32 = eraser tip, bit 2 = barrel (right button) —
+       either held means "erase with pixels for this stroke" */
+    let tool = scratchTools.tool;
+    let tempEraser = false;
+    if (e.pointerType === 'pen' && ((e.buttons & 32) || (e.buttons & 2) ||
+        e.button === 5)) {
+      tool = 'eraser';
+      tempEraser = true;
+    }
+    const [nx, ny] = normPoint(e);
+    pad.redo.length = 0; /* a new op invalidates redo */
+    if (tool === 'eraser' &&
+        (tempEraser || scratchTools.eraserMode === 'pixel')) {
+      const stroke = { kind: 'erase', pts: [[nx, ny, pointWidth(e, 'eraser')]] };
+      strokes.push(stroke);
+      active = { id: e.pointerId, type: e.pointerType, tool, stroke };
+      scratchDrawOp(ctx, stroke, W, H);
+    } else if (tool === 'eraser') {
+      const order = new Map(strokes.map((st, i) => [st, i]));
+      active = { id: e.pointerId, type: e.pointerType, tool, removed: [], order };
+      eraseStrokeAt(e);
+    } else if (tool === 'line' || tool === 'rect' || tool === 'ellipse') {
+      const preview = {
+        kind: 'shape', shape: tool, color: scratchColor, alpha: 1,
+        width: scratchTools.size, x0: nx, y0: ny, x1: nx, y1: ny,
+      };
+      active = { id: e.pointerId, type: e.pointerType, tool, preview };
+    } else {
+      const stroke = {
+        kind: 'ink', tool, color: scratchColor, alpha: inkAlpha(tool),
+        pts: [[nx, ny, pointWidth(e, tool)]],
+      };
+      strokes.push(stroke);
+      active = { id: e.pointerId, type: e.pointerType, tool, stroke };
+      scratchDrawOp(ctx, stroke, W, H);
+    }
+    moveRing(e);
     syncTools();
   });
   cv.addEventListener('pointermove', (e) => {
-    if (!active || e.pointerId !== active.id) return;
-    e.preventDefault();
-    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    const pts = active.stroke.pts;
-    for (const ev of evs) {
-      const p = point(ev);
-      const prev = pts[pts.length - 1];
-      const dx = (p[0] - prev[0]) * W, dy = (p[1] - prev[1]) * H;
-      if (dx * dx + dy * dy < 0.8) continue;
-      pts.push(p);
-      seg(prev, p, active.stroke.color);
+    if (e.pointerType === 'pen') lastPenAt = performance.now();
+    if (!active || e.pointerId !== active.id) {
+      moveRing(e); /* eraser ring follows pen/mouse hover */
+      return;
     }
+    e.preventDefault();
+    /* a finger stroke whose contact balloons is a palm rolling on:
+       cancel it and take the ink back */
+    if (active.type === 'touch' &&
+        ((e.width || 0) > 64 || (e.height || 0) > 64)) {
+      if (active.stroke) {
+        const i = strokes.indexOf(active.stroke);
+        if (i >= 0) strokes.splice(i, 1);
+      }
+      if (active.removed && active.removed.length) {
+        const items = active.removed.slice()
+          .sort((a, b) => a.index - b.index);
+        for (const it of items) {
+          strokes.splice(Math.min(it.index, strokes.length), 0, it.stroke);
+        }
+      }
+      active = null;
+      redraw();
+      syncTools();
+      return;
+    }
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (active.tool === 'eraser' && !active.stroke) {
+      for (const ev of evs) eraseStrokeAt(ev);
+    } else if (active.preview) {
+      const [nx, ny] = normPoint(e);
+      let x1 = nx, y1 = ny;
+      if (active.tool === 'line') {
+        [x1, y1] = snapLine(active.preview.x0, active.preview.y0, nx, ny);
+      }
+      active.preview.x1 = x1;
+      active.preview.y1 = y1;
+      redraw();
+    } else if (active.stroke) {
+      const pts = active.stroke.pts;
+      const from = pts.length - 1;
+      for (const ev of evs) {
+        const [nx, ny] = normPoint(ev);
+        const prev = pts[pts.length - 1];
+        const dx = (nx - prev[0]) * W, dy = (ny - prev[1]) * H;
+        if (dx * dx + dy * dy < 0.8) continue;
+        pts.push([nx, ny, pointWidth(ev, active.tool)]);
+      }
+      if (active.tool === 'marker') {
+        redraw(); /* single-path alpha, no joint darkening */
+      } else {
+        scratchDrawOp(ctx,
+          { ...active.stroke, pts: pts.slice(from) }, W, H);
+      }
+    }
+    moveRing(e);
   });
   const endStroke = (e) => {
-    if (active && e.pointerId === active.id) active = null;
+    if (!active || e.pointerId !== active.id) return;
+    if (active.preview) {
+      const p = active.preview;
+      const moved = Math.hypot((p.x1 - p.x0) * W, (p.y1 - p.y0) * H);
+      if (moved >= 3) strokes.push(p); /* a tap is not a shape */
+      active = null;
+      redraw();
+    } else if (active.tool === 'eraser' && !active.stroke) {
+      if (active.removed.length) {
+        strokes.push({ kind: 'remove', items: active.removed });
+      }
+      active = null;
+    } else {
+      active = null;
+    }
+    syncTools();
   };
   cv.addEventListener('pointerup', endStroke);
   cv.addEventListener('pointercancel', endStroke);
+  cv.addEventListener('pointerleave', () => { if (ring) ring.hidden = true; });
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   /* writing must not toggle the card open/closed on the phone list */
   cv.addEventListener('click', (e) => e.stopPropagation());
-  const wrap = wrapEl;
-  if (wrap) {
-    const head = wrap.querySelector('.scratch-head');
+  function exportPNG() {
+    if (!W || !H) resize(true);
+    if (!W || !H) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2.5);
+    const out = document.createElement('canvas');
+    out.width = Math.round(W * scale);
+    out.height = Math.round(H * scale);
+    const octx = out.getContext('2d');
+    /* what you see is what you get: dark card background, the
+       current ruled/grid pattern, then the ink replayed on top */
+    octx.fillStyle = '#17171a';
+    octx.fillRect(0, 0, out.width, out.height);
+    octx.setTransform(scale, 0, 0, scale, 0, 0);
+    if (scratchTools.bg !== 'blank') {
+      octx.strokeStyle = 'rgba(255,255,255,.07)';
+      octx.lineWidth = 1;
+      octx.beginPath();
+      for (let y = 32; y < H; y += 32) { octx.moveTo(0, y); octx.lineTo(W, y); }
+      if (scratchTools.bg === 'grid') {
+        for (let x = 32; x < W; x += 32) { octx.moveTo(x, 0); octx.lineTo(x, H); }
+      }
+      octx.stroke();
+    }
+    for (const st of strokes) scratchDrawOp(octx, st, W, H);
+    const done = (url) => {
+      const a = document.createElement('a');
+      const d = new Date();
+      const pad2 = n => String(n).padStart(2, '0');
+      a.href = url;
+      a.download = '草稿-' + d.getFullYear() + pad2(d.getMonth() + 1) +
+        pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    if (out.toBlob) {
+      out.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        done(url);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, 'image/png');
+    } else {
+      done(out.toDataURL('image/png'));
+    }
+  }
+  if (wrapEl) {
+    const head = wrapEl.querySelector('.scratch-head');
     if (head) head.addEventListener('click', (e) => {
-      /* whole head row toggles; colour dots and undo/redo/clear
-         keep their own action */
+      /* title area toggles the fold; the toolbar keeps its actions */
       if (e.target.closest('.scratch-tools')) return;
       e.preventDefault();
       e.stopPropagation();
       setScratchCollapsed(!scratchCollapsed);
     });
-    wrap.querySelectorAll('[data-scratch-color]')
-      .forEach(dot => dot.addEventListener('click', (e) => {
+    const on = (sel, fn) => wrapEl.querySelectorAll(sel).forEach(el =>
+      el.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        setScratchColor(dot.dataset.scratchColor);
+        fn(el);
       }));
-    wrap.querySelectorAll('[data-scratch-clear],[data-scratch-undo],[data-scratch-redo]')
-      .forEach(btn => btn.addEventListener('click', (e) => {
-        e.preventDefault();
+    on('[data-scratch-tool]', btn => setScratchTool(btn.dataset.scratchTool));
+    on('[data-scratch-eraser-mode]', () => {
+      scratchTools.eraserMode =
+        scratchTools.eraserMode === 'stroke' ? 'pixel' : 'stroke';
+      saveScratchTools();
+      syncScratchToolbars();
+    });
+    on('[data-scratch-color]', dot => setScratchColor(dot.dataset.scratchColor));
+    on('[data-scratch-bg]', () => {
+      scratchTools.bg = scratchTools.bg === 'blank' ? 'lines'
+        : scratchTools.bg === 'lines' ? 'grid' : 'blank';
+      saveScratchTools();
+      syncScratchToolbars();
+    });
+    on('[data-scratch-pen-only]', () => {
+      scratchTools.penOnly = !scratchTools.penOnly;
+      saveScratchTools();
+      syncScratchToolbars();
+      flashHint(scratchTools.penOnly ? '只认笔已开，手指不落笔' : '只认笔已关，手指可写');
+    });
+    on('[data-scratch-undo]', () => { scratchUndo(pad); redraw(); syncTools(); });
+    on('[data-scratch-redo]', () => { scratchRedo(pad); redraw(); syncTools(); });
+    on('[data-scratch-clear]', () => {
+      if (!strokes.length) return;
+      const items = strokes.slice();
+      strokes.length = 0;
+      strokes.push({ kind: 'clear', items });
+      pad.redo.length = 0;
+      redraw();
+      syncTools();
+    });
+    on('[data-scratch-export]', exportPNG);
+    const slider = wrapEl.querySelector('[data-scratch-size]');
+    if (slider) {
+      slider.addEventListener('input', (e) => {
         e.stopPropagation();
-        if (btn.hasAttribute('data-scratch-clear')) {
-          strokes.length = 0;
-          pad.redo.length = 0;
-        } else if (btn.hasAttribute('data-scratch-undo')) {
-          const st = strokes.pop();
-          if (st) pad.redo.push(st);
-        } else {
-          const st = pad.redo.pop();
-          if (st) strokes.push(st);
-        }
-        redraw();
-        syncTools();
-      }));
+        const v = parseFloat(slider.value);
+        if (scratchTools.tool === 'eraser') scratchTools.eraserSize = v;
+        else scratchTools.size = v;
+        saveScratchTools();
+        /* keep sibling pads' sliders in step without stealing focus */
+        document.querySelectorAll('[data-scratch-size]').forEach(other => {
+          if (other !== slider) other.value = slider.value;
+        });
+      });
+      slider.addEventListener('click', e => e.stopPropagation());
+      slider.addEventListener('pointerdown', e => e.stopPropagation());
+    }
+    const custom = wrapEl.querySelector('[data-scratch-custom-color] input');
+    if (custom) {
+      custom.addEventListener('input', () => setScratchColor(custom.value));
+      custom.addEventListener('click', e => e.stopPropagation());
+    }
     syncTools();
   }
+  syncScratchToolbars();
   resize();
   if (window.ResizeObserver) new window.ResizeObserver(resize).observe(cv);
 }
