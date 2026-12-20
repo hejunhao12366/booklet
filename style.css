@@ -895,6 +895,45 @@ body.selecting .ai-box{display:none;}
   opacity:0; transition:opacity .16s ease-out, transform .16s ease-out;
 }
 .scratch-hint.show{opacity:1; transform:translate(-50%,0);}
+/* V6.3 fullscreen writing: question on top (annotation canvas over
+   the stem), big writing area below, toolbar retained. The question
+   block is display:none in the card and only shows in fullscreen;
+   long stems scroll inside their area and annotations scroll with
+   the text (canvas covers the whole scroll content). */
+.scratch-question{display:none;}
+.scratch-fs-overlay{
+  position:fixed; inset:0; z-index:80; background:var(--bg);
+  display:flex; flex-direction:column;
+}
+body.scratch-fs-open{overflow:hidden;}
+.scratch.fs{
+  flex:1; min-height:0; margin:0; border:none; border-radius:0;
+  background:var(--bg); display:flex; flex-direction:column;
+}
+.scratch.fs .scratch-head{flex:none; padding-top:6px;}
+.scratch.fs .scratch-tools{opacity:1; visibility:visible; pointer-events:auto;}
+.scratch.fs .scratch-question{
+  display:block; flex:none; max-height:40dvh; overflow-y:auto;
+  overscroll-behavior:contain; margin:0 12px;
+  border:1px dashed #34343d; border-radius:10px;
+  background:rgba(255,255,255,.015);
+}
+.scratch-qstage{position:relative; min-height:100%;}
+.scratch-qtext{padding:12px 14px;}
+.scratch-qoptions{margin-top:8px;}
+.scratch-qoptions .exam-opt{cursor:default;}
+.scratch-anno{
+  position:absolute; inset:0; width:100%; height:100%;
+  touch-action:none; cursor:crosshair;
+}
+.scratch.fs .scratch-body{
+  flex:1; min-height:0; grid-template-rows:minmax(0,1fr);
+  visibility:visible; margin:10px 12px 12px;
+  border:1px dashed #34343d; border-radius:10px;
+}
+.scratch.fs .scratch-stage{height:100%;}
+.scratch.fs .scratch-body .scratch-canvas{height:100%; max-height:none;}
+
 /* card 同类题： scratch only, no stretch, but taller than V4.5 */
 .ai-box .scratch-canvas{height:340px;}
 @media (max-width:480px){
