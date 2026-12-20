@@ -72,7 +72,7 @@ function toggleKw(){
  c.style.display=open?'block':'none';
  b.textContent=open?'关键词 ▾':'关键词 ▸';
 }
-function chip(w){document.getElementById('kw').value=w;apply();document.getElementById('count').scrollIntoView({behavior:'smooth'});}
+function chip(w){var btns=document.querySelectorAll('#kwBox button');for(var i=0;i<btns.length;i++){var on=btns[i].textContent.indexOf(w+' ')===0;btns[i].style.background=on?'#fff':'#1c1c1e';btns[i].style.color=on?'#000':'#fff';btns[i].style.fontWeight=on?'700':'400';}document.getElementById('kw').value=w;apply();document.getElementById('count').scrollIntoView({behavior:'smooth'});}
 window.addEventListener('scroll',function(){});
 render();
 </script></body></html>
