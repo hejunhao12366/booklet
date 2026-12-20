@@ -267,7 +267,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    空白/横线/方格、导出 PNG（深底+当前背景纹）；防误触三层——
    只认笔开关默认开（手指手掌不落笔、可关记住）、关时笔附近/
    大面积手掌/第二指仍忽略、手掌滚动中途取消笔迹；笔尾/侧键
-   若浏览器上报 buttons 位则临时像素橡皮。工具状态全记住 */
+   若浏览器上报 buttons 位则临时像素橡皮。工具状态全记住；
+   同批加全屏书写（junhao 追加）：整屏覆盖（Fullscreen API 优先、
+   fixed 覆盖层兜底、Esc 可退），顶部工具栏、题目区在上方（题干+
+   静态选项、长题滚动）、下方大书写区；题干上覆盖透明批注 canvas
+   同套工具圈画，批注按题单独存（key::anno）独立撤销栈、工具栏
+   撤销/清空/导出跟随最后触摸的面，退出重进批注保留，折叠状态
+   与全屏互不干扰 */
 const APP_VERSION = 'V6.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
@@ -5842,6 +5848,8 @@ const SCRATCH_ICONS = {
   bgLines: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16"/>',
   bgGrid: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9.3 5v14M14.7 5v14M4 10h16M4 14.5h16"/>',
   penOnly: '<path d="m17 3 4 4L9.5 18.5a2.1 2.1 0 0 1-3-3Z"/><path d="m14.5 5.5 4 4"/>',
+  fullscreen: '<path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/>',
+  compress: '<path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4"/>',
 };
 function scratchIcon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
@@ -5968,7 +5976,16 @@ function scratchHasInk(pad) {
   return !!(pad && pad.strokes.some(s =>
     !s.kind || s.kind === 'ink' || s.kind === 'shape'));
 }
-function scratchHTML(key) {
+/* static option list for the fullscreen question area — no buttons
+   or data attrs, so it can never trigger the real answer handlers */
+function scratchOptionsHTML(options) {
+  if (!options || !options.length) return '';
+  return '<div class="exam-options scratch-qoptions">' + options.map((o, i) =>
+    '<div class="exam-opt"><span class="exam-letter">' + 'ABCD'[i] +
+    '</span><span class="exam-opt-body">' + fmt(o) + '</span></div>').join('') +
+    '</div>';
+}
+function scratchHTML(key, problemHTML) {
   const pad = scratchStore.get(key);
   const canUndo = !!(pad && pad.strokes.length);
   const canRedo = !!(pad && pad.redo.length);
@@ -6033,7 +6050,22 @@ function scratchHTML(key) {
     '<button type="button" class="scratch-tool" data-scratch-export' +
     (hasInk ? '' : ' disabled') + ' aria-label="导出图片" title="导出图片">' +
     scratchIcon('export') + '</button>' +
+    '<button type="button" class="scratch-tool" data-scratch-fullscreen ' +
+    'aria-label="全屏书写" title="全屏书写（题目在上方，可批注）">' +
+    scratchIcon('fullscreen') + '</button>' +
     '</span></div>' +
+    /* fullscreen question area: hidden in the card, shown on top in
+       fullscreen with a transparent annotation canvas over the stem
+       (annotation ink lives in its own pad, key + '::anno') */
+    (problemHTML
+      ? '<div class="scratch-question"><div class="scratch-qstage">' +
+        '<div class="scratch-qtext quiz-problem">' + problemHTML + '</div>' +
+        '<canvas class="scratch-anno" data-scratch-anno="' + esc(key) +
+        '"></canvas>' +
+        '<div class="scratch-ring" hidden></div>' +
+        '<div class="scratch-hint" aria-live="polite"></div>' +
+        '</div></div>'
+      : '') +
     '<div class="scratch-body"><div class="scratch-stage' +
     (scratchTools.bg === 'lines' ? ' bg-lines'
       : scratchTools.bg === 'grid' ? ' bg-grid' : '') + '">' +
@@ -6043,7 +6075,8 @@ function scratchHTML(key) {
     '</div></div></div>';
 }
 function initScratchPads() {
-  document.querySelectorAll('canvas[data-scratch]').forEach(setupScratchCanvas);
+  document.querySelectorAll('canvas[data-scratch],canvas[data-scratch-anno]')
+    .forEach(setupScratchCanvas);
 }
 /* ---- op stack undo/redo (shared by every pad surface) ---- */
 function scratchUndo(pad) {
@@ -6195,13 +6228,16 @@ function scratchStrokeHit(st, px, py, r, W, H) {
 function setupScratchCanvas(cv) {
   if (cv.dataset.scratchReady) return;
   cv.dataset.scratchReady = '1';
-  const pad = scratchPad(cv.dataset.scratch);
+  const isAnno = !!cv.dataset.scratchAnno;
+  const surfaceName = isAnno ? 'anno' : 'main';
+  const pad = scratchPad(isAnno
+    ? cv.dataset.scratchAnno + '::anno' : cv.dataset.scratch);
   const strokes = pad.strokes;
   const ctx = cv.getContext('2d');
   const wrapEl = cv.closest('.scratch');
-  const stage = wrapEl ? wrapEl.querySelector('.scratch-stage') : null;
-  const ring = wrapEl ? wrapEl.querySelector('.scratch-ring') : null;
-  const hint = wrapEl ? wrapEl.querySelector('.scratch-hint') : null;
+  const stageEl = cv.parentElement;
+  const ring = stageEl ? stageEl.querySelector('.scratch-ring') : null;
+  const hint = stageEl ? stageEl.querySelector('.scratch-hint') : null;
   let W = 0, H = 0, dpr = 1, rect = null, active = null;
   let lastPenAt = -1e9; /* performance.now() of last pen sighting */
   let hintTimer = 0, lastHintAt = -1e9;
@@ -6225,17 +6261,7 @@ function setupScratchCanvas(cv) {
     redraw();
   }
   cv._scratchResize = resize;
-  function syncTools() {
-    if (!wrapEl) return;
-    const set = (sel, dis) => {
-      const el = wrapEl.querySelector(sel);
-      if (el) el.disabled = dis;
-    };
-    set('[data-scratch-undo]', !strokes.length);
-    set('[data-scratch-redo]', !pad.redo.length);
-    set('[data-scratch-clear]', !scratchHasInk(pad));
-    set('[data-scratch-export]', !scratchHasInk(pad));
-  }
+  function syncTools() { syncScratchButtons(wrapEl); }
   function flashHint(text) {
     if (!hint) return;
     const now = performance.now();
@@ -6337,6 +6363,12 @@ function setupScratchCanvas(cv) {
     rect = cv.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     if (!W || !H) resize(true);
+    /* toolbar undo/clear/export follow the last-touched surface
+       （草稿 vs 题目批注 each keep their own undo stack) */
+    if (wrapEl) {
+      wrapEl._scratchActive = surfaceName;
+      syncScratchButtons(wrapEl);
+    }
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     /* pen eraser end / barrel button, when the browser reports it:
        buttons bit 32 = eraser tip, bit 2 = barrel (right button) —
@@ -6489,7 +6521,7 @@ function setupScratchCanvas(cv) {
       const d = new Date();
       const pad2 = n => String(n).padStart(2, '0');
       a.href = url;
-      a.download = '草稿-' + d.getFullYear() + pad2(d.getMonth() + 1) +
+      a.download = (isAnno ? '批注-' : '草稿-') + d.getFullYear() + pad2(d.getMonth() + 1) +
         pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.png';
       document.body.appendChild(a);
       a.click();
@@ -6507,9 +6539,19 @@ function setupScratchCanvas(cv) {
     }
   }
   if (wrapEl) {
+    wrapEl._scratchSurfaces = wrapEl._scratchSurfaces || {};
+    wrapEl._scratchSurfaces[surfaceName] =
+      { pad, redraw, exportPNG, flashHint, cv };
+    if (!wrapEl._scratchActive) wrapEl._scratchActive = 'main';
+  }
+  if (wrapEl && !wrapEl.dataset.scratchToolsReady) {
+    wrapEl.dataset.scratchToolsReady = '1';
+    const surf = () => scratchActiveSurface(wrapEl);
     const head = wrapEl.querySelector('.scratch-head');
     if (head) head.addEventListener('click', (e) => {
-      /* title area toggles the fold; the toolbar keeps its actions */
+      /* title area toggles the fold; the toolbar keeps its actions;
+         in fullscreen the title does nothing (fold is for the card) */
+      if (wrapEl.classList.contains('fs')) return;
       if (e.target.closest('.scratch-tools')) return;
       e.preventDefault();
       e.stopPropagation();
@@ -6539,20 +6581,35 @@ function setupScratchCanvas(cv) {
       scratchTools.penOnly = !scratchTools.penOnly;
       saveScratchTools();
       syncScratchToolbars();
-      flashHint(scratchTools.penOnly ? '只认笔已开，手指不落笔' : '只认笔已关，手指可写');
+      const sf = surf();
+      if (sf) sf.flashHint(scratchTools.penOnly
+        ? '只认笔已开，手指不落笔' : '只认笔已关，手指可写');
     });
-    on('[data-scratch-undo]', () => { scratchUndo(pad); redraw(); syncTools(); });
-    on('[data-scratch-redo]', () => { scratchRedo(pad); redraw(); syncTools(); });
+    on('[data-scratch-undo]', () => {
+      const sf = surf();
+      if (sf) { scratchUndo(sf.pad); sf.redraw(); }
+      syncScratchButtons(wrapEl);
+    });
+    on('[data-scratch-redo]', () => {
+      const sf = surf();
+      if (sf) { scratchRedo(sf.pad); sf.redraw(); }
+      syncScratchButtons(wrapEl);
+    });
     on('[data-scratch-clear]', () => {
-      if (!strokes.length) return;
-      const items = strokes.slice();
-      strokes.length = 0;
-      strokes.push({ kind: 'clear', items });
-      pad.redo.length = 0;
-      redraw();
-      syncTools();
+      const sf = surf();
+      if (!sf || !sf.pad.strokes.length) return;
+      const items = sf.pad.strokes.slice();
+      sf.pad.strokes.length = 0;
+      sf.pad.strokes.push({ kind: 'clear', items });
+      sf.pad.redo.length = 0;
+      sf.redraw();
+      syncScratchButtons(wrapEl);
     });
-    on('[data-scratch-export]', exportPNG);
+    on('[data-scratch-export]', () => {
+      const sf = surf();
+      if (sf) sf.exportPNG();
+    });
+    on('[data-scratch-fullscreen]', () => toggleScratchFs(wrapEl));
     const slider = wrapEl.querySelector('[data-scratch-size]');
     if (slider) {
       slider.addEventListener('input', (e) => {
@@ -6574,11 +6631,115 @@ function setupScratchCanvas(cv) {
       custom.addEventListener('input', () => setScratchColor(custom.value));
       custom.addEventListener('click', e => e.stopPropagation());
     }
-    syncTools();
+    syncScratchButtons(wrapEl);
   }
   syncScratchToolbars();
   resize();
   if (window.ResizeObserver) new window.ResizeObserver(resize).observe(cv);
+}
+/* toolbar buttons reflect the last-touched surface's stack */
+function scratchActiveSurface(wrap) {
+  if (!wrap) return null;
+  const surfaces = wrap._scratchSurfaces || {};
+  return surfaces[wrap._scratchActive || 'main'] ||
+    surfaces.main || surfaces.anno || null;
+}
+function syncScratchButtons(wrap) {
+  if (!wrap) return;
+  const surf = scratchActiveSurface(wrap);
+  if (!surf) return;
+  const set = (sel, dis) => {
+    const el = wrap.querySelector(sel);
+    if (el) el.disabled = dis;
+  };
+  set('[data-scratch-undo]', !surf.pad.strokes.length);
+  set('[data-scratch-redo]', !surf.pad.redo.length);
+  set('[data-scratch-clear]', !scratchHasInk(surf.pad));
+  set('[data-scratch-export]', !scratchHasInk(surf.pad));
+}
+/* ---- fullscreen writing (V6.3 junhao 追加）: the whole pad node
+   moves into a fixed overlay — toolbar on top, the question stem
+   under it with its annotation canvas, the big writing area below.
+   Fullscreen API when the shell allows it, the overlay alone as
+   fallback. Ink lives in the store, so moving the node (and any
+   re-render that replaces the card) never loses strokes; fold
+   state is untouched and returns as it was on exit. ---- */
+let scratchFs = null; /* {wrap, overlay, placeholder, native} */
+function scratchFsResize(wrap) {
+  requestAnimationFrame(() => {
+    wrap.querySelectorAll('canvas[data-scratch],canvas[data-scratch-anno]')
+      .forEach(cv => { if (cv._scratchResize) cv._scratchResize(true); });
+  });
+}
+function syncScratchFsButton(wrap) {
+  const btn = wrap.querySelector('[data-scratch-fullscreen]');
+  if (!btn) return;
+  const inFs = !!(scratchFs && scratchFs.wrap === wrap);
+  btn.innerHTML = scratchIcon(inFs ? 'compress' : 'fullscreen');
+  btn.title = inFs ? '退出全屏' : '全屏书写（题目在上方，可批注）';
+  btn.setAttribute('aria-label', btn.title);
+}
+function enterScratchFs(wrap) {
+  if (scratchFs || !wrap || !wrap.parentNode) return;
+  const placeholder = document.createComment('scratch-fs');
+  wrap.parentNode.insertBefore(placeholder, wrap);
+  const overlay = document.createElement('div');
+  overlay.className = 'scratch-fs-overlay';
+  document.body.appendChild(overlay);
+  overlay.appendChild(wrap);
+  wrap.classList.add('fs');
+  document.body.classList.add('scratch-fs-open');
+  scratchFs = { wrap, overlay, placeholder, native: false };
+  syncScratchFsButton(wrap);
+  scratchFsResize(wrap);
+  if (overlay.requestFullscreen) {
+    try {
+      const p = overlay.requestFullscreen();
+      if (p && p.catch) p.catch(() => { /* overlay fallback stays */ });
+    } catch (e) { /* overlay fallback stays */ }
+  }
+}
+function exitScratchFs() {
+  if (!scratchFs) return;
+  const { wrap, overlay, placeholder } = scratchFs;
+  scratchFs = null;
+  wrap.classList.remove('fs');
+  document.body.classList.remove('scratch-fs-open');
+  if (placeholder.parentNode) {
+    placeholder.parentNode.insertBefore(wrap, placeholder);
+    placeholder.remove();
+  }
+  /* if the card re-rendered while fullscreen, the placeholder is
+     gone and the fresh card already carries a pad for this key —
+     dropping the moved node loses nothing (ink is in the store) */
+  overlay.remove();
+  syncScratchFsButton(wrap);
+  if (document.fullscreenElement && document.exitFullscreen) {
+    try {
+      const p = document.exitFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* already out */ }
+  }
+  scratchFsResize(wrap);
+}
+function toggleScratchFs(wrap) {
+  if (scratchFs && scratchFs.wrap === wrap) exitScratchFs();
+  else enterScratchFs(wrap);
+}
+if (document.addEventListener) {
+  document.addEventListener('fullscreenchange', () => {
+    if (!scratchFs) return;
+    if (document.fullscreenElement === scratchFs.overlay) {
+      scratchFs.native = true;
+    } else if (scratchFs.native && !document.fullscreenElement) {
+      exitScratchFs(); /* Esc / system gesture left native fullscreen */
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && scratchFs && !document.fullscreenElement) {
+      exitScratchFs();
+    }
+  });
 }
 function quizBlockHTML(quiz, ctx) {
   if (quiz.status === 'idle') return '';
@@ -6618,7 +6779,7 @@ function quizBlockHTML(quiz, ctx) {
   }
   /* scratch sits between the 解析 and the buttons: while solving it
      is right under the problem, after reveal it stays for 对照 */
-  h += scratchHTML(quiz.timerKey || 'quiz');
+  h += scratchHTML(quiz.timerKey || 'quiz', quizProblemHTML(quiz.problem));
   return h + actions + '</div>';
 }
 
@@ -8017,7 +8178,8 @@ function redoHTML(r) {
         '<button class="btn btn-ghost" data-redo-act="no">没会，保留</button></div>';
     }
   }
-  h += scratchHTML(r.timerKey);
+  h += scratchHTML(r.timerKey,
+    quizProblemHTML(r.problem) + scratchOptionsHTML(r.options));
   return h + actions + '</div>';
 }
 /* ---- 真题 question area ---- */
@@ -8104,7 +8266,8 @@ function examBlockHTML() {
         '<button class="btn btn-ghost" data-exam-act="no">没会</button></div>';
     }
   }
-  h += scratchHTML(exam.timerKey);
+  h += scratchHTML(exam.timerKey,
+    quizProblemHTML(q.stem) + scratchOptionsHTML(q.options));
   h += actions;
   if (practice.examWay === 'seq' && !practice.smart) {
     h += '<div class="exam-nav">' +
