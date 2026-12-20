@@ -305,8 +305,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    从 stage 的 DOM transform 移进 canvas 绘制层——canvas 始终铺满
    草稿容器，缩放只改笔迹/背景纹/题干文字的显示比例，任意比例
    下四角边缘都可落笔（坐标可超出原 [0,1] 范围，导出自动扩到
-   含全部笔迹）；已有笔迹屏幕位置与旧模型逐像素一致 */
-const APP_VERSION = 'V6.8';
+   含全部笔迹）；已有笔迹屏幕位置与旧模型逐像素一致,
+   V6.9 修 V6.8 后笔又失效+系统上滑回桌面不灵敏（junhao 平板
+   实测）：落笔/移动路径全程异常兜底（旧版 onPointerDown 一抛错
+   看门狗根本轮不到执行）、视图/坐标非有限值自愈、canvas 上下文
+   丢失自动恢复；全屏改纯覆盖层不再请求原生 Fullscreen（原生全屏
+   会吞掉底部系统手势），覆盖层底部留 28px 系统手势区，草稿
+   canvas 的 touch-action:none 不再贴屏幕底边 */
+const APP_VERSION = 'V6.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6312,6 +6318,11 @@ function scratchViewOf(pad) {
   return pad.view;
 }
 function clampScratchView(view) {
+  /* a non-finite view (NaN from a bad zoom step / stale pad) would
+     poison every coordinate and silently kill the pen — reset it */
+  if (!isFinite(view.s) || view.s <= 0) view.s = 1;
+  if (!isFinite(view.ux)) view.ux = 0;
+  if (!isFinite(view.uy)) view.uy = 0;
   view.s = Math.max(SCRATCH_ZOOM_MIN, Math.min(SCRATCH_ZOOM_MAX, view.s));
   /* keep the original [0,1] ink box covering the viewport when
      zoomed in, and inside it when zoomed out — the margins around
@@ -6479,14 +6490,17 @@ function setupScratchCanvas(cv) {
     hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
   }
   function normPoint(e) {
+    if (!rect || !rect.width || !rect.height) {
+      rect = cv.getBoundingClientRect();
+    }
     const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect, view);
     /* V6.8: zoomed out, container edges are norm points outside
        [0,1] (down to -1, up to 2 at 50%) and must ink there; the
        wide clamp only stops a captured pointer dragged far away
        from storing runaway coordinates */
     return [
-      Math.max(-2, Math.min(3, nx)),
-      Math.max(-2, Math.min(3, ny)),
+      Math.max(-2, Math.min(3, isFinite(nx) ? nx : 0)),
+      Math.max(-2, Math.min(3, isFinite(ny) ? ny : 0)),
     ];
   }
   /* width for one captured point, by tool; pen pressure modulates
@@ -6524,6 +6538,9 @@ function setupScratchCanvas(cv) {
   function eraseStrokeAt(e) {
     /* hit-test in canvas-local px: inverse-map the pointer through
        the view transform, eraser radius is canvas units too */
+    if (!rect || !rect.width || !rect.height) {
+      rect = cv.getBoundingClientRect();
+    }
     const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect, view);
     const px = nx * W, py = ny * H;
     const r = scratchTools.eraserSize / 2;
@@ -6700,17 +6717,21 @@ function setupScratchCanvas(cv) {
     syncTools();
   };
   cv.addEventListener('pointerdown', (e) => {
-    onPointerDown(e);
+    /* V6.9: the whole pen-down path is exception-proof. Before,
+       any throw inside onPointerDown (bad view/coordinate, ctx
+       hiccup) skipped the watchdog below entirely and the pen
+       stayed dead with no recovery short of leaving the app. */
+    try { onPointerDown(e); } catch (err) { resetPointerState(); }
     /* watchdog: a pen tip down that did not open a stroke means
        some state is wedged — force-reset and retry once, so the
        pen can never stay dead inside the app */
     if (e.pointerType === 'pen' && (e.pressure > 0 || !(e.button > 0)) &&
         (!active || active.id !== e.pointerId)) {
       resetPointerState();
-      onPointerDown(e, true);
+      try { onPointerDown(e, true); } catch (err) { resetPointerState(); }
     }
   });
-  cv.addEventListener('pointermove', (e) => {
+  const onPointerMove = (e) => {
     const now = performance.now();
     if (e.pointerType === 'pen') lastPenAt = now;
     /* pen contact moving with no open stroke (its down was lost or
@@ -6771,6 +6792,11 @@ function setupScratchCanvas(cv) {
       }
     }
     moveRing(e);
+  };
+  cv.addEventListener('pointermove', (e) => {
+    /* a throw mid-stroke must not wedge the pen: reset and let the
+       next contact move self-heal a fresh stroke (V6.9) */
+    try { onPointerMove(e); } catch (err) { resetPointerState(); }
   });
   const endStroke = (e) => {
     if (active && e.pointerId === active.id) finalizeActive();
@@ -6806,6 +6832,16 @@ function setupScratchCanvas(cv) {
     wheelReback = setTimeout(() => applyView(true), 160);
   }, { passive: false });
   cv.addEventListener('pointerleave', () => { if (ring) ring.hidden = true; });
+  /* GPU/context loss (WebView pressure) blanks the canvas and
+     swallows ink until restored — opt into restore and repaint */
+  cv.addEventListener('contextlost', (e) => {
+    e.preventDefault();
+    resetPointerState();
+  });
+  cv.addEventListener('contextrestored', () => {
+    ensureBacking();
+    redraw();
+  });
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   /* writing must not toggle the card open/closed on the phone list */
   cv.addEventListener('click', (e) => e.stopPropagation());
@@ -7053,12 +7089,12 @@ function enterScratchFs(wrap) {
   scratchFs = { wrap, overlay, placeholder, native: false };
   syncScratchFsButton(wrap);
   scratchFsResize(wrap);
-  if (overlay.requestFullscreen) {
-    try {
-      const p = overlay.requestFullscreen();
-      if (p && p.catch) p.catch(() => { /* overlay fallback stays */ });
-    } catch (e) { /* overlay fallback stays */ }
-  }
+  /* V6.9: overlay only, NO native Fullscreen API. Native
+     fullscreen hides the system bars and swallows the bottom
+     swipe-up-to-home gesture (first swipe just reveals bars /
+     exits fullscreen), which junhao felt as 上滑不灵敏. The fixed
+     overlay already covers the app; leaving the system bars and
+     gesture zone alone keeps swipe-home working. */
 }
 function exitScratchFs() {
   if (!scratchFs) return;
