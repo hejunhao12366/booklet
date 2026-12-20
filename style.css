@@ -784,44 +784,71 @@ body.selecting .ai-box{display:none;}
   background:rgba(255,255,255,.015);
 }
 .scratch-head{
-  display:flex; align-items:center; min-height:34px;
+  display:flex; align-items:center; min-height:40px;
   padding:2px 6px 2px 12px; cursor:pointer;
 }
 .scratch-toggle{
-  flex:1; min-width:0; display:flex; align-items:center; gap:6px;
-  padding:4px 0; text-align:left; color:var(--muted);
+  flex:none; display:flex; align-items:center; gap:6px;
+  padding:4px 2px; text-align:left; color:var(--muted);
 }
-.scratch-title{color:var(--muted); font-size:13px; font-weight:600;}
+.scratch-title{color:var(--muted); font-size:13px; font-weight:600; white-space:nowrap;}
 .scratch-chev{
   display:inline-block; font-size:17px; line-height:1; color:var(--muted);
   transform:rotate(90deg); transition:transform .18s ease-out;
 }
 .scratch.collapsed .scratch-chev{transform:rotate(0deg);}
+/* V6.3 方案 A: one toolbar row — tools, size, colours, background,
+   pen-only, undo/redo/clear/export; scrolls sideways on narrow
+   widths instead of wrapping or overflowing */
 .scratch-tools{
-  display:inline-flex; align-items:center; gap:2px; flex:none;
+  display:flex; align-items:center; gap:2px; flex:1; min-width:0;
+  margin-left:8px; padding:2px; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
   transition:opacity .14s ease-out, visibility 0s;
 }
-.scratch-colors{display:inline-flex; align-items:center; gap:6px; margin-right:6px;}
+.scratch-tools::-webkit-scrollbar{display:none;}
+.scratch-tool{
+  width:32px; height:32px; flex:none; padding:0; border-radius:8px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  color:var(--muted);
+  transition:background .12s ease-out, color .12s ease-out;
+}
+.scratch-tool svg{width:18px; height:18px; flex:none;}
+.scratch-tool:active{background:var(--surface2); color:var(--text);}
+.scratch-tool.on{background:var(--surface2); color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--border);}
+.scratch-tool:disabled{opacity:.32; cursor:default;}
+.scratch-tool:disabled:active{background:none; color:var(--muted);}
+.scratch-pen-only{width:auto; padding:0 8px; font-size:12.5px; white-space:nowrap;}
+.scratch-chip{
+  flex:none; padding:3px 9px; border-radius:999px; font-size:12.5px;
+  color:var(--text); background:var(--surface2);
+  box-shadow:inset 0 0 0 1px var(--border); white-space:nowrap;
+}
+.scratch-sep{width:1px; height:20px; flex:none; margin:0 5px;
+  background:var(--border);}
+.scratch-size{width:76px; flex:none; accent-color:var(--accent); cursor:pointer;}
+.scratch-colors{display:inline-flex; align-items:center; gap:6px; flex:none;}
 .scratch-color{
   width:17px; height:17px; border-radius:50%; flex:none; padding:0;
-  border:2px solid transparent;
+  border:2px solid transparent; cursor:pointer; position:relative;
   transition:border-color .12s ease-out, box-shadow .12s ease-out;
 }
 .scratch-color.on{
   border-color:rgba(255,255,255,.92);
   box-shadow:0 0 0 1.5px rgba(0,0,0,.55) inset;
 }
+.scratch-custom{
+  background:conic-gradient(#ff7070,#f5c542,#3ddc97,#5aa9ff,#b388ff,#ff7070);
+}
+.scratch-custom input[type="color"]{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; padding:0; border:none; cursor:pointer;
+}
 .scratch.collapsed .scratch-tools{
   opacity:0; visibility:hidden; pointer-events:none;
   transition:opacity .14s ease-out, visibility 0s linear .14s;
 }
-.scratch-btn{
-  color:var(--muted); font-size:13.5px; padding:3px 9px; border-radius:7px;
-  transition:background .12s ease-out, color .12s ease-out;
-}
-.scratch-btn:active{background:var(--surface2); color:var(--text);}
-.scratch-btn:disabled{opacity:.32; cursor:default;}
-.scratch-btn:disabled:active{background:none; color:var(--muted);}
 /* grid-rows fold: minmax(0,1fr) <-> minmax(0,0fr) animates the real
    height in <=200ms; the explicit 0 minimum plus the folded canvas
    height:0 below stop a fixed-height canvas propping the row open */
@@ -834,17 +861,48 @@ body.selecting .ai-box{display:none;}
   transition:grid-template-rows .18s ease-out, visibility 0s linear .18s;
 }
 .scratch.collapsed .scratch-body .scratch-canvas{height:0;}
+.scratch-stage{position:relative; min-height:0;}
+.scratch-stage.bg-lines{
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0, transparent 31px, rgba(255,255,255,.07) 31px,
+    rgba(255,255,255,.07) 32px);
+}
+.scratch-stage.bg-grid{
+  background-image:
+    repeating-linear-gradient(to bottom,
+      transparent 0, transparent 31px, rgba(255,255,255,.07) 31px,
+      rgba(255,255,255,.07) 32px),
+    repeating-linear-gradient(to right,
+      transparent 0, transparent 31px, rgba(255,255,255,.07) 31px,
+      rgba(255,255,255,.07) 32px);
+}
 .scratch-canvas{
   display:block; width:100%; min-height:0; overflow:hidden;
   height:45vh; height:min(560px, max(240px, 45dvh));
   touch-action:none; cursor:crosshair;
 }
+.scratch-ring{
+  position:absolute; z-index:2; pointer-events:none; border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.8);
+  box-shadow:0 0 0 1px rgba(0,0,0,.45);
+  transform:translate(-50%,-50%);
+}
+.scratch-hint{
+  position:absolute; z-index:2; left:50%; bottom:12px; pointer-events:none;
+  transform:translate(-50%,4px); padding:5px 12px; border-radius:999px;
+  background:rgba(23,23,26,.92); border:1px solid var(--border);
+  color:var(--text); font-size:12.5px; white-space:nowrap;
+  opacity:0; transition:opacity .16s ease-out, transform .16s ease-out;
+}
+.scratch-hint.show{opacity:1; transform:translate(-50%,0);}
 /* card 同类题： scratch only, no stretch, but taller than V4.5 */
 .ai-box .scratch-canvas{height:340px;}
 @media (max-width:480px){
-  .scratch-colors{gap:5px; margin-right:3px;}
+  .scratch-colors{gap:5px;}
   .scratch-color{width:15px; height:15px;}
-  .scratch-btn{padding:3px 6px;}
+  .scratch-size{width:60px;}
+  .scratch-tool{width:30px; height:30px;}
+  .scratch-pen-only{width:auto;}
 }
 @media (min-width:768px){
   /* no bottom bar in practice mode: the board owns the full height */
@@ -863,6 +921,7 @@ body.selecting .ai-box{display:none;}
   .quiz-box.fill .scratch{flex:1; min-height:0;}
   .quiz-box.fill .scratch:not(.collapsed){min-height:240px;}
   .quiz-box.fill .scratch-body{flex:1;}
+  .quiz-box.fill .scratch-stage{height:100%;}
   .quiz-box.fill .scratch-canvas{height:100%; max-height:none;}
   .ai-box .scratch-canvas{height:380px;}
   /* folded pad: the card stops stretching, buttons move up and the
