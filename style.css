@@ -911,6 +911,15 @@ body.selecting .ai-box{display:none;}
   opacity:0; transition:opacity .16s ease-out;
 }
 .scratch-hint.show{opacity:1; transform:translate(-50%,0);}
+/* V7.0 diagnostic overlay (long-press 草稿 title): latest pointer
+   events in the pad corner, never intercepts the pen */
+.scratch-diag{
+  position:absolute; z-index:3; left:6px; top:6px; pointer-events:none;
+  max-width:94%; padding:6px 8px; border-radius:8px;
+  background:rgba(0,0,0,.78); color:#a7f3a0;
+  font:10px/1.5 ui-monospace,Menlo,Consolas,monospace;
+  white-space:pre-wrap; word-break:break-all;
+}
 /* V6.3 fullscreen writing: question on top (annotation canvas over
    the stem), big writing area below, toolbar retained. The question
    block is display:none in the card and only shows in fullscreen;
