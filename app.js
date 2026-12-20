@@ -299,8 +299,14 @@ const $ = (s, r) => (r || document).querySelector(s);
    不触发任何动作，关时单指写字、第二指/手掌不干扰正在写的
    笔；工具栏放大/百分比复位/缩小（50%–400%）保留，放大后靠
    按钮围绕可见中心缩放+复位，不加单指拖动平移（防手掌抢画布，
-   笔好写优先）；V6.6 笔尖自愈逻辑保留 */
-const APP_VERSION = 'V6.7';
+   笔好写优先）；V6.6 笔尖自愈逻辑保留,
+   V6.8 修草稿区缩放后可写区变小（junhao 平板截图：51% 时画布缩
+   成中间一小块、只有那块能写，要求全部区域都可以写）: 视图变换
+   从 stage 的 DOM transform 移进 canvas 绘制层——canvas 始终铺满
+   草稿容器，缩放只改笔迹/背景纹/题干文字的显示比例，任意比例
+   下四角边缘都可落笔（坐标可超出原 [0,1] 范围，导出自动扩到
+   含全部笔迹）；已有笔迹屏幕位置与旧模型逐像素一致 */
+const APP_VERSION = 'V6.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6278,18 +6284,27 @@ function scratchStrokeHit(st, px, py, r, W, H) {
   }
   return false; /* erase/remove/clear ops are not erasable ink */
 }
-/* ---- V6.5 canvas zoom/pan view ----
+/* ---- V6.5 canvas zoom/pan view; V6.8 full-area writing ----
    view = {s, ux, uy}: scale 0.5–4 plus translation as a fraction
    of the layout size (tx = ux*W, ty = uy*H), stored on the pad so
    each surface （草稿 / 题目批注） and each question keeps its own
    view, a new question starts at 100%, and fold/fullscreen resizes
-   rescale the translation instead of losing it. The transform is
-   applied to the stage element, so the ruled/grid background, the
-   question text and the ink all zoom together; pointer mapping
-   goes through the transformed bounding rect, which is exactly
-   the inverse transform. Stroke widths are canvas units and scale
-   with the view (drawing-app convention); export replays at the
-   original layout size, untouched by zoom. */
+   rescale the translation instead of losing it.
+   V6.8 coordinate model (junhao: 缩到 51% 只有中间一小块能写，
+   要全部区域都可以写）: the canvas itself NEVER shrinks — it
+   always fills the whole scratch container, so every point of the
+   container takes ink at any zoom. The view transform lives in
+   the 2D drawing layer instead of a DOM transform on the stage:
+   ink point (nx,ny) lands on screen at ((ux+s*nx)*W, (uy+s*ny)*H),
+   exactly where the old stage transform put it, so existing ink
+   does not move. Zoomed out, the container edges map to norm
+   coordinates outside [0,1] and ink written there is stored,
+   replayed and exported like any other ink (export grows past
+   the original box only to include such ink). The ruled/grid
+   background scales via background-size/position, the fullscreen
+   question text via its own transform with the same math, so
+   background, text and ink zoom together. Stroke widths are
+   canvas units and scale with the view (drawing-app convention). */
 const SCRATCH_ZOOM_MIN = 0.5;
 const SCRATCH_ZOOM_MAX = 4;
 function scratchViewOf(pad) {
@@ -6298,8 +6313,9 @@ function scratchViewOf(pad) {
 }
 function clampScratchView(view) {
   view.s = Math.max(SCRATCH_ZOOM_MIN, Math.min(SCRATCH_ZOOM_MAX, view.s));
-  /* keep the canvas covering the viewport when zoomed in, and
-     inside it (centred margins) when zoomed out — never lost */
+  /* keep the original [0,1] ink box covering the viewport when
+     zoomed in, and inside it when zoomed out — the margins around
+     it stay writable either way (V6.8), ink is never lost */
   const lo = Math.min(0, 1 - view.s), hi = Math.max(0, 1 - view.s);
   view.ux = Math.max(lo, Math.min(hi, view.ux));
   view.uy = Math.max(lo, Math.min(hi, view.uy));
@@ -6316,12 +6332,16 @@ function zoomScratchViewAt(view, factor, normX, normY) {
   view.s = s1;
   return clampScratchView(view);
 }
-/* client point -> normalized canvas point via the (transformed)
-   bounding rect: the exact inverse of the view transform */
-function scratchClientToNorm(clientX, clientY, rect) {
+/* client point -> normalized canvas point: the exact inverse of
+   the view transform. rect is the canvas box, which always fills
+   the whole container (V6.8), so container corners/edges map to
+   valid norm points at any zoom — outside [0,1] when zoomed out. */
+function scratchClientToNorm(clientX, clientY, rect, view) {
+  const s = view && view.s > 0 ? view.s : 1;
+  const ux = view ? view.ux : 0, uy = view ? view.uy : 0;
   return [
-    rect.width ? (clientX - rect.left) / rect.width : 0,
-    rect.height ? (clientY - rect.top) / rect.height : 0,
+    rect.width ? ((clientX - rect.left) / rect.width - ux) / s : 0,
+    rect.height ? ((clientY - rect.top) / rect.height - uy) / s : 0,
   ];
 }
 function setupScratchCanvas(cv) {
@@ -6341,14 +6361,20 @@ function setupScratchCanvas(cv) {
   let W = 0, H = 0, dpr = 1, rect = null, active = null, activeAt = 0;
   let lastPenAt = -1e9; /* performance.now() of last pen sighting */
   let hintTimer = 0, lastHintAt = -1e9;
-  /* backing resolution grows with zoom so ink stays crisp under
-     the CSS transform, capped to bound memory at 400% */
+  const qtextEl = isAnno && stageEl
+    ? stageEl.querySelector('.scratch-qtext') : null;
+  /* V6.8: ink is redrawn vectorially under the view transform, so
+     backing resolution is just the device pixel ratio at any zoom
+     (no more growing the backing store to stay crisp) */
   function backingScale() {
-    return Math.min(dpr * Math.max(1, view.s), 4);
+    return dpr;
   }
+  /* norm point (nx,ny) -> backing px: ((ux+s*nx)*W, (uy+s*ny)*H)
+     in CSS px, times the backing scale */
   function inkTransform() {
     const bs = backingScale();
-    ctx.setTransform(bs, 0, 0, bs, 0, 0);
+    ctx.setTransform(bs * view.s, 0, 0, bs * view.s,
+      bs * view.ux * W, bs * view.uy * H);
   }
   function ensureBacking() {
     if (!W || !H) return;
@@ -6361,19 +6387,31 @@ function setupScratchCanvas(cv) {
   }
   function redraw() {
     if (!W || !H) return;
+    /* clear the whole (full-container) canvas, then replay ink
+       under the view transform */
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
     inkTransform();
-    ctx.clearRect(0, 0, W, H);
     for (const st of strokes) scratchDrawOp(ctx, st, W, H);
     if (active && active.preview) scratchDrawOp(ctx, active.preview, W, H);
   }
-  /* push the view into the stage transform; reback re-renders the
-     backing store at the new resolution so ink stays crisp */
+  /* V6.8: push the view into the drawing layer, the background
+     pattern and (annotation) the question text — never into a
+     stage transform, so the canvas keeps filling the container
+     and the whole area stays writable at any zoom */
   function applyView(reback) {
     clampScratchView(view);
     if (stageEl && W && H) {
-      stageEl.style.transform = 'translate(' + (view.ux * W) + 'px,' +
-        (view.uy * H) + 'px) scale(' + view.s + ')';
+      stageEl.style.transform = '';
       stageEl.style.setProperty('--scratch-zoom', String(view.s));
+      stageEl.style.setProperty('--scratch-bg-x', (view.ux * W) + 'px');
+      stageEl.style.setProperty('--scratch-bg-y', (view.uy * H) + 'px');
+    }
+    if (qtextEl && W && H) {
+      /* question text zooms with the same math as the ink, so
+         annotations stay glued to the stem at any zoom */
+      qtextEl.style.transform = 'translate(' + (view.ux * W) + 'px,' +
+        (view.uy * H) + 'px) scale(' + view.s + ')';
     }
     if (isAnno && stageEl && stageEl.parentElement) {
       /* zoomed annotation: the question box stops scrolling so the
@@ -6383,7 +6421,8 @@ function setupScratchCanvas(cv) {
     }
     document.querySelectorAll('.scratch').forEach(w =>
       syncScratchButtons(w));
-    if (reback) { ensureBacking(); redraw(); }
+    if (reback) ensureBacking();
+    redraw();
   }
   function markActiveSurface() {
     if (wrapEl) {
@@ -6401,9 +6440,10 @@ function setupScratchCanvas(cv) {
     const cr = box ? box.getBoundingClientRect() : cv.getBoundingClientRect();
     const [nx, ny] = scratchClientToNorm(
       cr.left + cr.width / 2, cr.top + cr.height / 2,
-      cv.getBoundingClientRect());
-    zoomScratchViewAt(view, factor,
-      Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
+      cv.getBoundingClientRect(), view);
+    /* no [0,1] clamp: zoomed out the visible centre can sit on
+       norm coordinates outside the original box (V6.8) */
+    zoomScratchViewAt(view, factor, nx, ny);
     applyView(true);
   }
   function resetZoom() {
@@ -6414,8 +6454,8 @@ function setupScratchCanvas(cv) {
     applyView(true);
   }
   function resize(force) {
-    /* layout size, not the bounding rect: the rect is scaled by
-       the view transform and would feed zoom back into W/H */
+    /* layout size of the full-container canvas (V6.8: the canvas
+       never shrinks with zoom, so this is the writable area) */
     const ow = cv.offsetWidth, oh = cv.offsetHeight;
     if (!ow || !oh) return;
     if (!force && Math.abs(ow - W) < 0.5 && Math.abs(oh - H) < 0.5) return;
@@ -6439,10 +6479,14 @@ function setupScratchCanvas(cv) {
     hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
   }
   function normPoint(e) {
-    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect);
+    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect, view);
+    /* V6.8: zoomed out, container edges are norm points outside
+       [0,1] (down to -1, up to 2 at 50%) and must ink there; the
+       wide clamp only stops a captured pointer dragged far away
+       from storing runaway coordinates */
     return [
-      Math.max(0, Math.min(1, nx)),
-      Math.max(0, Math.min(1, ny)),
+      Math.max(-2, Math.min(3, nx)),
+      Math.max(-2, Math.min(3, ny)),
     ];
   }
   /* width for one captured point, by tool; pen pressure modulates
@@ -6464,21 +6508,23 @@ function setupScratchCanvas(cv) {
     const show = scratchTools.tool === 'eraser' ||
       (active && active.tool === 'eraser');
     if (!show) { ring.hidden = true; return; }
-    const r = cv.getBoundingClientRect();
-    const d = scratchTools.eraserSize;
+    const r = stageEl ? stageEl.getBoundingClientRect()
+      : cv.getBoundingClientRect();
+    /* V6.8: ring sits in the untransformed stage at screen coords;
+       its diameter is the eraser size in canvas units, scaled by
+       the view like the ink it is about to erase */
+    const d = scratchTools.eraserSize * view.s;
     ring.hidden = false;
-    /* ring lives inside the transformed stage: local coords and
-       local diameter, the transform scales both to screen size */
     ring.style.width = d + 'px';
     ring.style.height = d + 'px';
-    ring.style.left = ((e.clientX - r.left) / view.s) + 'px';
-    ring.style.top = ((e.clientY - r.top) / view.s) + 'px';
+    ring.style.left = (e.clientX - r.left) + 'px';
+    ring.style.top = (e.clientY - r.top) + 'px';
   }
   /* whole-stroke erase: remove hits live, record one remove op */
   function eraseStrokeAt(e) {
     /* hit-test in canvas-local px: inverse-map the pointer through
        the view transform, eraser radius is canvas units too */
-    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect);
+    const [nx, ny] = scratchClientToNorm(e.clientX, e.clientY, rect, view);
     const px = nx * W, py = ny * H;
     const r = scratchTools.eraserSize / 2;
     let changed = false;
@@ -6753,9 +6799,8 @@ function setupScratchCanvas(cv) {
     if (!W || !H) return;
     markActiveSurface();
     const [nx, ny] = scratchClientToNorm(
-      e.clientX, e.clientY, cv.getBoundingClientRect());
-    zoomScratchViewAt(view, Math.exp(-e.deltaY * 0.002),
-      Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
+      e.clientX, e.clientY, cv.getBoundingClientRect(), view);
+    zoomScratchViewAt(view, Math.exp(-e.deltaY * 0.002), nx, ny);
     applyView(false);
     clearTimeout(wheelReback);
     wheelReback = setTimeout(() => applyView(true), 160);
@@ -6768,22 +6813,48 @@ function setupScratchCanvas(cv) {
     if (!W || !H) resize(true);
     if (!W || !H) return;
     const scale = Math.min(window.devicePixelRatio || 1, 2.5);
+    /* V6.8: ink written in the zoomed-out margins lives outside
+       the original [0,1] box; export at the original scale but
+       grow the sheet to include every stroke instead of clipping
+       it (ink inside the box exports at exactly W×H as before) */
+    let minX = 0, minY = 0, maxX = 1, maxY = 1;
+    for (const st of strokes) {
+      if (st.kind === 'shape') {
+        minX = Math.min(minX, st.x0, st.x1);
+        maxX = Math.max(maxX, st.x0, st.x1);
+        minY = Math.min(minY, st.y0, st.y1);
+        maxY = Math.max(maxY, st.y0, st.y1);
+      } else if (!st.kind || st.kind === 'ink') {
+        for (const p of st.pts) {
+          if (p[0] < minX) minX = p[0];
+          if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1];
+          if (p[1] > maxY) maxY = p[1];
+        }
+      }
+    }
+    const outW = (maxX - minX) * W, outH = (maxY - minY) * H;
     const out = document.createElement('canvas');
-    out.width = Math.round(W * scale);
-    out.height = Math.round(H * scale);
+    out.width = Math.round(outW * scale);
+    out.height = Math.round(outH * scale);
     const octx = out.getContext('2d');
     /* what you see is what you get: dark card background, the
        current ruled/grid pattern, then the ink replayed on top */
     octx.fillStyle = '#17171a';
     octx.fillRect(0, 0, out.width, out.height);
-    octx.setTransform(scale, 0, 0, scale, 0, 0);
+    octx.setTransform(scale, 0, 0, scale,
+      -minX * W * scale, -minY * H * scale);
     if (scratchTools.bg !== 'blank') {
       octx.strokeStyle = 'rgba(255,255,255,.07)';
       octx.lineWidth = 1;
       octx.beginPath();
-      for (let y = 32; y < H; y += 32) { octx.moveTo(0, y); octx.lineTo(W, y); }
+      for (let y = Math.ceil(minY * H / 32) * 32; y < maxY * H; y += 32) {
+        octx.moveTo(minX * W, y); octx.lineTo(maxX * W, y);
+      }
       if (scratchTools.bg === 'grid') {
-        for (let x = 32; x < W; x += 32) { octx.moveTo(x, 0); octx.lineTo(x, H); }
+        for (let x = Math.ceil(minX * W / 32) * 32; x < maxX * W; x += 32) {
+          octx.moveTo(x, minY * H); octx.lineTo(x, maxY * H);
+        }
       }
       octx.stroke();
     }
