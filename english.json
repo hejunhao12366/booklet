@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:47:00",
+  "generatedAt": "2026-12-20T10:49:52",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -382,12 +382,12 @@
       "title": "并列连词搭配"
     },
     {
-      "body": "时间介词先分大小\n结构：in + 年 / 月 / 季节 / 上下午（in 2026, in May, in the morning）\n结构：on + 具体某天 / 星期几（on Monday, on May 1st）\n结构：at + 钟点 / 夜晚（at seven, at night, at noon）\n例：The meeting is at nine on Monday morning. 会议在周一上午九点。\n地点介词先分范围\n结构：in + 大地方（城市、国家、房间里面）\n结构：on + 表面 / 街道（on the desk, on the wall）\n结构：at + 具体地点点位（at school, at the station, at home）\n例：She is waiting at the gate. 她在门口等。\n动词固定搭配（完形高频）\n搭配：depend on 依靠 / rely on 依赖\n搭配：result in 导致（后接结果）/ result from 由……造成（后接原因）\n搭配：be proud of 以……为傲 / be good at 擅长\n搭配：pay attention to 注意 / look forward to 期待\n例：Hard work often results in success. 努力常常带来成功。\n例：Success often results from hard work. 成功常常源于努力。\n形容词固定搭配\n搭配：be interested in 对……感兴趣 / be afraid of 害怕\n搭配：be different from 与……不同 / be similar to 与……相似\n搭配：be full of 充满 / be tired of 厌倦\n注意：介词后接动词一律用 doing，见「介词 + doing 固定结构」一条。",
+      "body": "时间介词先分大小\n结构：in + 年 / 月 / 季节 / 上下午（in 2026, in May, in the morning）\n结构：on + 具体某天 / 星期几（on Monday, on May 1st）\n结构：at + 钟点 / 夜晚（at seven, at night, at noon）\n例：The meeting is at nine on Monday morning. 会议在周一上午九点。\n地点介词先分范围\n结构：in + 大地方（城市、国家、房间里面）\n结构：on + 表面 / 街道（on the desk, on the wall）\n结构：at + 具体地点点位（at school, at the station, at home）\n例：She is waiting at the gate. 她在门口等。\n动词固定搭配（完形高频）\n搭配：depend on 依靠 / rely on 依赖\n搭配：result in 导致（后接结果）/ result from 由……造成（后接原因）\n搭配：be proud of 以……为傲 / be good at 擅长\n搭配：pay attention to 注意 / look forward to 期待\n例：Hard work often results in success. 努力常常带来成功。\n例：Success often results from hard work. 成功常常源于努力。\n形容词固定搭配\n搭配：be interested in 对……感兴趣 / be afraid of 害怕\n搭配：be different from 与……不同 / be similar to 与……相似\n搭配：be full of 充满 / be tired of 厌倦\n方式、目的与工具\n搭配：by + 方式 / 交通工具（by bus, by hand）；by + 时间 = 不迟于\n搭配：for + 目的 / 持续时间（for health, for two hours）\n搭配：with + 工具 / 伴随（with a knife, with his friends）\n例：Please finish the work by Friday. 请在周五之前完成工作。\n注意：pay attention to、look forward to 里的 to 是介词，后面接 doing 不接 do。\n注意：介词后接动词一律用 doing，见「介词 + doing 固定结构」一条。",
       "category": "公式",
       "conditions": "完形填空介词题先看前后词：时间地点按范围大小选 in/on/at，固定搭配靠整块记忆，看到 depend、result、proud 就想它的固定介词。",
       "group": "词法与一致",
       "id": "g31",
-      "note": "易错：result in 与 result from 方向正好相反；in the morning 但 at night、on Monday morning，特殊说法要单独记。",
+      "note": "易错：result in 与 result from 方向正好相反；in the morning 但 at night、on Monday morning，特殊说法要单独记。look forward to doing 是完形常考陷阱，别写成 look forward to do。",
       "sortOrder": 39,
       "title": "介词高频搭配：in / on / at 与固定短语"
     },
@@ -660,14 +660,18 @@
         {
           "body": "段落：The old man was very ___ to the children. He often gave them sweets and told them stories.\n中文大意：老人对孩子们很友善。他常给他们糖果，给他们讲故事。\n题目：空格应填 ___。\nA. angry\nB. kind\nC. afraid\nD. tired\n第一步：后句给糖、讲故事，是友善的表现。\n第二步：空格形容词要与后句行为一致。\n第三步：kind 符合，其余矛盾。\n答案：B\n注意：形容词题看后文举例，行为说明品质。\n自检：选项和后文行为对得上吗？对得上。",
           "title": "例题二 · 语境辨析"
+        },
+        {
+          "body": "段落：We need to ___ with this problem before the meeting starts.\n中文大意：我们需要在会议开始前处理这个问题。\n题目：空格应填 ___。\nA. do\nB. make\nC. deal\nD. take\n第一步：空格后紧跟 with，先想能和 with 组短语的选项。\n第二步：deal with 是固定短语，意为处理；do / make / take 都不能这样接 with + problem。\n第三步：代入整句，意思通顺。\n答案：C\n套路：短语动词题先看空格后的介词，它常常直接锁定答案。\n自检：deal with 这个整块我认识吗？认识。",
+          "title": "例题三 · 看空格后介词"
         }
       ],
       "features": "选项为四个动词或四个名词，如 make / do / take / have；或四个形容词。空格前后常有固定搭配线索。",
       "group": "完形填空",
       "id": "m10",
-      "methods": "1. 先判词性：冠词后缺名词、to 后缺动词原形、be 后多为形容词，词性不对先排除（首选）\n2. 看空格前后紧挨的词，找固定搭配\n3. 搭配定不了时，读整句判断需要什么动作或性质\n4. 把四个选项逐个代入，读出声听别扭的排除\n5. 还剩两个时，看全文感情色彩和对象是否一致",
+      "methods": "1. 先判词性：冠词后缺名词、to 后缺动词原形、be 后多为形容词，词性不对先排除（首选）\n2. 看空格前后紧挨的词，找固定搭配：空格后是 with / on / to 等介词，先想哪个选项能和它组短语；空格后是名词，看动词能不能带这个宾语\n3. 搭配定不了时，读整句判断需要什么动作或性质\n4. 把四个选项逐个代入，读出声听别扭的排除\n5. 还剩两个时，看全文感情色彩和对象是否一致（对人 / 对事、褒 / 贬），再找上下文有没有同义复现的词帮你确认",
       "mnemonic": "先找搭配，再看语境，代入别扭就排除。",
-      "pitfalls": "1. 四个词都认识却不看搭配。2. 只凭中文意思相近就选，忽略对象（如对人还是对事）。3. 忽略时态和单复数等语法线索。",
+      "pitfalls": "1. 四个词都认识却不看搭配。2. 只凭中文意思相近就选，忽略对象（如对人还是对事）。3. 忽略时态和单复数等语法线索。4. 只看空格前、不看空格后的介词和宾语，短语动词题最容易这样丢分。",
       "preconditions": "基础弱时优先记高频搭配：make a decision、take part in、pay attention to、depend on、take advantage of、in terms of 等。",
       "sortOrder": 10,
       "template": "四个选项意思相近，靠搭配和语境选唯一合适的那个。",
@@ -1661,7 +1665,7 @@
       "title": "开头描述图表与数据变化"
     },
     {
-      "body": "总起句（选一句套）：\nThere are several reasons for this change.（有几个原因）\nThe reasons can be listed as follows.（原因如下）\n原因句式：\nFirst, with the development of ___ , ___ .（随着……的发展，……；如 technology / the economy）\nSecond, people now pay more attention to ___ .（人们现在更重视……，如 health / education）\nThird, ___ is cheaper and more convenient than before.（……比以前更便宜方便）\nBesides, many young people like ___ .（此外，很多年轻人喜欢……）\n万能原因（想不出时套）：\nLife is getting better, so people have more money and time.（生活变好，有钱有闲）\nThe Internet makes it easy for people to ___ .（互联网让人们很容易……）\n替换说明：\n原因写 2—3 条，每条一句，先套句式再填主题词。\n实在想不出，就用四条万能原因：经济发展、科技进步、观念改变、政策支持。每条原因后可加一句结果（As a result, ...）凑字数。\n功能句：\nThis is mainly because ___ .（这主要是因为……）\nAs a result, ___ .（结果……）",
+      "body": "总起句（选一句套）：\nThere are several reasons for this change.（有几个原因）\nThe reasons can be listed as follows.（原因如下）\n原因句式：\nFirst, with the development of ___ , ___ .（随着……的发展，……；如 technology / the economy）\nSecond, people now pay more attention to ___ .（人们现在更重视……，如 health / education）\nThird, ___ is cheaper and more convenient than before.（……比以前更便宜方便）\nBesides, many young people like ___ .（此外，很多年轻人喜欢……）\n万能原因（想不出时套）：\nLife is getting better, so people have more money and time.（生活变好，有钱有闲）\nThe Internet makes it easy for people to ___ .（互联网让人们很容易……）\n每条原因的写法\n结构：原因一句 + 解释一句（举例或结果），不要三条原因各写一句就停\n例：First, with the development of technology, people can buy things online. As a result, fewer people go to shops.（先原因、后结果）\n替换说明：\n原因写 2—3 条，先套句式再填主题词；至少一条要贴图表主题，万能原因最多套一条。\n实在想不出，就用四条万能原因：经济发展、科技进步、观念改变、政策支持。每条原因后可加一句结果（As a result, ...）凑字数。\n功能句：\nThis is mainly because ___ .（这主要是因为……）\nThis change is closely related to ___ .（这一变化与……密切相关）\nThanks to ___ , people can ___ more easily.（多亏了……，人们能更容易地……）\nAs a result, ___ .（结果……）",
       "category": "功能句",
       "conditions": "英语二大作文约 150 词的第二段；解释图表变化的原因。",
       "group": "大作文",
