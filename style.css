@@ -904,6 +904,11 @@ body.selecting .ai-box{display:none;}
 .scratch-fs-overlay{
   position:fixed; inset:0; z-index:80; background:var(--bg);
   display:flex; flex-direction:column;
+  /* V6.4: keep the toolbar clear of the system status bar — the
+     shell WebView reports no safe-area inset, so floor it at a
+     tablet status-bar height; phones with a real inset use it */
+  padding-top:max(env(safe-area-inset-top), 28px);
+  padding-bottom:env(safe-area-inset-bottom);
 }
 body.scratch-fs-open{overflow:hidden;}
 .scratch.fs{
