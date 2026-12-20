@@ -273,8 +273,13 @@ const $ = (s, r) => (r || document).querySelector(s);
    静态选项、长题滚动）、下方大书写区；题干上覆盖透明批注 canvas
    同套工具圈画，批注按题单独存（key::anno）独立撤销栈、工具栏
    撤销/清空/导出跟随最后触摸的面，退出重进批注保留，折叠状态
-   与全屏互不干扰 */
-const APP_VERSION = 'V6.3';
+   与全屏互不干扰,
+   V6.4 两修（junhao 平板实测）: 全屏覆盖层顶部加安全边距
+   max(env(safe-area-inset-top),28px)，工具栏不再与系统状态栏
+   重叠；数学/英语练一练不再自动出题——进入与切换来源/范围/
+   难度只清到写明当前选择的占位态（题库切换照常即显、免费），
+   点「开始出题」才调用 AI，已有正在做的题回来仍显示原题 */
+const APP_VERSION = 'V6.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -2704,7 +2709,7 @@ function enPDrillPoint() {
    drawn once before any repeat); when the bank runs out — or has
    none for this point — AI writes one for the point. No key and
    no bank question left: say so plainly instead of a stale 题. */
-function enPDrawDrill() {
+function enPDrawDrill(allowAI) {
   const point = enPDrillPoint();
   if (!point) { enP.drill = ''; enPGo(); return; }
   if (!enData) { enP.status = 'error'; enP.error = '题库加载中，请稍等再点出题。'; enP.errorAct = ''; render(); return; }
@@ -2730,6 +2735,7 @@ function enPDrawDrill() {
     render();
     return;
   }
+  if (allowAI === false) { enPIdlePlaceholder(); render(); return; }
   if (aiCurrent().key) { enPRunAI(point); return; }
   enP.status = 'error';
   enP.error = '「' + enPointShortTitle(point.title) +
@@ -2778,34 +2784,12 @@ function enPGo() {
   if (enP.source === 'ai') enPRunAI();
   else enPDrawBank();
 }
-/* V5.9 (junhao 平板截图）: switching 来源/范围/难度 used to only
-   re-render the controls, leaving the previous problem sitting under
-   the new selection. A switch now immediately shows a problem for
-   the new selection — bank draws on the spot, AI auto-generates
-   (loading state, retry on failure). No AI key yet: clear to the
-   idle placeholder instead of popping settings on a mere switch;
-   the old problem never stays up as a stand-in. Discarding an
-   ungraded problem records nothing (grading happens on pick). */
-function enPSwitchRefresh() {
-  enP.reviewId = null;
-  enP.favId = null;
-  enP.redo = null;
-  if (enP.source === 'ai' && enP.aiScope === 'writing') {
-    /* 写作练 (V6.2): a task/draft already on screen IS the writing
-       view — switching back to it must not discard the draft; a
-       fresh entry auto-generates like other AI scopes, no key
-       clears to the placeholder instead of popping settings */
-    if (enP.write.task || enP.write.status === 'loading' ||
-        enP.write.status === 'grading') { render(); return; }
-    if (aiCurrent().key) { enPWriteGenerate(); return; }
-    enP.write.status = 'idle';
-    enP.write.error = '';
-    render();
-    return;
-  }
-  if (enP.drill) { enPDrawDrill(); return; }
-  if (enP.source === 'bank') { enPDrawBank(); return; }
-  if (aiCurrent().key) { enPRunAI(); return; }
+/* V6.4 idle placeholder: entering 练一练 or switching selection
+   never calls the AI on its own (junhao: 有时候只想看一下，不想
+   练题） — the placeholder names the current selection and waits
+   for 开始出题. In-flight generations are invalidated so a slow
+   reply can't land under a newer selection (V5.9). */
+function enPIdlePlaceholder() {
   enP.gen += 1;
   enP.status = 'idle';
   enP.unit = null;
@@ -2814,6 +2798,44 @@ function enPSwitchRefresh() {
   enP.picked = null;
   enP.revealed = false;
   enP.graded = null;
+  enP.hints = [];
+  enP.hintLoading = false;
+  enP.hintError = '';
+}
+function enPIdleLabel() {
+  const point = enPDrillPoint();
+  const sel = point
+    ? '专练 · ' + enPointShortTitle(point.title)
+    : (enP.source === 'bank' ? '题库' : 'AI') + ' · ' +
+      ENP_KIND_LABEL[enP.source === 'bank' ? enP.bankScope : enP.aiScope];
+  return sel + ' · ' + enP.difficulty + '，点「开始出题」。';
+}
+/* V5.9 (junhao 平板截图）: switching 来源/范围/难度 used to only
+   re-render the controls, leaving the previous problem sitting under
+   the new selection. V6.4 revises the fix: a switch still clears
+   the old problem so the board always matches the selection, but
+   AI scopes land on the idle placeholder instead of auto-generating
+   (bank draws on the spot — it's free). Discarding an ungraded
+   problem records nothing (grading happens on pick). */
+function enPSwitchRefresh() {
+  enP.reviewId = null;
+  enP.favId = null;
+  enP.redo = null;
+  if (enP.source === 'ai' && enP.aiScope === 'writing') {
+    /* 写作练 (V6.2): a task/draft already on screen IS the writing
+       view — switching back to it must not discard the draft; a
+       fresh entry waits on the placeholder (V6.4, no auto-generate) */
+    if (enP.write.task || enP.write.status === 'loading' ||
+        enP.write.status === 'grading') { render(); return; }
+    enP.write.gen += 1;
+    enP.write.status = 'idle';
+    enP.write.error = '';
+    render();
+    return;
+  }
+  if (enP.drill) { enPDrawDrill(false); return; }
+  if (enP.source === 'bank') { enPDrawBank(); return; }
+  enPIdlePlaceholder();
   render();
 }
 /* ---- V6.1: 判分记录 / 难度自适应 / 今日推荐 ---- */
@@ -3868,7 +3890,7 @@ function enPWriteHTML() {
   }
   if (!w.task) {
     return '<div class="quiz-box"><div class="quiz-loading">' +
-      'AI 出一道小作文题（书信/通知等，约 100 词），写完 AI 按 15 分制批改。选好点出题。' +
+      'AI · 写作 · ' + esc(enP.difficulty) + '，点「开始出题」。' +
       '</div></div>';
   }
   const t = w.task;
@@ -4100,9 +4122,10 @@ function renderEnPractice() {
       (writingScope
         ? (enP.write.status === 'loading' ? '出题中…'
           : enP.write.status === 'grading' ? '批改中…'
-          : enP.write.task ? '换一题' : '出题')
+          : enP.write.task ? '换一题' : '开始出题')
         : enP.status === 'loading' ? '出题中…'
-        : enP.status === 'idle' || enP.status === 'error' ? '出题' : '换一道') +
+        : enP.status === 'idle' ? '开始出题'
+        : enP.status === 'error' ? '出题' : '换一道') +
       '</button></div>';
     if (enP.diffMsg) {
       h += '<div class="diff-msg">' + esc(enP.diffMsg) + '</div>';
@@ -4122,12 +4145,7 @@ function renderEnPractice() {
       h += enPUnitHTML();
     } else {
       h += '<div class="quiz-box"><div class="quiz-loading">' +
-        (enP.source === 'bank'
-          ? '题库 ' + enPracticeBank.filter(it => it.type === 'grammar').length +
-            ' 道语法选择 + ' + enPracticeBank.filter(it => it.type === 'cloze').length +
-            ' 篇完形，选好范围点出题。'
-          : '选好范围点出题，AI 现场生成。') +
-        '</div></div>';
+        esc(enPIdleLabel()) + '</div></div>';
     }
   }
   h += enPPhoneAnalysisHTML();
@@ -4159,7 +4177,8 @@ function onEnPracticeClick(ev) {
     return;
   }
   /* 专练 dropdown: toggle / pick in place like the math picker;
-     picking a point draws its question at once (V5.9 rule) */
+     picking a point draws a bank question at once, or waits on
+     the placeholder when only AI can serve it (V6.4) */
   const pickerHead = ev.target.closest('[data-picker-head]');
   if (pickerHead) {
     const picker = pickerHead.closest('.practice-picker');
@@ -6742,7 +6761,13 @@ if (document.addEventListener) {
   });
 }
 function quizBlockHTML(quiz, ctx) {
-  if (quiz.status === 'idle') return '';
+  if (quiz.status === 'idle') {
+    /* V6.4: the 练一练 board waits on a placeholder naming the
+       current selection; card 同类题 keeps its own note */
+    if (ctx !== 'practice') return '';
+    return '<div class="quiz-box fill"><div class="quiz-loading">' +
+      esc(practiceIdleLabel()) + '</div></div>';
+  }
   const fill = ctx === 'practice' ? ' fill' : '';
   if (quiz.status === 'loading') {
     return '<div class="quiz-box' + fill + '"><div class="quiz-loading">出题中<span class="quiz-dots">…</span></div></div>';
@@ -7376,9 +7401,10 @@ function practiceGenerateOpts() {
 }
 /* V5.9 audit twin of enPSwitchRefresh: switching 数学练一练 scope /
    difficulty / chapter-or-card picker used to leave the previous AI
-   problem under the new selection. A switch now generates for the
-   new selection right away (loading state); no key yet clears to
-   idle instead of popping settings. 真题 scope clears the current
+   problem under the new selection. V6.4 revises the fix (junhao:
+   有时候只想看一下，不想练题）: a switch clears to the idle
+   placeholder naming the new selection instead of auto-generating —
+   开始出题 is his tap to make. 真题 scope clears the current
    question to the 抽一道 placeholder (its way/picker switches
    already did). Discarding an ungraded problem records nothing. */
 function practiceSwitchRefresh() {
@@ -7388,13 +7414,18 @@ function practiceSwitchRefresh() {
     render();
     return;
   }
-  if (aiCurrent().key) {
-    runQuiz(practice.quiz, practiceGenerateOpts());
-    return;
-  }
-  practice.quiz.gen = (practice.quiz.gen || 0) + 1;
+  const gen = (practice.quiz.gen || 0) + 1;
   practice.quiz = newQuiz();
+  practice.quiz.gen = gen; /* a slow in-flight reply must not land */
   render();
+}
+function practiceIdleLabel() {
+  const sel = practice.scope === 'chapter'
+    ? '按章节 · ' + (practice.chapter || '')
+    : practice.scope === 'card'
+      ? '按题型 · ' + (practice.cardTitle || '')
+      : '随机';
+  return sel + ' · ' + practice.difficulty + '，点「开始出题」。';
 }
 /* Custom dark dropdown for the practice scope pickers, in the same style
    as the collapsible chapter picker (native <select> expands to a white
@@ -8402,7 +8433,8 @@ function renderPractice() {
         ? (practiceStats.adaptive.on ? 'just-on' : 'just-off') : '') +
       '<button class="btn btn-accent practice-go" data-ai-act="generate"' +
       (practice.quiz.status === 'loading' ? ' disabled' : '') + '>' +
-      (practice.quiz.status === 'idle' || practice.quiz.status === 'error' ? '出题' : '换一道') +
+      (practice.quiz.status === 'idle' ? '开始出题'
+        : practice.quiz.status === 'error' ? '出题' : '换一道') +
       '</button></div>';
     if (practice.diffMsg) {
       h += '<div class="diff-msg">' + esc(practice.diffMsg) + '</div>';
@@ -8461,8 +8493,8 @@ function onPracticeClick(ev) {
       ? practice.chapter !== v : practice.cardTitle !== v;
     if (practice.scope === 'chapter') practice.chapter = v;
     else if (practice.scope === 'card') practice.cardTitle = v;
-    /* V5.9: a new chapter/card pick shows its own problem at once,
-       not the previous pick's; same-value pick just closes */
+    /* V5.9/V6.4: a new chapter/card pick clears the previous
+       pick's problem to the placeholder; same-value pick closes */
     if (pickerChanged) { practiceSwitchRefresh(); return; }
     const picker = pickerItem.closest('.practice-picker');
     picker.querySelector('.ch-picker-name').textContent = v;
