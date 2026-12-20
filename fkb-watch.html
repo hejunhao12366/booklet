@@ -12,10 +12,18 @@ button.wrong{border-color:#ff453a;background:#2b100e}
 #fb{font-size:16px;margin:8px 0;min-height:22px}
 .row{display:flex;gap:9px}.row button{text-align:center}
 </style></head><body>
-<div style="display:flex;gap:8px;margin-bottom:12px">
-<input id="kw" type="search" placeholder="搜题" style="flex:1;min-width:0;font-size:17px;padding:11px;border-radius:12px;border:2px solid #3a3a3c;background:#1c1c1e;color:#fff">
-<button onclick="doSearch()" style="width:auto;text-align:center;margin:0;background:#0a84ff;border-color:#0a84ff;font-weight:600">搜</button>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过</div>
+<input id="kw" type="search" placeholder="输入关键词搜题" style="width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius:14px;border:2px solid #0a84ff;background:#1c1c1e;color:#fff;margin-bottom:9px">
+<button onclick="doSearch()" style="text-align:center;background:#0a84ff;border-color:#0a84ff;font-weight:700;font-size:18px">搜题 · 直接看答案</button>
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">
+<button onclick="chip('定时器')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">定时器</button>
+<button onclick="chip('计数器')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">计数器</button>
+<button onclick="chip('顺序功能图')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">顺序功能图</button>
+<button onclick="chip('SM0.1')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">SM0.1</button>
+<button onclick="chip('梯形图')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">梯形图</button>
+<button onclick="chip('中断')" style="width:auto;margin:0;padding:8px 13px;font-size:15px;border-radius:999px">中断</button>
 </div>
+<div style="color:#8e8e93;font-size:14px;margin-bottom:8px">— 或者直接刷题 —</div>
 <div id="results"></div>
 <div id="meta"></div><div id="stem"></div><div id="opts"></div><div id="fb"></div>
 <div class="row"><button onclick="prev()">上一题</button><button onclick="shuffle()">随机</button><button onclick="next()">下一题</button></div>
@@ -44,6 +52,7 @@ function pick(i){
 function next(){if(idx<list.length-1){idx++;render();}}
 function prev(){if(idx>0){idx--;render();}}
 function shuffle(){for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=list[i];list[i]=list[j];list[j]=t;}idx=0;render();}
+function chip(w){document.getElementById('kw').value=w;doSearch();}
 function doSearch(){
  var kw=document.getElementById('kw').value.trim().toLowerCase();
  var box=document.getElementById('results');
