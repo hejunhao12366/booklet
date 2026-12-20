@@ -924,7 +924,11 @@ body.selecting .ai-box{display:none;}
      shell WebView reports no safe-area inset, so floor it at a
      tablet status-bar height; phones with a real inset use it */
   padding-top:max(env(safe-area-inset-top), 28px);
-  padding-bottom:env(safe-area-inset-bottom);
+  /* V6.9: bottom system-gesture strip — the touch-action:none
+     canvas must not sit in the swipe-up-to-home zone at the very
+     bottom edge (junhao: 上滑退出到桌面不灵敏); 28px of plain
+     overlay background there lets the system gesture through */
+  padding-bottom:max(env(safe-area-inset-bottom), 28px);
 }
 body.scratch-fs-open{overflow:hidden;}
 .scratch.fs{
