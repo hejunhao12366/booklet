@@ -292,8 +292,15 @@ const $ = (s, r) => (r || document).querySelector(s);
    笔按键悬停按下不建笔迹、笔接触 move 无 active 时自愈补建、
    hover move 发现抬笔丢失自动收尾、pointerdown 看门狗（笔落下
    未建笔迹则强制重置重试）、lostpointercapture/blur/隐藏/全屏
-   变化全清理、残留触摸指针过期清理 */
-const APP_VERSION = 'V6.6';
+   变化全清理、残留触摸指针过期清理,
+   V6.7 取消草稿区双指缩放手势（junhao 平板实测：手掌和笔一起
+   落下时笔写不出来，要求只保留工具栏缩放按钮）: 双指捏合/平移
+   全部移除，手指触摸不再跟踪成手势——只认笔开时 touch 不落笔
+   不触发任何动作，关时单指写字、第二指/手掌不干扰正在写的
+   笔；工具栏放大/百分比复位/缩小（50%–400%）保留，放大后靠
+   按钮围绕可见中心缩放+复位，不加单指拖动平移（防手掌抢画布，
+   笔好写优先）；V6.6 笔尖自愈逻辑保留 */
+const APP_VERSION = 'V6.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6299,7 +6306,7 @@ function clampScratchView(view) {
   return view;
 }
 /* zoom by factor keeping the canvas point at (normX, normY)
-   under the same screen spot (pinch midpoint / button centre) */
+   under the same screen spot (toolbar button centre / wheel) */
 function zoomScratchViewAt(view, factor, normX, normY) {
   const s0 = view.s;
   const s1 = Math.max(SCRATCH_ZOOM_MIN,
@@ -6307,11 +6314,6 @@ function zoomScratchViewAt(view, factor, normX, normY) {
   view.ux += normX * (s0 - s1);
   view.uy += normY * (s0 - s1);
   view.s = s1;
-  return clampScratchView(view);
-}
-function panScratchView(view, dxNorm, dyNorm) {
-  view.ux += dxNorm;
-  view.uy += dyNorm;
   return clampScratchView(view);
 }
 /* client point -> normalized canvas point via the (transformed)
@@ -6364,9 +6366,8 @@ function setupScratchCanvas(cv) {
     for (const st of strokes) scratchDrawOp(ctx, st, W, H);
     if (active && active.preview) scratchDrawOp(ctx, active.preview, W, H);
   }
-  /* push the view into the stage transform; during a pinch this is
-     transform-only (GPU, follows the fingers), the backing store
-     is re-rendered at the new resolution when the gesture ends */
+  /* push the view into the stage transform; reback re-renders the
+     backing store at the new resolution so ink stays crisp */
   function applyView(reback) {
     clampScratchView(view);
     if (stageEl && W && H) {
@@ -6375,8 +6376,8 @@ function setupScratchCanvas(cv) {
       stageEl.style.setProperty('--scratch-zoom', String(view.s));
     }
     if (isAnno && stageEl && stageEl.parentElement) {
-      /* zoomed annotation pans by gesture; the question box stops
-         scrolling so the two never fight */
+      /* zoomed annotation: the question box stops scrolling so the
+         ink stays aligned with the text (reset zoom to scroll) */
       stageEl.parentElement.classList.toggle('zoomed',
         view.s !== 1 || view.ux !== 0 || view.uy !== 0);
     }
@@ -6507,19 +6508,13 @@ function setupScratchCanvas(cv) {
     return e.pointerType === 'touch' &&
       ((e.width || 0) > 50 || (e.height || 0) > 50);
   }
-  /* ---- V6.5 two-finger zoom/pan gesture ----
-     touches tracks finger contacts (palm-sized ones never count);
-     pinch is the live gesture baseline; consumed holds fingers
-     that took part in a gesture so the leftover finger cannot
-     start inking when its partner lifts. With 只认笔 on, fingers
-     only zoom/pan; with it off, one finger writes and the second
-     finger cancels that stroke and starts the gesture (drawing-
-     app convention). The pen always wins: landing mid-gesture
-     ends the gesture and writes. */
-  const touches = new Map();
-  const consumed = new Set();
-  let pinch = null; /* {dist, midX, midY} */
-  let hintDelay = 0;
+  /* ---- touch handling (V6.7: no two-finger gesture) ----
+     Finger contacts are never tracked into a zoom/pan gesture:
+     with 只认笔 on a touch does nothing at all; with it off one
+     finger writes and any extra finger/palm landing mid-stroke
+     is ignored, never cancelling or stealing the stroke. Zoom
+     is toolbar buttons only (放大/百分比复位/缩小). The pen
+     always wins: landing while a palm rests writes immediately. */
   function cancelActiveStroke() {
     if (!active) return;
     if (active.stroke) {
@@ -6538,12 +6533,12 @@ function setupScratchCanvas(cv) {
     syncTools();
   }
   /* V6.6 self-healing: finalize (keep the ink) whatever stroke is
-     open, and reset every pointer/gesture flag. A lost pointerup/
-     cancel — pen button press, pen sleep/reconnect, the pad node
-     moving in/out of fullscreen, capture dropped by the WebView —
-     must never leave `active`/`pinch`/`touches` stuck, because the
-     next pen tip down would be discarded as a "second pointer"
-     and the pen stays dead until the page reloads. */
+     open, and reset every pointer flag. A lost pointerup/cancel —
+     pen button press, pen sleep/reconnect, the pad node moving
+     in/out of fullscreen, capture dropped by the WebView — must
+     never leave `active` stuck, because the next pen tip down
+     would be discarded as a "second pointer" and the pen stays
+     dead until the page reloads. */
   function finalizeActive() {
     if (!active) return;
     try {
@@ -6564,30 +6559,11 @@ function setupScratchCanvas(cv) {
   }
   function resetPointerState() {
     finalizeActive();
-    touches.clear();
-    consumed.clear();
-    pinch = null;
-    clearTimeout(hintDelay);
     if (ring) ring.hidden = true;
-  }
-  function pruneStaleTouches(now) {
-    for (const [id, t] of touches) {
-      if (now - t.t > 5000) { touches.delete(id); consumed.delete(id); }
-    }
-    if (pinch && touches.size < 2) pinch = null;
-  }
-  function pinchBaseline() {
-    const pts = [...touches.values()];
-    return {
-      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
-      midX: (pts[0].x + pts[1].x) / 2,
-      midY: (pts[0].y + pts[1].y) / 2,
-    };
   }
   const onPointerDown = (e, fromMove) => {
     const now = performance.now();
     if (e.pointerType === 'pen') lastPenAt = now;
-    pruneStaleTouches(now);
     /* pen barrel/eraser button pressed while hovering (no tip
        contact: pressure 0, button > 0) must not open a stroke —
        its matching up may never reach the canvas, and the stuck
@@ -6595,59 +6571,36 @@ function setupScratchCanvas(cv) {
     if (!fromMove && e.pointerType === 'pen' && !e.pressure &&
         e.button > 0) return;
     if (e.pointerType === 'touch') {
-      /* a finger while the pen is down is a palm: never tracked —
-         unless that pen stroke is stale (its up was lost) */
-      if (active && active.type === 'pen') {
-        if (now - activeAt > 4000) finalizeActive();
-        else return;
+      /* any finger/palm landing while a stroke is open is ignored
+         outright — it never cancels, steals or blocks the stroke
+         (a stale pen stroke whose up was lost is finalized first) */
+      if (active) {
+        if (active.type === 'pen' && now - activeAt > 4000) {
+          finalizeActive();
+        } else return;
       }
+      /* ---- palm rejection layers ---- */
       if (isPalmTouch(e)) {
         if (scratchTools.penOnly) flashHint('只认笔已开，手指不落笔');
-        return; /* palm-sized contact never inks or gestures */
+        return; /* palm-sized contact never inks */
       }
-      touches.set(e.pointerId, { x: e.clientX, y: e.clientY, t: now });
-      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
-      if (touches.size === 2) {
-        clearTimeout(hintDelay);
-        consumed.clear();
-        if (active) cancelActiveStroke(); /* second finger: gesture */
-        pinch = pinchBaseline();
-        markActiveSurface();
-        e.preventDefault();
-        return;
+      if (scratchTools.penOnly) {
+        flashHint('只认笔已开，手指不落笔');
+        return; /* touch does nothing: no ink, no gesture */
       }
-      if (touches.size > 2) { consumed.add(e.pointerId); return; }
-      /* single finger: fall through to the ink logic below */
-    }
-    if (e.pointerType === 'pen') {
-      /* pen tip always wins over any touch/gesture residue */
-      const hadPinch = !!pinch;
-      pinch = null;
-      touches.clear();
-      consumed.clear();
-      if (hadPinch) applyView(true);
+      if (now - lastPenAt < 800) return; /* pen nearby: palm rest */
+      /* single finger, 只认笔 off: fall through and write */
     }
     if (active) {
       if (e.pointerType === 'pen') {
-        /* a leftover active at pen-down means its up/cancel was
-           lost: keep a pen stroke's ink, drop a palm's, then write */
+        /* pen tip always wins: a leftover active at pen-down means
+           its up/cancel was lost (or a palm/finger stroke is open):
+           keep a pen stroke's ink, drop a palm's, then write */
         if (active.type === 'pen') finalizeActive();
         else cancelActiveStroke();
       } else if (now - activeAt > 4000) {
         finalizeActive(); /* stale stroke never blocks a new one */
       } else return;
-    }
-    /* ---- palm rejection layers ---- */
-    if (e.pointerType === 'touch') {
-      if (scratchTools.penOnly) {
-        /* delay the hint briefly: a second finger turns this into
-           a zoom gesture, which needs no "手指不落笔" nagging */
-        clearTimeout(hintDelay);
-        hintDelay = setTimeout(
-          () => flashHint('只认笔已开，手指不落笔'), 300);
-        return;
-      }
-      if (performance.now() - lastPenAt < 800) return; /* pen nearby */
     }
     e.preventDefault();
     rect = cv.getBoundingClientRect();
@@ -6729,26 +6682,6 @@ function setupScratchCanvas(cv) {
       return;
     }
     if (active && e.pointerId === active.id) activeAt = now;
-    if (e.pointerType === 'touch' && touches.has(e.pointerId)) {
-      touches.set(e.pointerId, { x: e.clientX, y: e.clientY, t: now });
-      if (pinch && touches.size >= 2) {
-        e.preventDefault();
-        if (!W || !H) resize(true);
-        const now = pinchBaseline();
-        if (pinch.dist > 0 && now.dist > 0 && W && H) {
-          /* zoom around the moving midpoint, then pan with it */
-          const [nx, ny] = scratchClientToNorm(
-            now.midX, now.midY, cv.getBoundingClientRect());
-          zoomScratchViewAt(view, now.dist / pinch.dist,
-            Math.max(0, Math.min(1, nx)), Math.max(0, Math.min(1, ny)));
-          panScratchView(view,
-            (now.midX - pinch.midX) / W, (now.midY - pinch.midY) / H);
-          applyView(false); /* transform-only: follows the fingers */
-        }
-        pinch = now;
-        return;
-      }
-    }
     if (!active || e.pointerId !== active.id) {
       moveRing(e); /* eraser ring follows pen/mouse hover */
       return;
@@ -6796,26 +6729,7 @@ function setupScratchCanvas(cv) {
   const endStroke = (e) => {
     if (active && e.pointerId === active.id) finalizeActive();
   };
-  const endPointer = (e) => {
-    endStroke(e);
-    if (e.pointerType !== 'touch') return;
-    const wasPinch = !!pinch;
-    const wasTracked = touches.has(e.pointerId);
-    const wasConsumed = consumed.has(e.pointerId);
-    touches.delete(e.pointerId);
-    consumed.delete(e.pointerId);
-    if (pinch && touches.size < 2) {
-      /* gesture over: re-render ink crisp at the new zoom; the
-         leftover finger is consumed so it cannot start inking */
-      pinch = null;
-      touches.forEach((_, id) => consumed.add(id));
-      applyView(true);
-    } else if (!wasPinch && wasTracked && !wasConsumed &&
-        scratchTools.penOnly && !touches.size) {
-      clearTimeout(hintDelay);
-      flashHint('只认笔已开，手指不落笔'); /* a lone tap/drag */
-    }
-  };
+  const endPointer = (e) => { endStroke(e); };
   cv.addEventListener('pointerup', endPointer);
   cv.addEventListener('pointercancel', endPointer);
   /* every abnormal path clears pointer state: capture dropped
@@ -6823,9 +6737,6 @@ function setupScratchCanvas(cv) {
      page hidden, fullscreen toggled — none may wedge the pen */
   cv.addEventListener('lostpointercapture', (e) => {
     if (active && e.pointerId === active.id) finalizeActive();
-    touches.delete(e.pointerId);
-    consumed.delete(e.pointerId);
-    if (pinch && touches.size < 2) pinch = null;
   });
   window.addEventListener('blur', resetPointerState);
   document.addEventListener('visibilitychange', () => {
