@@ -862,6 +862,12 @@ body.selecting .ai-box{display:none;}
 }
 .scratch.collapsed .scratch-body .scratch-canvas{height:0;}
 .scratch-stage{position:relative; min-height:0;}
+/* V6.5 zoom/pan: the view transform sits on the stage so ink,
+   background pattern and (in fullscreen) the question text zoom
+   together; origin at the layout top-left matches the view math */
+.scratch-stage,.scratch-qstage{transform-origin:0 0;}
+.scratch-zoom-pct{width:46px; font-size:12.5px; white-space:nowrap;
+  font-variant-numeric:tabular-nums;}
 .scratch-stage.bg-lines{
   background-image:repeating-linear-gradient(to bottom,
     transparent 0, transparent 31px, rgba(255,255,255,.07) 31px,
@@ -889,12 +895,17 @@ body.selecting .ai-box{display:none;}
 }
 .scratch-hint{
   position:absolute; z-index:2; left:50%; bottom:12px; pointer-events:none;
-  transform:translate(-50%,4px); padding:5px 12px; border-radius:999px;
+  /* counter-scale: the hint rides inside the zoomed stage but
+     keeps its screen size */
+  transform:translate(-50%,4px) scale(calc(1 / var(--scratch-zoom,1)));
+  transform-origin:50% 100%;
+  padding:5px 12px; border-radius:999px;
   background:rgba(23,23,26,.92); border:1px solid var(--border);
   color:var(--text); font-size:12.5px; white-space:nowrap;
-  opacity:0; transition:opacity .16s ease-out, transform .16s ease-out;
+  opacity:0; transition:opacity .16s ease-out;
 }
-.scratch-hint.show{opacity:1; transform:translate(-50%,0);}
+.scratch-hint.show{opacity:1;
+  transform:translate(-50%,0) scale(calc(1 / var(--scratch-zoom,1)));}
 /* V6.3 fullscreen writing: question on top (annotation canvas over
    the stem), big writing area below, toolbar retained. The question
    block is display:none in the card and only shows in fullscreen;
@@ -924,6 +935,8 @@ body.scratch-fs-open{overflow:hidden;}
   background:rgba(255,255,255,.015);
 }
 .scratch-qstage{position:relative; min-height:100%;}
+/* zoomed annotation pans by gesture instead of box scrolling */
+.scratch.fs .scratch-question.zoomed{overflow:hidden;}
 .scratch-qtext{padding:12px 14px;}
 .scratch-qoptions{margin-top:8px;}
 .scratch-qoptions .exam-opt{cursor:default;}
