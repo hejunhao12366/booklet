@@ -12,6 +12,11 @@ button.wrong{border-color:#ff453a;background:#2b100e}
 #fb{font-size:16px;margin:8px 0;min-height:22px}
 .row{display:flex;gap:9px}.row button{text-align:center}
 </style></head><body>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<input id="kw" type="search" placeholder="搜题" style="flex:1;min-width:0;font-size:17px;padding:11px;border-radius:12px;border:2px solid #3a3a3c;background:#1c1c1e;color:#fff">
+<button onclick="doSearch()" style="width:auto;text-align:center;margin:0;background:#0a84ff;border-color:#0a84ff;font-weight:600">搜</button>
+</div>
+<div id="results"></div>
 <div id="meta"></div><div id="stem"></div><div id="opts"></div><div id="fb"></div>
 <div class="row"><button onclick="prev()">上一题</button><button onclick="shuffle()">随机</button><button onclick="next()">下一题</button></div>
 <script>
@@ -39,5 +44,22 @@ function pick(i){
 function next(){if(idx<list.length-1){idx++;render();}}
 function prev(){if(idx>0){idx--;render();}}
 function shuffle(){for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=list[i];list[i]=list[j];list[j]=t;}idx=0;render();}
+function doSearch(){
+ var kw=document.getElementById('kw').value.trim().toLowerCase();
+ var box=document.getElementById('results');
+ if(!kw){box.innerHTML='';return;}
+ var hits=Q.filter(function(q){
+   var hay=(q.stem+' '+q.options.join(' ')).toLowerCase();
+   return kw.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});
+ });
+ if(!hits.length){box.innerHTML='<div style="color:#8e8e93;margin-bottom:12px">没搜到，换个词</div>';return;}
+ box.innerHTML='<div style="color:#8e8e93;margin-bottom:8px">搜到 '+hits.length+' 题</div>'+hits.slice(0,20).map(function(q){
+   return '<div style="background:#1c1c1e;border-radius:14px;padding:12px;margin-bottom:9px">'
+     +'<div style="color:#8e8e93;font-size:13px">'+(q.type==='choice'?'选择':'判断')+' 第'+q.num+'题</div>'
+     +'<div style="font-size:17px;line-height:1.45;margin:5px 0">'+q.stem+'</div>'
+     +'<div style="color:#30d158;font-size:17px">答案：'+'ABCD'[q.answer]+'. '+q.options[q.answer]+'</div></div>';
+ }).join('');
+ window.scrollTo(0,0);
+}
 render();
 </script></body></html>
