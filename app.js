@@ -311,8 +311,22 @@ const $ = (s, r) => (r || document).querySelector(s);
    看门狗根本轮不到执行）、视图/坐标非有限值自愈、canvas 上下文
    丢失自动恢复；全屏改纯覆盖层不再请求原生 Fullscreen（原生全屏
    会吞掉底部系统手势），覆盖层底部留 28px 系统手势区，草稿
-   canvas 的 touch-action:none 不再贴屏幕底边 */
-const APP_VERSION = 'V6.9';
+   canvas 的 touch-action:none 不再贴屏幕底边,
+   V7.0 草稿区笔失效全面排查（junhao 实测 V6.6/V6.9 两次修后仍
+   复发，要求全面检查并区分笔/app 问题）: 逐行审计全部 pointer
+   路径后修掉真问题——笔侧键 buttons 位 2 不再当临时橡皮（握笔
+   误压侧键时整笔变像素橡皮、写一笔擦一笔，看起来像笔死了，
+   放回充电换个握法又恢复，与实测最吻合；笔尾位 32 保留）、
+   悬停守卫收窄为只拦侧键/笔尾悬停按下（笔尖 button/pressure
+   上报异常不再被吞）、看门狗对笔尖落笔无条件必达、接触 move
+   自愈改看 pressure（buttons 上报为 0 也能补建）、coalesced
+   事件空数组兜底、canvas 上下文丢失且不恢复时换新 canvas 节点
+   自愈、window/document 监听改全局注册表（旧版每次重渲染每块
+   canvas 各加一份永不移除，长会话越积越多）、重绘按线宽分批+
+   超长笔迹抽稀防卡顿假死；新增诊断模式（长按「草稿」标题
+   开关，角落显示最近指针事件流水：类型/pressure/buttons/落笔
+   或丢弃原因，失效时截图即可定位是笔没发事件还是 app 丢弃） */
+const APP_VERSION = 'V7.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -6129,6 +6143,7 @@ function scratchHTML(key, problemHTML) {
         '"></canvas>' +
         '<div class="scratch-ring" hidden></div>' +
         '<div class="scratch-hint" aria-live="polite"></div>' +
+        '<div class="scratch-diag" hidden></div>' +
         '</div></div>'
       : '') +
     '<div class="scratch-body"><div class="scratch-stage' +
@@ -6137,6 +6152,7 @@ function scratchHTML(key, problemHTML) {
     '<canvas class="scratch-canvas" data-scratch="' + esc(key) + '"></canvas>' +
     '<div class="scratch-ring" hidden></div>' +
     '<div class="scratch-hint" aria-live="polite"></div>' +
+    '<div class="scratch-diag" hidden></div>' +
     '</div></div></div>';
 }
 function initScratchPads() {
@@ -6193,12 +6209,23 @@ function scratchDrawOp(ctx, st, W, H) {
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * W, pts[i][1] * H);
       ctx.stroke();
     } else {
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[Math.max(0, i - 1)], b = pts[i];
-        ctx.lineWidth = b[2];
+      /* V7.0: batch consecutive segments of (near-)equal width into
+         one path — a long writing session replays thousands of
+         segments on every resize/undo, and one stroke() call per
+         segment made redraws jank hard enough to feel frozen */
+      let i = 0;
+      while (i < pts.length) {
+        const wKey = Math.round(pts[i][2] * 10);
+        ctx.lineWidth = pts[i][2];
         ctx.beginPath();
-        ctx.moveTo(a[0] * W, a[1] * H);
-        ctx.lineTo(b[0] * W + (a === b ? 0.01 : 0), b[1] * H);
+        const a0 = pts[Math.max(0, i - 1)];
+        ctx.moveTo(a0[0] * W, a0[1] * H);
+        while (i < pts.length && Math.round(pts[i][2] * 10) === wKey) {
+          const a = pts[Math.max(0, i - 1)], b = pts[i];
+          if (a !== a0 && i > 0) ctx.moveTo(a[0] * W, a[1] * H);
+          ctx.lineTo(b[0] * W + (a === b ? 0.01 : 0), b[1] * H);
+          i++;
+        }
         ctx.stroke();
       }
     }
@@ -6355,6 +6382,72 @@ function scratchClientToNorm(clientX, clientY, rect, view) {
     rect.height ? ((clientY - rect.top) / rect.height - uy) / s : 0,
   ];
 }
+/* ---- V7.0 diagnostic mode + global pointer-reset registry ----
+   junhao's pen kept dying mid-writing through two fixes, so this
+   build can show its work: long-press the 草稿 title to toggle a
+   small overlay in the pad corner listing the latest pointer
+   events (type/id/pressure/buttons/size and whether the event
+   inked or why it was discarded). If the pen dies again, one
+   screenshot separates the suspects: no down lines at all = the
+   pen/WebView never delivered the event (pen side); down lines
+   with a discard reason or tool=eraser = app side. Off by
+   default; when off, logging is a single boolean check. */
+let scratchDiagOn = false;
+const scratchDiagLog = [];
+let scratchDiagLastAt = 0;
+function scratchDiag(msg) {
+  if (!scratchDiagOn) return;
+  scratchDiagLastAt = performance.now();
+  const d = new Date();
+  const pad2 = n => String(n).padStart(2, '0');
+  scratchDiagLog.push(pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) +
+    ' ' + msg);
+  while (scratchDiagLog.length > 80) scratchDiagLog.shift();
+  renderScratchDiag();
+}
+function renderScratchDiag() {
+  document.querySelectorAll('.scratch-diag').forEach(el => {
+    el.hidden = !scratchDiagOn;
+    if (!scratchDiagOn) return;
+    const age = scratchDiagLastAt
+      ? Math.round((performance.now() - scratchDiagLastAt) / 100) / 10
+      : '-';
+    el.textContent = '诊断开（长按草稿关）工具=' + scratchTools.tool +
+      ' 只认笔=' + (scratchTools.penOnly ? '开' : '关') +
+      ' 最近事件 ' + age + 's 前\n' +
+      scratchDiagLog.slice(-14).join('\n');
+  });
+}
+let scratchDiagTimer = 0;
+function setScratchDiag(on) {
+  scratchDiagOn = !!on;
+  clearInterval(scratchDiagTimer);
+  if (scratchDiagOn) {
+    scratchDiag('诊断开启');
+    /* keep the "last event age" honest while he taps a dead pen */
+    scratchDiagTimer = setInterval(renderScratchDiag, 1000);
+  }
+  renderScratchDiag();
+}
+/* one global set of window/document reset listeners for every pad.
+   Before V7.0 each canvas setup added its own blur/visibility/
+   fullscreen listeners and never removed them, so a long session
+   of re-renders accumulated hundreds of closures (each retaining
+   a detached canvas+ctx) that all fired on every blur/hide. */
+const scratchLiveResets = new Set();
+function scratchResetAllLive() {
+  for (const rec of [...scratchLiveResets]) {
+    if (!rec.cv.isConnected) { scratchLiveResets.delete(rec); continue; }
+    try { rec.reset(); } catch (e) { /* one pad must not block others */ }
+  }
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('blur', scratchResetAllLive);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) scratchResetAllLive();
+  });
+  document.addEventListener('fullscreenchange', scratchResetAllLive);
+}
 function setupScratchCanvas(cv) {
   if (cv.dataset.scratchReady) return;
   cv.dataset.scratchReady = '1';
@@ -6374,6 +6467,18 @@ function setupScratchCanvas(cv) {
   let hintTimer = 0, lastHintAt = -1e9;
   const qtextEl = isAnno && stageEl
     ? stageEl.querySelector('.scratch-qtext') : null;
+  /* V7.0 diagnostic line for one pointer event + its outcome */
+  function dlog(e, result) {
+    if (!scratchDiagOn) return;
+    scratchDiag((isAnno ? '批注 ' : '') + e.type.replace('pointer', '') +
+      ' ' + e.pointerType + ' id' + e.pointerId +
+      ' p=' + (Math.round((e.pressure || 0) * 100) / 100) +
+      ' btns=' + e.buttons + ' btn=' + e.button +
+      ' wh=' + Math.round(e.width || 0) + 'x' + Math.round(e.height || 0) +
+      ' → ' + result);
+  }
+  /* non-essential side effects must never kill a stroke */
+  function safe(fn) { try { fn(); } catch (e) { /* keep writing */ } }
   /* V6.8: ink is redrawn vectorially under the view transform, so
      backing resolution is just the device pixel ratio at any zoom
      (no more growing the backing store to stay crisp) */
@@ -6605,6 +6710,12 @@ function setupScratchCanvas(cv) {
   function finalizeActive() {
     if (!active) return;
     try {
+      /* V7.0: thin out monster strokes so replay stays cheap in a
+         long session (visual difference is nil at these counts) */
+      if (active.stroke && active.stroke.pts &&
+          active.stroke.pts.length > 6000) {
+        active.stroke.pts = active.stroke.pts.filter((_, i) => i % 2 === 0);
+      }
       if (active.preview) {
         const pv = active.preview;
         if (Math.hypot((pv.x1 - pv.x0) * W, (pv.y1 - pv.y0) * H) >= 3) {
@@ -6628,11 +6739,14 @@ function setupScratchCanvas(cv) {
     const now = performance.now();
     if (e.pointerType === 'pen') lastPenAt = now;
     /* pen barrel/eraser button pressed while hovering (no tip
-       contact: pressure 0, button > 0) must not open a stroke —
-       its matching up may never reach the canvas, and the stuck
-       `active` then swallows every real tip down that follows */
+       contact) must not open a stroke — its matching up may never
+       reach the canvas, and the stuck `active` then swallows every
+       real tip down that follows. V7.0 narrows this to the actual
+       barrel/eraser buttons (2/5): the old `button > 0` also
+       swallowed a genuine tip down on pens/WebViews that report
+       button=1 or pressure=0 at first light contact. */
     if (!fromMove && e.pointerType === 'pen' && !e.pressure &&
-        e.button > 0) return;
+        (e.button === 2 || e.button === 5)) return '悬停侧键/笔尾，不建笔迹';
     if (e.pointerType === 'touch') {
       /* any finger/palm landing while a stroke is open is ignored
          outright — it never cancels, steals or blocks the stroke
@@ -6640,18 +6754,18 @@ function setupScratchCanvas(cv) {
       if (active) {
         if (active.type === 'pen' && now - activeAt > 4000) {
           finalizeActive();
-        } else return;
+        } else return '已有笔迹进行中，手指忽略';
       }
       /* ---- palm rejection layers ---- */
       if (isPalmTouch(e)) {
         if (scratchTools.penOnly) flashHint('只认笔已开，手指不落笔');
-        return; /* palm-sized contact never inks */
+        return '手掌大小接触，不落笔';
       }
       if (scratchTools.penOnly) {
         flashHint('只认笔已开，手指不落笔');
-        return; /* touch does nothing: no ink, no gesture */
+        return '只认笔开，手指不落笔';
       }
-      if (now - lastPenAt < 800) return; /* pen nearby: palm rest */
+      if (now - lastPenAt < 800) return '笔在附近，手指忽略';
       /* single finger, 只认笔 off: fall through and write */
     }
     if (active) {
@@ -6663,23 +6777,31 @@ function setupScratchCanvas(cv) {
         else cancelActiveStroke();
       } else if (now - activeAt > 4000) {
         finalizeActive(); /* stale stroke never blocks a new one */
-      } else return;
+      } else return '已有笔迹进行中';
     }
     e.preventDefault();
     rect = cv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!rect.width || !rect.height) {
+      resize(true);
+      rect = cv.getBoundingClientRect();
+      if (!rect.width || !rect.height) return '画布尺寸为0';
+    }
     if (!W || !H) resize(true);
     /* toolbar undo/clear/export follow the last-touched surface
        （草稿 vs 题目批注 each keep their own undo stack) */
-    markActiveSurface();
+    safe(markActiveSurface);
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
-    /* pen eraser end / barrel button, when the browser reports it:
-       buttons bit 32 = eraser tip, bit 2 = barrel (right button) —
-       either held means "erase with pixels for this stroke" */
+    /* pen eraser end, when the browser reports it: buttons bit 32
+       = eraser tip (button 5). V7.0 deliberately drops the barrel
+       button (bit 2) from this: a normal writing grip presses the
+       side button all the time, and every such stroke silently
+       became a pixel eraser — ink erased as fast as it was drawn,
+       which reads exactly like "the pen died mid-writing", survives
+       leaving fullscreen/the page (same grip), and "recovers"
+       after re-docking (new grip). The toolbar eraser remains. */
     let tool = scratchTools.tool;
     let tempEraser = false;
-    if (e.pointerType === 'pen' && ((e.buttons & 32) || (e.buttons & 2) ||
-        e.button === 5)) {
+    if (e.pointerType === 'pen' && ((e.buttons & 32) || e.button === 5)) {
       tool = 'eraser';
       tempEraser = true;
     }
@@ -6713,32 +6835,71 @@ function setupScratchCanvas(cv) {
       scratchDrawOp(ctx, stroke, W, H);
     }
     activeAt = now;
-    moveRing(e);
-    syncTools();
+    safe(() => moveRing(e));
+    safe(syncTools);
+    return '落笔 tool=' + tool + (tempEraser ? '(笔尾橡皮)' : '');
   };
+  /* V7.0: a lost 2D context that never restores swallows ink
+     silently (strokes record, nothing shows). Swap in a fresh
+     canvas node with identical wiring; the contact move that
+     follows self-heals the stroke onto the new node. */
+  let ctxRecovering = false;
+  function recoverCanvas(why) {
+    if (ctxRecovering || !cv.parentNode) return;
+    ctxRecovering = true;
+    scratchDiag('画布上下文丢失，换新 canvas（' + why + '）');
+    const fresh = document.createElement('canvas');
+    fresh.className = cv.className;
+    for (const k of Object.keys(cv.dataset)) fresh.dataset[k] = cv.dataset[k];
+    delete fresh.dataset.scratchReady;
+    cv.parentNode.replaceChild(fresh, cv);
+    scratchLiveResets.delete(resetRec);
+    setupScratchCanvas(fresh);
+  }
   cv.addEventListener('pointerdown', (e) => {
     /* V6.9: the whole pen-down path is exception-proof. Before,
        any throw inside onPointerDown (bad view/coordinate, ctx
        hiccup) skipped the watchdog below entirely and the pen
        stayed dead with no recovery short of leaving the app. */
-    try { onPointerDown(e); } catch (err) { resetPointerState(); }
+    if (ctx.isContextLost && ctx.isContextLost()) {
+      dlog(e, 'ctx已丢失，换画布');
+      recoverCanvas('down时发现');
+      return;
+    }
+    let result;
+    try { result = onPointerDown(e); } catch (err) {
+      result = '异常:' + (err && err.message);
+      resetPointerState();
+    }
     /* watchdog: a pen tip down that did not open a stroke means
        some state is wedged — force-reset and retry once, so the
-       pen can never stay dead inside the app */
-    if (e.pointerType === 'pen' && (e.pressure > 0 || !(e.button > 0)) &&
+       pen can never stay dead inside the app. V7.0: unconditional
+       for tip downs (only a pure barrel/eraser hover press, which
+       legitimately opens nothing, is exempt). */
+    const hoverButton = e.pointerType === 'pen' && !e.pressure &&
+      (e.button === 2 || e.button === 5);
+    if (e.pointerType === 'pen' && !hoverButton &&
         (!active || active.id !== e.pointerId)) {
+      scratchDiag('看门狗触发：落笔未建笔迹（' + result + '），重置重试');
       resetPointerState();
-      try { onPointerDown(e, true); } catch (err) { resetPointerState(); }
+      try { result = onPointerDown(e, true); } catch (err) {
+        result = '重试异常:' + (err && err.message);
+        resetPointerState();
+      }
     }
+    dlog(e, result || '落笔');
   });
   const onPointerMove = (e) => {
     const now = performance.now();
     if (e.pointerType === 'pen') lastPenAt = now;
     /* pen contact moving with no open stroke (its down was lost or
-       swallowed): open the stroke here instead of staying dead */
-    if (e.pointerType === 'pen' && (e.buttons & 33) &&
+       swallowed): open the stroke here instead of staying dead.
+       V7.0 also heals on pressure alone — some WebViews report
+       buttons=0 during pen contact, which used to block healing. */
+    if (e.pointerType === 'pen' && (e.pressure > 0 || (e.buttons & 33)) &&
         (!active || active.id !== e.pointerId)) {
-      onPointerDown(e, true);
+      const r = onPointerDown(e, true);
+      dlog(e, '接触move自愈补建 → ' + r);
     }
     /* pen hovering (no buttons, no pressure) while a pen stroke is
        still open: the lift was lost — finalize it now */
@@ -6758,10 +6919,14 @@ function setupScratchCanvas(cv) {
        cancel it and take the ink back */
     if (active.type === 'touch' &&
         ((e.width || 0) > 64 || (e.height || 0) > 64)) {
+      dlog(e, '手指接触变大判手掌，取消笔迹');
       cancelActiveStroke();
       return;
     }
-    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    /* some WebViews return an empty coalesced list — writing with
+       it would add zero points per move (dots only, looks dead) */
+    let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (!evs || !evs.length) evs = [e];
     if (active.tool === 'eraser' && !active.stroke) {
       for (const ev of evs) eraseStrokeAt(ev);
     } else if (active.preview) {
@@ -6798,23 +6963,23 @@ function setupScratchCanvas(cv) {
        next contact move self-heal a fresh stroke (V6.9) */
     try { onPointerMove(e); } catch (err) { resetPointerState(); }
   });
-  const endStroke = (e) => {
+  const endPointer = (e) => {
+    dlog(e, active && e.pointerId === active.id ? '收尾' : '无对应笔迹');
     if (active && e.pointerId === active.id) finalizeActive();
   };
-  const endPointer = (e) => { endStroke(e); };
   cv.addEventListener('pointerup', endPointer);
   cv.addEventListener('pointercancel', endPointer);
   /* every abnormal path clears pointer state: capture dropped
      (pad node moved for fullscreen, WebView hiccup), window blur,
-     page hidden, fullscreen toggled — none may wedge the pen */
+     page hidden, fullscreen toggled — none may wedge the pen.
+     V7.0: blur/hide/fullscreen go through the one global registry
+     instead of per-canvas listeners that leaked on every render. */
   cv.addEventListener('lostpointercapture', (e) => {
+    dlog(e, 'capture丢失');
     if (active && e.pointerId === active.id) finalizeActive();
   });
-  window.addEventListener('blur', resetPointerState);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) resetPointerState();
-  });
-  document.addEventListener('fullscreenchange', resetPointerState);
+  const resetRec = { cv, reset: resetPointerState };
+  scratchLiveResets.add(resetRec);
   /* trackpad pinch arrives as ctrl+wheel; plain wheel keeps
      scrolling the page, only the modified gesture zooms */
   let wheelReback = 0;
@@ -6831,14 +6996,31 @@ function setupScratchCanvas(cv) {
     clearTimeout(wheelReback);
     wheelReback = setTimeout(() => applyView(true), 160);
   }, { passive: false });
-  cv.addEventListener('pointerleave', () => { if (ring) ring.hidden = true; });
+  cv.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'pen') dlog(e, '笔离开画布');
+    if (ring) ring.hidden = true;
+  });
+  cv.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'pen') dlog(e, '笔进入画布');
+  });
   /* GPU/context loss (WebView pressure) blanks the canvas and
      swallows ink until restored — opt into restore and repaint */
+  let ctxLostTimer = 0;
   cv.addEventListener('contextlost', (e) => {
     e.preventDefault();
+    scratchDiag('contextlost 事件');
     resetPointerState();
+    /* if the WebView never restores it, swap the node (V7.0) */
+    clearTimeout(ctxLostTimer);
+    ctxLostTimer = setTimeout(() => {
+      if (ctx.isContextLost && ctx.isContextLost()) {
+        recoverCanvas('丢失未恢复');
+      }
+    }, 800);
   });
   cv.addEventListener('contextrestored', () => {
+    clearTimeout(ctxLostTimer);
+    scratchDiag('contextrestored，已重绘');
     ensureBacking();
     redraw();
   });
@@ -6927,7 +7109,34 @@ function setupScratchCanvas(cv) {
     wrapEl.dataset.scratchToolsReady = '1';
     const surf = () => scratchActiveSurface(wrapEl);
     const head = wrapEl.querySelector('.scratch-head');
+    /* V7.0: long-press the 草稿 title toggles diagnostic mode
+       (pointer-event overlay); the fold click that follows a
+       long-press is suppressed so it doesn't also fold the pad */
+    let diagLongPressAt = 0;
+    const toggleBtn = wrapEl.querySelector('[data-scratch-toggle]');
+    if (toggleBtn) {
+      let pressTimer = 0;
+      const cancelPress = () => clearTimeout(pressTimer);
+      toggleBtn.addEventListener('pointerdown', () => {
+        cancelPress();
+        pressTimer = setTimeout(() => {
+          diagLongPressAt = performance.now();
+          setScratchDiag(!scratchDiagOn);
+          const sf = surf();
+          if (sf) sf.flashHint(scratchDiagOn
+            ? '诊断已开：角落显示指针事件' : '诊断已关');
+        }, 650);
+      });
+      toggleBtn.addEventListener('pointerup', cancelPress);
+      toggleBtn.addEventListener('pointerleave', cancelPress);
+      toggleBtn.addEventListener('pointercancel', cancelPress);
+    }
     if (head) head.addEventListener('click', (e) => {
+      if (performance.now() - diagLongPressAt < 400) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       /* title area toggles the fold; the toolbar keeps its actions;
          in fullscreen the title does nothing (fold is for the card) */
       if (wrapEl.classList.contains('fs')) return;
@@ -7026,7 +7235,20 @@ function setupScratchCanvas(cv) {
   }
   syncScratchToolbars();
   resize();
-  if (window.ResizeObserver) new window.ResizeObserver(resize).observe(cv);
+  if (window.ResizeObserver) {
+    const ro = new window.ResizeObserver(() => {
+      if (!cv.isConnected) {
+        /* re-render replaced this canvas: stop observing and drop
+           the registry entry instead of leaking both (V7.0) */
+        ro.disconnect();
+        scratchLiveResets.delete(resetRec);
+        return;
+      }
+      resize();
+    });
+    ro.observe(cv);
+  }
+  if (scratchDiagOn) renderScratchDiag();
 }
 /* toolbar buttons reflect the last-touched surface's stack */
 function scratchActiveSurface(wrap) {
