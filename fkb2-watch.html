@@ -11,7 +11,7 @@ input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius
 .ans{color:#30d158;font-size:13px;line-height:1.35}.ans b{color:#ffd60a}
 #topBtn{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;z-index:9;padding:0;text-align:center}
 </style></head><body>
-<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过2 <span style="font-size:13px;color:#8e8e93;font-weight:400">V1.5</span></div>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过2 <span style="font-size:13px;color:#8e8e93;font-weight:400">V1.6</span></div>
 <input id="kw" type="search" placeholder="输入关键词" oninput="apply()">
 <div style="display:flex;gap:6px;margin-top:10px"><button id="sortFreq" onclick="sortKw('freq')" style="width:auto;margin:0;padding:9px 16px;border-radius:999px;font-size:15px">频率序</button><button id="sortPinyin" onclick="sortKw('pinyin')" style="width:auto;margin:0;padding:9px 16px;border-radius:999px;font-size:15px;background:#fff;color:#000;font-weight:700">拼音序</button></div>
 <div id="kwFilterRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
@@ -47,7 +47,7 @@ function render(){
   return '<div class="card"><div class="meta">'+tn+' 第'+q.num+'题</div>'
    +'<div class="stem">'+hl(q)+'</div>'
    +'<div class="ans" style="white-space:pre-wrap">'+ans+'</div>'
-   +(q.imgs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">'+q.imgs.map(function(src,i){return '<img src="'+src+'" style="width:100%+';border-radius:5px;background:#fff">';}).join('')+'</div>':'')+'</div>';
+   +(q.imgs?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">'+q.imgs.map(function(src,i){return '<img src="'+src+'" style="width:100%;border-radius:5px;background:#fff">';}).join('')+'</div>':'')+'</div>';
  }).join('');
  if(hits.length>shown)h+='<button style="text-align:center;color:#0a84ff" onclick="shown+=30;render()">显示更多（还剩 '+(hits.length-shown)+' 题）</button>';
  document.getElementById('list').innerHTML=h||'<div style="color:#8e8e93">没搜到，换个词</div>';
