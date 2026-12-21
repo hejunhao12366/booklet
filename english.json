@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:49:52",
+  "generatedAt": "2026-12-21T10:49:50",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -392,12 +392,12 @@
       "title": "介词高频搭配：in / on / at 与固定短语"
     },
     {
-      "body": "做事类高频\n搭配：take into account 考虑 / take part in 参加\n搭配：make up for 弥补 / make use of 利用\n搭配：come up with 想出（办法）/ carry out 执行\n例：We must take the cost into account. 我们必须考虑成本。\n发生类高频\n搭配：take place 发生 / break out 爆发\n搭配：come true 实现 / turn out 结果是\n例：The plan turned out to be a success. 这个计划结果很成功。\n处理类高频\n搭配：deal with 处理 / cope with 应付\n搭配：get rid of 摆脱 / get along with 与……相处\n例：He gets along well with his classmates. 他和同学相处得很好。\n注意类高频\n搭配：pay attention to 注意 / keep an eye on 留意\n搭配：look into 调查 / look up 查（词典）\n注意：短语动词按整块记意思，不要逐词翻译；完形里先看宾语是什么，再选短语。",
+      "body": "做事类高频\n搭配：take into account 考虑 / take part in 参加\n搭配：make up for 弥补 / make use of 利用\n搭配：come up with 想出（办法）/ carry out 执行\n例：We must take the cost into account. 我们必须考虑成本。\n发生类高频\n搭配：take place 发生 / break out 爆发\n搭配：come true 实现 / turn out 结果是\n例：The plan turned out to be a success. 这个计划结果很成功。\n处理类高频\n搭配：deal with 处理 / cope with 应付\n搭配：get rid of 摆脱 / get along with 与……相处\n例：He gets along well with his classmates. 他和同学相处得很好。\n注意类高频\n搭配：pay attention to 注意 / keep an eye on 留意\n搭配：look into 调查 / look up 查（词典）\n因果类高频\n搭配：lead to 导致 / result in 导致（结果）\n搭配：result from 由……引起（原因）/ be due to 由于\n例：Hard work leads to success. 努力带来成功。\n依靠坚持类高频\n搭配：depend on 依靠 / insist on 坚持\n搭配：stick to 坚持 / give up 放弃\n例：Success depends on hard work. 成功靠努力。\n注意：短语动词按整块记意思，不要逐词翻译；完形里先看宾语是什么，再选短语。",
       "category": "公式",
       "conditions": "完形和阅读里动词短语出现频率极高。做题法：先看空格后宾语和整句意思，再从选项短语里挑意思对得上的，不要只认单个动词。",
       "group": "词法与一致",
       "id": "g32",
-      "note": "易错：look up 是查词典，look into 是调查，look after 是照顾；take place 没有被动语态，不能写 be taken place。",
+      "note": "易错：look up 是查词典，look into 是调查，look after 是照顾；take place 没有被动语态，不能写 be taken place。 result in 后接结果、result from 后接原因，方向别记反；pay attention to 的 to 是介词，后面接 doing 不接 do。",
       "sortOrder": 40,
       "title": "动词短语固定搭配（完形高频）"
     },
@@ -687,14 +687,18 @@
         {
           "body": "段落：Water is very important for life. Without ___, plants cannot grow and people cannot live. We should save it in daily life.\n中文大意：水对生命非常重要。没有水，植物不能生长，人也不能活。我们应在日常生活中节约用水。\n题目：空格应填 ___。\nA. food\nB. water\nC. air\nD. money\n第一步：首句主题词是 Water。\n第二步：空格后说植物和人都离不开它，末句 save it 指代同一物。\n第三步：复现词 water 最贴合。\n答案：B\n记住：拿不准时往上找主题词，往往就是答案。\n自检：空格词在文中出现过或同类吗？出现过。",
           "title": "例题二 · 上下文复现"
+        },
+        {
+          "title": "例题三 · 反义复现",
+          "body": "段落：At first, Tom felt very sad about the result. However, after talking with his teacher, he became ___ and decided to try again.\n中文大意：起初汤姆对结果很难过。然而和老师谈过之后，他变得___，决定再试一次。\n题目：空格应填 ___。\nA. sadder\nB. hopeful\nC. tired\nD. angry\n第一步：空格前有 However，转折信号出现。\n第二步：转折前是 sad（难过），转折后应是反义方向。\n第三步：decided to try again 也说明心态转好，选 hopeful（有希望的）。\n答案：B\n套路：however 后找反义词，前后感情色彩要翻面。\n自检：我的选项和转折前的词方向相反吗？相反。"
         }
       ],
       "features": "适用于整篇完形开局和拿不准的空格；空格词与前后文某词意思相同、相反或同属一类时是复现信号。",
       "group": "完形填空",
       "id": "m11",
-      "methods": "1. 先只读首句和每段首句，定主题和感情色彩（首选）\n2. 做题时拿不准的空格，上下各扫两句找复现词\n3. 选项与文中已出现的词同义或同类，优先考虑\n4. 先做有把握的空，拿不准的标记跳过，最后回来——完形性价比低，别耗太久\n5. 全篇做完通读一遍，检查前后是否自相矛盾",
+      "methods": "1. 先只读首句和每段首句，定主题和感情色彩（首选）\n2. 做题时拿不准的空格，上下各扫两句找复现词：原词复现最直接，同义复现（big→large）、上下义复现（animal→dog）也算\n3. 看到 but / however 要警惕反义复现：转折前是 sad，转折后空格多半是 happy 一类反义词\n4. 选项与文中已出现的词同义或同类，优先考虑\n5. 先做有把握的空，拿不准的标记跳过，最后回来——完形性价比低，别耗太久\n6. 全篇做完通读一遍，检查前后是否自相矛盾",
       "mnemonic": "首句定主题，复现找线索，做完通读查矛盾。",
-      "pitfalls": "1. 不读首句直接逐空做，方向跑偏。2. 复现词出现就照抄，不看句意是否通顺。3. 做完不通读，前后矛盾没发现。",
+      "pitfalls": "1. 不读首句直接逐空做，方向跑偏。2. 复现词出现就照抄，不看句意是否通顺。3. 做完不通读，前后矛盾没发现。4. 只找原词复现，漏掉 however 后的反义复现，方向选反。",
       "preconditions": "首句定主题只解决方向，具体空格仍要结合句意；复现不等于照抄，有时是同义词或反义词。",
       "sortOrder": 11,
       "template": "完形首句通常不设空，先读懂首句定主题；文中反复出现的词常是空格答案的线索。",
@@ -1675,12 +1679,12 @@
       "title": "原因分析（第二段）"
     },
     {
-      "body": "预测句（选一句套）：\nIn the future, more and more people will ___ .（将来越来越多的人会……）\nI believe this trend will continue.（我相信这个趋势会继续，万能句）\nThe number will keep rising in the coming years.（未来几年数字会继续上升）\n建议句（选一到两句套）：\nIn my opinion, we should ___ .（在我看来，我们应该……）\nIt is important for us to ___ .（对我们来说……很重要，如 protect the environment）\nThe government should take measures to ___ .（政府应该采取措施……）\nOnly in this way can we ___ .（只有这样我们才能……，稍难，慎用）\n收尾句：\nIn a word, ___ .（总之……，填一句总结）\n替换说明：\n第三段公式：预测一句 + 建议一到两句 + 总结一句。\n建议对象可以是 we / people / the government，选一个即可。\n功能句：\nWe should make good use of ___ .（我们应该好好利用……）\nEveryone should play a part in ___ .（每个人都应参与……）",
+      "body": "预测句（选一句套）：\nIn the future, more and more people will ___ .（将来越来越多的人会……）\nI believe this trend will continue.（我相信这个趋势会继续，万能句）\nThe number will keep rising in the coming years.（未来几年数字会继续上升）\n建议句（选一到两句套）：\nIn my opinion, we should ___ .（在我看来，我们应该……）\nIt is important for us to ___ .（对我们来说……很重要，如 protect the environment）\nThe government should take measures to ___ .（政府应该采取措施……）\nOnly in this way can we ___ .（只有这样我们才能……，稍难，慎用）\n收尾句：\nIn a word, ___ .（总之……，填一句总结）\n替换说明：\n第三段公式：预测一句 + 建议一到两句 + 总结一句。\n建议对象可以是 we / people / the government，选一个即可。\n注意：预测句方向必须和图表趋势一致——图里在下降就写 will keep falling，别套 keep rising。\n注意：建议最好呼应第二段写的原因，原因写了什么，建议就针对什么，别各说各的。\n功能句：\nWe should make good use of ___ .（我们应该好好利用……）\nEveryone should play a part in ___ .（每个人都应参与……）",
       "category": "功能句",
       "conditions": "英语二大作文约 150 词的第三段；预测趋势并提出建议。",
       "group": "大作文",
       "id": "w11",
-      "note": "预测用 will + 动词原形；should 后面也接动词原形，不加 to。",
+      "note": "预测用 will + 动词原形；should 后面也接动词原形，不加 to。 第三段不要再重复第一段的数字，阅卷看的是预测+建议齐不齐。",
       "sortOrder": 11,
       "title": "结尾预测与建议（第三段）"
     },
