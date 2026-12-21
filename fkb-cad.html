@@ -36,7 +36,7 @@ main{max-width:760px;margin:0 auto;padding:14px}
 #topBtn{position:fixed;right:16px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:#1677ff;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(22,119,255,.4);z-index:9;cursor:pointer}
 </style></head><body>
 <header>
-<h1>逢考必过 · CAD 背题（350 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V1.8</span></h1>
+<h1>逢考必过 · CAD 背题（350 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V1.9</span></h1>
 <div class="search"><input id="kw" type="search" placeholder="输入关键词，自动出题和答案" oninput="apply()"><button onclick="clearAll()">全部</button></div>
 <div style="margin-top:10px;display:flex;gap:4px"><div id="posRow" style="display:flex;margin-top:8px;gap:4px;flex-wrap:wrap"><span style="font-size:14px;color:#5b6b7a;align-self:center">关键词位置</span><button data-pos="all" class="on" onclick="setPos('all')">全部</button><button data-pos="front" onclick="setPos('front')">前</button><button data-pos="mid" onclick="setPos('mid')">中</button><button data-pos="back" onclick="setPos('back')">后</button></div></div>
 <div id="kwFilterRow" style="display:flex;margin-top:8px;gap:4px;flex-wrap:wrap">
@@ -87,7 +87,7 @@ function render(){
 }
 const CATS=["文件后缀", "快捷键", "基本操作", "外部参照", "表格提取", "打印输出", "填充", "标注引线", "文字字体", "图层", "块与属性", "捕捉辅助", "坐标比例", "查询测量", "选择夹点", "特性线型", "三维实体", "视图显示", "文件管理", "修改命令", "绘图命令", "电气规范", "其他"];
 let posFilter='all';
-function kwPos(q,kw){const i=q.stem.toLowerCase().indexOf(kw);if(i<0)return -1;const r=i/Math.max(1,q.stem.length);return r<1/3?0:r<2/3?1:2;}
+function kwPos(q,kw){var i=q.stem.toLowerCase().indexOf(kw);var r;if(i>=0)r=i/Math.max(1,q.stem.length);else if((i=(q.py||'').indexOf(kw))>=0)r=i/Math.max(1,q.py.length);else if(q.pyf&&(i=q.pyf.indexOf(kw))>=0)r=i/Math.max(1,q.pyf.length);else return -1;return r<1/3?0:r<2/3?1:2;}
 function setPos(t){posFilter=t;document.querySelectorAll('#posRow button').forEach(b=>b.classList.toggle('on',b.dataset.pos===t));apply();}
 function apply(){
   const kw=document.getElementById('kw').value.trim().toLowerCase();
