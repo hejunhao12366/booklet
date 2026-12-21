@@ -11,7 +11,7 @@ input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius
 .ans{color:#30d158;font-size:13px;line-height:1.35}.ans b{color:#ffd60a}
 #topBtn{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;z-index:9;padding:0;text-align:center}
 </style></head><body>
-<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.7</span></div>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.8</span></div>
 <input id="kw" type="search" placeholder="输入关键词" oninput="apply()">
 <button id="kwToggle" onclick="toggleKw()" style="display:inline-block;width:auto;padding:9px 16px;border-radius:999px;font-size:15px">关键词 ▾</button>
 <div id="kwFilterRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
@@ -39,7 +39,7 @@ function render(){
   return '<div class="card"><div class="meta">'+tn+' 第'+q.num+'题</div>'
    +'<div class="stem">'+q.stem+'</div>'
    +'<div class="ans" style="white-space:pre-wrap">'+ans+'</div>'
-   +(q.imgs?q.imgs.map(function(src){return '<img src="'+src+'" style="width:100%;border-radius:8px;margin-top:6px;background:#fff">';}).join(''):'')+'</div>';
+   +(q.imgs?q.imgs.map(function(src){return '<img src="'+src+'" style="width:58%;display:block;border-radius:8px;margin-top:6px;background:#fff">';}).join(''):'')+'</div>';
  }).join('');
  if(hits.length>shown)h+='<button style="text-align:center;color:#0a84ff" onclick="shown+=30;render()">显示更多（还剩 '+(hits.length-shown)+' 题）</button>';
  document.getElementById('list').innerHTML=h||'<div style="color:#8e8e93">没搜到，换个词</div>';
