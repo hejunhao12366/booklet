@@ -11,11 +11,10 @@ input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius
 .ans{color:#30d158;font-size:13px;line-height:1.35}.ans b{color:#ffd60a}
 #topBtn{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;z-index:9;padding:0;text-align:center}
 </style></head><body>
-<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.6</span></div>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.7</span></div>
 <input id="kw" type="search" placeholder="输入关键词" oninput="apply()">
 <button id="kwToggle" onclick="toggleKw()" style="display:inline-block;width:auto;padding:9px 16px;border-radius:999px;font-size:15px">关键词 ▾</button>
-<button id="kwFilterToggle" onclick="toggleKwFilter()" style="display:inline-block;width:auto;padding:9px 16px;border-radius:999px;font-size:15px;margin-left:6px">筛选关键词 ▸</button>
-<div id="kwFilterRow" style="display:none;gap:6px;flex-wrap:wrap;margin-top:8px">
+<div id="kwFilterRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
 <button id="kf-all" onclick="setKwFilter('all')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px;background:#fff;color:#000;font-weight:700">全部</button>
 <button id="kf-choice" onclick="setKwFilter('choice')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px">选择</button>
 <button id="kf-judge" onclick="setKwFilter('judge')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px">判断</button>
