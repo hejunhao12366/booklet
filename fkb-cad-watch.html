@@ -11,7 +11,7 @@ input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius
 .ans{color:#30d158;font-size:13px;line-height:1.35}.ans b{color:#ffd60a}
 #topBtn{display:block!important;opacity:1!important;visibility:visible!important;position:fixed;right:8px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:#0a84ff;color:#fff;font-size:20px;z-index:9;padding:0;text-align:center}
 </style></head><body>
-<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 · CAD <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.1</span></div>
+<div style="font-size:22px;font-weight:700;margin:2px 0 10px">逢考必过 · CAD <span style="font-size:13px;color:#8e8e93;font-weight:400">V2.2</span></div>
 <input id="kw" type="search" placeholder="输入关键词" oninput="apply()">
 <div style="display:flex;gap:6px;margin-top:10px"><div id="posRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button data-pos="all" onclick="setPos('all')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px;background:#fff;color:#000;font-weight:700">全部</button><button data-pos="front" onclick="setPos('front')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px">前</button><button data-pos="mid" onclick="setPos('mid')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px">中</button><button data-pos="back" onclick="setPos('back')" style="width:auto;margin:0;padding:8px 13px;border-radius:999px">后</button></div></div>
 <div id="kwFilterRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
@@ -59,8 +59,8 @@ function apply(){
  if(!kw){baseHits=Q;}
  else if(CATS.indexOf(kw)>=0){baseHits=Q.filter(function(q){return (q.cat||[]).indexOf(kw)>=0;});}
  else baseHits=Q.filter(function(q){
-  var hay=(q.stem+' '+(q.ansText||'')).toLowerCase();
-  return kw.split(/\s+/).every(function(w){return hay.indexOf(w)>=0||(/^[a-z]+$/.test(w)&&!Q.some(function(x){return (x.stem+' '+(x.ansText||'')).toLowerCase().indexOf(w)>=0;})&&((q.py||'').indexOf(w)>=0||(q.pyf||'').indexOf(w)>=0));});
+  var hay=q.stem.toLowerCase();
+  return kw.split(/\s+/).every(function(w){return hay.indexOf(w)>=0||(/^[a-z]+$/.test(w)&&!Q.some(function(x){return x.stem.toLowerCase().indexOf(w)>=0;})&&((q.py||'').indexOf(w)>=0||(q.pyf||'').indexOf(w)>=0));});
  });
  hits=typeFilter==='all'?baseHits:baseHits.filter(function(q){return q.type===typeFilter;});
  var pr=document.getElementById('posRow');
