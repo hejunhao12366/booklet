@@ -16,7 +16,8 @@ h1{font-size:18px;margin:0 0 6px}
 .glabel.sub{color:#5b6b7a;font-weight:600;margin-top:8px}
 .chips button{border:1px solid #d5dde5;background:#f7fafc;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}
 .chips button.on{background:#1677ff;color:#fff;border-color:#1677ff}
-#kwFilterRow button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 11px;font-size:14.5px;cursor:pointer}#kwFilterRow button.on{background:#1c2733;color:#fff;border-color:#1c2733}
+#kwFilterRow button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 11px;font-size:14.5px;cursor:pointer}#posRow button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 13px;font-size:14.5px;cursor:pointer}#posRow button.on{background:#1c2733;color:#fff;border-color:#1c2733}
+#kwFilterRow button.on{background:#1c2733;color:#fff;border-color:#1c2733}
 .filters{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.filters button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 11px;font-size:14.5px;cursor:pointer}.filters button.on{background:#1c2733;color:#fff;border-color:#1c2733}
 .count{font-size:13px;color:#5b6b7a;margin-top:8px}
 main{max-width:760px;margin:0 auto;padding:14px}
@@ -35,7 +36,7 @@ main{max-width:760px;margin:0 auto;padding:14px}
 #topBtn{position:fixed;right:16px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:#1677ff;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(22,119,255,.4);z-index:9;cursor:pointer}
 </style></head><body>
 <header>
-<h1>逢考必过 · CAD 背题（350 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V1.5</span></h1>
+<h1>逢考必过 · CAD 背题（350 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V1.6</span></h1>
 <div class="search"><input id="kw" type="search" placeholder="输入关键词，自动出题和答案" oninput="apply()"><button onclick="clearAll()">全部</button></div>
 <div style="margin-top:10px;display:flex;gap:4px"><button id="sortFreq" onclick="sortKw('freq')" style="border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:7px 16px;font-size:14.5px;cursor:pointer">频率序</button><button id="sortPinyin" class="on" onclick="sortKw('pinyin')" style="border:1.5px solid #d5dde5;background:#1c2733;color:#fff;border-radius:999px;padding:7px 16px;font-size:14.5px;cursor:pointer">拼音序</button></div>
 <div id="kwFilterRow" style="display:flex;margin-top:8px;gap:4px;flex-wrap:wrap">
@@ -44,6 +45,7 @@ main{max-width:760px;margin:0 auto;padding:14px}
 <button data-kf="judge" onclick="setKwFilter('judge')">判断</button>
 </div>
 <div id="chips"><div class="glabel">按题型分类（一题一类）</div><div class="chips"><button onclick="chip('文件后缀')" data-py="wenjianhouzhui">文件后缀 5</button><button onclick="chip('快捷键')" data-py="kuaijiejian">快捷键 13</button><button onclick="chip('基本操作')" data-py="jibencaozuo">基本操作 9</button><button onclick="chip('外部参照')" data-py="waibucanzhao">外部参照 10</button><button onclick="chip('表格提取')" data-py="biaogetiqu">表格提取 7</button><button onclick="chip('打印输出')" data-py="dayinshuchu">打印输出 36</button><button onclick="chip('填充')" data-py="tianchong">填充 7</button><button onclick="chip('标注引线')" data-py="biaozhuyinxian">标注引线 29</button><button onclick="chip('文字字体')" data-py="wenziziti">文字字体 22</button><button onclick="chip('图层')" data-py="tuceng">图层 15</button><button onclick="chip('块与属性')" data-py="kuaiyushuxing">块与属性 33</button><button onclick="chip('捕捉辅助')" data-py="buzhuofuzhu">捕捉辅助 7</button><button onclick="chip('坐标比例')" data-py="zuobiaobili">坐标比例 12</button><button onclick="chip('选择夹点')" data-py="xuanzejiadian">选择夹点 8</button><button onclick="chip('特性线型')" data-py="texingxianxing">特性线型 14</button><button onclick="chip('三维实体')" data-py="sanweishiti">三维实体 16</button><button onclick="chip('视图显示')" data-py="shituxianshi">视图显示 12</button><button onclick="chip('文件管理')" data-py="wenjianguanli">文件管理 7</button><button onclick="chip('修改命令')" data-py="xiugaimingling">修改命令 34</button><button onclick="chip('绘图命令')" data-py="huitumingling">绘图命令 31</button><button onclick="chip('电气规范')" data-py="dianqiguifan">电气规范 22</button><button onclick="chip('其他')" data-py="qita">其他 1</button></div></div>
+<div id="posRow" style="display:none;margin-top:8px;gap:4px;flex-wrap:wrap"><span style="font-size:14px;color:#5b6b7a;align-self:center">关键词位置</span><button data-pos="all" class="on" onclick="setPos('all')">全部</button><button data-pos="front" onclick="setPos('front')">前</button><button data-pos="mid" onclick="setPos('mid')">中</button><button data-pos="back" onclick="setPos('back')">后</button></div>
 <div class="count" id="count"></div>
 </header>
 <main><div id="list"></div></main>
@@ -85,6 +87,9 @@ function render(){
   document.getElementById('list').innerHTML=h||'<div class="empty">没搜到，换个关键词</div>';
 }
 const CATS=["文件后缀", "快捷键", "基本操作", "外部参照", "表格提取", "打印输出", "填充", "标注引线", "文字字体", "图层", "块与属性", "捕捉辅助", "坐标比例", "查询测量", "选择夹点", "特性线型", "三维实体", "视图显示", "文件管理", "修改命令", "绘图命令", "电气规范", "其他"];
+let posFilter='all';
+function kwPos(q,kw){const i=q.stem.toLowerCase().indexOf(kw);if(i<0)return -1;const r=i/Math.max(1,q.stem.length);return r<1/3?0:r<2/3?1:2;}
+function setPos(t){posFilter=t;document.querySelectorAll('#posRow button').forEach(b=>b.classList.toggle('on',b.dataset.pos===t));apply();}
 function apply(){
   const kw=document.getElementById('kw').value.trim().toLowerCase();
   activeChip='';
@@ -96,6 +101,8 @@ function apply(){
     return kw.split(/\s+/).every(w=>hay.includes(w)||(/^[a-z]+$/.test(w)&&(q.py||'').includes(w)));
   });
   hits=typeFilter==='all'?baseHits:baseHits.filter(q=>q.type===typeFilter);
+  const pr=document.getElementById('posRow');
+  if(kw&&!CATS.includes(kw)){pr.style.display='flex';const w=kw.split(/\s+/)[0];hits=hits.filter(q=>kwPos(q,w)>=0);if(posFilter!=='all')hits=hits.filter(q=>kwPos(q,w)==={front:0,mid:1,back:2}[posFilter]);hits=[...hits].sort((a,b)=>kwPos(a,w)-kwPos(b,w)||a.stem.toLowerCase().indexOf(w)-b.stem.toLowerCase().indexOf(w));}else pr.style.display='none';
   shown=80; render(); window.scrollTo(0,0);
 }
 function setFilter(t){
