@@ -16,6 +16,7 @@ h1{font-size:18px;margin:0 0 6px}
 .glabel.sub{color:#5b6b7a;font-weight:600;margin-top:8px}
 .chips button{border:1px solid #d5dde5;background:#f7fafc;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}
 .chips button.on{background:#1677ff;color:#fff;border-color:#1677ff}
+#kwFilterRow button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 11px;font-size:14.5px;cursor:pointer}#kwFilterRow button.on{background:#1c2733;color:#fff;border-color:#1c2733}
 .filters{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.filters button{border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 11px;font-size:14.5px;cursor:pointer}.filters button.on{background:#1c2733;color:#fff;border-color:#1c2733}
 .count{font-size:13px;color:#5b6b7a;margin-top:8px}
 main{max-width:760px;margin:0 auto;padding:14px}
@@ -34,9 +35,18 @@ main{max-width:760px;margin:0 auto;padding:14px}
 #topBtn{position:fixed;right:16px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:#1677ff;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(22,119,255,.4);z-index:9;cursor:pointer}
 </style></head><body>
 <header>
-<h1>逢考必过 · PLC 背题（378 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V2.2</span></h1>
+<h1>逢考必过 · PLC 背题（378 题） <span style="font-size:14px;color:#8a97a5;font-weight:400">V2.3</span></h1>
 <div class="search"><input id="kw" type="search" placeholder="输入关键词，自动出题和答案" oninput="apply()"><button onclick="clearAll()">全部</button></div>
 <button id="kwToggle" onclick="toggleKw()" style="margin-top:10px;border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:7px 16px;font-size:14.5px;cursor:pointer">关键词 ▾</button>
+<button id="kwFilterToggle" onclick="toggleKwFilter()" style="margin-top:10px;margin-left:6px;border:1.5px solid #d5dde5;background:#fff;border-radius:999px;padding:7px 16px;font-size:14.5px;cursor:pointer">筛选关键词 ▸</button>
+<div id="kwFilterRow" style="display:none;margin-top:8px;gap:4px;flex-wrap:wrap">
+<button data-kf="all" class="on" onclick="setKwFilter('all')">全部</button>
+<button data-kf="choice" onclick="setKwFilter('choice')">选择</button>
+<button data-kf="judge" onclick="setKwFilter('judge')">判断</button>
+<button data-kf="fill" onclick="setKwFilter('fill')">填空</button>
+<button data-kf="short" onclick="setKwFilter('short')">简答</button>
+<button data-kf="prog" onclick="setKwFilter('prog')">编程</button>
+</div>
 <div id="chips"><div class="glabel">中文关键词</div><div class="chips"><button onclick="chip('编码')">编码 5</button><button onclick="chip('比较')">比较 9</button><button onclick="chip('并行序列')">并行序列 8</button><button onclick="chip('常闭')">常闭 8</button><button onclick="chip('常开')">常开 12</button><button onclick="chip('触点')">触点 30</button><button onclick="chip('初始步')">初始步 5</button><button onclick="chip('定时器')">定时器 31</button><button onclick="chip('分辨率')">分辨率 15</button><button onclick="chip('浮点数')">浮点数 8</button><button onclick="chip('复位')">复位 16</button><button onclick="chip('过程映像')">过程映像 12</button><button onclick="chip('活动步')">活动步 3</button><button onclick="chip('继电器')">继电器 21</button><button onclick="chip('接通延时')">接通延时 10</button><button onclick="chip('晶体管')">晶体管 7</button><button onclick="chip('计数器')">计数器 12</button><button onclick="chip('急停')">急停 2</button><button onclick="chip('累加器')">累加器 3</button><button onclick="chip('母线')">母线 1</button><button onclick="chip('扫描')">扫描 17</button><button onclick="chip('上升沿')">上升沿 5</button><button onclick="chip('实时时钟')">实时时钟 8</button><button onclick="chip('双字')">双字 7</button><button onclick="chip('顺序功能图')">顺序功能图 12</button><button onclick="chip('数字量')">数字量 11</button><button onclick="chip('梯形图')">梯形图 26</button><button onclick="chip('网络')">网络 4</button><button onclick="chip('线圈')">线圈 15</button><button onclick="chip('选择序列')">选择序列 7</button><button onclick="chip('译码')">译码 3</button><button onclick="chip('移位')">移位 3</button><button onclick="chip('预设值')">预设值 13</button><button onclick="chip('整数')">整数 12</button><button onclick="chip('置位')">置位 10</button><button onclick="chip('指针')">指针 5</button><button onclick="chip('中断')">中断 21</button><button onclick="chip('转换')">转换 17</button><button onclick="chip('子程序')">子程序 15</button><button onclick="chip('字节')">字节 37</button></div><div class="glabel">English 关键词</div><div class="chips"><button onclick="chip('CPU')">CPU 13</button><button onclick="chip('SCR')">SCR 11</button><button onclick="chip('SM0.0')">SM0.0 4</button><button onclick="chip('SM0.1')">SM0.1 3</button><button onclick="chip('TON')">TON 10</button><button onclick="chip('TONR')">TONR 6</button></div></div>
 <div class="filters" id="filters"><span style="font-size:14px;color:#5b6b7a;align-self:center">筛选题型：</span>
 <button data-t="all" class="on" onclick="setFilter('all')">全部</button>
@@ -100,6 +110,22 @@ function toggleKw(){
   c.style.display=open?'block':'none';
   b.textContent=open?'关键词 ▾':'关键词 ▸';
 }
+function toggleKwFilter(){
+  const r=document.getElementById('kwFilterRow'),b=document.getElementById('kwFilterToggle');
+  const open=r.style.display==='none';
+  r.style.display=open?'flex':'none';
+  b.textContent=open?'筛选关键词 ▾':'筛选关键词 ▸';
+}
+function setKwFilter(t){
+  document.querySelectorAll('#kwFilterRow button').forEach(b=>b.classList.toggle('on',b.dataset.kf===t));
+  document.querySelectorAll('#chips button').forEach(b=>{
+    const term=b.getAttribute('onclick').match(/chip\('([^']+)'\)/)[1];
+    const n=Q.filter(q=>(t==='all'||q.type===t)&&q.stem.toLowerCase().includes(term.toLowerCase())).length;
+    b.textContent=term+' '+n;
+    b.style.display=n>0?'':'none';
+  });
+  setFilter(t);
+}
 function chip(w){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.textContent.startsWith(w+' ')));
   document.getElementById('kw').value=w;
@@ -110,5 +136,6 @@ function chip(w){
 }
 function clearAll(){document.getElementById('kw').value='';apply();}
 window.addEventListener('scroll',()=>{});
+setKwFilter('all');
 render();
 </script></body></html>
