@@ -351,8 +351,18 @@ const $ = (s, r) => (r || document).querySelector(s);
    全量重绘；③pointer capture 只靠隐式释放，现收尾显式释放。
    另加 2s 看门狗清陈旧 active、pen enter 接触自愈、诊断流水
    加最后事件汇总；壳子 v1.4 同步关系统自动手写识别、防父容器
-   拦截触控笔事件 */
-const APP_VERSION = 'V7.2';
+   拦截触控笔事件,
+   V7.3 收录 2027 真题（junhao 2026-12-20 定 12-22 同批收）:
+   数学二 2027 整卷 22 题进练一练真题库（exams.json 现
+   2011–2027；题干+参考答案经新东方整卷与 GitHub 回忆整理版
+   PDF 两源交叉核对、逐题验算，解析仍按需 AI 生成不抄第三方）；
+   英语二大小作文真题（考生回忆版，非官方原卷）进写作练——
+   占位页直接列小作文（Jack 回信，约100词/10分）与大作文
+   （新生适应专业图表，约150词/15分，多选百分比按排序比较
+   写已在题面注明），点开即写、复用 AI 批改（按各题满分与
+   字数批，小作文 6 分/大作文 9 分算过保分线），不用 key 也能
+   打开题目 */
+const APP_VERSION = 'V7.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -2521,8 +2531,45 @@ function parseEnWritingTask(text) {
   if (m) r = tryParse(m[0]);
   return r || null;
 }
+/* ---- 2027 英语二作文真题（考生回忆版，非官方原卷；2026-12-22
+   收录，题面经新东方/希赛两处回忆版交叉核对一致）: built into
+   the 写作练 so they open without an AI key; grading reuses the
+   AI flow below with each task's own word target and full score
+   （小作文 10 分 / 大作文 15 分）. 大作文百分比是多选占比、合计
+   超 100%，按排序/比较写，不是构成占比——题面里明说，批改
+   prompt 也带上这条，免得 AI 按构成占比批。 ---- */
+const EN_EXAM_WRITING_TASKS = {
+  small: {
+    type: '2027 真题 · 小作文（考生回忆版）',
+    title: '给 Jack 的回信',
+    situation: 'Directions: Suppose you and Jack are working on a project together, and he has sent you an email, saying he may have to quit due to a tight schedule. Write him a reply to',
+    requirements: [
+      'express your desire to continue the collaboration（表达希望继续合作）',
+      'suggest what can be done next（提出后续安排建议）',
+      '约 100 词；不要写自己的真名，署名用 Li Ming；不要写地址',
+    ],
+    targetWords: 100, wordRange: '80-120', fullScore: 10, passScore: 6,
+    note: '考生回忆版，非官方原卷。',
+  },
+  big: {
+    type: '2027 真题 · 大作文（考生回忆版）',
+    title: '新生适应所选专业的方式（图表作文）',
+    situation: 'Write an essay based on the chart below. 图表：某高校新生适应所选专业的方式——读专业相关书籍 52.7%、参加相关社团 44.5%、听讲座/参加竞赛 43.0%、实践活动 35.6%、制定学习计划 33.9%。',
+    requirements: [
+      'describe and interpret the chart（描述并解读图表：抓最高项与最低项对比）',
+      'give your comments（给出评论/原因分析）',
+      '约 150 词，写在答题卡上（15 分）',
+      '注意：百分比是多选占比、合计超过 100%，按排序/比较来写，不要当构成占比',
+    ],
+    targetWords: 150, wordRange: '120-180', fullScore: 15, passScore: 9,
+    note: '考生回忆版，非官方原卷；图表为文字转述。',
+  },
+};
 function buildEnWritingGradePrompt(task, text, wordCount) {
-  const system = '你是考研英语二写作老师，批改小作文。学生英语基础较弱，目标是过单科线：' +
+  const fullScore = task.fullScore || 15;
+  const targetWords = task.targetWords || 100;
+  const wordRange = task.wordRange || '80-120';
+  const system = '你是考研英语二写作老师，批改作文。学生英语基础较弱，目标是过单科线：' +
     '点评用中文、直白、保分导向——先肯定能拿分的地方，再抓最影响分数的错误，' +
     '改法只给简单、拿得准的表达，不要炫高级词汇长难句。' +
     '只输出一个 JSON 对象，不要 markdown 代码块，不要任何解释文字。';
@@ -2530,20 +2577,23 @@ function buildEnWritingGradePrompt(task, text, wordCount) {
     (task.situation ? '情境：' + task.situation + '\n' : '') +
     (task.requirements && task.requirements.length
       ? '要求：\n' + task.requirements.map((r, i) => (i + 1) + '. ' + r).join('\n') + '\n' : '') +
-    '字数要求约 100 词（80-120 词），学生实际写了 ' + wordCount + ' 词。\n' +
+    '字数要求约 ' + targetWords + ' 词（' + wordRange + ' 词），学生实际写了 ' + wordCount + ' 词。\n' +
+    (task.note ? '题面说明：' + task.note + '\n' : '') +
     '学生作文：\n' + text + '\n' +
     '请批改，JSON 格式：{"score":9,"comment":"中文总评：内容是否扣题、结构、语言，三方面各一句",' +
     '"errors":[{"original":"学生原句（照抄）","fixed":"改好的句子（简单表达）","why":"中文说明为什么错、记住什么"}],' +
     '"suggestions":["改写建议：把哪句换成什么保分表达，中文说明+英文例句"],' +
-    '"model":"参考范文，约 100 词，简单句为主，学生能套用"}。' +
-    'score 是 0-15 分（英语二小作文满分 15 分），可以带 .5；按内容、结构、语言综合给，' +
+    '"model":"参考范文，约 ' + targetWords + ' 词，简单句为主，学生能套用"}。' +
+    'score 是 0-' + fullScore + ' 分（本题满分 ' + fullScore + ' 分），可以带 .5；按内容、结构、语言综合给，' +
     '字数明显不足或跑题要扣分并在 comment 里说清。errors 最多 6 条，只挑最重要、最常犯的，' +
-    '没有明显错误就给空数组。suggestions 2-3 条。model 范文要覆盖题目全部要求，署名 Li Ming。';
+    '没有明显错误就给空数组。suggestions 2-3 条。model 范文要覆盖题目全部要求' +
+    (task.fullScore === 10 ? '，署名 Li Ming' : '') + '。';
   return [{ role: 'system', content: system }, { role: 'user', content: user }];
 }
 /* tolerant parse of the grading reply: a 百分制 score (>15) is
    folded back to the 15 分制， error/suggestion shapes vary */
-function parseEnWritingGrade(text) {
+function parseEnWritingGrade(text, fullScore) {
+  const maxScore = fullScore || 15;
   let t = String(text == null ? '' : text).trim();
   t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
   const tryParse = (str) => {
@@ -2553,8 +2603,8 @@ function parseEnWritingGrade(text) {
     let score = typeof j.score === 'number' ? j.score
       : parseFloat(String(j.score || '').replace(/[^\d.]/g, ''));
     if (!isFinite(score)) return null;
-    if (score > 15 && score <= 100) score = score / 100 * 15;
-    score = Math.max(0, Math.min(15, Math.round(score * 2) / 2));
+    if (score > 20 && score <= 100) score = score / 100 * maxScore;
+    score = Math.max(0, Math.min(maxScore, Math.round(score * 2) / 2));
     const errors = (Array.isArray(j.errors) ? j.errors : [])
       .map(e => {
         if (!e || typeof e !== 'object') return null;
@@ -3867,13 +3917,29 @@ async function enPWriteGenerate() {
   }
   render();
 }
+function enPWriteExam(key) {
+  const task = EN_EXAM_WRITING_TASKS[key];
+  if (!task) return;
+  const w = enP.write;
+  w.gen += 1; /* invalidate any AI generation still in flight */
+  w.task = task;
+  w.text = '';
+  w.result = null;
+  w.counted = false;
+  w.error = '';
+  w.errorPhase = '';
+  w.warn = '';
+  w.status = 'writing';
+  render();
+}
 async function enPWriteGrade() {
   const w = enP.write;
   if (!w.task || w.status === 'grading' || w.status === 'loading') return;
   if (!aiCurrent().key) { openAISettings(true); return; }
   const words = enWordCount(w.text);
   if (words < 30) {
-    w.warn = '先写够一点再批改：现在 ' + words + ' 词，至少写 30 词（目标约 100 词）。';
+    w.warn = '先写够一点再批改：现在 ' + words + ' 词，至少写 30 词（目标约 ' +
+      (w.task.targetWords || 100) + ' 词）。';
     render();
     return;
   }
@@ -3888,13 +3954,13 @@ async function enPWriteGrade() {
     const content = await aiChat(
       buildEnWritingGradePrompt(task, text, words), 0.3);
     if (gen !== w.gen) return;
-    const result = parseEnWritingGrade(content);
+    const result = parseEnWritingGrade(content, task.fullScore || 15);
     if (!result) throw new Error('AI 返回的批改不完整，没法用，请重试一次。');
     w.result = result;
     w.status = 'done';
     if (!w.counted) {
       w.counted = true;
-      const ok = result.score >= 9;
+      const ok = result.score >= (task.passScore || 9);
       enRecordStats(enPStats, ok,
         { kind: 'writing', group: '', today: todayKey() });
       enPAdaptiveAfterGrade(ok);
@@ -3909,12 +3975,16 @@ async function enPWriteGrade() {
   render();
 }
 function enPWriteResultHTML(r) {
+  const t = enP.write.task || {};
+  const fullScore = t.fullScore || 15;
+  const passScore = t.passScore || 9;
   const fmtScore = (x) => (Math.round(x * 10) % 10 === 0)
     ? String(Math.round(x)) : x.toFixed(1);
   let h = '<div class="en-blocks en-write-result">';
   h += '<div class="en-block"><div class="en-h">分数</div>' +
     '<p class="en-row"><span class="en-write-score">' + fmtScore(r.score) +
-    '</span><span class="en-zh"> / 15 分（英语二小作文满分 15 分，9 分算过保分线）</span></p></div>';
+    '</span><span class="en-zh"> / ' + fullScore + ' 分（本题满分 ' + fullScore +
+    ' 分，' + passScore + ' 分算过保分线）</span></p></div>';
   if (r.comment) {
     h += '<div class="en-block"><div class="en-h">总评</div>' +
       '<p class="en-row"><span class="en-rowtext">' + esc(r.comment) +
@@ -3962,9 +4032,20 @@ function enPWriteHTML() {
       '</div></div>';
   }
   if (!w.task) {
-    return '<div class="quiz-box"><div class="quiz-loading">' +
-      'AI · 写作 · ' + esc(enP.difficulty) + '，点「开始出题」。' +
-      '</div></div>';
+    return '<div class="quiz-box"><div class="en-blocks"><div class="en-block">' +
+      '<div class="en-h">2027 英语二作文真题（考生回忆版，非官方原卷）</div>' +
+      '<p class="en-row"><span class="en-lab">小作文：</span>' +
+      '<span class="en-rowtext">给合作伙伴 Jack 写回信，约 100 词，10 分</span></p>' +
+      '<p class="en-row"><span class="en-lab">大作文：</span>' +
+      '<span class="en-rowtext">新生适应所选专业的方式（图表），约 150 词，15 分</span></p>' +
+      '<div class="quiz-actions">' +
+      '<button class="btn btn-accent" data-enp-act="write-exam-small">练小作文</button>' +
+      '<button class="btn btn-accent" data-enp-act="write-exam-big">练大作文</button>' +
+      '</div>' +
+      '<p class="en-row"><span class="en-lab">AI 出题：</span>' +
+      '<span class="en-rowtext">点上方「开始出题」随机出一道小作文（' +
+      esc(enP.difficulty) + '）。</span></p>' +
+      '</div></div></div>';
   }
   const t = w.task;
   let h = '<div class="quiz-box en-write-box">';
@@ -3983,7 +4064,14 @@ function enPWriteHTML() {
         '<span class="en-rowtext">' + esc(r) + '</span></p>').join('');
   }
   h += '<p class="en-row"><span class="en-lab">字数：</span>' +
-    '<span class="en-rowtext">约 100 词（80-120 词），署名用 Li Ming。</span></p>';
+    '<span class="en-rowtext">约 ' + (t.targetWords || 100) + ' 词（' +
+    (t.wordRange || '80-120') + ' 词）' +
+    (t.fullScore ? '，满分 ' + t.fullScore + ' 分' : '，署名用 Li Ming') +
+    '。</span></p>';
+  if (t.note) {
+    h += '<p class="en-row"><span class="en-lab">说明：</span>' +
+      '<span class="en-rowtext">' + esc(t.note) + '</span></p>';
+  }
   h += '</div></div>';
   if (w.error && w.errorPhase === 'grade') {
     h += '<div class="quiz-error en-write-error">' + esc(w.error) +
@@ -3994,7 +4082,8 @@ function enPWriteHTML() {
     (w.status === 'grading' ? 'disabled' : '') + '>' +
     esc(w.text) + '</textarea>';
   h += '<div class="en-wordcount"><span data-en-write-count>已写 ' +
-    enWordCount(w.text) + ' 词</span><span class="en-zh"> · 目标约 100 词（80-120）</span></div>';
+    enWordCount(w.text) + ' 词</span><span class="en-zh"> · 目标约 ' +
+    (t.targetWords || 100) + ' 词（' + (t.wordRange || '80-120') + '）</span></div>';
   if (w.warn) h += '<div class="diff-msg">' + esc(w.warn) + '</div>';
   h += '<div class="quiz-actions">' +
     '<button class="btn btn-accent" data-enp-act="write-grade"' +
@@ -4397,6 +4486,8 @@ function onEnPracticeClick(ev) {
   else if (a === 'go') enPGo();
   else if (a === 'write-grade') enPWriteGrade();
   else if (a === 'write-retry') enPWriteGenerate();
+  else if (a === 'write-exam-small') enPWriteExam('small');
+  else if (a === 'write-exam-big') enPWriteExam('big');
   else if (a === 'next') enPNext();
   else if (a === 'reveal') enPRevealTranslation();
   else if (a === 'self-ok') enPSelfGrade(true);
