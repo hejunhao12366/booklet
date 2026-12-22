@@ -4399,6 +4399,281 @@
      "score": 12
     }
    ]
+  },
+  {
+   "year": 2027,
+   "questions": [
+    {
+     "no": 1,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "右连续与数列极限",
+     "stem": "设 $f(x)$ 在 $[0,1]$ 上有定义，则 $f(x)$ 在 $x=0$ 处右连续是 $\\displaystyle\\lim_{n\\to\\infty}f\\!\\left(\\frac1n\\right)=f(0)$ 的（ ）。",
+     "options": [
+      "充分非必要条件",
+      "必要非充分条件",
+      "充分必要条件",
+      "非充分非必要条件"
+     ],
+     "answer": "A",
+     "score": 5
+    },
+    {
+     "no": 2,
+     "type": "选择",
+     "chapter": "第一章 极限与连续",
+     "pattern": "含参极限求参数",
+     "stem": "设 $a,b$ 为常数，若 $\\displaystyle\\lim_{x\\to+\\infty}\\left(\\sqrt{x(ax-b)}-4x\\right)=-1$，则（ ）。",
+     "options": [
+      "$a=8,\\ b=8$",
+      "$a=16,\\ b=16$",
+      "$a=8,\\ b=16$",
+      "$a=16,\\ b=8$"
+     ],
+     "answer": "D",
+     "score": 5
+    },
+    {
+     "no": 3,
+     "type": "选择",
+     "chapter": "第二章 导数与微分",
+     "pattern": "高阶导数存在性",
+     "stem": "下列函数中，$f'(0)$ 存在，但 $f''(0)$ 不存在的是（ ）。",
+     "options": [
+      "$f(x)=\\begin{cases}x^3\\sin\\dfrac{1}{\\sqrt{|x|}},&x\\ne0\\\\0,&x=0\\end{cases}$",
+      "$f(x)=\\begin{cases}e^{-1/x},&x\\ne0\\\\0,&x=0\\end{cases}$",
+      "$f(x)=\\begin{cases}x^3\\sin\\dfrac1x,&x\\ne0\\\\0,&x=0\\end{cases}$",
+      "$f(x)=\\begin{cases}e^{-1/x^2},&x\\ne0\\\\0,&x=0\\end{cases}$"
+     ],
+     "answer": "C",
+     "score": 5
+    },
+    {
+     "no": 4,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "分段函数定积分",
+     "stem": "已知 $f(x)=\\begin{cases}e^{x^2},&x<1\\\\2-e^{(x-1)^2},&x\\ge1\\end{cases}$，则 $\\displaystyle\\int_0^2f(x)\\,\\mathrm dx=$（ ）。",
+     "options": [
+      "$0$",
+      "$\\sqrt2$",
+      "$2$",
+      "$4$"
+     ],
+     "answer": "C",
+     "score": 5
+    },
+    {
+     "no": 5,
+     "type": "选择",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "偏导数求原函数",
+     "stem": "设函数 $f(x,y)$ 满足 $\\dfrac{\\partial f}{\\partial x}=x+ay$，$\\dfrac{\\partial f}{\\partial y}=2x+y+b$，且 $f(0,1)=f(0,-1)$，则（ ）。",
+     "options": [
+      "$a=2,\\ b=0$",
+      "$a=2,\\ b=1$",
+      "$a=0,\\ b=2$",
+      "$a=1,\\ b=0$"
+     ],
+     "answer": "A",
+     "score": 5
+    },
+    {
+     "no": 6,
+     "type": "选择",
+     "chapter": "第九章 二重积分",
+     "pattern": "形心坐标",
+     "stem": "设平面有界区域 $D$ 由 $y^2=x$ 与直线 $x=1$ 围成，则 $D$ 的形心坐标为（ ）。",
+     "options": [
+      "$\\left(\\dfrac25,0\\right)$",
+      "$\\left(\\dfrac35,0\\right)$",
+      "$\\left(\\dfrac34,0\\right)$",
+      "$\\left(\\dfrac45,0\\right)$"
+     ],
+     "answer": "B",
+     "score": 5
+    },
+    {
+     "no": 7,
+     "type": "选择",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "定积分比较大小",
+     "stem": "设 $I_1=\\displaystyle\\int_0^{\\pi/4}\\cos(\\tan x)\\,\\mathrm dx$，$I_2=\\displaystyle\\int_0^{\\pi/4}\\tan(\\cos x)\\,\\mathrm dx$，则（ ）。",
+     "options": [
+      "$I_1<I_2<\\dfrac{\\sqrt2}{2}$",
+      "$I_1<\\dfrac{\\sqrt2}{2}<I_2$",
+      "$I_2<I_1<\\dfrac{\\sqrt2}{2}$",
+      "$I_2<\\dfrac{\\sqrt2}{2}<I_1$"
+     ],
+     "answer": "B",
+     "score": 5
+    },
+    {
+     "no": 8,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "伴随矩阵",
+     "stem": "设三阶可逆矩阵 $A$ 的伴随矩阵为 $A^*=\\begin{pmatrix}b_{11}&b_{12}&b_{13}\\\\b_{21}&b_{22}&b_{23}\\\\b_{31}&b_{32}&b_{33}\\end{pmatrix}$，$P=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$，则 $(PA)^*=$（ ）。",
+     "options": [
+      "$\\begin{pmatrix}b_{21}&b_{22}&b_{23}\\\\b_{11}&b_{12}&b_{13}\\\\b_{31}&b_{32}&b_{33}\\end{pmatrix}$",
+      "$\\begin{pmatrix}-b_{21}&-b_{22}&-b_{23}\\\\-b_{11}&-b_{12}&-b_{13}\\\\-b_{31}&-b_{32}&-b_{33}\\end{pmatrix}$",
+      "$\\begin{pmatrix}b_{12}&b_{11}&b_{13}\\\\b_{22}&b_{21}&b_{23}\\\\b_{32}&b_{31}&b_{33}\\end{pmatrix}$",
+      "$\\begin{pmatrix}-b_{12}&-b_{11}&-b_{13}\\\\-b_{22}&-b_{21}&-b_{23}\\\\-b_{32}&-b_{31}&-b_{33}\\end{pmatrix}$"
+     ],
+     "answer": "D",
+     "score": 5
+    },
+    {
+     "no": 9,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "向量组线性相关性",
+     "stem": "已知 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3$ 线性无关，$\\boldsymbol\\alpha_4=\\boldsymbol\\alpha_1+\\boldsymbol\\alpha_2+\\boldsymbol\\alpha_3$，下列向量组线性相关的是（ ）。",
+     "options": [
+      "$\\boldsymbol\\alpha_1+\\boldsymbol\\alpha_2,\\ \\boldsymbol\\alpha_2+\\boldsymbol\\alpha_3,\\ \\boldsymbol\\alpha_2+\\boldsymbol\\alpha_4$",
+      "$\\boldsymbol\\alpha_1-\\boldsymbol\\alpha_2,\\ \\boldsymbol\\alpha_2-\\boldsymbol\\alpha_3,\\ \\boldsymbol\\alpha_2+\\boldsymbol\\alpha_4$",
+      "$\\boldsymbol\\alpha_1+\\boldsymbol\\alpha_2,\\ \\boldsymbol\\alpha_2+\\boldsymbol\\alpha_3,\\ \\boldsymbol\\alpha_2-\\boldsymbol\\alpha_4$",
+      "$\\boldsymbol\\alpha_1-\\boldsymbol\\alpha_2,\\ \\boldsymbol\\alpha_2-\\boldsymbol\\alpha_3,\\ \\boldsymbol\\alpha_2-\\boldsymbol\\alpha_4$"
+     ],
+     "answer": "A",
+     "score": 5
+    },
+    {
+     "no": 10,
+     "type": "选择",
+     "chapter": "线性代数",
+     "pattern": "线性方程组解的结构",
+     "stem": "设 $A$ 是 $4\\times5$ 矩阵，$r(A)=3$，$\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3,\\boldsymbol\\alpha_4$ 是 $A\\boldsymbol x=\\boldsymbol b$ 的 $4$ 个解，其中 $\\boldsymbol b$ 是四维非零向量。若 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3,\\boldsymbol\\alpha_4$ 能线性表示 $A\\boldsymbol x=\\boldsymbol b$ 的所有解，则 $r(\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3,\\boldsymbol\\alpha_4)$ 为（ ）。",
+     "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": "C",
+     "score": 5
+    },
+    {
+     "no": 11,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "反常积分计算",
+     "stem": "$\\displaystyle\\int_0^{+\\infty}\\frac{\\mathrm dx}{e^x(e^x+1)}=$ ______。",
+     "options": [],
+     "answer": "$1-\\ln2$",
+     "score": 5
+    },
+    {
+     "no": 12,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "参数方程求导",
+     "stem": "设函数 $y=y(x)$ 由参数方程 $\\begin{cases}x=2t+\\sin t\\\\y=t-\\cos t\\end{cases}$ 确定，则 $\\left.\\dfrac{\\mathrm d^2y}{\\mathrm dx^2}\\right|_{t=\\pi/2}=$ ______。",
+     "options": [],
+     "answer": "$\\dfrac14$",
+     "score": 5
+    },
+    {
+     "no": 13,
+     "type": "填空",
+     "chapter": "第五章 定积分与反常积分",
+     "pattern": "变上限积分计算",
+     "stem": "设函数 $f(x)=(x-x^3)e^{-x^2}$，则 $\\displaystyle\\int_0^x f(t)\\,\\mathrm dt=$ ______。",
+     "options": [],
+     "answer": "$\\dfrac12x^2e^{-x^2}$",
+     "score": 5
+    },
+    {
+     "no": 14,
+     "type": "填空",
+     "chapter": "第二章 导数与微分",
+     "pattern": "麦克劳林展开求高阶导数",
+     "stem": "已知 $f(x)=x^2\\ln(1+x^2)$，则当 $n>1$ 时，$f^{(2n)}(0)=$ ______。",
+     "options": [],
+     "answer": "$\\dfrac{(-1)^n(2n)!}{n-1}$",
+     "score": 5
+    },
+    {
+     "no": 15,
+     "type": "填空",
+     "chapter": "第七章 微分方程",
+     "pattern": "一阶微分方程",
+     "stem": "微分方程 $(x^2-y)\\,\\mathrm dx+x\\,\\mathrm dy=0$ 满足条件 $y|_{x=1}=0$ 的解为 $y=$ ______。",
+     "options": [],
+     "answer": "$x-x^2$",
+     "score": 5
+    },
+    {
+     "no": 16,
+     "type": "填空",
+     "chapter": "线性代数",
+     "pattern": "行列式方程",
+     "stem": "已知 $a,b,c$ 为不全相等的常数，则方程 $\\begin{vmatrix}x-a&x-b&x-c\\\\x-c&x-a&x-b\\\\x-b&x-c&x-a\\end{vmatrix}=0$ 的根的个数为 ______（重根按重数计）。",
+     "options": [],
+     "answer": "$1$",
+     "score": 5
+    },
+    {
+     "no": 17,
+     "type": "解答",
+     "chapter": "第二章 导数与微分",
+     "pattern": "隐函数求导求极限",
+     "stem": "设函数 $y=y(x)$ 由 $2x^2+xy^2+y^3+2y=0$ 确定，求 $\\displaystyle\\lim_{x\\to1}\\frac{y(x)\\ln x}{xy(x)+1}$。",
+     "options": [],
+     "answer": "$\\dfrac38$",
+     "score": 10
+    },
+    {
+     "no": 18,
+     "type": "解答",
+     "chapter": "第九章 二重积分",
+     "pattern": "二重积分计算",
+     "stem": "计算 $\\displaystyle\\iint_D\\frac{x^3y^3}{(x^2+y^2)^3}\\,\\mathrm dx\\,\\mathrm dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le2x,\\ x^2+y^2\\le2y\\}$。",
+     "options": [],
+     "answer": "$\\dfrac{5}{96}$",
+     "score": 12
+    },
+    {
+     "no": 19,
+     "type": "解答",
+     "chapter": "第八章 多元函数微分学",
+     "pattern": "多元函数极值",
+     "stem": "设 $a,b$ 为常数且 $a<b$，$f(x,y)=e^{-x}\\left[x^4+y^2+ax+(a+b)y-b\\right]$。若 $(0,0)$ 为 $f(x,y)$ 的极值点，求 $a,b$ 的取值范围。",
+     "options": [],
+     "answer": "$a=-b$，$b\\ge0$（结合 $a<b$ 得 $b>0$）",
+     "score": 12
+    },
+    {
+     "no": 20,
+     "type": "解答",
+     "chapter": "第七章 微分方程",
+     "pattern": "积分方程与不等式证明",
+     "stem": "设函数 $f(x)$ 在 $[0,+\\infty)$ 上可导，且 $f(0)=1$，满足 $(2x+1)f'(x)-(4x+2)f(x)+4\\displaystyle\\int_0^x f(t)\\,\\mathrm dt=0$。\n（1）求 $f'(x)$；\n（2）证明：当 $x\\in[0,+\\infty)$ 时，$2x+1\\le f(x)\\le e^{2x}$。",
+     "options": [],
+     "answer": "（1）$f'(x)=\\dfrac{2e^{2x}}{2x+1}$；（2）证明略，等号在 $x=0$ 处取得",
+     "score": 12
+    },
+    {
+     "no": 21,
+     "type": "解答",
+     "chapter": "第六章 定积分的应用",
+     "pattern": "单调性与面积",
+     "stem": "已知函数 $f(x)=\\displaystyle\\int_{\\pi/2}^x t|\\cos t|\\,\\mathrm dt$。\n（1）讨论 $f(x)$ 的单调性；\n（2）求曲线 $y=f(x)$ 与 $x$ 轴围成的有界区域的面积。",
+     "options": [],
+     "answer": "（1）$f(x)$ 在 $(-\\infty,0]$ 上单调递减，在 $[0,+\\infty)$ 上单调递增；（2）面积 $S=\\dfrac{\\pi^2}{2}-4$",
+     "score": 12
+    },
+    {
+     "no": 22,
+     "type": "解答",
+     "chapter": "线性代数",
+     "pattern": "二次型正交变换",
+     "stem": "设实二次型 $f(x_1,x_2,x_3)=2x_1^2+2x_3^2+2ax_1x_2-4x_1x_3-2ax_2x_3$ 的矩阵为 $A$。若 $A$ 的特征方程有重根，求 $a$ 的值，并求正交变换 $\\boldsymbol x=Q\\boldsymbol y$ 将该二次型化为标准形。",
+     "options": [],
+     "answer": "$a=0$；可取 $Q=\\begin{pmatrix}\\dfrac{1}{\\sqrt2}&0&\\dfrac{1}{\\sqrt2}\\\\0&1&0\\\\-\\dfrac{1}{\\sqrt2}&0&\\dfrac{1}{\\sqrt2}\\end{pmatrix}$，标准形为 $f=4y_1^2$",
+     "score": 12
+    }
+   ]
   }
  ]
 }
