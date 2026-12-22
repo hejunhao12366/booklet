@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T10:49:50",
+  "generatedAt": "2026-12-22T10:49:12",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -402,12 +402,12 @@
       "title": "动词短语固定搭配（完形高频）"
     },
     {
-      "body": "名词后缀\n结构：动词 + -tion / -sion → 名词（educate → education）\n结构：形容词 + -ness → 名词（happy → happiness）\n结构：动词 + -ment → 名词（develop → development）\n例：Education changes lives. 教育改变人生。\n形容词后缀\n结构：名词 + -ful → 形容词（有……的：useful 有用的）\n结构：名词 + -less → 形容词（无……的：useless 没用的）\n结构：动词 + -able → 形容词（能被……的：acceptable 可接受的）\n例：This tool is very useful. 这个工具很有用。\n副词与否定前缀\n结构：形容词 + -ly → 副词（quick → quickly）\n结构：un- / dis- / im- + 词 → 否定（unhappy, disagree, impossible）\n结构：re- + 动词 → 再一次（rewrite 重写，review 复习）\n例：He answered the question quickly. 他很快回答了问题。\n完形词性判断法\n第一步：看空格在句中的位置，要名词、动词、形容词还是副词\n第二步：选项词根相同比后缀，词性对的先留下\n注意：空格在动词后修饰动词用副词，在名词前修饰名词用形容词。",
+      "body": "名词后缀\n结构：动词 + -tion / -sion → 名词（educate → education）\n结构：形容词 + -ness → 名词（happy → happiness）\n结构：动词 + -ment → 名词（develop → development）\n结构：动词 + -er / -or → 做这事的人（teach → teacher，visit → visitor）；-ist → 某类人（scientist 科学家）\n结构：形容词 + -ity → 名词（active → activity）\n例：Education changes lives. 教育改变人生。\n形容词后缀\n结构：名词 + -ful → 形容词（有……的：useful 有用的）\n结构：名词 + -less → 形容词（无……的：useless 没用的）\n结构：动词 + -able → 形容词（能被……的：acceptable 可接受的）\n例：This tool is very useful. 这个工具很有用。\n副词与否定前缀\n结构：形容词 + -ly → 副词（quick → quickly）\n结构：un- / dis- / im- + 词 → 否定（unhappy, disagree, impossible）\n结构：re- + 动词 → 再一次（rewrite 重写，review 复习）\n结构：pre- → 提前（preview 预习）；mis- → 错（misunderstand 误解）；over- → 过度（overwork 过度劳累）\n例：He answered the question quickly. 他很快回答了问题。\n完形词性判断法\n第一步：看空格在句中的位置，要名词、动词、形容词还是副词\n第二步：选项词根相同比后缀，词性对的先留下\n注意：空格在动词后修饰动词用副词，在名词前修饰名词用形容词。\n注意：空格前是 a / the / 介词，后面多半填名词；空格在 be 动词后、名词前多半填形容词——先定词性，再看词义。",
       "category": "规则",
       "conditions": "完形词性题和阅读生词猜测都靠构词法：词根定大意，后缀定词性，前缀定方向（否定或重复）。",
       "group": "词法与一致",
       "id": "g33",
-      "note": "易错：friendly、lovely 以 -ly 结尾却是形容词；hard 既是形容词也是副词，hardly 意思变成几乎不。",
+      "note": "易错：friendly、lovely 以 -ly 结尾却是形容词；hard 既是形容词也是副词，hardly 意思变成几乎不。 -er 不全是人（computer 电脑）；-ly 形容词还有 lonely、daily，完形里别一看到 -ly 就选副词位。",
       "sortOrder": 41,
       "title": "构词法与词性转换"
     },
@@ -760,14 +760,18 @@
         {
           "body": "原句：The library near our school provides a quiet place for students to study.\n中文大意：我们学校附近的图书馆为学生提供了一个安静的学习场所。\n题目：将原句译成中文，并写出拆分过程。\n第一步：主干是 The library provides a quiet place。\n第二步：near our school 修饰 library，译“学校附近的”放前面。\n第三步：for students to study 说明用途，译“供学生学习”。\n参考译文：我们学校附近的图书馆为学生提供了一个安静的学习场所。\n注意：英文修饰在名词后，中文要搬到名词前。\n自检：中文读起来顺吗？顺。",
           "title": "例题二 · 介词短语后置处理"
+        },
+        {
+          "title": "例题三 · 被动句转主动",
+          "body": "原句：The new library, which was built last year, is used by many students every day.\n中文大意：去年建成的新图书馆，每天有很多学生使用。\n题目：将原句译成中文，并写出拆分过程。\n第一步：主干是 The new library is used by many students，是被动句。\n第二步：which was built last year 修饰 library，译成「去年建成的」放名词前。\n第三步：被动转主动——把 by many students 提前作主语，译「很多学生使用」。\n参考译文：去年建成的新图书馆，每天有很多学生使用。\n套路：英文被动 + by + 人，中文常把人提前、译成主动，不硬套「被」。\n自检：谁使用图书馆？很多学生，意思没丢。"
         }
       ],
       "features": "划线句常含从句、介词短语、非谓语。句子越长越要拆，不要试图一口气读懂。",
       "group": "翻译",
       "id": "m14",
-      "methods": "1. 断句顺序：先看标点，再找连接词，最后分析主谓（首选）\n2. 找主语和谓语动词，划出主干；先译主句，再译从句\n3. 无逗号的定语从句译成「……的」放名词前；有逗号的补充说明可后译成一句\n4. 每块先直译成中文短语，生词用大词包小词（如具体树名译「一种树」）\n5. 按中文习惯重排：时间地点在前，定语在名词前，最后通读顺句",
+      "methods": "1. 断句顺序：先看标点，再找连接词，最后分析主谓（首选）\n2. 找主语和谓语动词，划出主干；先译主句，再译从句\n3. 无逗号的定语从句译成「……的」放名词前；有逗号的补充说明可后译成一句\n4. 每块先直译成中文短语，生词用大词包小词（如具体树名译「一种树」）\n5. 按中文习惯重排：时间地点在前，定语在名词前，最后通读顺句\n6. 被动句先想中文习惯：be + done 多译成主动或「把……」，只有强调遭遇时才用「被」；it / this / they 先往前找指谁，再译",
       "mnemonic": "先抓主干，再切小块，修饰前置，通读顺句。",
-      "pitfalls": "1. 逐词硬译，中文不通顺。2. 生词卡住整句放弃。3. 漏译否定词和程度词（not、only、more）。",
+      "pitfalls": "1. 逐词硬译，中文不通顺。2. 生词卡住整句放弃。3. 漏译否定词和程度词（not、only、more）。4. 代词 it / this 不说清指什么，译文没头没尾。5. 被动句一律硬译「被」，中文别扭还容易丢意思。",
       "preconditions": "生词猜不出时用上位词代替（如把具体树名译成“一种树”），不要整句空着；漏译扣分比译得不准更重。",
       "sortOrder": 14,
       "template": "英语二翻译是段落中划线句译成中文。长句先拆成短句，再逐块翻译拼起来。",
@@ -1619,12 +1623,12 @@
       "title": "建议信"
     },
     {
-      "body": "模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信写清「谢什么 + 结果」；投诉信写清「问题 + 要求」。\n投诉语气要礼貌，用 I hope you can...，不要骂人。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）",
+      "body": "审题先行：\n第一步：分清写感谢还是投诉，题目给的任务点逐个打勾，漏一点就丢分。\n第二步：感谢信写清「谢什么 + 具体事例 + 结果」；投诉信写清「何时何地 + 问题 + 要求」。\n模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信加一句具体事例（如 You spent two hours helping me），比空说 thank you 更得分。\n投诉信写上时间地点（如 bought last week），要求只提一个明确的：repair it 或 give my money back 二选一。\n投诉语气要礼貌，用 I hope you can...，不要骂人；结尾留 Looking forward to your reply. 催回复。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）\nI would appreciate it if you could ___ .（如果你能……我将非常感激，感谢/投诉结尾都能用）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；感谢帮助，或投诉商品、服务、噪音等问题。",
       "group": "小作文",
       "id": "w5",
-      "note": "thank you for / complain about 后面都接名词或动词 -ing。",
+      "note": "thank you for / complain about 后面都接名词或动词 -ing。 感谢信别把对方名字写错、别套投诉模板的 Sir or Madam；投诉信别一上来就要求退款，先讲清问题再提要求。",
       "sortOrder": 5,
       "title": "感谢信与投诉信"
     },
