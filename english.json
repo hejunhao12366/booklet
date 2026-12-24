@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T10:47:16",
+  "generatedAt": "2026-12-24T10:47:16",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -302,12 +302,12 @@
       "title": "省略与反意疑问句"
     },
     {
-      "body": "倍数三公式\n结构：A is twice as + 形容词原级 + as B（A 是 B 的两倍）\n结构：A is three times + 比较级 + than B（A 比 B 大三倍）\n结构：A is three times the size of B（A 的大小是 B 的三倍）\n例：This room is twice as big as that one. 这个房间是那个的两倍大。\n增减 by 与 to\n结构：increase / rise by + 增量（增加了多少）\n结构：increase / rise to + 终点（增加到多少）\n结构：decrease / fall by + 减量，to + 终点（同理）\n例：The price rose by 10 percent. 价格上涨了百分之十。\n例：The price rose to 100 yuan. 价格涨到了一百元。\n占比表达\n结构：account for + 百分比（占……比例）\n结构：make up + 百分比（构成……比例）\n例：Online shopping accounts for 40 percent of sales. 网购占销售额的百分之四十。\n注意：图表作文第一段描述数据就套这三组，数字照抄图里，不要自己算错。",
+      "body": "倍数三公式\n结构：A is twice as + 形容词原级 + as B（A 是 B 的两倍）\n结构：A is three times + 比较级 + than B（A 比 B 大三倍）\n结构：A is three times the size of B（A 的大小是 B 的三倍）\n例：This room is twice as big as that one. 这个房间是那个的两倍大。\n增减 by 与 to\n结构：increase / rise by + 增量（增加了多少）\n结构：increase / rise to + 终点（增加到多少）\n结构：decrease / fall by + 减量，to + 终点（同理）\n例：The price rose by 10 percent. 价格上涨了百分之十。\n例：The price rose to 100 yuan. 价格涨到了一百元。\n占比表达\n结构：account for + 百分比（占……比例）\n结构：make up + 百分比（构成……比例）\n例：Online shopping accounts for 40 percent of sales. 网购占销售额的百分之四十。\n变化幅度与平稳\n结构：rise / fall sharply（大幅升/降），rise / fall slightly（小幅升/降）\n结构：remain stable / stay almost the same（保持平稳）\n例：The number fell sharply in 2020. 这一数字在 2020 年大幅下降。\n百分点别和百分比混\n结构：from 20% to 30% = rose by 10 percentage points（上升了 10 个百分点）\n注意：20% 涨到 30% 是多了 10 个百分点，不是「涨了 10%」，图表里最容易写错。\n注意：图表作文第一段描述数据就套这几组，数字照抄图里，不要自己算错。",
       "category": "公式",
       "conditions": "大作文图表描述和翻译数字句高频。先分清是倍数、增减量还是占比，再套对应公式，by 与 to 只差一个词意思完全不同。",
       "group": "特殊句式",
       "id": "g35",
-      "note": "易错：increase by 10% 是增加了百分之十，increase to 10% 是增加到百分之十；twice as…as 中间用形容词原级不用比较级。",
+      "note": "易错：increase by 10% 是增加了百分之十，increase to 10% 是增加到百分之十；twice as…as 中间用形容词原级不用比较级；占比从 20% 到 30% 要写 by 10 percentage points。",
       "sortOrder": 31,
       "title": "倍数与增减表达（图表作文）"
     },
@@ -568,14 +568,18 @@
         {
           "body": "段落：Mrs Lee is 70 years old. She learned to use a smartphone last year and now chats with her grandchildren online every day. Her story shows that age is no barrier to learning new technology.\n中文大意：李奶奶 70 岁，去年学会用智能手机，现在每天和孙辈网上聊天。她的故事表明年龄不是学习新技术的障碍。\n题目：Why does the author mention Mrs Lee?\nA. To introduce her family\nB. To sell smartphones to old people\nC. To show old people can learn new technology\nD. To explain how to use a smartphone\n第一步：例子后 shows that 引出观点。\n第二步：观点是年龄不妨碍学新技术。\n第三步：C 与观点一致。\n答案：C\n注意：shows、proves、therefore 后面藏观点。\n自检：观点句能一句话说清吗？能，就选它。",
           "title": "例题二 · 观点在例子后"
+        },
+        {
+          "body": "段落：Many cities are trying to save water. In City A, families get a discount if they use less water. In City B, schools teach children to turn off taps. These efforts show that saving water needs both money rewards and education.\n中文大意：许多城市都在努力节水。A 市家庭少用水可享优惠，B 市学校教孩子关水龙头。这些努力表明，节水既需要金钱奖励，也需要教育。\n题目：Why does the author mention City B?\nA. To show education can help save water\nB. To prove discounts are useless\nC. To introduce a famous school\nD. To explain how to fix taps\n第一步：题干只问 City B，先定位学校教孩子关水龙头这一处。\n第二步：它对应段尾观点里的 education 这一半。\n第三步：A 说的正是这一半；B 与原文相反，C、D 只扯细节。\n答案：A\n注意：几个例子并排时，先分清题干问的是哪一个，别把整段观点全塞给它。\n自检：我答的是问的那个例子吗？是 City B。",
+          "title": "例题三 · 多个例子只答问的那个"
         }
       ],
-      "features": "题干常见问法：The example of ... is used to show that ___ / Why does the author mention ...? 识别信号：example、mention、case、story。",
+      "features": "题干常见问法：The example of ... is used to show that ___ / Why does the author mention ...? 识别信号：example、mention、case、story、such as、for instance、take ... as an example。",
       "group": "阅读理解",
       "id": "m6",
-      "methods": "1. 定位例子在原文的位置（首选）\n2. 往前看一句、往后看一句，找观点句（常有 so、therefore、in fact）\n3. 选项只讲例子细节本身的，先排除\n4. 选能概括观点句的选项",
+      "methods": "1. 先圈题干问的是哪个例子，只定位那一个（首选）\n2. 往前看一句、往后看一句，找观点句（常有 so、therefore、in fact、this shows/suggests）\n3. 先把观点句用中文说成一句话，再去看选项\n4. 选项只讲例子细节本身的，先排除\n5. 选能概括观点句的选项",
       "mnemonic": "例子不重要，它证明的那句话才重要。",
-      "pitfalls": "1. 就事论事，选只复述例子细节的选项（最常见陷阱）。2. 把例子里的数字、人名当答案核心。3. 观点句在例子后却只往前找。",
+      "pitfalls": "1. 就事论事，选只复述例子细节的选项（最常见陷阱）。2. 把例子里的数字、人名当答案核心。3. 观点句在例子后却只往前找。4. 段里有几个例子时，拿另一个例子的观点来答这一个。",
       "preconditions": "例子在段首时观点多在段尾；例子在段中时观点多在例子前一句。",
       "sortOrder": 6,
       "template": "问作者举某个例子是为了说明什么。例子本身不是答案，它证明的观点才是。",
@@ -1647,12 +1651,12 @@
       "title": "申请信与推荐信"
     },
     {
-      "body": "模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nEveryone agreed with the plan.（大家都同意这个计划）",
+      "body": "审题先行\n任务点：先圈题目给的时间、地点、对象、要做的事，逐个打勾写进正文，漏一个就扣分。\n格式：通知和纪要都不写 Dear 和 Yours，格式对了先拿稳格式分。\n模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nAll students are expected to attend.（请全体学生务必参加）\nThe meeting was chaired by ___.（会议由……主持）\nIt was agreed that ___.（会议决定……）\nEveryone agreed with the plan.（大家都同意这个计划）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；活动通知、会议纪要，格式分占大头。",
       "group": "小作文",
       "id": "w7",
-      "note": "通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided。",
+      "note": "易错：通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided；通知里的时间地点写全，别只写活动名。",
       "sortOrder": 7,
       "title": "通知与会议纪要"
     },
