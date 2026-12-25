@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:47:16",
+  "generatedAt": "2026-12-25T10:47:16",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -132,12 +132,12 @@
       "title": "虚拟语气 · should 型与 wish"
     },
     {
-      "body": "举例与相同\n结构：such + 名词 + as …（像……这样的）\n结构：the same … as …（和……一样的）\n例：I like such sports as running and swimming. 我喜欢跑步、游泳这类运动。\n定语从句中的 as\n结构：as 在从句中作主语或宾语，常和 such / same / so 连用\n例：This is the same book as I read yesterday. 这和我昨天读的是同一本书。\n状语从句中的 as\n结构：as + 句子 = 当……时 / 因为 / 正如\n例：As time goes by, he grows older. 随着时间推移，他渐渐变老。\n例：As we all know, practice makes perfect. 众所周知，熟能生巧。\n表好像的 as if\n结构：as if + 句子 = 好像……（多用虚拟语气）\n例：He talks as if he knew everything. 他说话好像什么都知道。\n注意：as 后面接句子，like 后面接名词或代词，这是完形常考的分界。",
+      "body": "举例与相同\n结构：such + 名词 + as …（像……这样的）\n结构：the same … as …（和……一样的）\n例：I like such sports as running and swimming. 我喜欢跑步、游泳这类运动。\n定语从句中的 as\n结构：as 在从句中作主语或宾语，常和 such / same / so 连用\n例：This is the same book as I read yesterday. 这和我昨天读的是同一本书。\n状语从句中的 as\n结构：as + 句子 = 当……时 / 因为 / 正如\n例：As time goes by, he grows older. 随着时间推移，他渐渐变老。\n例：As we all know, practice makes perfect. 众所周知，熟能生巧。\n表好像的 as if\n结构：as if + 句子 = 好像……（多用虚拟语气）\n例：He talks as if he knew everything. 他说话好像什么都知道。\n同级比较与固定短语\n结构：as + 形容词/副词 + as …（和……一样……）\n例：This book is as useful as that one. 这本书和那本一样有用。\n结构：as soon as + 句子（一……就……）；as long as + 句子（只要……）\n例：As long as you keep practicing, you will improve. 只要坚持练习，你就会进步。\n结构：A as well as B（A 和 B 都……，谓语看 A）\n例：He as well as his friends is coming. 他和他的朋友们都要来。（谓语 is 跟 he）\n注意：as 后面接句子，like 后面接名词或代词，这是完形常考的分界。",
       "category": "辨析",
       "conditions": "阅读长句里 as 出现率极高：先看它前面有没有 such/same，有就是定语从句；没有再看意思表时间、原因还是正如。",
       "group": "从句",
       "id": "g36",
-      "note": "易错：such…as 是举例，such…that 是如此……以至于；as if 从句常用过去式表虚拟，不要按真实时间理解。",
+      "note": "易错：such…as 是举例，such…that 是如此……以至于；as if 从句常用过去式表虚拟，不要按真实时间理解。 as well as 连接主语时谓语跟前面的 A，不跟 B。",
       "sortOrder": 14,
       "title": "as 的多重用法"
     },
@@ -595,6 +595,10 @@
         {
           "body": "段落：The city plans to plant more trees along main roads. Trees can clean the air and give shade in summer.\n中文大意：该市计划在主干道旁种更多树。树能净化空气，夏天还能遮阴。\n题目：Which of the following is true according to the text?\nA. The city will cut down old trees.\nB. Trees can help clean the air.\nC. The plan will cost a lot of money.\nD. People dislike shade in summer.\n第一步：A 与原文相反，D 原文没说且不合常理。\n第二步：C 谈费用，原文从未提及，无中生有。\n第三步：B 是原文原意。\n答案：B\n记住：原文没提的信息，再合理也不能选。\n自检：每个选项原文有依据吗？只有 B 有。",
           "title": "例题二 · 无中生有排除"
+        },
+        {
+          "body": "段落：The library opens longer during exam weeks, so students can study late. However, the reading room closes at ten as usual.\n中文大意：考试周图书馆开放更久，学生可以学到很晚。然而，阅览室仍照常十点关门。\n题目：During exam weeks, ___.\\nA. the reading room stays open all night\\nB. students can study later in the library\\nC. the library closes at ten as usual\\nD. exams are held in the library\\n第一步：A 把「开放更久」和「阅览室」拼一起，原文没说通宵，拼凑嫁接。\n第二步：C 把阅览室十点关偷换成图书馆十点关，对象偷换。\n第三步：B 是首句原意改写。\n答案：B\n套路：选项里的词都眼熟，不等于整句对——要核对谁和谁搭配。\n自检：每个选项的主语和原文一致吗？只有 B 一致。",
+          "title": "例题三 · 拼凑嫁接排除"
         }
       ],
       "features": "适用于所有阅读题，尤其推断题和主旨题；选项里出现 always、never、all、only、must 时要警惕。",
@@ -602,7 +606,7 @@
       "id": "m7",
       "methods": "1. 先划掉与原文正好相反、含绝对词（only/must/never/all）且原文无依据的（首选）\n2. 划掉答非所问的：话没错，但没回答题干问的\n3. 划掉拼凑嫁接的：把两处原文拼一起、偷换了逻辑关系\n4. 剩下两个互为相反时，答案多半就在这两个里，回定位句定夺\n5. 还分不出，选语气更缓和、与主旨更贴的那个",
       "mnemonic": "相反、绝对、答非所问、拼凑先排除；缓和贴主旨的留。",
-      "pitfalls": "1. 一看到绝对词就划掉，不看原文是否真说了。2. 排除到剩两个就乱猜，不回原文。3. 被选项里的原文原词迷惑（原词拼凑常是陷阱）。",
+      "pitfalls": "1. 一看到绝对词就划掉，不看原文是否真说了。2. 排除到剩两个就乱猜，不回原文。3. 被选项里的原文原词迷惑（原词拼凑常是陷阱）。 4. 两个选项互为相反就直接二选一，不回定位句——也可能两个都错。",
       "preconditions": "排除法是保底手段，不能代替定位；原文明确说了绝对情况时，绝对选项也可能对。",
       "sortOrder": 7,
       "template": "看不懂全文时，用选项本身的毛病逐个排除，剩下最不坏的一个。",
@@ -1701,12 +1705,12 @@
       "title": "结尾预测与建议（第三段）"
     },
     {
-      "body": "衔接词（放句首，后加逗号）：\nFirst / Second / Finally（第一/第二/最后，列点用）\nBesides / In addition（此外，加一条时用）\nHowever（然而，转折用）\nIn contrast（相比之下，对比数据用）\nAs a result（结果，因果用）\nIn my opinion（在我看来，表观点用）\nIn a word（总之，结尾用）\n万能句（大小作文都能套）：\nWith the development of society, ___ .（随着社会发展……）\nMore and more people begin to ___ .（越来越多的人开始……）\nIt is clear that ___ .（很明显……）\nThere is no doubt that ___ .（毫无疑问……）\nWe can learn from the chart that ___ .（从图表我们能得知……）\n替换说明：\n每段开头放一个衔接词，文章立刻显得有条理。\n万能句只填主题词，套在任何图表题都不跑题。\n注意：\n衔接词不要每句都加，一段用 2—3 个就够。\n句型组装（简单句拉长一句）：\n简单句 + which 引导的非限制性定语从句（补充说明）\n例：More people use mobile phones, which makes life more convenient.（越来越多的人用手机，这让生活更方便）\n简单句 + when/while 引导的时间状语从句\n例：Students learn faster when they sleep well.（睡得好时学生学得更快）",
+      "body": "衔接词（放句首，后加逗号）：\nFirst / Second / Finally（第一/第二/最后，列点用）\nBesides / In addition（此外，加一条时用）\nHowever（然而，转折用）\nIn contrast（相比之下，对比数据用）\nAs a result（结果，因果用）\nIn my opinion（在我看来，表观点用）\nIn a word（总之，结尾用）\nFor example（例如，举例支撑观点用）\nOn the one hand … On the other hand …（一方面……另一方面……，对比两面用）\n万能句（大小作文都能套）：\nWith the development of society, ___ .（随着社会发展……）\nMore and more people begin to ___ .（越来越多的人开始……）\nIt is clear that ___ .（很明显……）\nThere is no doubt that ___ .（毫无疑问……）\nWe can learn from the chart that ___ .（从图表我们能得知……）\n替换说明：\n每段开头放一个衔接词，文章立刻显得有条理。\n万能句只填主题词，套在任何图表题都不跑题。\n注意：\n衔接词不要每句都加，一段用 2—3 个就够。\n句型组装（简单句拉长一句）：\n简单句 + which 引导的非限制性定语从句（补充说明）\n例：More people use mobile phones, which makes life more convenient.（越来越多的人用手机，这让生活更方便）\n简单句 + when/while 引导的时间状语从句\n例：Students learn faster when they sleep well.（睡得好时学生学得更快）\n注意：万能句一段最多套一句，且必须填进本题主题词；整段套话不贴题，阅卷最忌。",
       "category": "功能句",
       "conditions": "英语二大作文约 150 词、小作文约 100 词通用；凑条理、凑字数。",
       "group": "大作文",
       "id": "w12",
-      "note": "However / Besides 等放句首时后面要加逗号，如 However, ...。",
+      "note": "However / Besides 等放句首时后面要加逗号，如 However, ...。 On the one hand 与 On the other hand 要成对出现，只写一半不完整。",
       "sortOrder": 12,
       "title": "功能句库（衔接词与万能句）"
     }
