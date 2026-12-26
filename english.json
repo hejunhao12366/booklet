@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:47:16",
+  "generatedAt": "2026-12-26T10:47:16",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -142,12 +142,12 @@
       "title": "as 的多重用法"
     },
     {
-      "body": "先找谓语动词\n第一步：圈出句中带时态的动词，它就是谓语\n第二步：谓语前面找主语，后面找宾语\n结构：主语 + 谓语 + 宾语 = 句子主干\n例：The book on the desk belongs to me. 桌上的书是我的。（主干是 book belongs to me）\n括掉修饰成分\n修饰一：介词短语（in / on / with / of …）先括掉\n修饰二：定语从句（who / which / that …）先括掉\n修饰三：分词短语（doing / done …）先括掉\n例：The man standing by the door is my teacher. 站在门口的人是我的老师。（主干是 man is teacher）\n剩下的就是意思\n注意：括掉修饰后剩下的主干，就是这句话的核心意思，翻译先译主干再补修饰。\n标志词：看到逗号、介词、关系词，先想它们后面多半是修饰。",
+      "body": "先找谓语动词\n第一步：圈出句中带时态的动词，它就是谓语\n第二步：谓语前面找主语，后面找宾语\n结构：主语 + 谓语 + 宾语 = 句子主干\n例：The book on the desk belongs to me. 桌上的书是我的。（主干是 book belongs to me）\n括掉修饰成分\n修饰一：介词短语（in / on / with / of …）先括掉\n修饰二：定语从句（who / which / that …）先括掉\n修饰三：分词短语（doing / done …）先括掉\n例：The man standing by the door is my teacher. 站在门口的人是我的老师。（主干是 man is teacher）\n剩下的就是意思\n注意：括掉修饰后剩下的主干，就是这句话的核心意思，翻译先译主干再补修饰。\n标志词：看到逗号、介词、关系词，先想它们后面多半是修饰。\n主干的三种长相\n结构：主语 + 谓语 + 宾语（最常见）\n结构：主语 + 系动词 + 表语（is / are / become / seem 后面接名词或形容词，没有宾语）\n结构：There be + 主语（there 是引子，真正主语在 be 后面）\n例：There are many problems with this plan. 这个计划有许多问题。（主干是 problems are，译成「有许多问题」）\n谓语可以是几个词\n注意：be + done（被动）、have / has + done（完成）、will + do（将来）整组算一个谓语，圈的时候整组一起圈。\n例：The bridge was built in 1990. 这座桥建于 1990 年。（谓语是 was built，主干是 bridge was built）\n标志词：看到 and / but 先分段，两边可能各有一套主干。",
       "category": "结构",
       "conditions": "阅读和翻译长难句的地基动作：先抓主谓宾主干，再逐层补修饰。句子再长，主干通常只有几个词。",
       "group": "从句",
       "id": "g37",
-      "note": "易错：句中第一个动词不一定是谓语，doing/done/to do 是非谓语；一个简单句只能有一个谓语，多出的动词必是修饰或从句。",
+      "note": "易错：句中第一个动词不一定是谓语，doing/done/to do 是非谓语；一个简单句只能有一个谓语，多出的动词必是修饰或从句。 并列句（and / but 连接）有两套主干，要分开找；从句里也有自己的主谓，别和主句主干混在一起。",
       "sortOrder": 15,
       "title": "句子主干识别（长难句地基）"
     },
@@ -622,14 +622,18 @@
         {
           "body": "段落：The price of vegetables rose last month because of heavy rain. Farmers could not pick crops on time, so shops had less to sell.\n中文大意：上个月蔬菜价格上涨，因为大雨。农民无法及时采摘，商店可卖的就少了。\n题目：Vegetables became more expensive mainly because ___.\nA. farmers wanted more money\nB. heavy rain affected the harvest\nC. shops closed early\nD. people bought too many vegetables\n第一步：题干 expensive 对应原文 rose（价格上涨），同义定位到首句。\n第二步：because of heavy rain 是原因。\n第三步：B 是该原因的改写。\n答案：B\n注意：题干常换同义词，定位时脑子里备一个近义词。\n自检：expensive 和 rose 说的是同一件事吗？是。",
           "title": "例题二 · 同义词定位"
+        },
+        {
+          "body": "段落：① Online courses are cheap and flexible. Many students learn English online at home. ② But online courses also have problems. Without a teacher nearby, students may give up easily.\n中文大意：① 网课便宜又灵活，许多学生在家学英语。② 但网课也有问题，没有老师在身边，学生容易放弃。\n题目：（这是本篇第 4 题，前 3 题都定位在第①段）The problem with online courses is that students may ___.\\nA. pay too much money\\nB. give up easily\\nC. learn at home\\nD. save time\n第一步：关键词 online courses 两段都有，不能只看第一次出现。\n第二步：题号靠后、又问 problem，定位到第②段 But 之后。\n第三步：定位句 students may give up easily，与 B 一致。\n答案：B\n套路：关键词多处出现时，题号顺序 + 题干问法（问 problem 就找转折后）一起夹。\n自检：定位段在上一题定位之后吗？在。",
+          "title": "例题三 · 关键词出现多次靠题号夹"
         }
       ],
       "features": "适用于细节、推断、例证、词义题；题干里的人名、地名、数字、大写词是最好的定位词。",
       "group": "阅读理解",
       "id": "m8",
-      "methods": "1. 先题后文：只读题干不读选项，圈关键词（选项干扰多，先看反而乱）（首选）\n2. 串联 5 道题干，重复出现的词先记下，那多半是主题\n3. 定位词顺序：大写词/人名/数字 > 引号词 > 普通名词、形容词\n4. 题文同序：看一段做一题，定位句在上一题答案之后找\n5. 精读定位句及前后句，再看选项比对",
+      "methods": "1. 先题后文：只读题干不读选项，圈关键词（选项干扰多，先看反而乱）（首选）\n2. 串联 5 道题干，重复出现的词先记下，那多半是主题\n3. 定位词顺序：大写词/人名/数字 > 引号词 > 普通名词、形容词\n4. 题文同序：看一段做一题，定位句在上一题答案之后找\n5. 精读定位句及前后句，再看选项比对\n6. 关键词在原文出现多次：用题号顺序夹——定位句在上一题定位之后、下一题定位之前；还分不清就换题干里第二个关键词（人名+动作一起找）\n7. 定位不到原词：多半被同义改写了，换近义词再扫（expensive→rose、buy→purchase、help→support）",
       "mnemonic": "只看题干圈关键词，题文同序，一段一题。",
-      "pitfalls": "1. 先通读全文再做题，时间不够。2. 定位到句却不看前后句，漏掉转折。3. 关键词出现多次时选错段落。",
+      "pitfalls": "1. 先通读全文再做题，时间不够。2. 定位到句却不看前后句，漏掉转折。3. 关键词出现多次时选错段落。 4. 圈 author / text / passage 这种每段都有的泛词，等于没圈。5. 只定位到含关键词的半句就选，没读完定位句的后半句和下一句。",
       "preconditions": "主旨题、态度题不能只靠一句定位，要看首尾段；关键词在原文多处出现时，结合题号顺序判断段落。",
       "sortOrder": 8,
       "template": "先看题干、圈关键词，再回原文找对应句，只精读那几句，不必通读全文。",
@@ -1605,12 +1609,12 @@
       "title": "书信通用框架（称呼—落款）"
     },
     {
-      "body": "审题先分清：邀请谁（老师/长辈用 honor 句，朋友同学用普通句）+ 邀请做什么\n模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nLooking forward to seeing you then.\nYours sincerely,\nLi Ming\n任务三点逐点打勾：① 什么活动 ② 什么时间地点 ③ 做什么、有什么好处——漏一点扣一点分。\n时间地点一句写完，不要漏；活动内容至少写两件小事，凑字数又具体。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师/长辈时用）\nPlease reply before ___ .（请在……前回复，填日期；题目给了回复要求时必写）\nIf you have any questions, please call me at ___ .（有问题打我电话，填号码）",
+      "body": "审题先分清：邀请谁（老师/长辈用 honor 句，朋友同学用普通句）+ 邀请做什么\n模板：\nDear ___ ,（称呼：填被邀请人）\nI am writing to invite you to ___ .（填活动，如 a dinner party / our school sports meeting）\nThe activity will be held at ___ on ___ .（填地点 + 时间，如 in our classroom on Friday evening）\nDuring the activity, we will ___ .（填活动内容，如 sing songs and play games）\nI think it will be a good chance for us to ___ .（填好处，如 relax and make new friends）\nI really hope you can come. Please let me know if you can make it.\nI am looking forward to seeing you then.（期待到时见到你）\nYours sincerely,\nLi Ming\n任务三点逐点打勾：① 什么活动 ② 什么时间地点 ③ 做什么、有什么好处——漏一点扣一点分。\n时间地点一句写完，不要漏；活动内容至少写两件小事，凑字数又具体。\n功能句：\nIt would be a great honor if you could come.（你能来我很荣幸，邀请老师/长辈时用）\nPlease reply before ___ .（请在……前回复，填日期；题目给了回复要求时必写）\nIf you have any questions, please call me at ___ .（有问题打我电话，填号码）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；邀请参加活动、聚会、讲座、比赛等。",
       "group": "小作文",
       "id": "w2",
-      "note": "活动时间用将来时 will be held；不要忘记写地点。题目若要求「请对方确认能否参加」，结尾的 reply 句必须写，这是任务点不是客套。",
+      "note": "活动时间用将来时 will be held；不要忘记写地点。题目若要求「请对方确认能否参加」，结尾的 reply 句必须写，这是任务点不是客套。 结尾句写完整 I am looking forward to...，不要只写 Looking forward... 的残句。",
       "sortOrder": 2,
       "title": "邀请信"
     },
