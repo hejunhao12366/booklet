@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T10:47:16",
+  "generatedAt": "2026-12-27T10:49:12",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -152,12 +152,12 @@
       "title": "句子主干识别（长难句地基）"
     },
     {
-      "body": "插入语先摘掉\n结构：主句，插入语，主句后半（两逗号之间先跳过）\n常见插入语：however / in fact / of course / to be honest\n例：The plan, however, was never carried out. 然而，这个计划从未实施。\n同位语是补充说明\n结构：名词 + 同位语（另一个名词解释它是谁）\n标志词：同位语常被逗号隔开，或用 that 引导同位语从句\n例：Mr. Smith, our English teacher, is very kind. 史密斯先生，我们的英语老师，非常和蔼。\n例：The fact that he failed surprised us. 他失败这一事实让我们吃惊。\n摘除法三步\n第一步：找成对逗号，中间部分先括起来\n第二步：读剩下的主干，确认意思完整\n第三步：翻译时把括掉部分补回去\n注意：同位语从句的 that 只起连接作用不作成分，和定语从句的 that 不同。",
+      "body": "插入语先摘掉\n结构：主句，插入语，主句后半（两逗号之间先跳过）\n常见插入语：however / in fact / of course / to be honest\n标志词：破折号成对出现（— … —）或括号中间，也多是插入补充，先跳过\n例：The plan, however, was never carried out. 然而，这个计划从未实施。\n同位语是补充说明\n结构：名词 + 同位语（另一个名词解释它是谁）\n标志词：同位语常被逗号隔开，或用 that 引导同位语从句\n例：Mr. Smith, our English teacher, is very kind. 史密斯先生，我们的英语老师，非常和蔼。\n例：The fact that he failed surprised us. 他失败这一事实让我们吃惊。\n摘除法三步\n第一步：找成对逗号，中间部分先括起来\n第二步：读剩下的主干，确认意思完整\n第三步：翻译时把括掉部分补回去\n注意：同位语从句的 that 只起连接作用不作成分，和定语从句的 that 不同。\n例：The result — to our surprise — was better than expected. 结果出乎我们意料，比预想的还好。",
       "category": "结构",
       "conditions": "阅读长句先摘插入语和同位语，句子立刻变短；翻译时再把摘掉的部分按中文习惯补回。",
       "group": "从句",
       "id": "g38",
-      "note": "易错：fact / news / idea 后面的 that 从句多是同位语从句（解释内容），不是定语从句；判断法是看从句成分是否完整，完整就是同位语。",
+      "note": "易错：fact / news / idea 后面的 that 从句多是同位语从句（解释内容），不是定语从句；判断法是看从句成分是否完整，完整就是同位语；同位语紧跟名词解释「是谁/是什么」，去掉它句子照样完整，这是和主干成分的区别。",
       "sortOrder": 16,
       "title": "插入语与同位语识别"
     },
@@ -730,12 +730,16 @@
         {
           "body": "段落：Online shopping is convenient. You can buy things at home at any time. ___, you cannot try clothes on before you buy them.\n中文大意：网购很方便，你可以随时在家买东西。然而，你买衣服前不能试穿。\n题目：空格最适合填 ___。\nA. Therefore\nB. However\nC. For example\nD. In addition\n第一步：空前说方便，空后说不能试穿，是缺点。\n第二步：优点转缺点是转折关系。\n第三步：选 However。\n答案：B\n注意：空后句子的褒贬决定逻辑词方向。\n自检：前后是顺是反？反，选转折。",
           "title": "例题二 · 逻辑词定位置"
+        },
+        {
+          "title": "例题三 · 段尾总结句",
+          "body": "段落：Reading aloud helps pronunciation. It also makes new words easier to remember. ___\n中文大意：朗读有助于发音，也让生词更容易记住。___\n题目：空格在段尾，最适合填 ___。\nA. In short, reading aloud is a simple way to learn better.\nB. However, reading aloud is bad for health.\nC. For example, he bought a new phone.\nD. Many students live in dormitories.\n第一步：空在段尾，前文列了两个好处，段尾多是总结。\n第二步：In short 是总结信号，内容又把好处收成一句。\n第三步：B 方向反了，C、D 与主题无关。\n答案：A\n套路：段尾空先找 In short / In a word / Therefore 这类收束词。\n自检：总结句概括的是前文吗？是两个好处，成立。"
         }
       ],
       "features": "英语二新题型常见形式：5 个空、7 个选项（多 2 个干扰项）。空位可在段首、段中、段尾。",
       "group": "新题型",
       "id": "m12",
-      "methods": "1. 先读全文框架，标每段大意（首选）\n2. 先做线索最明显的空：选项开头有代词 it/they、逻辑词 however/also，或与空前空后有复现词\n3. 空在段首找总起句，空在段尾找总结句，空在段中找承上启下句\n4. 最后剩下选项代入通读，检查指代是否有着落",
+      "methods": "1. 先读全文框架，标每段大意（首选）\n2. 先做线索最明显的空：选项开头有代词 it/they、逻辑词 however/also，或与空前空后有复现词\n3. 空在段首找总起句，空在段尾找总结句，空在段中找承上启下句\n4. 每个选项看两头：首句要接得住空前，末句要接得住空后，只对一头不算对\n5. 最后剩下选项代入通读，检查指代是否有着落",
       "mnemonic": "代词找指代，逻辑看褒贬，先易后难再通读。",
       "pitfalls": "1. 选项代词无指代就放段首。2. 只看空前不看空后。3. 两个干扰项没排除干净就交卷，不通读验证。4. 只对空前不对空后——选项最后一句要能接住空后第一句。",
       "preconditions": "不要逐空硬猜；先易后难，用排除法缩小范围。代词没有指代对象的选项不能放段首。",
@@ -1619,12 +1623,12 @@
       "title": "邀请信"
     },
     {
-      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n审题先行：\n题目没说收到对方来信，就是主动写信，不要套「感谢您的来信」开头。\n任务三点缺一不可：道歉 → 原因 → 补救，写完逐点打勾。\n替换说明：\n原因只写一句，简单可信即可，不要编太长。\n结尾选一句收尾就够，不要把道歉句堆三遍。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）\nI am sorry for any inconvenience caused.（给您添麻烦了，很抱歉）\nIf that time does not suit you, please let me know.（改约时用：时间不合适请告诉我）",
+      "body": "模板：\nDear ___ ,（称呼：填对方）\nI am writing to apologize for ___ .（填做错的事，如 missing our meeting yesterday）\nI am very sorry about this.（先道歉，可直接套）\nThe reason is that ___ .（填原因，如 I was ill and went to hospital）\nTo make up for it, I would like to ___ .（填补救办法，如 meet you this Friday instead）\nI hope you can forgive me. I will be more careful next time.\nSorry again for the trouble.\nYours sincerely,\nLi Ming\n审题先行：\n题目没说收到对方来信，就是主动写信，不要套「感谢您的来信」开头。\n任务三点缺一不可：道歉 → 原因 → 补救，写完逐点打勾。\n替换说明：\n原因只写一句，简单可信即可，不要编太长。\n结尾选一句收尾就够，不要把道歉句堆三遍。\n功能句：\nI feel really sorry for ___ .（我对……感到很抱歉）\nPlease accept my sincere apology.（请接受我真诚的道歉）\nI am sorry for any inconvenience caused.（给您添麻烦了，很抱歉）\nIf that time does not suit you, please let me know.（改约时用：时间不合适请告诉我）\nI would like to pay for the damage.（弄坏东西时用：我愿意赔偿损失）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；迟到、爽约、弄坏东西、无法赴约等。先审题：是回信还是主动写信，开头句别套错。",
       "group": "小作文",
       "id": "w3",
-      "note": "apologize for 后面接名词或动词 -ing，如 apologize for being late。",
+      "note": "apologize to 人 for 事：向某人道歉用 to，道歉的事用 for，如 apologize to him for being late；for 后面接名词或动词 -ing。",
       "sortOrder": 3,
       "title": "道歉信"
     },
