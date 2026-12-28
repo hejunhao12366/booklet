@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:49:12",
+  "generatedAt": "2026-12-28T10:47:59",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -212,12 +212,12 @@
       "title": "独立主格结构"
     },
     {
-      "body": "使役动词三兄弟\n结构：make / let / have + 宾语 + 动词原形（让某人做某事）\n例：The teacher made us read aloud. 老师让我们大声朗读。\n例：Let me help you. 让我来帮你。\n感官动词接补语\n结构：see / hear / watch + 宾语 + 动词原形（全过程）或 doing（正在做）\n例：I saw him cross the street. 我看见他穿过了马路。\n例：I saw him crossing the street. 我看见他正在穿马路。\n发现类 find it 结构\n结构：find / think / make + it + 形容词 + to do（发现做某事是……的）\n例：I find it easy to learn English. 我发现学英语很容易。\n注意：make 的被动语态要把 to 加回来，was made to do。",
+      "body": "使役动词三兄弟\n结构：make / let / have + 宾语 + 动词原形（让某人做某事）\n例：The teacher made us read aloud. 老师让我们大声朗读。\n例：Let me help you. 让我来帮你。\n感官动词接补语\n结构：see / hear / watch + 宾语 + 动词原形（全过程）或 doing（正在做）\n例：I saw him cross the street. 我看见他穿过了马路。\n例：I saw him crossing the street. 我看见他正在穿马路。\n发现类 find it 结构\n结构：find / think / make + it + 形容词 + to do（发现做某事是……的）\n例：I find it easy to learn English. 我发现学英语很容易。\nwant 类必须带 to（与 make 对比记）\n结构：want / expect / ask + 宾语 + to do（想让某人做某事）\n例：I want you to help me. 我想让你帮我。\n例：The teacher asked us to finish it today. 老师让我们今天完成。\nkeep / leave 接状态\n结构：keep / leave + 宾语 + 形容词或 doing（使……保持某种状态）\n例：Keep the window open. 让窗户开着。\n例：Don't leave him waiting outside. 别让他在外面等着。\n注意：make 的被动语态要把 to 加回来，was made to do。",
       "category": "公式",
       "conditions": "完形和翻译里 make/let/have 后面接什么形式是固定考点；find it + 形容词 + to do 是写作可直接套用的句型。",
       "group": "非谓语动词",
       "id": "g39",
-      "note": "易错：make sb do 主动不带 to，被动 was made to do 必须带 to；help 后面带不带 to 都可以。",
+      "note": "易错：make sb do 主动不带 to，被动 was made to do 必须带 to；want sb to do 必须带 to（别写 want sb do）；help 后面带不带 to 都可以。",
       "sortOrder": 22,
       "title": "宾语补足语"
     },
@@ -807,14 +807,18 @@
         {
           "body": "原句：The book, which was written by a young teacher in a small town, became popular among students across the country.\n中文大意：这本由小镇一位年轻教师写的书，在全国学生中流行起来。\n题目：拆分原句并说出大意。\n第一步：which 从句夹在逗号之间，先括起来不看。\n第二步：剩下主干 The book became popular among students。\n第三步：再补修饰：书是小镇年轻教师写的，流行范围是全国。\n答案大意：一本小镇教师写的书在全国学生中火了。\n记住：双逗号中间多是插入修饰，先跳过看主干。\n自检：去掉修饰句子还完整吗？完整。",
           "title": "例题二 · 括修饰抓主干"
+        },
+        {
+          "body": "原句：Regular exercise improves sleep, and it also reduces stress in daily life.\n中文大意：经常锻炼能改善睡眠，也能减轻日常生活中的压力。\n题目：拆分原句并说出大意，it 指什么？\n第一步：动词有 improves、reduces，and 前后是两个并列小句。\n第二步：it 往前找，指 regular exercise（经常锻炼），不是 sleep。\n第三步：两句合起来：锻炼既助眠，又减压。\n答案大意：经常锻炼能改善睡眠，也能减轻日常压力。\n套路：代词先往前找最近的、意思对得上的名词，再翻译。\n自检：把 it 换成 regular exercise 读一遍，通顺吗？通顺。",
+          "title": "例题三 · 代词找指代"
         }
       ],
       "features": "句子超过两行、含多个逗号和 which/that/because/although 时使用；阅读定位句看不懂时也用它。",
       "group": "翻译",
       "id": "m15",
-      "methods": "1. 先去插入语：双逗号、双破折号、括号中间多是补充，先括起来不看（首选）\n2. 数谓语动词：非谓语（to do/doing/done）不算，几个谓语大概几个小句\n3. 在连词和关系词前划斜线断句：and、but、because、which、that\n4. 找从句先、看主句先：从句先放一边，主句主谓宾先读懂\n5. 并列省略找相同：and 前后形式对齐，缺的部分往前借\n6. 小句意思连起来，再把修饰补回去",
+      "methods": "1. 先去插入语：双逗号、双破折号、括号中间多是补充，先括起来不看（首选）\n2. 数谓语动词：非谓语（to do/doing/done）不算，几个谓语大概几个小句\n3. 在连词和关系词前划斜线断句：and、but、because、which、that\n4. 找从句先、看主句先：从句先放一边，主句主谓宾先读懂\n5. 并列省略找相同：and 前后形式对齐，缺的部分往前借\n6. 代词往前找指代：it / this / they 指前面哪个名词，先对上再译，别译成空泛的「它」\n7. 小句意思连起来，再把修饰补回去",
       "mnemonic": "去插入、数谓语、断连词，先主句后从句。",
-      "pitfalls": "1. 从第一个词逐词翻译，越译越乱。2. 把从句动词当主句谓语。3. 忽略 although、but 的转折方向。",
+      "pitfalls": "1. 从第一个词逐词翻译，越译越乱。2. 把从句动词当主句谓语。3. 忽略 although、but 的转折方向。4. it / this 没找指代就硬译，译出来没头没尾。5. that 引导宾语从句常被省略，动词后直接跟主语别慌（如 I think he is right）。",
       "preconditions": "先求懂大意再求细节；考试时间紧时，抓主干大意就能做对多数阅读题。",
       "sortOrder": 15,
       "template": "阅读和翻译通用的长句破解法：找谓语、断从句、认指代，一句变三句。",
@@ -1633,12 +1637,12 @@
       "title": "道歉信"
     },
     {
-      "body": "审题先行：先看给谁提建议、提哪方面的建议\n对象：给朋友/同学用普通句；给老师/机构用 I would like to suggest that...，更礼貌\n任务三点打勾：①回应对方的问题或来信 ②给出具体建议（两到三条）③结尾祝愿或表示愿意再帮忙\n模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议要具体可执行（几点做、做多久），空话不给分。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nI suggest that you (should) ___ .（我建议你……，should 可省略）\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）",
+      "body": "审题先行：先看给谁提建议、提哪方面的建议\n对象：给朋友/同学用普通句；给老师/机构用 I would like to suggest that...，更礼貌\n任务三点打勾：①回应对方的问题或来信 ②给出具体建议（两到三条）③结尾祝愿或表示愿意再帮忙\n模板：\nDear ___ ,（称呼：填对方）\nI am writing to give you some suggestions on ___ .（填主题，如 learning English / keeping healthy）\nFirst, you had better ___ .（建议1：填做法，如 read English every morning）\nSecond, it is a good idea to ___ .（建议2：填做法，如 join an English club）\nFinally, remember to ___ .（建议3：填提醒，如 keep practicing every day）\nI hope these suggestions will be helpful to you.\nPlease let me know if you need more help.\nYours sincerely,\nLi Ming\n替换说明：\n三条建议用 First / Second / Finally 串起来，条理最清楚。\n每条建议要具体可执行（几点做、做多久），空话不给分。\n每条建议后可加 because ___ . 说明理由，凑字数又得分。\n功能句：\nI suggest that you (should) ___ .（我建议你……，should 可省略）\nYou should ___ . / You had better ___ .（你应该……）\nWhy not ___ ?（为什么不……呢？提建议的简单句式）\nYou could ___ .（你也可以……，语气最柔和，拿不准就用它）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；给朋友/同学提学习、健康、生活建议。题目若给了具体问题（如睡不好、压力大），第一段先点出问题再提建议。",
       "group": "小作文",
       "id": "w4",
-      "note": "易错：suggestion 是可数名词，some suggestions；advice 不可数，不能加 s，也不能说 an advice。",
+      "note": "易错：suggestion 是可数名词，some suggestions；advice 不可数，不能加 s，也不能说 an advice。提建议别用 must（太强硬，像命令），用 should / had better / could。",
       "sortOrder": 4,
       "title": "建议信"
     },
