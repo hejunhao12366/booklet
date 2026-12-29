@@ -19,7 +19,7 @@ h1{font-size:20px;margin:4px 0 2px}.ver{color:#0a84ff;font-size:14px}
 #next,#again,#retry{display:none;width:100%;padding:15px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#0a84ff;color:#fff;margin-top:8px}
 #score{font-size:22px;font-weight:800;text-align:center;margin:24px 0}
 </style></head><body><div class="wrap">
-<h1>逢考必过 · 安全标志与隐患 <span class="ver">V1.0</span></h1>
+<h1>逢考必过 · 安全标志与隐患 <span class="ver">V1.1</span></h1>
 <div id="prog"></div><div class="bar"><i id="barfill"></i></div>
 <div id="qtext"></div><img id="qimg" alt="题目图片">
 <div id="opts"></div><div id="fb"></div>
@@ -49,7 +49,7 @@ function show(){answered=false;var q=list[idx];
 function pick(b,o,q){if(answered)return;answered=true;
  var btns=document.querySelectorAll('.opt');
  btns.forEach(function(x){x.disabled=true;if(x.textContent===q.ans)x.classList.add('right');});
- if(o===q.ans){right++;document.getElementById('fb').innerHTML='<span style="color:#30d158">✅ 答对了：'+q.ans+'</span>';}
+ if(o===q.ans){right++;document.getElementById('fb').innerHTML='<span style="color:#30d158">✅ 答对了：'+q.ans+'</span>';setTimeout(function(){idx++;if(idx>=list.length){finish();}else{show();}},700);return;}
  else{b.classList.add('wrong');wrongList.push(q);
   document.getElementById('fb').innerHTML='<span style="color:#ff453a">❌ 答错了，正确答案：'+q.ans+'</span>';}
  document.getElementById('prog').textContent='第 '+(idx+1)+' / 共 '+list.length+' 题 · 答对 '+right+' 题';
