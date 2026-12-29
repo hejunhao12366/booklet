@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:47:59",
+  "generatedAt": "2026-12-29T10:48:46",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -52,12 +52,12 @@
       "title": "情态动词表推测：must / can't / may"
     },
     {
-      "body": "感官动词五兄弟\n结构：look / sound / feel / taste / smell + 形容词\n例：The soup tastes delicious. 这汤尝起来很美味。\n例：That sounds like a good idea. 那听起来是个好主意。\n变化类系动词\n结构：become / get / turn / grow + 形容词（变得……）\n例：The weather is getting colder. 天气渐渐变冷了。\n例：Leaves turn yellow in autumn. 秋天树叶变黄。\n保持类系动词\n结构：keep / stay / remain + 形容词（保持……）\n例：Please keep quiet in the library. 请在图书馆保持安静。\n注意：系动词后面接形容词不接副词，这是完形送分点。",
+      "body": "感官动词五兄弟\n结构：look / sound / feel / taste / smell + 形容词\n例：The soup tastes delicious. 这汤尝起来很美味。\n例：That sounds like a good idea. 那听起来是个好主意。\n变化类系动词\n结构：become / get / turn / grow + 形容词（变得……）\n例：The weather is getting colder. 天气渐渐变冷了。\n例：Leaves turn yellow in autumn. 秋天树叶变黄。\n保持类系动词\n结构：keep / stay / remain + 形容词（保持……）\n例：Please keep quiet in the library. 请在图书馆保持安静。\n判断类系动词\n结构：seem / appear / prove + 形容词（似乎 / 证明是……）\n例：The plan seems difficult at first. 这个计划起初看起来很难。\n例：The method proved useful. 这个方法被证明有用。\n注意：系动词后面接形容词不接副词，这是完形送分点。\n注意：look / sound 后接名词要加 like；feel like + doing 是「想要做」，不是系动词用法。",
       "category": "公式",
       "conditions": "完形看到 look/sound/feel 后面空格，优先选形容词；写作描写感受时套感官动词加形容词最稳。",
       "group": "时态与语态",
       "id": "g40",
-      "note": "易错：feel well 是感觉身体好，feel good 是感觉心情好；sound 后接名词要加 like，sounds like a plan。",
+      "note": "易错：feel well 是感觉身体好，feel good 是感觉心情好；sound 后接名词要加 like，sounds like a plan。taste / smell 作及物动词时后面接名词（taste the soup 尝汤），作系动词时接形容词（tastes delicious 尝起来美味），看空格后是名词还是形容词定。",
       "sortOrder": 6,
       "title": "系动词与感官动词"
     },
@@ -732,8 +732,8 @@
           "title": "例题二 · 逻辑词定位置"
         },
         {
-          "title": "例题三 · 段尾总结句",
-          "body": "段落：Reading aloud helps pronunciation. It also makes new words easier to remember. ___\n中文大意：朗读有助于发音，也让生词更容易记住。___\n题目：空格在段尾，最适合填 ___。\nA. In short, reading aloud is a simple way to learn better.\nB. However, reading aloud is bad for health.\nC. For example, he bought a new phone.\nD. Many students live in dormitories.\n第一步：空在段尾，前文列了两个好处，段尾多是总结。\n第二步：In short 是总结信号，内容又把好处收成一句。\n第三步：B 方向反了，C、D 与主题无关。\n答案：A\n套路：段尾空先找 In short / In a word / Therefore 这类收束词。\n自检：总结句概括的是前文吗？是两个好处，成立。"
+          "body": "段落：Reading aloud helps pronunciation. It also makes new words easier to remember. ___\n中文大意：朗读有助于发音，也让生词更容易记住。___\n题目：空格在段尾，最适合填 ___。\nA. In short, reading aloud is a simple way to learn better.\nB. However, reading aloud is bad for health.\nC. For example, he bought a new phone.\nD. Many students live in dormitories.\n第一步：空在段尾，前文列了两个好处，段尾多是总结。\n第二步：In short 是总结信号，内容又把好处收成一句。\n第三步：B 方向反了，C、D 与主题无关。\n答案：A\n套路：段尾空先找 In short / In a word / Therefore 这类收束词。\n自检：总结句概括的是前文吗？是两个好处，成立。",
+          "title": "例题三 · 段尾总结句"
         }
       ],
       "features": "英语二新题型常见形式：5 个空、7 个选项（多 2 个干扰项）。空位可在段首、段中、段尾。",
@@ -757,6 +757,10 @@
         {
           "body": "段落：Many students feel nervous before exams. Some cannot sleep well, and others eat too little. Learning to relax can reduce this nervous feeling.\n中文大意：许多学生考前感到紧张。有些睡不好，有些吃得太少。学会放松能减少这种紧张感。\n题目：本段最适合的小标题是 ___。\nA. How to Eat Well\nB. Sleep and Health\nC. Dealing with Exam Nervousness\nD. The Importance of Exams\n第一步：nervous 出现两次，是高频词。\n第二步：sleep、eat 只是紧张的表现，是细节。\n第三步：C 同时含考试、紧张、应对，覆盖全段。\n答案：C\n记住：标题选高频词，不选只出现一次的细节词。\n自检：标题里的词段里反复出现吗？nervous 出现了。",
           "title": "例题二 · 高频词定标题"
+        },
+        {
+          "body": "段落：Online classes are convenient, and students can save travelling time. However, without a teacher nearby, some students find it hard to keep focused and finish tasks on time.\n中文大意：网课方便、省通勤时间；但没有老师在身边，一些学生难以专注、按时完成任务。\n题目：本段最适合的小标题是 ___。\nA. The Convenience of Online Classes\nB. Saving Travelling Time\nC. Difficulties of Learning Online\nD. How to Finish Tasks\n第一步：首句说方便，但 However 一转，后半段全在讲专注难、完成难。\n第二步：转折后是作者真正想强调的，标题跟转折后走。\n第三步：A、B 只对上转折前，D 太窄，只有 C 盖住后半段。\n答案：C\n套路：段里有 but / however，先看转折后，标题别选转折前的好话。\n自检：标题和转折后的感情色彩一致吗？C 是难处，一致。",
+          "title": "例题三 · 转折后定标题"
         }
       ],
       "features": "英语二新题型另一常见形式：若干段落配小标题，选项多于段落数。标题多为名词短语或简短句。",
@@ -1647,7 +1651,7 @@
       "title": "建议信"
     },
     {
-      "body": "审题先行：\n第一步：分清写感谢还是投诉，题目给的任务点逐个打勾，漏一点就丢分。\n第二步：感谢信写清「谢什么 + 具体事例 + 结果」；投诉信写清「何时何地 + 问题 + 要求」。\n模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信加一句具体事例（如 You spent two hours helping me），比空说 thank you 更得分。\n投诉信写上时间地点（如 bought last week），要求只提一个明确的：repair it 或 give my money back 二选一。\n投诉语气要礼貌，用 I hope you can...，不要骂人；结尾留 Looking forward to your reply. 催回复。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）\nI would appreciate it if you could ___ .（如果你能……我将非常感激，感谢/投诉结尾都能用）",
+      "body": "审题先行：\n第一步：分清写感谢还是投诉，题目给的任务点逐个打勾，漏一点就丢分。\n第二步：感谢信写清「谢什么 + 具体事例 + 结果」；投诉信写清「何时何地 + 问题 + 要求」。\n模板一（感谢信）：\nDear ___ ,（称呼：填帮助你的人）\nI am writing to thank you for ___ .（填对方帮的事，如 your help with my English）\nWith your help, I ___ .（填结果，如 passed the exam / finished the work）\nI will never forget your kindness.（可直接套）\nThank you again. I hope I can help you in the future.\nYours sincerely,\nLi Ming\n模板二（投诉信）：\nDear Sir or Madam,\nI am writing to complain about ___ .（填问题，如 the broken computer I bought last week）\nThe problem is that ___ .（填具体情况，如 it cannot start at all）\nThis has caused me a lot of trouble.（可直接套）\nI hope you can ___ as soon as possible.（填要求，如 repair it / give my money back）\nI am looking forward to your reply.\nYours sincerely,\nLi Ming\n替换说明：\n感谢信加一句具体事例（如 You spent two hours helping me），比空说 thank you 更得分。\n投诉信写上时间地点（如 bought last week），要求只提一个明确的：repair it 或 give my money back 二选一。\n投诉语气要礼貌，用 I hope you can...，不要骂人；结尾写完整句 I am looking forward to your reply. 催回复，不要只写 Looking forward 的残句。\n功能句：\nI am very grateful for ___ .（我非常感激……）\nI would like a refund.（我想要退款，购物投诉常用）\nI would appreciate it if you could ___ .（如果你能……我将非常感激，感谢/投诉结尾都能用）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；感谢帮助，或投诉商品、服务、噪音等问题。",
       "group": "小作文",
