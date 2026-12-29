@@ -26,7 +26,7 @@ h1{font-size:20px;margin:4px 0 2px}.ver{color:#0a84ff;font-size:14px}
 @media(min-width:700px){#qimg{max-height:50vh}.wrap{max-width:760px;padding:24px}h1{font-size:24px}#qtext{font-size:20px}#opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{margin:0}}
 @media(min-width:1100px){.wrap{max-width:1200px;padding:32px}h1{font-size:30px}#prog{font-size:18px}#qtext{font-size:24px}#qimg{max-height:58vh}.opt{font-size:20px;padding:20px}#fb{font-size:20px}}
 </style></head><body><div class="wrap">
-<h1>逢考必过 · 安全标志 · 隐患 · 实操科目 <span class="ver">V2.1</span></h1>
+<h1>逢考必过 · 安全标志 · 隐患 · 实操科目 <span class="ver">V2.2</span></h1>
 <div id="prog"></div><div class="bar"><i id="barfill"></i></div>
 <div id="home">
 <button class="secbtn" onclick="startSection('sign')">🪧 安全标志<span>24 题 · 看图标选名称</span></button>
@@ -51,10 +51,8 @@ function buildSubj(){var qs=[],names=SUBJECTS.map(function(x){return x.name;});
   var flow=sb.code+' '+sb.name+'\n完整流程：'+sb.steps.map(function(x,j){return (j+1)+'.'+x;}).join(' → ');
   qs.push({kind:'subj',q:sb.code+' 是什么科目？',ans:sb.name,pool:names,explain:sb.code+' '+sb.name+'，考试时长 '+sb.mins+' 分钟，满分100分，80分合格。'});
   qs.push({kind:'subj',q:sb.code+' '+sb.name+'，考试时长是多少？',ans:sb.mins+' 分钟',pool:['5 分钟','10 分钟','30 分钟','45 分钟','50 分钟'],explain:sb.code+' '+sb.name+'：'+sb.mins+' 分钟，满分100分，80分合格。'});
-  var n=sb.steps.length, mid=Math.floor(n/2);
-  qs.push({kind:'subj',q:sb.code+' '+sb.name+'，操作流程第 1 步是什么？',ans:sb.steps[0],pool:sb.steps,explain:flow});
-  qs.push({kind:'subj',q:sb.code+' '+sb.name+'，操作流程第 '+(mid+1)+' 步是什么？',ans:sb.steps[mid],pool:sb.steps,explain:flow});
-  qs.push({kind:'subj',q:sb.code+' '+sb.name+'，「'+sb.steps[n-2]+'」之后紧接着是哪一步？',ans:sb.steps[n-1],pool:sb.steps,explain:flow});
+  sb.steps.forEach(function(st,j){
+   qs.push({kind:'subj',q:sb.code+' '+sb.name+'，操作流程第 '+(j+1)+' / '+sb.steps.length+' 步是什么？',ans:st,pool:sb.steps,explain:flow});});
  });
  qs.push({kind:'subj',q:'这些实操科目满分和合格分数是多少？',ans:'满分100分，80分合格',pool:['满分100分，80分合格','满分100分，60分合格','满分100分，70分合格','满分150分，90分合格'],explain:'截图中各科目均为满分100分、80分合格。'});
  return qs;}
@@ -72,7 +70,7 @@ function startSection(k){curSection=k;document.getElementById('home').style.disp
 var list=[],idx=0,right=0,wrongList=[],answered=false,timer=null;
 function goNext(){if(timer){clearTimeout(timer);timer=null;}idx++;if(idx>=list.length){finish();}else{show();}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function start(qs){list=shuffle(qs);idx=0;right=0;wrongList=[];document.getElementById('score').textContent='';
+function start(qs){list=(curSection==='subj'&&qs===SECTIONS.subj.qs)?qs.slice():shuffle(qs);idx=0;right=0;wrongList=[];document.getElementById('score').textContent='';
  document.getElementById('again').style.display='none';document.getElementById('retry').style.display='none';show();}
 function show(){answered=false;var q=list[idx];
  document.getElementById('prog').textContent='第 '+(idx+1)+' / 共 '+list.length+' 题 · 答对 '+right+' 题';
