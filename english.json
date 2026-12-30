@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T10:48:46",
+  "generatedAt": "2026-12-30T10:48:27",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -312,12 +312,12 @@
       "title": "倍数与增减表达（图表作文）"
     },
     {
-      "body": "强调谓语的 do\n结构：主语 + do / does / did + 动词原形（确实……）\n例：I do believe you. 我确实相信你。\n例：He did come yesterday. 他昨天确实来了。\n代替结构（so 与 neither）\n结构：so + 助动词 + 主语（某人也一样，肯定）\n结构：neither / nor + 助动词 + 主语（某人也不，否定）\n例：I like tea, and so does she. 我喜欢茶，她也喜欢。\n例：He cannot swim, and neither can I. 他不会游泳，我也不会。\n易混分界\n注意：so + 主语 + 助动词是确认对方所说属实，意思不同，完形爱考。\n例：— It is cold today. — So it is. ——今天真冷。——确实冷。",
+      "body": "强调谓语的 do\n结构：主语 + do / does / did + 动词原形（确实……）\n例：I do believe you. 我确实相信你。\n例：He did come yesterday. 他昨天确实来了。\n代替结构（so 与 neither）\n结构：so + 助动词 + 主语（某人也一样，肯定）\n结构：neither / nor + 助动词 + 主语（某人也不，否定）\n例：I like tea, and so does she. 我喜欢茶，她也喜欢。\n例：He cannot swim, and neither can I. 他不会游泳，我也不会。\ndo 代替动词（避免重复）\n结构：do so / do it 代替前面刚说过的动作\n例：He asked me to help, and I did so. 他让我帮忙，我照做了。\n注意：so/neither 后面的助动词要和前一句对上——前句是 can 就用 can，前句过去时就用 did。\n易混分界\n注意：so + 主语 + 助动词是确认对方所说属实，意思不同，完形爱考。\n例：— It is cold today. — So it is. ——今天真冷。——确实冷。",
       "category": "结构",
       "conditions": "阅读里 do 出现在动词原形前多半是强调，不要误译成做；so/neither 倒装结构完形和口语理解都高频。",
       "group": "特殊句式",
       "id": "g41",
-      "note": "易错：强调句的 do 后面必须用动词原形，did came 是错的；so do I 是我也一样，so I do 是确实如此。",
+      "note": "易错：强调句的 do 后面必须用动词原形，did came 是错的；so do I 是我也一样，so I do 是确实如此；so/neither 的助动词别和前句时态对不上。",
       "sortOrder": 32,
       "title": "do 强调与代替"
     },
@@ -550,9 +550,9 @@
       "features": "题干常见问法：The word “___” in Paragraph 2 most probably means ___ / What does “___” refer to? 识别信号：word、means、refer to，加引号的词。",
       "group": "阅读理解",
       "id": "m5",
-      "methods": "1. 回原文找到该词，读它前后各一句（首选，别只盯生词本身）\n2. 找线索词：or、that is、for example（同义/举例）；but、however、unlike（反义）；because、so（因果）\n3. 定方向：同义线索就找近义词，反义线索就找反义词，再看感情色彩是褒是贬\n4. 问 refer to（指代）时往前找：它指的通常是前面最近的那个名词，单复数要对得上\n5. 把四个选项逐个代回原句，通顺且不跟上下文打架的选\n6. 熟词僻义要小心：认识的意思代不通，就换一个意思再代",
+      "methods": "1. 回原文找到该词，读它前后各一句（首选，别只盯生词本身）\n2. 找线索词：or、that is、for example（同义/举例）；but、however、unlike（反义）；because、so（因果）\n   破折号、括号、which is 后面跟的往往就是生词的解释，看到先读那一段\n3. 定方向：同义线索就找近义词，反义线索就找反义词，再看感情色彩是褒是贬\n4. 问 refer to（指代）时往前找：它指的通常是前面最近的那个名词，单复数要对得上\n5. 把四个选项逐个代回原句，通顺且不跟上下文打架的选\n6. 熟词僻义要小心：认识的意思代不通，就换一个意思再代",
       "mnemonic": "不认识别慌，前后句找线索；指代往前找，代入通顺就是它。",
-      "pitfalls": "1. 只看生词本身，不看上下文。2. 熟词只想第一义。3. 选与上下文感情色彩相反的选项。4. refer to 往后找——指代的答案几乎都在它前面。",
+      "pitfalls": "1. 只看生词本身，不看上下文。2. 熟词只想第一义。3. 选与上下文感情色彩相反的选项。4. refer to 往后找——指代的答案几乎都在它前面。 5. 生词后面有破折号/括号解释却没看——那段就是现成的定义。",
       "preconditions": "不要用词典第一义硬套；代入法是保底办法，四个选项都代一遍。生词是名词先用「某物」、是动词先用「做某事」代替读通整句，再猜。实在没线索再看词根词缀：un- / dis- 多表否定，-less 表「没有」，re- 表「再一次」——只作最后参考，不能代替上下文。",
       "sortOrder": 5,
       "template": "问某个生词或短语在文中是什么意思。不认识这个词也能靠上下文猜。",
@@ -1661,12 +1661,12 @@
       "title": "感谢信与投诉信"
     },
     {
-      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nLooking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事 + 为什么适合」，三点各一句；推荐信写「他是谁 + 认识多久 + 他有什么优点」。\n推荐信加一句认识时长更可信：I have known him for three years.（我认识他三年了）\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI am interested in ___ and I want to learn more about it.（我对……感兴趣，想多了解）\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
+      "body": "模板一（申请信）：\nDear Sir or Madam,\nI am writing to apply for ___ .（填申请的东西，如 the job / a place in the summer camp）\nI am a student from ___ .（填学校/专业，如 an English major）\nI am good at ___ and I have experience in ___ .（填特长 + 经验，如 speaking English / teaching children）\nI believe I can do it well.（可直接套）\nI would be grateful if you could give me a chance.\nI am looking forward to your reply.\nYours sincerely,\nLi Ming\n模板二（推荐信）：\nDear Sir or Madam,\nI am writing to recommend ___ for ___ .（填被推荐人 + 岗位/活动）\nHe/She is ___ and ___ .（填两个优点，如 hard-working and friendly）\nHe/She is good at ___ .（填特长）\nI believe he/she is the right person for it.\nPlease feel free to contact me for more information.\nYours sincerely,\nLi Ming\n替换说明：\n申请信写「我是谁 + 我有什么本事 + 为什么适合」，三点各一句；推荐信写「他是谁 + 认识多久 + 他有什么优点」。\n推荐信加一句认识时长更可信：I have known him for three years.（我认识他三年了）\n优点只选 2—3 个简单词，不要堆难词。\n功能句：\nI am interested in ___ and I want to learn more about it.（我对……感兴趣，想多了解）\nI have worked as ___ for two years.（我做过……两年）\nHe/She always finishes work on time.（他/她总是按时完成工作）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；申请工作、志愿者、夏令营，或推荐同学。审题先分清：申请信写自己，推荐信写别人，别把人称写反。任务逐点打勾：申请什么→为什么适合→希望回复。",
       "group": "小作文",
       "id": "w6",
-      "note": "易错：apply for 后接申请的对象；recommend somebody for something 结构固定；申请信人称用 I，推荐信主角用 He/She，别写串。",
+      "note": "易错：apply for 后接申请的对象；recommend somebody for something 结构固定；申请信人称用 I，推荐信主角用 He/She，别写串。 结尾写完整句 I am looking forward to your reply，别写 Looking forward 残句。",
       "sortOrder": 6,
       "title": "申请信与推荐信"
     },
