@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:48:27",
+  "generatedAt": "2026-12-31T10:49:29",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -222,12 +222,12 @@
       "title": "宾语补足语"
     },
     {
-      "body": "总规则\n结构：介词 + 动词时一律用 doing（介词后不能接 to do）\n例：Thank you for helping me. 谢谢你帮助我。\n高频固定搭配\n搭配：be good at doing 擅长做 / be interested in doing 对做……感兴趣\n搭配：look forward to doing 期待做 / pay attention to doing 注意做\n搭配：be used to doing 习惯于做 / get used to doing 变得习惯于做\n例：I look forward to hearing from you. 我期待收到你的回信。\n三兄弟辨析（used to）\n结构：used to do 过去常常做（现在不做了）\n结构：be used to doing 习惯于做（to 是介词）\n结构：be used to do 被用来做（被动）\n例：He used to smoke, but now he is used to drinking tea. 他过去常抽烟，现在习惯了喝茶。\n注意：look forward to、pay attention to 里的 to 是介词，后面必须接 doing 或名词。",
+      "body": "总规则\n结构：介词 + 动词时一律用 doing（介词后不能接 to do）\n例：Thank you for helping me. 谢谢你帮助我。\n高频固定搭配\n搭配：be good at doing 擅长做 / be interested in doing 对做……感兴趣\n搭配：look forward to doing 期待做 / pay attention to doing 注意做\n搭配：be used to doing 习惯于做 / get used to doing 变得习惯于做\n搭配：insist on doing 坚持做 / succeed in doing 成功做成\n搭配：prevent sb. from doing 阻止某人做 / be afraid of doing 害怕做\n搭配：instead of doing 代替做 / without doing 没有做就……\n例：I look forward to hearing from you. 我期待收到你的回信。\n例：He succeeded in passing the exam by working hard. 他靠努力通过了考试。\n三兄弟辨析（used to）\n结构：used to do 过去常常做（现在不做了）\n结构：be used to doing 习惯于做（to 是介词）\n结构：be used to do 被用来做（被动）\n例：He used to smoke, but now he is used to drinking tea. 他过去常抽烟，现在习惯了喝茶。\n注意：look forward to、pay attention to 里的 to 是介词，后面必须接 doing 或名词。",
       "category": "公式",
       "conditions": "完形看到介词后空格先想 doing；小作文结尾 look forward to hearing from you 是固定句，背整句直接用。",
       "group": "非谓语动词",
       "id": "g42",
-      "note": "易错：used to do 与 be used to doing 只差一个 be，意思完全不同；to 后面接 doing 的搭配要整块记。",
+      "note": "易错：used to do 与 be used to doing 只差一个 be，意思完全不同；to 后面接 doing 的搭配要整块记。 object to / devote oneself to 里的 to 也是介词，后接 doing。",
       "sortOrder": 23,
       "title": "介词 + doing 固定结构"
     },
@@ -658,9 +658,9 @@
       "features": "选项常成组出现：however / therefore / moreover / otherwise；because / although / unless / so that。空格多在句首或两句之间。",
       "group": "完形填空",
       "id": "m9",
-      "methods": "1. 读空格前后两句，各用中文概括一句（首选）\n2. 先判方向：前后意思相反=转折，顺着往下说=递进/因果/并列\n3. 读不出句意时看情绪方向：前后一褒一贬选转折，同褒同贬选递进/因果\n4. 再细分：原因=因果，再加一点=递进，二选一=选择，不这样做就出事=otherwise\n5. 按关系选词：转折 however/but，因果 because/therefore，递进 also/moreover\n6. 代入通读，语气顺不顺再确认一次",
+      "methods": "1. 读空格前后两句，各用中文概括一句（首选）\n2. 先判方向：前后意思相反=转折，顺着往下说=递进/因果/并列\n3. 读不出句意时看情绪方向：前后一褒一贬选转折，同褒同贬选递进/因果\n4. 再细分：原因=因果，再加一点=递进，二选一=选择，不这样做就出事=otherwise\n5. 条件/目的单独看：unless=如果不（=if not），so that=为了（目的，后常接 can/could）\n6. 按关系选词：转折 however/but，因果 because/therefore，递进 also/moreover\n7. 代入通读，语气顺不顺再确认一次",
       "mnemonic": "先判方向再选词：反转折、顺递进、前因后果 therefore、不然 otherwise。",
-      "pitfalls": "1. 只看空格后半句，不看前句。\n2. however 和 therefore 混用：相反用 however，前因后果用 therefore。\n3. 把 moreover（递进，再加一点）当转折；besides 也是递进，不是「除……之外没有」。\n4. otherwise 是「否则，不然」，后面常跟坏结果；instead 是「反而，代替」，别混。\n5. although 后面跟完整句子，despite 后面只跟名词/动名词，不能互换。\n6. 一见 however 就选——先确认前后真的相反，它高频但不是万能。",
+      "pitfalls": "1. 只看空格后半句，不看前句。\n2. however 和 therefore 混用：相反用 however，前因后果用 therefore。\n3. 把 moreover（递进，再加一点）当转折；besides 也是递进，不是「除……之外没有」。\n4. otherwise 是「否则，不然」，后面常跟坏结果；instead 是「反而，代替」，别混。\n5. although 后面跟完整句子，despite 后面只跟名词/动名词，不能互换。\n6. 一见 however 就选——先确认前后真的相反，它高频但不是万能。\n7. unless 不是「除非」硬套：换成 if not 读得通才选，如 Unless it rains, we will go out. = If it does not rain...\n8. so that（为了，目的）与 so...that（如此…以至于，结果）别混：中间隔着形容词的是结果。",
       "preconditions": "前后句意思没读懂时先跳过，做完全篇再回来；逻辑词题占完形比例高，值得优先拿分。",
       "sortOrder": 9,
       "template": "空格前后是转折、因果、递进还是并列，决定填 however、because、also 还是 and。",
@@ -1671,12 +1671,12 @@
       "title": "申请信与推荐信"
     },
     {
-      "body": "审题先行\n任务点：先圈题目给的时间、地点、对象、要做的事，逐个打勾写进正文，漏一个就扣分。\n格式：通知和纪要都不写 Dear 和 Yours，格式对了先拿稳格式分。\n模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nAll students are expected to attend.（请全体学生务必参加）\nThe meeting was chaired by ___.（会议由……主持）\nIt was agreed that ___.（会议决定……）\nEveryone agreed with the plan.（大家都同意这个计划）",
+      "body": "审题先行\n任务点：先圈题目给的时间、地点、对象、要做的事，逐个打勾写进正文，漏一个就扣分。\n格式：通知和纪要都不写 Dear 和 Yours，格式对了先拿稳格式分。\n模板一（通知）：\nNOTICE（标题居中，大写）\nThere will be ___ at ___ on ___ .（填活动 + 地点 + 时间）\nAll ___ are welcome to join.（填对象，如 students / teachers）\nPlease ___ before ___ .（填报名方式 + 截止时间，如 sign up in Room 101 before Friday）\nFor more information, please contact ___ .（填联系人/电话）\nStudents' Union（发布单位，右下角）\n___ , 2026（日期，右下角，填月日）\n模板二（会议纪要）：\nMinutes of the Meeting（标题）\nTime: ___ （填时间）\nPlace: ___ （填地点）\nPresent: ___ （填参加人）\nAt the meeting, we discussed ___ .（填讨论主题）\nWe decided that ___ .（填决定，如 the activity will be held next week）\nThe meeting ended at ___ .（填结束时间）\n替换说明：\n通知不用称呼落款，标题 NOTICE + 正文 + 单位日期即可。\n纪要用过去时记录已发生的事，逐项列清时间地点人物。\n功能句：\nPlease be on time.（请准时参加）\nAll students are expected to attend.（请全体学生务必参加）\nThe meeting was chaired by ___.（会议由……主持）\nIt was agreed that ___.（会议决定……）\nEveryone agreed with the plan.（大家都同意这个计划）\nThose who are interested, please sign up at ___.（有兴趣的请到……报名，通知用）\nSome suggested ___, while others preferred ___.（有人建议……，也有人更倾向……，纪要用）",
       "category": "模板",
       "conditions": "英语二小作文约 100 词；活动通知、会议纪要，格式分占大头。",
       "group": "小作文",
       "id": "w7",
-      "note": "易错：通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided；通知里的时间地点写全，别只写活动名。",
+      "note": "易错：通知没有 Dear 和 Yours；纪要动词用过去时 discussed / decided；通知里的时间地点写全，别只写活动名。 纪要只记录大家说了什么、定了什么，不写 I think 表个人看法。",
       "sortOrder": 7,
       "title": "通知与会议纪要"
     },
