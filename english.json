@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:49:29",
+  "generatedAt": "2027-01-01T02:48:50",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -322,12 +322,12 @@
       "title": "do 强调与代替"
     },
     {
-      "body": "判断三步\n第一步：圈出谓语动词，向前找真正的主语\n第二步：括掉 of 短语、with 短语、定语从句等修饰，它们不决定单复数\n第三步：按下面三原则定单复数\n三原则\n语法一致：单数主语用单数谓语，复数主语用复数谓语\n意义一致：看实际意思，形式单数、意思复数就用复数\n就近一致：谓语跟离它最近的主语走\n就近一致的标志\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n例：There are two books on the desk. 桌上有两本书。\n谓语随前面主语变\nwith / as well as / together with / except 后面跟谁都不算数\n例：The teacher, with his students, is coming. 老师带着学生来了。\n例：The list of names is long. 名单很长。（主语是 list，不是 names）\n固定单数\nnews / maths / physics 形式像复数，谓语用单数\n作主语用单数：不定式、动名词、从句\neach / every / one of + 复数名词，谓语仍用单数\n例：The news is good. 这消息很好。\n集合名词看意思\nfamily / team 作整体用单数，指成员用复数\n例：My family is big. 我的家很大。\na number of 与 the number of\na number of + 复数名词 + 复数动词（许多……）\nthe number of + 复数名词 + 单数动词（……的数量）\nand 连接\nand 连接两个主语，一般用复数\n例：Tom and Jerry are friends. 汤姆和杰瑞是朋友。",
+      "body": "判断三步\n第一步：圈出谓语动词，向前找真正的主语\n第二步：括掉 of 短语、with 短语、定语从句等修饰，它们不决定单复数\n第三步：按下面三原则定单复数\n三原则\n语法一致：单数主语用单数谓语，复数主语用复数谓语\n意义一致：看实际意思，形式单数、意思复数就用复数\n就近一致：谓语跟离它最近的主语走\n就近一致的标志\neither...or / neither...nor / not only...but also / there be\n例：Either you or he is wrong. 不是你错就是他错。\n例：There are two books on the desk. 桌上有两本书。\n谓语随前面主语变\nwith / as well as / together with / except 后面跟谁都不算数\n例：The teacher, with his students, is coming. 老师带着学生来了。\n例：The list of names is long. 名单很长。（主语是 list，不是 names）\n固定单数\nnews / maths / physics 形式像复数，谓语用单数\n作主语用单数：不定式、动名词、从句\neach / every / one of + 复数名词，谓语仍用单数\n例：The news is good. 这消息很好。\n集合名词看意思\nfamily / team 作整体用单数，指成员用复数\n例：My family is big. 我的家很大。\na number of 与 the number of\na number of + 复数名词 + 复数动词（许多……）\nthe number of + 复数名词 + 单数动词（……的数量）\nand 连接\nand 连接两个主语，一般用复数\n例：Tom and Jerry are friends. 汤姆和杰瑞是朋友。\n分数 / 百分比看后面名词\n结构：分数或百分比 + of + 名词，谓语跟 of 后的名词走\n例：Two thirds of the students are girls. 三分之二的学生是女生。\n例：Half of the water is gone. 一半水没了。\n时间 / 距离 / 金钱作整体\n结构：一段时间、一段距离、一笔钱作主语，谓语用单数\n例：Ten years is a long time. 十年是很长的时间。\n注意：both...and 连接用复数；either / neither 单独作主语用单数",
       "category": "规则",
       "conditions": "长主语先找核心名词：划掉介词短语、定语从句等修饰，剩下的主语决定谓语单复数。阅读里反过来用：谓语和哪个名词单复数对得上，哪个就是句子主干。",
       "group": "词法与一致",
       "id": "g25",
-      "note": "易错：离谓语最近的名词不一定是主语，如 The list of names is long，names 离得近但主语是 list。",
+      "note": "易错：离谓语最近的名词不一定是主语，如 The list of names is long，names 离得近但主语是 list。 分数百分比别看分数本身，看 of 后面的名词。",
       "sortOrder": 33,
       "title": "主谓一致"
     },
@@ -442,9 +442,9 @@
       "features": "题干常见问法：The best title for the text is ___ / The text is mainly about ___ / What is the main idea of the passage? 识别信号：best title、mainly about、main idea。",
       "group": "阅读理解",
       "id": "m1",
-      "methods": "1. 先串题干：5 道题干里反复出现的词，多半就是文章主题（首选）\n2. 找中心句：常在首段最后一句、But/However 转折之后、末段第一句（In short / In this way 后面），三处先看\n3. 串线：把各段首句、末句连起来读，每段只记一个关键词，拼成一条线\n4. 选能覆盖全文的选项，太窄（只说一段）和太宽（文章没谈）都排除\n5. 验证：正确选项多半是中心句的同义改写，词换了意思没变；和原文一字不差照抄的，多半是细节",
+      "methods": "1. 先串题干：5 道题干里反复出现的词，多半就是文章主题（首选）\n2. 找中心句：常在首段最后一句、But/However 转折之后、末段第一句（In short / In this way 后面），三处先看\n3. 串线：把各段首句、末句连起来读，每段只记一个关键词，拼成一条线\n4. 选能覆盖全文的选项，太窄（只说一段）和太宽（文章没谈）都排除\n   核对两件套：选项里的对象对不对、谈的方面对不对，两件都对才留\n5. 验证：正确选项多半是中心句的同义改写，词换了意思没变；和原文一字不差照抄的，多半是细节",
       "mnemonic": "题干重复是主题，中心句看转折，太窄太宽都不要。",
-      "pitfalls": "1. 选了印象最深的细节当主旨。2. 选太宽的选项，如只谈校园睡眠却选“健康的生活”。3. 忽略 But、However 后面的真正观点。4. 细节题都做对了却选与细节矛盾的主旨——细节服从主旨，反过来也能验主旨。5. 选项里出现文章从没提过的新概念（如谈睡眠却出现 history），直接排除。",
+      "pitfalls": "1. 选了印象最深的细节当主旨。2. 选太宽的选项，如只谈校园睡眠却选“健康的生活”。3. 忽略 But、However 后面的真正观点。4. 细节题都做对了却选与细节矛盾的主旨——细节服从主旨，反过来也能验主旨。5. 选项里出现文章从没提过的新概念（如谈睡眠却出现 history），直接排除。6. 对象对了、方面错了也排除：如全文谈睡眠与学习，选项谈睡眠与健康，对象同、方面偏，照样不是主旨。",
       "preconditions": "适用于整篇主旨或最佳标题；段落主旨题只看该段首尾句，不要拿全文中心去套。",
       "sortOrder": 1,
       "template": "问整篇文章主要讲什么、最佳标题是什么。考的是全文中心，不是某一句话的细节。",
@@ -1681,12 +1681,12 @@
       "title": "通知与会议纪要"
     },
     {
-      "body": "审题先行：\n先看图题和横纵轴/图例，弄清比的是什么、单位是什么，再套框架，别一上来就抄数字。\n第一段只挑最明显的数据写：最大值、最小值、变化最大的那组，其余不写。\n框架：\n第一段（描述图表，约 50 词）：\nThe chart shows ___ .（填图表主题）\nAs we can see, ___ .（填最明显的变化/占比）\nIn contrast, ___ .（填对比的另一组数据）\n第二段（分析原因，约 60 词）：\nThere are several reasons for this.（可直接套）\nFirst, ___ .（原因1）\nSecond, ___ .（原因2）\nFinally, ___ .（原因3，没有可删）\n第三段（预测建议，约 40 词）：\nIn the future, ___ will ___ .（填预测）\nIn my opinion, we should ___ .（填建议）\n替换说明：\n三段分工固定：看图说话 → 为什么 → 以后怎么办。每段内部也走小总分总：先一句主题句，再展开，段尾一句收住。\n每段第一句先写框架句，再填内容，不容易跑题。\n时间不够先保框架：三段齐全、每段框架句齐全，比凑字数重要。\n功能句：\nFrom the chart, we can see that ___ .（从图表可以看出……）\nIn a word, ___ .（总之……，结尾常用）",
+      "body": "审题先行：\n先看图题和横纵轴/图例，弄清比的是什么、单位是什么，再套框架，别一上来就抄数字。\n第一段只挑最明显的数据写：最大值、最小值、变化最大的那组，其余不写。\n多图 / 表格先找共同主题：几组数据共同说明的那件事，就是第一段的主题句。\n第一段只描述、不分析：原因一律留到第二段，别在第一段提前解释。\n框架：\n第一段（描述图表，约 50 词）：\nThe chart shows ___ .（填图表主题）\nAs we can see, ___ .（填最明显的变化/占比）\nIn contrast, ___ .（填对比的另一组数据）\n第二段（分析原因，约 60 词）：\nThere are several reasons for this.（可直接套）\nFirst, ___ .（原因1）\nSecond, ___ .（原因2）\nFinally, ___ .（原因3，没有可删）\n第三段（预测建议，约 40 词）：\nIn the future, ___ will ___ .（填预测）\nIn my opinion, we should ___ .（填建议）\n替换说明：\n三段分工固定：看图说话 → 为什么 → 以后怎么办。每段内部也走小总分总：先一句主题句，再展开，段尾一句收住。\n每段第一句先写框架句，再填内容，不容易跑题。\n时间不够先保框架：三段齐全、每段框架句齐全，比凑字数重要。\n功能句：\nFrom the chart, we can see that ___ .（从图表可以看出……）\nIn a word, ___ .（总之……，结尾常用）",
       "category": "框架",
       "conditions": "英语二大作文约 150 词（130—170 词）；柱状图、饼图、折线图、表格都套三段式。",
       "group": "大作文",
       "id": "w8",
-      "note": "只写三段，不要多分段；字数不够时在第二段多加一条原因。写不完也先把第三段框架句写上，缺段比短一点扣分重。",
+      "note": "只写三段，不要多分段；字数不够时在第二段多加一条原因。写不完也先把第三段框架句写上，缺段比短一点扣分重。 数字别整表照抄，挑两三个最明显的就够，抄满数字反而挤掉原因段。",
       "sortOrder": 8,
       "title": "图表作文整体框架（三段式）"
     },
