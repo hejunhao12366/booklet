@@ -1495,3 +1495,14 @@ body.in-print #phoneNav{display:none !important;}
 #phoneNav button{transition:color .25s ease-out, transform .14s ease-out;}
 .ch-picker-item{transition:background .14s ease-out,color .14s ease-out,transform .14s ease-out;}
 .ch-picker-item:active{transform:scale(.98);}
+
+/* ---------- splash minimal (V8.0, junhao 要求简洁高级) ---------- */
+.splash-inner{max-width:520px;}
+.splash-quote{margin-top:0; font-size:26px; line-height:1.8; letter-spacing:.02em;}
+.splash-author{margin-top:18px; color:var(--muted); font-size:14px; letter-spacing:.14em;}
+.splash-brand{
+  position:absolute; left:0; right:0;
+  bottom:calc(34px + env(safe-area-inset-bottom));
+  text-align:center; color:#55555f; font-size:13px; letter-spacing:.5em; text-indent:.5em;
+}
+@media (max-width:767px){ .splash-quote{font-size:23px;} }
