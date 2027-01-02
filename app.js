@@ -362,7 +362,8 @@ const $ = (s, r) => (r || document).querySelector(s);
    写已在题面注明），点开即写、复用 AI 批改（按各题满分与
    字数批，小作文 6 分/大作文 9 分算过保分线），不用 key 也能
    打开题目 */
-const APP_VERSION = 'V7.3';
+/* V7.4 iPhone 版（PWA）：manifest+主屏幕图标+全屏 meta，Safari 添加到主屏幕即全屏打开，桌面名「有招」 */
+const APP_VERSION = 'V7.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
