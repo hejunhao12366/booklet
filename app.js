@@ -10093,7 +10093,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['三人行，必有我师焉。','《论语》'],
     ['地势坤，君子以厚德载物。','《周易》']
   ];
-  var KEY = 'zhaozhao.splashDate.v1';
+  var KEY = 'zhaozhao.splashDate.v2';
   var now = new Date();
   var today = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
   var seen = null;
