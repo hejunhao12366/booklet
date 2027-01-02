@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T02:48:50",
+  "generatedAt": "2027-01-02T10:48:29",
   "grammar": [
     {
       "body": "经常、习惯、客观真理\n结构：主语 + 动词原形（第三人称单数 + s/es）\n例：He gets up at six every day. 他每天六点起床。\n标志词：always / usually / often / every day\n过去某时发生、已结束\n结构：主语 + 动词过去式（-ed 或不规则）\n例：We visited the museum yesterday. 我们昨天参观了博物馆。\n标志词：yesterday / last week / in 2020 / ago\n将要发生\n结构：主语 + will + 动词原形\n结构：主语 + be going to + 动词原形（计划、迹象）\n例：I will call you tomorrow. 我明天给你打电话。\n标志词：tomorrow / next year / soon",
@@ -32,7 +32,7 @@
       "title": "完成时总表：现在 / 过去 / 将来完成"
     },
     {
-      "body": "核心公式：be + 过去分词（be 随时态和主语变，过去分词不变）\n判断三步：① 主语是被做的那个吗 ② 动词是及物动词吗 ③ 套 be + done\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n现在进行：am/is/are being + done（正在被……，长难句常考）\n例：The road is being repaired. 这条路正在修。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n动作发出者：by + 人（不重要时可省）；工具用 with，不用 by",
+      "body": "核心公式：be + 过去分词（be 随时态和主语变，过去分词不变）\n判断三步：① 主语是被做的那个吗 ② 动词是及物动词吗 ③ 套 be + done\n一般现在：am/is/are + done\n例：English is spoken in many countries. 许多国家讲英语。\n一般过去：was/were + done\n例：The bridge was built in 1990. 这座桥建于 1990 年。\n一般将来：will be + done\n例：The meeting will be held tomorrow. 会议明天举行。\n现在完成：have/has been + done\n例：The work has been finished. 工作已经完成。\n现在进行：am/is/are being + done（正在被……，长难句常考）\n例：The road is being repaired. 这条路正在修。\n情态动词：can/must/should + be + done\n例：It must be done today. 这件事今天必须做完。\n过去完成：had been + done（在过去某时之前已被……，阅读里认得出即可）\n例：The house had been sold before we arrived. 我们到之前房子已被卖掉。\n固定被动搭配：be expected / allowed / supposed + to do（被期待/被允许/应该做……）\n例：Students are supposed to arrive on time. 学生应该准时到。\n动作发出者：by + 人（不重要时可省）；工具用 with，不用 by",
       "category": "公式",
       "conditions": "主语是动作的承受者、或不知道/不强调谁做时用被动。翻译长难句看到 be + done 先译成「被……」，句子骨架立刻清楚。",
       "group": "时态与语态",
@@ -469,9 +469,9 @@
       "features": "题干常见问法：According to the text, ... / Why did ...? / Which of the following is true? 识别信号：According to、true、reason、because。",
       "group": "阅读理解",
       "id": "m2",
-      "methods": "1. 圈题干关键词（人名、数字、专有名词优先）（首选）\n2. 回原文找原词或同义词所在句，定位句连同前后一句一起看（转折 but 后常是真答案）\n3. 只看定位范围，逐项比对选项：对象、程度、因果、否定词四处最爱偷换\n4. 与原文意思一致（换了说法）选；选项出现 only / all / never / must 等绝对词先警惕，回原文核对再定\n5. 选项本身没错但答非所问（没回答题干问的），同样排除\n6. NOT / EXCEPT 题反着来：逐项打勾，能在原文找到依据的划掉，剩下找不到的就是答案",
+      "methods": "1. 圈题干关键词（人名、数字、专有名词优先）（首选）\n2. 回原文找原词或同义词所在句，定位句连同前后一句一起看（转折 but 后常是真答案）\n3. 只看定位范围，逐项比对选项：对象、程度、因果、否定词四处最爱偷换\n注意：定位句有比较（more / less / earlier / later / higher）时，把方向画箭头记下，选项最爱把「更早」写成「更晚」、「更多」写成「更少」\n4. 与原文意思一致（换了说法）选；选项出现 only / all / never / must 等绝对词先警惕，回原文核对再定\n5. 选项本身没错但答非所问（没回答题干问的），同样排除\n6. NOT / EXCEPT 题反着来：逐项打勾，能在原文找到依据的划掉，剩下找不到的就是答案",
       "mnemonic": "关键词定位，原句比对，换词不换意才是对的；NOT 题划掉有依据的。",
-      "pitfalls": "1. 凭常识选，不回原文。2. 选项与原文词很像但偷换了对象或否定词。3. NOT true 题忘记反选。4. 把不同句子拼凑成一个选项（嫁接），每半句都眼熟、合起来逻辑已变。5. 程度偷换：原文是 some / may / often，选项变成 all / must / always。",
+      "pitfalls": "1. 凭常识选，不回原文。2. 选项与原文词很像但偷换了对象或否定词。3. NOT true 题忘记反选。4. 把不同句子拼凑成一个选项（嫁接），每半句都眼熟、合起来逻辑已变。5. 程度偷换：原文是 some / may / often，选项变成 all / must / always。 6. 比较方向偷换：原文说 A 比 B 早/多，选项反过来说 B 比 A 早/多，词都眼熟、方向已反。",
       "preconditions": "题干能定位到具体句时最适用；Which is NOT true 题要逐项核对，选与原文不符的一项。",
       "sortOrder": 2,
       "template": "问文中明确说过的事实，如原因、时间、做法。答案一定能在原文找到对应句。",
@@ -1691,12 +1691,12 @@
       "title": "图表作文整体框架（三段式）"
     },
     {
-      "body": "开头句（选一句套）：\nThe chart above shows the changes in ___ from ___ to ___ .（填主题 + 年份）\nThe table shows how many people ___ .（填行为，如 use mobile phones）\nAs is shown in the chart, ___ .（如图所示……，万能开头）\n上升：\nThe number rose from ___ to ___ .（从……升到……，填两个数字）\nIt increased by ___ % .（增长了百分之……）\n___ became more and more popular.（……越来越受欢迎）\n下降：\nThe number fell from ___ to ___ .（从……降到……）\nIt dropped by ___ % .（下降了百分之……）\n占比：\n___ accounts for ___ % of the total.（……占总数的百分之……）\nMore than half of the people ___ .（超过一半的人……）\nOnly ___ % of them ___ .（只有百分之……的人……）\n最高最低：\n___ is the highest, at ___ % .（……最高，达百分之……）\n___ is the lowest, at only ___ % .（……最低，仅百分之……）\n对比两组：\nWhile ___ % of the people ___ , only ___ % ___ .（……的人……，而只有……%……）\nIn contrast, ___ .（相比之下，……）\n替换说明：\n先总后分：先写总体趋势，再挑最高、最低、对比最明显的一组数字，不要逐个罗列。数字照抄图表，不要自己算；年份和百分比最容易抄错，写完检查一遍。\n描述过去数据用过去时 rose / fell。饼图写占比用 accounts for，折线图写变化用 rose / fell，别混。数字前加 about / nearly（大约）更稳，不用把小数点后抄全。",
+      "body": "开头句（选一句套）：\nThe chart above shows the changes in ___ from ___ to ___ .（填主题 + 年份）\nThe table shows how many people ___ .（填行为，如 use mobile phones）\nAs is shown in the chart, ___ .（如图所示……，万能开头）\n上升：\nThe number rose from ___ to ___ .（从……升到……，填两个数字）\nIt increased by ___ % .（增长了百分之……）\n___ became more and more popular.（……越来越受欢迎）\n下降：\nThe number fell from ___ to ___ .（从……降到……）\nIt dropped by ___ % .（下降了百分之……）\n占比：\n___ accounts for ___ % of the total.（……占总数的百分之……）\nMore than half of the people ___ .（超过一半的人……）\nOnly ___ % of them ___ .（只有百分之……的人……）\n保持不变：\nThe number remained stable at ___ .（数字保持在……不变）\nIt stayed almost the same.（几乎没变）\n最高最低：\n___ is the highest, at ___ % .（……最高，达百分之……）\n___ is the lowest, at only ___ % .（……最低，仅百分之……）\n对比两组：\nWhile ___ % of the people ___ , only ___ % ___ .（……的人……，而只有……%……）\nIn contrast, ___ .（相比之下，……）\n替换说明：\n先总后分：先写总体趋势，再挑最高、最低、对比最明显的一组数字，不要逐个罗列。数字照抄图表，不要自己算；年份和百分比最容易抄错，写完检查一遍。\n描述过去数据用过去时 rose / fell。饼图写占比用 accounts for，折线图写变化用 rose / fell，别混。数字前加 about / nearly（大约）更稳，不用把小数点后抄全。",
       "category": "功能句",
       "conditions": "英语二大作文约 150 词的第一段；描述折线、柱状、饼图数据。",
       "group": "大作文",
       "id": "w9",
-      "note": "rise 的过去式是 rose，fall 的过去式是 fell，不要写 rised / falled。",
+      "note": "rise 的过去式是 rose，fall 的过去式是 fell，不要写 rised / falled。 图表里有平稳段别硬写上升或下降，用 remained stable 最稳。",
       "sortOrder": 9,
       "title": "开头描述图表与数据变化"
     },
