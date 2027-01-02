@@ -1,8 +1,8 @@
 /* 有招 offline cache (V8.2): cache-first for app files so reopening is
    instant like a native app; cache name bumps every release. */
-const CACHE = 'youzhao-v82';
+const CACHE = 'youzhao-v83';
 const FILES = [
-  './', 'index.html', 'style.css?v=82', 'app.js?v=82',
+  './', 'index.html', 'style.css?v=83', 'app.js?v=83',
   'data.json', 'english.json', 'exams.json', 'manifest.webmanifest',
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
