@@ -1304,3 +1304,27 @@ body.scratch-fs-open{overflow:hidden;}
   .en-daily-sentence{font-size:15.5px;}
   .en-write-text{min-height:170px;}
 }
+
+/* ---------- iPhone / phone optimisation (V7.5) ----------
+   Same features as tablet, single column only. Fixes: PWA standalone
+   safe-area (notch/status bar), iOS input-focus auto-zoom (inputs
+   >=16px), 44px touch targets, double-tap zoom delay, and the sticky
+   phone header collapsing to subject+mode rows once scrolled so it
+   stops eating ~280px of screen (app.js toggles .compact). */
+@media (max-width:767px){
+  body{touch-action:manipulation; -webkit-text-size-adjust:100%;}
+  #main{padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+  #topbar{padding-top:calc(14px + env(safe-area-inset-top));}
+  #topbar.compact{padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:6px; border-bottom:1px solid var(--border);}
+  #topbar.compact .top-title,#topbar.compact .top-actions,#topbar.compact .skill-panel,#topbar.compact .search-box,#topbar.compact #chapterChips{display:none !important;}
+  #topbar.compact .mode-switch{margin-bottom:2px;}
+  .search-box input,.ai-field input,.ai-field textarea,textarea,select{font-size:16px;}
+  .subj-btn,.mode-btn{min-height:44px;}
+  .btn{min-height:44px;}
+  .ch-picker-head{min-height:44px;}
+  .ch-picker-item{min-height:42px;}
+  .seg-btn{min-height:40px;}
+  .search-clear{min-width:36px; min-height:36px;}
+  img{max-width:100%; height:auto;}
+  .katex-display{max-width:100%; -webkit-overflow-scrolling:touch;}
+}
