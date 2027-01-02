@@ -370,7 +370,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.7 启动页（junhao 要求）：手机/平板每天首次打开显示一句名言轮换+考研倒计时，点按进入，同日再开不挡 */
 /* V7.8 手机导航定版（junhao 选1悬浮毛玻璃）：顶部数学|英语胶囊切换，底部悬浮毛玻璃胶囊+白滑块弹性滑动，只放当前模式板块 */
 /* V7.9 整体动画（junhao 要求）：切板块/模式淡入上浮、列表卡片交错入场、进详情右滑、返回左滑、按压反馈 */
-const APP_VERSION = 'V7.9';
+/* V8.0 启动页极简（junhao 要求参考高级软件）：只留一句名言+出处，底部小字有招，点任意处进入 */
+const APP_VERSION = 'V8.0';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -10102,15 +10103,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!el) return;
   var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   var q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length];
-  var weeks = ['日','一','二','三','四','五','六'];
-  document.getElementById('splashDate').textContent =
-    now.getFullYear() + ' 年 ' + (now.getMonth()+1) + ' 月 ' + now.getDate() + ' 日 · 星期' + weeks[now.getDay()];
   document.getElementById('splashQuote').textContent = q[0];
   document.getElementById('splashAuthor').textContent = '—— ' + q[1];
-  var target = new Date(2027, 11, 18);
-  var days = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-  document.getElementById('splashCount').textContent =
-    days > 0 ? '距 2027 年 12 月考研（预计）还有 ' + days + ' 天' : '考研就在眼前，稳住。';
   el.hidden = false;
   try { localStorage.setItem(KEY, today); } catch(e) {}
   function enter(){
