@@ -377,7 +377,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.4 章节选择限高内滚动修复 */
 /* V8.5 版本号在招招致题标题旁（junhao 要求，手机平板都显示） */
 /* V8.6 主屏幕书签自动更新（junhao 问为何书签不更新）：每次打开/切回前台查新版，有新版自动刷新一次 */
-const APP_VERSION = 'V8.6';
+/* V8.7 右滑跟手优化（junhao 反馈生硬卡顿）：动画填充不再压拖动、rAF 节流、translate3d GPU、方向锁定更早 */
+const APP_VERSION = 'V8.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -4635,6 +4636,10 @@ function render() {
       content.classList.remove('view-anim', 'view-anim-detail', 'view-anim-back');
       void content.offsetWidth;
       content.classList.add(isDetail ? 'view-anim-detail' : (wasDetail ? 'view-anim-back' : 'view-anim'));
+      content.addEventListener('animationend', function h(){
+        content.removeEventListener('animationend', h);
+        content.classList.remove('view-anim', 'view-anim-detail', 'view-anim-back');
+      });
     }
   }
   initScratchPads();
@@ -10142,45 +10147,71 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 window.__katexReady = function(){ typeset(document.body); };
 
-/* V8.3 edge swipe-right to exit detail (phone): finger-tracking,
-   release past threshold exits, otherwise springs back */
+/* V8.7 edge swipe-right to exit: rAF-throttled translate3d, early
+   direction lock, animation classes cleared so nothing fights the finger */
 (function(){
-  var startX = 0, startY = 0, dx = 0, tracking = false, decided = false;
+  var startX = 0, startY = 0, dx = 0, tracking = false, decided = false, raf = 0, pendingX = 0;
+  function content(){ return $('#content'); }
+  function apply(){
+    raf = 0;
+    var c = content();
+    if (c) c.style.transform = 'translate3d(' + pendingX + 'px,0,0)';
+  }
   document.addEventListener('touchstart', function(e){
     if (window.innerWidth >= 768 || !state.phoneDetail) return;
     if (document.body.classList.contains('scratch-full')) return;
     var t = e.touches[0];
-    if (t.clientX > 36) return;
-    startX = t.clientX; startY = t.clientY; dx = 0;
+    if (t.clientX > 40) return;
+    startX = t.clientX; startY = t.clientY; dx = 0; pendingX = 0;
     tracking = true; decided = false;
+    var c = content();
+    if (c) {
+      c.classList.remove('view-anim', 'view-anim-detail', 'view-anim-back');
+      c.style.willChange = 'transform';
+      c.style.transition = 'none';
+    }
   }, { passive: true });
   document.addEventListener('touchmove', function(e){
     if (!tracking) return;
     var t = e.touches[0];
     var mx = t.clientX - startX, my = t.clientY - startY;
     if (!decided) {
-      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      if (Math.abs(mx) < 4 && Math.abs(my) < 4) return;
       decided = true;
-      if (Math.abs(my) > Math.abs(mx)) { tracking = false; return; }
+      if (Math.abs(my) > Math.abs(mx) * 1.4) { tracking = false; cleanup(); return; }
     }
     dx = Math.max(0, mx);
-    var content = $('#content');
-    if (content) {
-      content.style.transition = 'none';
-      content.style.transform = 'translateX(' + dx + 'px)';
-      content.style.opacity = String(1 - Math.min(dx / 420, 0.45));
-    }
+    pendingX = dx;
+    if (!raf) raf = requestAnimationFrame(apply);
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
-  function end(){
+  function cleanup(){
+    var c = content();
+    if (c) { c.style.willChange = ''; c.style.transition = ''; }
+  }
+  function end(e){
     if (!tracking) return;
     tracking = false;
-    var content = $('#content');
-    if (dx > 90) { phoneCloseDetail(); return; }
-    if (content) {
-      content.style.transition = 'transform .24s cubic-bezier(.22,.9,.3,1), opacity .24s ease-out';
-      content.style.transform = ''; content.style.opacity = '';
-      setTimeout(function(){ content.style.transition = ''; }, 260);
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    var c = content();
+    var velocity = 0;
+    if (e && e.changedTouches && e.changedTouches[0]) {
+      velocity = dx; /* distance-based release, simple and predictable */
+    }
+    if (dx > 72) {
+      if (c) {
+        c.style.transition = 'transform .18s cubic-bezier(.3,.7,.4,1), opacity .18s ease-out';
+        c.style.transform = 'translate3d(64px,0,0)';
+        c.style.opacity = '0';
+      }
+      setTimeout(function(){ cleanup(); phoneCloseDetail(); }, 150);
+      dx = 0;
+      return;
+    }
+    if (c) {
+      c.style.transition = 'transform .28s cubic-bezier(.22,1.2,.36,1)';
+      c.style.transform = 'translate3d(0,0,0)';
+      setTimeout(function(){ c.style.transform = ''; cleanup(); }, 300);
     }
     dx = 0;
   }
