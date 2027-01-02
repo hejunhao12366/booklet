@@ -368,7 +368,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.5 iPhone 优化：PWA 安全区、输入框16px防iOS自动放大、44px触控、滚动时顶栏收起只留数学|英语+板块切换 */
 /* V7.6 手机版布局A（junhao 选定）：底部导航 题型卡|公式|练一练|英语，顶部只留搜索，列表全屏点卡进详情带返回；功能与平板一致 */
 /* V7.7 启动页（junhao 要求）：手机/平板每天首次打开显示一句名言轮换+考研倒计时，点按进入，同日再开不挡 */
-const APP_VERSION = 'V7.7';
+/* V7.8 手机导航定版（junhao 选1悬浮毛玻璃）：顶部数学|英语胶囊切换，底部悬浮毛玻璃胶囊+白滑块弹性滑动，只放当前模式板块 */
+const APP_VERSION = 'V7.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -4547,11 +4548,38 @@ function syncPhoneChrome() {
       $('#phoneBackTitle').textContent = title;
     }
   }
-  document.querySelectorAll('#phoneNav [data-ptab]').forEach(b => {
-    const tab = b.dataset.ptab;
-    const on = state.subject === 'english' ? tab === 'english' : tab === state.mode;
-    b.classList.toggle('on', on);
-  });
+  const nav = $('#phoneNav');
+  if (nav) {
+    if (nav.dataset.subject !== state.subject) {
+      nav.dataset.subject = state.subject;
+      const boards = state.subject === 'english'
+        ? [['methods','方法'],['grammar','语法'],['writing','写作'],['practice','练一练']]
+        : [['cards','题型卡'],['formulas','公式'],['practice','练一练']];
+      nav.innerHTML = '<div class="phone-nav-pill"></div>' + boards.map(function(b){
+        return '<button data-pmode="' + b[0] + '">' + b[1] + '</button>';
+      }).join('');
+      nav.querySelectorAll('[data-pmode]').forEach(function(b){
+        b.onclick = function(){
+          document.body.classList.remove('show-more');
+          setMode(b.dataset.pmode);
+          window.scrollTo(0, 0);
+        };
+      });
+    }
+    const cur = state.subject === 'english' ? state.eMode : state.mode;
+    const btns = Array.from(nav.querySelectorAll('[data-pmode]'));
+    let idx = 0;
+    btns.forEach(function(b, i){
+      const on = b.dataset.pmode === cur;
+      b.classList.toggle('on', on);
+      if (on) idx = i;
+    });
+    const pill = nav.querySelector('.phone-nav-pill');
+    if (pill) {
+      pill.style.width = 'calc((100% - 10px) / ' + btns.length + ')';
+      pill.style.transform = 'translateX(' + (idx * 100) + '%)';
+    }
+  }
 }
 function render() {
   const t = isTablet();
@@ -9913,18 +9941,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('.subj-btn').forEach(b => {
     b.addEventListener('click', () => setSubject(b.dataset.subject));
-  });
-  document.querySelectorAll('#phoneNav [data-ptab]').forEach(b => {
-    b.addEventListener('click', () => {
-      const tab = b.dataset.ptab;
-      document.body.classList.remove('show-more');
-      if (tab === 'english') { setSubject('english'); }
-      else {
-        if (state.subject !== 'math') setSubject('math');
-        setMode(tab);
-      }
-      window.scrollTo(0, 0);
-    });
   });
   const pb = $('#btnPhoneBack');
   if (pb) pb.onclick = phoneCloseDetail;
