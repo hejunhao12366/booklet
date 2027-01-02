@@ -1424,3 +1424,50 @@ body.in-print #phoneNav{display:none !important;}
 #splashEnter:active{background:#c93a3f;}
 @media (max-width:767px){ .splash-quote{font-size:24px;} }
 @media print{ #splash{display:none !important;} }
+
+/* ---------- phone nav scheme 1 (V7.8, junhao 选定) ----------
+   Top: 数学|英语 capsule mode switch. Bottom: floating frosted-glass
+   capsule with a white sliding pill (elastic), current subject's
+   boards only. */
+@media (max-width:767px){
+  #topbar{display:flex; flex-wrap:wrap; align-items:center; column-gap:10px;}
+  #topbar .top-title{display:block; order:1; margin:0; font-size:19px;}
+  #topbar .subject-switch{
+    display:flex; order:2; margin:0 0 0 auto; width:176px;
+    border-radius:999px; padding:3px;
+  }
+  #topbar .subj-btn{border-radius:999px; min-height:38px; transition:background .25s ease-out,color .25s ease-out;}
+  #topbar .subj-btn.on{background:var(--accent); color:#fff;}
+  #topbar .mode-switch,body.subject-english #topbar .mode-switch{display:none;}
+  #topbar .search-box{order:3; flex:1 1 calc(100% - 54px); margin:12px 0 0;}
+  body.subject-english #topbar .search-box{margin-right:0;}
+  .more-btn{position:static; order:4; margin-top:12px; flex:none;}
+  #chapterChips{order:5; flex:1 1 100%;}
+  #topbar .top-actions{order:6; flex:1 1 100%;}
+  #skillPanelM{order:7; flex:1 1 100%;}
+  #topbar.compact .top-title,#topbar.compact .subject-switch{display:none;}
+  #topbar.compact .search-box{margin-top:0;}
+  #topbar.compact .more-btn{margin-top:0;}
+  #phoneNav{
+    left:16px; right:16px; bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:5px; border-radius:999px;
+    background:rgba(38,38,44,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 16px 36px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .phone-nav-pill{
+    position:absolute; top:5px; bottom:5px; left:5px;
+    background:#f2f2f3; border-radius:999px;
+    transition:transform .38s cubic-bezier(.34,1.4,.4,1);
+  }
+  #phoneNav button{
+    position:relative; z-index:1; min-height:48px; font-size:14.5px;
+    transition:color .25s ease-out;
+  }
+  #phoneNav button.on{color:#111; font-weight:800; box-shadow:none;}
+  #main{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
+  #bottomBar{bottom:calc(84px + env(safe-area-inset-bottom));}
+  body.bar-shown #main{padding-bottom:calc(104px + 84px + env(safe-area-inset-bottom));}
+}
+@media (max-width:767px){ body.subject-english #topbar .search-box{flex-basis:100%;} }
