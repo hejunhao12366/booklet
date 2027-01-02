@@ -1544,3 +1544,4 @@ body.in-print #phoneNav{display:none !important;}
   }
   #chapterChips{min-width:0; max-width:100%;}
 }
+.title-version{font-size:12.5px; font-weight:600; color:var(--muted); letter-spacing:.02em; vertical-align:2px;}
