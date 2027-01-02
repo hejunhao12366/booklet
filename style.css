@@ -1471,3 +1471,27 @@ body.in-print #phoneNav{display:none !important;}
   body.bar-shown #main{padding-bottom:calc(104px + 84px + env(safe-area-inset-bottom));}
 }
 @media (max-width:767px){ body.subject-english #topbar .search-box{flex-basis:100%;} }
+
+/* ---------- whole-app animation (V7.9, junhao 要求整体动画) ---------- */
+@keyframes viewIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@keyframes viewDetailIn{from{opacity:0; transform:translateX(36px);} to{opacity:1; transform:none;}}
+@keyframes viewBackIn{from{opacity:0; transform:translateX(-24px);} to{opacity:1; transform:none;}}
+@keyframes cardIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+#content.view-anim{animation:viewIn .26s cubic-bezier(.22,.9,.3,1) both;}
+#content.view-anim-detail{animation:viewDetailIn .3s cubic-bezier(.22,.9,.3,1) both;}
+#content.view-anim-back{animation:viewBackIn .26s cubic-bezier(.22,.9,.3,1) both;}
+#content.view-anim .cards .card,#content.view-anim-back .cards .card{animation:cardIn .34s cubic-bezier(.22,.9,.3,1) both;}
+#content.view-anim .cards .card:nth-child(2),#content.view-anim-back .cards .card:nth-child(2){animation-delay:.03s;}
+#content.view-anim .cards .card:nth-child(3),#content.view-anim-back .cards .card:nth-child(3){animation-delay:.06s;}
+#content.view-anim .cards .card:nth-child(4),#content.view-anim-back .cards .card:nth-child(4){animation-delay:.09s;}
+#content.view-anim .cards .card:nth-child(5),#content.view-anim-back .cards .card:nth-child(5){animation-delay:.12s;}
+#content.view-anim .cards .card:nth-child(6),#content.view-anim-back .cards .card:nth-child(6){animation-delay:.15s;}
+#content.view-anim .cards .card:nth-child(n+7),#content.view-anim-back .cards .card:nth-child(n+7){animation-delay:.18s;}
+.card{transition:transform .14s ease-out, border-color .14s ease-out;}
+.card:active{transform:scale(.985);}
+.btn:active,.subj-btn:active,.mode-btn:active{transform:scale(.97);}
+.btn,.subj-btn,.mode-btn{transition:background .14s ease-out,color .14s ease-out,transform .14s ease-out;}
+#phoneNav button:active{transform:scale(.94);}
+#phoneNav button{transition:color .25s ease-out, transform .14s ease-out;}
+.ch-picker-item{transition:background .14s ease-out,color .14s ease-out,transform .14s ease-out;}
+.ch-picker-item:active{transform:scale(.98);}
