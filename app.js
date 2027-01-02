@@ -42,6 +42,8 @@ const state = {
   fOpen: new Set(),        // formula mode (phone list): expanded entry sortOrders
   chPickerOpen: false,     // sidebar chapter picker expanded
   mPickerOpen: false,      // phone chapter picker expanded
+  phoneDetail: null,       // phone layout A: {kind,id,board} detail page, null=list
+  phoneListScroll: 0,
 };
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -364,7 +366,8 @@ const $ = (s, r) => (r || document).querySelector(s);
    打开题目 */
 /* V7.4 iPhone 版（PWA）：manifest+主屏幕图标+全屏 meta，Safari 添加到主屏幕即全屏打开，桌面名「有招」 */
 /* V7.5 iPhone 优化：PWA 安全区、输入框16px防iOS自动放大、44px触控、滚动时顶栏收起只留数学|英语+板块切换 */
-const APP_VERSION = 'V7.5';
+/* V7.6 手机版布局A（junhao 选定）：底部导航 题型卡|公式|练一练|英语，顶部只留搜索，列表全屏点卡进详情带返回；功能与平板一致 */
+const APP_VERSION = 'V7.6';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -1552,6 +1555,12 @@ function renderFList() {
       el.addEventListener('click', (ev) => {
         const mb = ev.target.closest('[data-mark]');
         if (mb) { toggleMark('formulas', mb.dataset.mark, f); return; }
+        if (!isTablet()) {
+          state.fChapter = state.fPhoneChapter === FAV_VIEW ? FAV_VIEW : f.chapter;
+          state.fItem = f.sortOrder;
+          phoneOpenDetail('formulas', f.sortOrder);
+          return;
+        }
         state.fOpen.has(f.sortOrder) ? state.fOpen.delete(f.sortOrder) : state.fOpen.add(f.sortOrder);
         render();
       });
@@ -1607,7 +1616,8 @@ async function loadEnglish() {
   if (state.subject === 'english') render();
 }
 function setSubject(s) {
-  if (state.subject === s) return;
+  state.phoneDetail = null;
+  if (state.subject === s) { render(); window.scrollTo(0,0); return; }
   if (state.selecting) exitSelect();
   state.subject = s;
   try { localStorage.setItem(SUBJECT_KEY, s); } catch (e) { /* won't persist */ }
@@ -1877,6 +1887,12 @@ function renderEnList(board) {
         const pb = ev.target.closest('[data-pager]');
         if (pb) {
           pagerStep(ev.target.closest('.example-box'), parseInt(pb.dataset.pager, 10));
+          return;
+        }
+        if (!isTablet()) {
+          sel.group = sel.phoneGroup === FAV_VIEW ? FAV_VIEW : it.group;
+          sel.item = it.sortOrder;
+          phoneOpenDetail('en', it.sortOrder, board);
           return;
         }
         sel.open.has(it.sortOrder) ? sel.open.delete(it.sortOrder) : sel.open.add(it.sortOrder);
@@ -4504,18 +4520,55 @@ function onEnPracticeClick(ev) {
 }
 
 let lastTablet = null;
+function phoneOpenDetail(kind, id, board) {
+  state.phoneListScroll = window.scrollY || 0;
+  state.phoneDetail = { kind, id, board: board || null };
+  render();
+  window.scrollTo(0, 0);
+}
+function phoneCloseDetail() {
+  state.phoneDetail = null;
+  render();
+  window.scrollTo(0, state.phoneListScroll || 0);
+}
+function syncPhoneChrome() {
+  const phone = !isTablet();
+  const d = phone ? state.phoneDetail : null;
+  document.body.classList.toggle('phone-detail', !!d);
+  const bar = $('#phoneBackBar');
+  if (bar) {
+    bar.hidden = !d;
+    if (d) {
+      let title = '';
+      if (d.kind === 'cards') { const c = cards.find(x => x.sortOrder === d.id); title = c ? c.chapter : ''; }
+      else if (d.kind === 'formulas') { const f = formulas.find(x => x.sortOrder === d.id); title = f ? f.chapter : ''; }
+      else if (d.kind === 'en') { const it = (enBoards[d.board] || []).find(x => x.sortOrder === d.id); title = it ? it.group : ''; }
+      $('#phoneBackTitle').textContent = title;
+    }
+  }
+  document.querySelectorAll('#phoneNav [data-ptab]').forEach(b => {
+    const tab = b.dataset.ptab;
+    const on = state.subject === 'english' ? tab === 'english' : tab === state.mode;
+    b.classList.toggle('on', on);
+  });
+}
 function render() {
   const t = isTablet();
   if (lastTablet === null) lastTablet = t;
   buildNav();
-  if (state.subject === 'english') renderEn(t);
+  const pd = !t ? state.phoneDetail : null;
+  if (state.subject === 'english') {
+    if (pd && pd.kind === 'en' && state.eMode !== 'practice') renderEnDetail(pd.board);
+    else renderEn(t);
+  }
   else if (state.mode === 'practice') renderPractice();
   else if (state.mode === 'formulas') {
-    if (t) renderFDetail();
+    if (t || (pd && pd.kind === 'formulas')) renderFDetail();
     else renderFList();
   }
-  else if (t && !state.selecting) renderDetail();
+  else if ((t || (pd && pd.kind === 'cards')) && !state.selecting) renderDetail();
   else renderList();
+  syncPhoneChrome();
   initScratchPads();
 }
 window.addEventListener('resize', () => {
@@ -4553,6 +4606,12 @@ function onCardClick(ev, c) {
   if (state.selecting) {
     state.selected.has(c.sortOrder) ? state.selected.delete(c.sortOrder) : state.selected.add(c.sortOrder);
     render();
+    return;
+  }
+  if (!isTablet()) {
+    state.detailChapter = state.chapter === FAV_VIEW ? FAV_VIEW : c.chapter;
+    state.detailCard = c.sortOrder;
+    phoneOpenDetail('cards', c.sortOrder);
     return;
   }
   state.open.has(c.sortOrder) ? state.open.delete(c.sortOrder) : state.open.add(c.sortOrder);
@@ -4667,8 +4726,9 @@ function syncModeSwitch() {
   const sm = $('#searchInputM'); if (sm) sm.placeholder = ph;
 }
 function setMode(m) {
+  state.phoneDetail = null;
   if (state.subject === 'english') {
-    if (state.eMode === m) return;
+    if (state.eMode === m) { render(); window.scrollTo(0,0); return; }
     state.eMode = m;
     state.chPickerOpen = false;
     state.mPickerOpen = false;
@@ -4676,7 +4736,7 @@ function setMode(m) {
     render();
     return;
   }
-  if (state.mode === m) return;
+  if (state.mode === m) { render(); window.scrollTo(0,0); return; }
   if (state.selecting) exitSelect();
   state.mode = m;
   state.chPickerOpen = false;
@@ -4710,6 +4770,7 @@ function fmtDate(iso) {
 function enterPrint(kind) {
   state.printKind = kind === 'wrong' ? 'wrong' : 'cards';
   state.inPrint = true;
+  document.body.classList.add('in-print');
   $('#app').style.display = 'none';
   hideBottomBarNow();
   $('#printView').hidden = false;
@@ -4719,6 +4780,7 @@ function enterPrint(kind) {
 }
 function exitPrint() {
   state.inPrint = false;
+  document.body.classList.remove('in-print');
   $('#app').style.display = '';
   $('#printView').hidden = true;
   render();
@@ -9851,6 +9913,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.subj-btn').forEach(b => {
     b.addEventListener('click', () => setSubject(b.dataset.subject));
   });
+  document.querySelectorAll('#phoneNav [data-ptab]').forEach(b => {
+    b.addEventListener('click', () => {
+      const tab = b.dataset.ptab;
+      document.body.classList.remove('show-more');
+      if (tab === 'english') { setSubject('english'); }
+      else {
+        if (state.subject !== 'math') setSubject('math');
+        setMode(tab);
+      }
+      window.scrollTo(0, 0);
+    });
+  });
+  const pb = $('#btnPhoneBack');
+  if (pb) pb.onclick = phoneCloseDetail;
+  const more = $('#btnMoreM');
+  if (more) more.onclick = () => document.body.classList.toggle('show-more');
   syncSubjectSwitch();
   if (state.subject === 'english') loadEnglish();
   const printAll = () => { state.selected = new Set(cards.map(c => c.sortOrder)); enterPrint(); };
