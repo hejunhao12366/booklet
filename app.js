@@ -375,7 +375,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.2 打开提速（junhao 反馈慢）：Service Worker 缓存优先秒开、KaTeX 延后加载不挡首屏、数据走缓存 */
 /* V8.3 右滑退出+顶部动画（junhao 要求）：详情左缘右滑跟手退出、退出渗出动画、顶部收缩过渡、数学|英语滑块 */
 /* V8.4 章节选择限高内滚动修复 */
-const APP_VERSION = 'V8.4';
+/* V8.5 版本号在招招致题标题旁（junhao 要求，手机平板都显示） */
+const APP_VERSION = 'V8.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -10013,6 +10014,7 @@ document.addEventListener('DOMContentLoaded', () => {
     buildPrint();
   };
   $('#sideVersion').textContent = APP_VERSION;
+  document.querySelectorAll('.title-version').forEach(function(el){ el.textContent = APP_VERSION; });
   $('#footVersion').textContent = APP_VERSION;
   const sideToggle = $('#sideToggle');
   if (sideToggle) {
