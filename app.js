@@ -369,7 +369,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.6 手机版布局A（junhao 选定）：底部导航 题型卡|公式|练一练|英语，顶部只留搜索，列表全屏点卡进详情带返回；功能与平板一致 */
 /* V7.7 启动页（junhao 要求）：手机/平板每天首次打开显示一句名言轮换+考研倒计时，点按进入，同日再开不挡 */
 /* V7.8 手机导航定版（junhao 选1悬浮毛玻璃）：顶部数学|英语胶囊切换，底部悬浮毛玻璃胶囊+白滑块弹性滑动，只放当前模式板块 */
-const APP_VERSION = 'V7.8';
+/* V7.9 整体动画（junhao 要求）：切板块/模式淡入上浮、列表卡片交错入场、进详情右滑、返回左滑、按压反馈 */
+const APP_VERSION = 'V7.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -4598,6 +4599,22 @@ function render() {
   else if ((t || (pd && pd.kind === 'cards')) && !state.selecting) renderDetail();
   else renderList();
   syncPhoneChrome();
+  /* whole-app view animation (V7.9): only when the view actually
+     changes (tab / subject / list<->detail), never on search typing
+     or pager steps, so it stays smooth instead of flickering */
+  const viewKey = state.subject + ':' + (state.subject === 'english' ? state.eMode : state.mode) +
+    ':' + (state.phoneDetail ? 'detail' + state.phoneDetail.id : 'list');
+  if (viewKey !== render._viewKey) {
+    const wasDetail = render._viewKey && render._viewKey.indexOf(':detail') > -1;
+    const isDetail = !!state.phoneDetail;
+    render._viewKey = viewKey;
+    const content = $('#content');
+    if (content) {
+      content.classList.remove('view-anim', 'view-anim-detail', 'view-anim-back');
+      void content.offsetWidth;
+      content.classList.add(isDetail ? 'view-anim-detail' : (wasDetail ? 'view-anim-back' : 'view-anim'));
+    }
+  }
   initScratchPads();
 }
 window.addEventListener('resize', () => {
