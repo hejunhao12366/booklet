@@ -363,7 +363,8 @@ const $ = (s, r) => (r || document).querySelector(s);
    字数批，小作文 6 分/大作文 9 分算过保分线），不用 key 也能
    打开题目 */
 /* V7.4 iPhone 版（PWA）：manifest+主屏幕图标+全屏 meta，Safari 添加到主屏幕即全屏打开，桌面名「有招」 */
-const APP_VERSION = 'V7.4';
+/* V7.5 iPhone 优化：PWA 安全区、输入框16px防iOS自动放大、44px触控、滚动时顶栏收起只留数学|英语+板块切换 */
+const APP_VERSION = 'V7.5';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -9891,3 +9892,22 @@ document.addEventListener('DOMContentLoaded', () => {
   wireAISettings();
   load();
 });
+
+
+/* phone sticky header: collapse to subject+mode rows after scrolling
+   (hysteresis so it does not flicker at the threshold) */
+(function(){
+  var bar=document.getElementById('topbar'); if(!bar) return;
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    if(window.innerWidth>=768){ bar.classList.remove('compact'); return; }
+    var y=window.scrollY||0;
+    if(y>170) bar.classList.add('compact');
+    else if(y<40) bar.classList.remove('compact');
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(upd); }
+  },{passive:true});
+  window.addEventListener('resize',upd,{passive:true});
+})();
