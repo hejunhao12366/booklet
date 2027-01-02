@@ -378,7 +378,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.5 版本号在招招致题标题旁（junhao 要求，手机平板都显示） */
 /* V8.6 主屏幕书签自动更新（junhao 问为何书签不更新）：每次打开/切回前台查新版，有新版自动刷新一次 */
 /* V8.7 右滑跟手优化（junhao 反馈生硬卡顿）：动画填充不再压拖动、rAF 节流、translate3d GPU、方向锁定更早 */
-const APP_VERSION = 'V8.7';
+/* V8.8 启动名言每次打开都显示（junhao 要求），随机一句不重样轮换 */
+const APP_VERSION = 'V8.8';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -10120,20 +10121,18 @@ document.addEventListener('DOMContentLoaded', () => {
     ['三人行，必有我师焉。','《论语》'],
     ['地势坤，君子以厚德载物。','《周易》']
   ];
-  var KEY = 'zhaozhao.splashDate.v2';
   var now = new Date();
-  var today = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
-  var seen = null;
-  try { seen = localStorage.getItem(KEY); } catch(e) {}
-  if (seen === today) return;
   var el = document.getElementById('splash');
   if (!el) return;
-  var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-  var q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length];
+  var last = -1;
+  try { last = parseInt(localStorage.getItem('zhaozhao.splashLast.v1') || '-1', 10); } catch(e) {}
+  var idx = Math.floor(Math.random() * QUOTES.length);
+  if (idx === last) idx = (idx + 1) % QUOTES.length;
+  try { localStorage.setItem('zhaozhao.splashLast.v1', String(idx)); } catch(e) {}
+  var q = QUOTES[idx];
   document.getElementById('splashQuote').textContent = q[0];
   document.getElementById('splashAuthor').textContent = '—— ' + q[1];
   el.hidden = false;
-  try { localStorage.setItem(KEY, today); } catch(e) {}
   function enter(){
     el.classList.add('splash-out');
     setTimeout(function(){ el.hidden = true; el.classList.remove('splash-out'); }, 220);
