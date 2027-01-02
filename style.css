@@ -1506,3 +1506,30 @@ body.in-print #phoneNav{display:none !important;}
   text-align:center; color:#55555f; font-size:13px; letter-spacing:.5em; text-indent:.5em;
 }
 @media (max-width:767px){ .splash-quote{font-size:23px;} }
+
+/* ---------- swipe exit + topbar animation (V8.3) ---------- */
+@keyframes viewExit{to{opacity:0; transform:translateX(56px) scale(.99);}}
+#content.view-anim-exit{animation:viewExit .19s cubic-bezier(.4,0,.7,.4) both;}
+#content.view-anim-detail{animation-name:viewDetailIn;}
+@keyframes viewDetailIn{from{opacity:0; transform:translateX(44px) scale(.995);} to{opacity:1; transform:none;}}
+.subject-switch{position:relative;}
+.subj-pill{
+  position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 3px);
+  background:var(--accent); border-radius:999px;
+  transition:transform .34s cubic-bezier(.34,1.35,.4,1);
+}
+.subject-switch .subj-btn{position:relative; z-index:1; background:transparent !important;}
+.subject-switch .subj-btn.on{background:transparent !important; color:#fff;}
+#topbar{transition:padding .26s cubic-bezier(.22,.9,.3,1);}
+#topbar .top-title,#topbar .subject-switch,#topbar .search-box,#chapterChips{
+  transition:opacity .22s ease-out, transform .26s cubic-bezier(.22,.9,.3,1), margin .26s cubic-bezier(.22,.9,.3,1);
+}
+@media (max-width:767px){
+  #topbar.compact .top-title,#topbar.compact .subject-switch{
+    display:flex; opacity:0; transform:translateY(-8px); pointer-events:none;
+    height:0; margin:0; overflow:hidden;
+  }
+  #topbar.compact .top-title{display:block;}
+}
+#phoneBackBar{transition:transform .26s cubic-bezier(.22,.9,.3,1), opacity .22s ease-out;}
+#phoneNav{transition:transform .3s cubic-bezier(.22,.9,.3,1), opacity .22s ease-out;}
