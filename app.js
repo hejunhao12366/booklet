@@ -379,7 +379,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.6 主屏幕书签自动更新（junhao 问为何书签不更新）：每次打开/切回前台查新版，有新版自动刷新一次 */
 /* V8.7 右滑跟手优化（junhao 反馈生硬卡顿）：动画填充不再压拖动、rAF 节流、translate3d GPU、方向锁定更早 */
 /* V8.8 启动名言每次打开都显示（junhao 要求），随机一句不重样轮换 */
-const APP_VERSION = 'V8.8';
+/* V8.9 名言淡化进入+修刷新两次（junhao 反馈）：自动更新刷新时跳过名言，只出现一次 */
+const APP_VERSION = 'V8.9';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -10121,7 +10122,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ['三人行，必有我师焉。','《论语》'],
     ['地势坤，君子以厚德载物。','《周易》']
   ];
-  var now = new Date();
+  try {
+    if (sessionStorage.getItem('zhaozhao.skipSplash') === '1') {
+      sessionStorage.removeItem('zhaozhao.skipSplash');
+      return;
+    }
+  } catch(e) {}
   var el = document.getElementById('splash');
   if (!el) return;
   var last = -1;
@@ -10135,7 +10141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   el.hidden = false;
   function enter(){
     el.classList.add('splash-out');
-    setTimeout(function(){ el.hidden = true; el.classList.remove('splash-out'); }, 220);
+    setTimeout(function(){ el.hidden = true; el.classList.remove('splash-out'); }, 460);
   }
   el.addEventListener('click', enter);
 })();
@@ -10249,6 +10255,7 @@ window.__katexReady = function(){ typeset(document.body); };
         if (d && d.generatedAt && d.generatedAt !== DATA.generatedAt) {
           if (sessionStorage.getItem('zhaozhao.updatedTo') === d.generatedAt) return;
           sessionStorage.setItem('zhaozhao.updatedTo', d.generatedAt);
+          sessionStorage.setItem('zhaozhao.skipSplash', '1');
           var done = function(){ location.reload(); };
           if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistration()
