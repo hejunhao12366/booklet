@@ -373,7 +373,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.0 启动页极简（junhao 要求参考高级软件）：只留一句名言+出处，底部小字有招，点任意处进入 */
 /* V8.1 资源版本号防缓存（junhao 手机卡旧版）：index.html 引用 style/app 带 ?v= 版本号，每次发版同步升 */
 /* V8.2 打开提速（junhao 反馈慢）：Service Worker 缓存优先秒开、KaTeX 延后加载不挡首屏、数据走缓存 */
-const APP_VERSION = 'V8.2';
+/* V8.3 右滑退出+顶部动画（junhao 要求）：详情左缘右滑跟手退出、退出渗出动画、顶部收缩过渡、数学|英语滑块 */
+const APP_VERSION = 'V8.3';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -4533,11 +4534,26 @@ function phoneOpenDetail(kind, id, board) {
   window.scrollTo(0, 0);
 }
 function phoneCloseDetail() {
+  const content = $('#content');
+  if (content && window.innerWidth < 768 && !phoneCloseDetail._closing) {
+    phoneCloseDetail._closing = true;
+    content.classList.add('view-anim-exit');
+    setTimeout(function(){
+      phoneCloseDetail._closing = false;
+      content.classList.remove('view-anim-exit');
+      content.style.transform = ''; content.style.opacity = '';
+      state.phoneDetail = null;
+      render();
+      window.scrollTo(0, state.phoneListScroll || 0);
+    }, 190);
+    return;
+  }
   state.phoneDetail = null;
   render();
   window.scrollTo(0, state.phoneListScroll || 0);
 }
 function syncPhoneChrome() {
+  if (window.__syncSubjPill) window.__syncSubjPill();
   const phone = !isTablet();
   const d = phone ? state.phoneDetail : null;
   document.body.classList.toggle('phone-detail', !!d);
@@ -10121,3 +10137,65 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(function(){});
 }
 window.__katexReady = function(){ typeset(document.body); };
+
+/* V8.3 edge swipe-right to exit detail (phone): finger-tracking,
+   release past threshold exits, otherwise springs back */
+(function(){
+  var startX = 0, startY = 0, dx = 0, tracking = false, decided = false;
+  document.addEventListener('touchstart', function(e){
+    if (window.innerWidth >= 768 || !state.phoneDetail) return;
+    if (document.body.classList.contains('scratch-full')) return;
+    var t = e.touches[0];
+    if (t.clientX > 36) return;
+    startX = t.clientX; startY = t.clientY; dx = 0;
+    tracking = true; decided = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function(e){
+    if (!tracking) return;
+    var t = e.touches[0];
+    var mx = t.clientX - startX, my = t.clientY - startY;
+    if (!decided) {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      decided = true;
+      if (Math.abs(my) > Math.abs(mx)) { tracking = false; return; }
+    }
+    dx = Math.max(0, mx);
+    var content = $('#content');
+    if (content) {
+      content.style.transition = 'none';
+      content.style.transform = 'translateX(' + dx + 'px)';
+      content.style.opacity = String(1 - Math.min(dx / 420, 0.45));
+    }
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  function end(){
+    if (!tracking) return;
+    tracking = false;
+    var content = $('#content');
+    if (dx > 90) { phoneCloseDetail(); return; }
+    if (content) {
+      content.style.transition = 'transform .24s cubic-bezier(.22,.9,.3,1), opacity .24s ease-out';
+      content.style.transform = ''; content.style.opacity = '';
+      setTimeout(function(){ content.style.transition = ''; }, 260);
+    }
+    dx = 0;
+  }
+  document.addEventListener('touchend', end, { passive: true });
+  document.addEventListener('touchcancel', end, { passive: true });
+})();
+/* V8.3 subject switch sliding pill (数学|英语) */
+(function(){
+  document.querySelectorAll('.subject-switch').forEach(function(sw){
+    if (sw.querySelector('.subj-pill')) return;
+    var pill = document.createElement('div');
+    pill.className = 'subj-pill';
+    sw.insertBefore(pill, sw.firstChild);
+  });
+  window.__syncSubjPill = function(){
+    document.querySelectorAll('.subject-switch').forEach(function(sw){
+      var pill = sw.querySelector('.subj-pill');
+      if (pill) pill.style.transform = state.subject === 'english' ? 'translateX(100%)' : 'translateX(0)';
+    });
+  };
+  window.__syncSubjPill();
+})();
