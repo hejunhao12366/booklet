@@ -77,7 +77,9 @@
         <button id="searchClearM" class="search-clear" hidden aria-label="清除搜索">×</button>
       </div>
       <div id="chapterChips"></div>
+      <button id="btnMoreM" class="more-btn" aria-label="更多">···</button>
     </header>
+    <div id="phoneBackBar" hidden><button id="btnPhoneBack">‹ 返回</button><span id="phoneBackTitle"></span></div>
 
     <div id="statsRow">
       <span id="statsText"></span>
@@ -94,6 +96,13 @@
     <div id="footVersion" class="foot-version"></div>
   </main>
 </div>
+
+<nav id="phoneNav">
+  <button data-ptab="cards">题型卡</button>
+  <button data-ptab="formulas">公式</button>
+  <button data-ptab="practice">练一练</button>
+  <button data-ptab="english">英语</button>
+</nav>
 
 <div id="bottomBar" hidden>
   <span id="bottomCount"></span>
