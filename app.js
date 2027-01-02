@@ -371,7 +371,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.8 手机导航定版（junhao 选1悬浮毛玻璃）：顶部数学|英语胶囊切换，底部悬浮毛玻璃胶囊+白滑块弹性滑动，只放当前模式板块 */
 /* V7.9 整体动画（junhao 要求）：切板块/模式淡入上浮、列表卡片交错入场、进详情右滑、返回左滑、按压反馈 */
 /* V8.0 启动页极简（junhao 要求参考高级软件）：只留一句名言+出处，底部小字有招，点任意处进入 */
-const APP_VERSION = 'V8.0';
+/* V8.1 资源版本号防缓存（junhao 手机卡旧版）：index.html 引用 style/app 带 ?v= 版本号，每次发版同步升 */
+const APP_VERSION = 'V8.1';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
