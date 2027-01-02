@@ -376,7 +376,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.3 右滑退出+顶部动画（junhao 要求）：详情左缘右滑跟手退出、退出渗出动画、顶部收缩过渡、数学|英语滑块 */
 /* V8.4 章节选择限高内滚动修复 */
 /* V8.5 版本号在招招致题标题旁（junhao 要求，手机平板都显示） */
-const APP_VERSION = 'V8.5';
+/* V8.6 主屏幕书签自动更新（junhao 问为何书签不更新）：每次打开/切回前台查新版，有新版自动刷新一次 */
+const APP_VERSION = 'V8.6';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -10201,4 +10202,43 @@ window.__katexReady = function(){ typeset(document.body); };
     });
   };
   window.__syncSubjPill();
+})();
+
+/* V8.6 auto-update: iOS home-screen (PWA) caches harder than Safari and
+   can sit on an old page. On open and on returning to foreground, check
+   the server's data stamp; if newer, refresh caches and reload once. */
+(function(){
+  var checking = false;
+  function checkUpdate(){
+    if (checking || !DATA || !DATA.generatedAt) return;
+    checking = true;
+    fetch('data.json?fresh=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        checking = false;
+        if (d && d.generatedAt && d.generatedAt !== DATA.generatedAt) {
+          if (sessionStorage.getItem('zhaozhao.updatedTo') === d.generatedAt) return;
+          sessionStorage.setItem('zhaozhao.updatedTo', d.generatedAt);
+          var done = function(){ location.reload(); };
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistration()
+              .then(function(reg){ return reg ? reg.update() : null; })
+              .then(function(){ setTimeout(done, 600); })
+              .catch(done);
+          } else done();
+        }
+      })
+      .catch(function(){ checking = false; });
+  }
+  setTimeout(checkUpdate, 2500);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) checkUpdate();
+  });
+  if ('serviceWorker' in navigator) {
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (reloaded) return; reloaded = true;
+      /* new worker took over: next open uses new files; no forced reload mid-study */
+    });
+  }
 })();
