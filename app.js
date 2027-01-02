@@ -367,7 +367,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.4 iPhone 版（PWA）：manifest+主屏幕图标+全屏 meta，Safari 添加到主屏幕即全屏打开，桌面名「有招」 */
 /* V7.5 iPhone 优化：PWA 安全区、输入框16px防iOS自动放大、44px触控、滚动时顶栏收起只留数学|英语+板块切换 */
 /* V7.6 手机版布局A（junhao 选定）：底部导航 题型卡|公式|练一练|英语，顶部只留搜索，列表全屏点卡进详情带返回；功能与平板一致 */
-const APP_VERSION = 'V7.6';
+/* V7.7 启动页（junhao 要求）：手机/平板每天首次打开显示一句名言轮换+考研倒计时，点按进入，同日再开不挡 */
+const APP_VERSION = 'V7.7';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -9988,4 +9989,100 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!ticking){ ticking=true; requestAnimationFrame(upd); }
   },{passive:true});
   window.addEventListener('resize',upd,{passive:true});
+})();
+
+
+/* ============ daily splash （启动页名言， V7.7) ============
+   Once per calendar day on first open (phone + tablet): one rotating
+   quote + kaoyan countdown. Tap anywhere / button to enter; later
+   opens the same day go straight in so lookups are never blocked. */
+(function(){
+  var QUOTES = [
+    ['路漫漫其修远兮，吾将上下而求索。','屈原'],
+    ['不积跬步，无以至千里。','荀子'],
+    ['千里之行，始于足下。','老子'],
+    ['业精于勤，荒于嬉。','韩愈'],
+    ['书山有路勤为径，学海无涯苦作舟。','韩愈'],
+    ['宝剑锋从磨砺出，梅花香自苦寒来。','《警世贤文》'],
+    ['山重水复疑无路，柳暗花明又一村。','陆游'],
+    ['长风破浪会有时，直挂云帆济沧海。','李白'],
+    ['天生我材必有用，千金散尽还复来。','李白'],
+    ['沉舟侧畔千帆过，病树前头万木春。','刘禹锡'],
+    ['不畏浮云遮望眼，自缘身在最高层。','王安石'],
+    ['纸上得来终觉浅，绝知此事要躬行。','陆游'],
+    ['问渠那得清如许？为有源头活水来。','朱熹'],
+    ['少年易老学难成，一寸光阴不可轻。','朱熹'],
+    ['黑发不知勤学早，白首方悔读书迟。','颜真卿'],
+    ['莫等闲，白了少年头，空悲切。','岳飞'],
+    ['会当凌绝顶，一览众山小。','杜甫'],
+    ['欲穷千里目，更上一层楼。','王之涣'],
+    ['不经一番寒彻骨，怎得梅花扑鼻香。','黄檗禅师'],
+    ['千磨万击还坚劲，任尔东西南北风。','郑燮'],
+    ['咬定青山不放松，立根原在破岩中。','郑燮'],
+    ['雄关漫道真如铁，而今迈步从头越。','毛泽东'],
+    ['星星之火，可以燎原。','毛泽东'],
+    ['为中华之崛起而读书。','周恩来'],
+    ['锲而不舍，金石可镂。','荀子'],
+    ['驽马十驾，功在不舍。','荀子'],
+    ['学不可以已。','荀子'],
+    ['志不立，天下无可成之事。','王阳明'],
+    ['临渊羡鱼，不如退而结网。','《汉书》'],
+    ['工欲善其事，必先利其器。','《论语》'],
+    ['学而不思则罔，思而不学则殆。','《论语》'],
+    ['知之者不如好之者，好之者不如乐之者。','《论语》'],
+    ['岁寒，然后知松柏之后凋也。','《论语》'],
+    ['天行健，君子以自强不息。','《周易》'],
+    ['穷则变，变则通，通则久。','《周易》'],
+    ['生于忧患，死于安乐。','《孟子》'],
+    ['天将降大任于斯人也，必先苦其心志。','《孟子》'],
+    ['富贵不能淫，贫贱不能移，威武不能屈。','《孟子》'],
+    ['仰天大笑出门去，我辈岂是蓬蒿人。','李白'],
+    ['大鹏一日同风起，扶摇直上九万里。','李白'],
+    ['莫愁前路无知己，天下谁人不识君。','高适'],
+    ['潮平两岸阔，风正一帆悬。','王湾'],
+    ['海日生残夜，江春入旧年。','王湾'],
+    ['竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。','苏轼'],
+    ['回首向来萧瑟处，归去，也无风雨也无晴。','苏轼'],
+    ['人生如逆旅，我亦是行人。','苏轼'],
+    ['老夫聊发少年狂。','苏轼'],
+    ['会挽雕弓如满月，西北望，射天狼。','苏轼'],
+    ['青山遮不住，毕竟东流去。','辛弃疾'],
+    ['众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。','辛弃疾'],
+    ['黄沙百战穿金甲，不破楼兰终不还。','王昌龄'],
+    ['两岸猿声啼不住，轻舟已过万重山。','李白'],
+    ['俱往矣，数风流人物，还看今朝。','毛泽东'],
+    ['安能摧眉折腰事权贵，使我不得开心颜。','李白'],
+    ['只要功夫深，铁杵磨成针。','谚语'],
+    ['失败乃成功之母。','谚语'],
+    ['天才就是百分之一的灵感加百分之九十九的汗水。','爱迪生'],
+    ['不以规矩，不能成方圆。','《孟子》'],
+    ['三人行，必有我师焉。','《论语》'],
+    ['地势坤，君子以厚德载物。','《周易》']
+  ];
+  var KEY = 'zhaozhao.splashDate.v1';
+  var now = new Date();
+  var today = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
+  var seen = null;
+  try { seen = localStorage.getItem(KEY); } catch(e) {}
+  if (seen === today) return;
+  var el = document.getElementById('splash');
+  if (!el) return;
+  var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length];
+  var weeks = ['日','一','二','三','四','五','六'];
+  document.getElementById('splashDate').textContent =
+    now.getFullYear() + ' 年 ' + (now.getMonth()+1) + ' 月 ' + now.getDate() + ' 日 · 星期' + weeks[now.getDay()];
+  document.getElementById('splashQuote').textContent = q[0];
+  document.getElementById('splashAuthor').textContent = '—— ' + q[1];
+  var target = new Date(2027, 11, 18);
+  var days = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  document.getElementById('splashCount').textContent =
+    days > 0 ? '距 2027 年 12 月考研（预计）还有 ' + days + ' 天' : '考研就在眼前，稳住。';
+  el.hidden = false;
+  try { localStorage.setItem(KEY, today); } catch(e) {}
+  function enter(){
+    el.classList.add('splash-out');
+    setTimeout(function(){ el.hidden = true; el.classList.remove('splash-out'); }, 220);
+  }
+  el.addEventListener('click', enter);
 })();
