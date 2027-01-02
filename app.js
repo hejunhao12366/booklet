@@ -372,7 +372,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V7.9 整体动画（junhao 要求）：切板块/模式淡入上浮、列表卡片交错入场、进详情右滑、返回左滑、按压反馈 */
 /* V8.0 启动页极简（junhao 要求参考高级软件）：只留一句名言+出处，底部小字有招，点任意处进入 */
 /* V8.1 资源版本号防缓存（junhao 手机卡旧版）：index.html 引用 style/app 带 ?v= 版本号，每次发版同步升 */
-const APP_VERSION = 'V8.1';
+/* V8.2 打开提速（junhao 反馈慢）：Service Worker 缓存优先秒开、KaTeX 延后加载不挡首屏、数据走缓存 */
+const APP_VERSION = 'V8.2';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
@@ -670,7 +671,7 @@ function exampleBodyHTML(body) {
 /* ============ data ============ */
 async function load() {
   try {
-    const res = await fetch('data.json', { cache: 'no-cache' });
+    const res = await fetch('data.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     DATA = await res.json();
   } catch (e) {
@@ -1598,7 +1599,7 @@ async function loadEnglish() {
   if (enData || enLoading) return;
   enLoading = true;
   try {
-    const res = await fetch('english.json', { cache: 'no-cache' });
+    const res = await fetch('english.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     enData = await res.json();
     enPracticeBank = Array.isArray(enData.practice) ? enData.practice : [];
@@ -10114,3 +10115,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   el.addEventListener('click', enter);
 })();
+
+/* V8.2 speed: register offline cache; re-typeset when deferred KaTeX lands */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+window.__katexReady = function(){ typeset(document.body); };
