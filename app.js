@@ -374,7 +374,8 @@ const $ = (s, r) => (r || document).querySelector(s);
 /* V8.1 资源版本号防缓存（junhao 手机卡旧版）：index.html 引用 style/app 带 ?v= 版本号，每次发版同步升 */
 /* V8.2 打开提速（junhao 反馈慢）：Service Worker 缓存优先秒开、KaTeX 延后加载不挡首屏、数据走缓存 */
 /* V8.3 右滑退出+顶部动画（junhao 要求）：详情左缘右滑跟手退出、退出渗出动画、顶部收缩过渡、数学|英语滑块 */
-const APP_VERSION = 'V8.3';
+/* V8.4 章节选择限高内滚动修复 */
+const APP_VERSION = 'V8.4';
 
 /* ============ favorites & pins （收藏 / 置顶） ============
    Personal marks live in localStorage only — data.json is public and
